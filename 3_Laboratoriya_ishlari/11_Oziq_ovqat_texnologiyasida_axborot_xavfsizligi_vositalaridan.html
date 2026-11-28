@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11-laboratoriya ishi. Oziq-ovqat texnologiyasida axborot xavfsizligi vositalaridan foydalanish — Texnik tizimlarda axborot texnologiyalari</title>
+<meta name="description" content="Oziq-ovqat korxonasining eng qimmat «retsepti» faqat sejfda emas — kompyuterda ham saqlanadi: retseptura fayllari, laboratoriya jurnallari, yetkazuvchilar bazasi, buxgalteriya. Bitta zaif parol yoki bitta ochilgan «hisob-faktura.zip» ularni yo‘qotishga yetadi. Bu laboratoriya ishida siz xavfsizlik v">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html">
+<meta name="theme-color" content="#0E1116">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
+<script src="../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+
+/* «Oziq-ovqat zavodining raqamli boshqaruv pulti» mavzusi */
+:root{--accent:#F59E0B;--accent-2:#22C55E;--accent-rgb:245,158,11;--bg:#0E1116;--bg-2:#151A22;--text:#EEF1F5;--text-2:#B3BCC8;--muted:#7A8594;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"IBM Plex Sans Condensed","Segoe UI",system-ui,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"IBM Plex Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#B45309;--accent-2:#15803D;--accent-rgb:180,83,9;--bg:#F6F5F1;--bg-2:#ECEAE3;--text:#17191E;--text-2:#454A55;--muted:#767C88;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:repeating-linear-gradient(135deg,rgba(245,158,11,.035) 0 12px,transparent 12px 24px),radial-gradient(1000px 480px at 85% -15%,rgba(34,197,94,.10),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"◈"}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
+
+</style>
+</head>
+<body data-prog="ttat">
+<script type="application/json" id="lesson-meta">{"id": "L11", "kind": "laboratoriya", "num": 11, "prog": "ttat", "title": "Oziq-ovqat texnologiyasida axborot xavfsizligi vositalaridan foydalanish", "lead": "Oziq-ovqat korxonasining eng qimmat «retsepti» faqat sejfda emas — kompyuterda ham saqlanadi: retseptura fayllari, laboratoriya jurnallari, yetkazuvchilar bazasi, buxgalteriya. Bitta zaif parol yoki bitta ochilgan «hisob-faktura.zip» ularni yo‘qotishga yetadi. Bu laboratoriya ishida siz xavfsizlik vositalarini real sozlaysiz — parol menejeri, ikki bosqichli autentifikatsiya, BitLocker, Microsoft Defender, 3-2-1 zaxira — va brauzerdagi pultda parol kuchini o‘lchaysiz, TOTP kodini tekshirasiz, zaxira rejasini tuzasiz hamda fishing xatlarini saralaysiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["parol kuchini uzunlik va belgilar to‘plami (entropiya) orqali baholab, kuchli parol yoki parol iborasi (passphrase) tuza olasiz", "parol menejeri (KeePassXC yoki Bitwarden) va ikki bosqichli autentifikatsiyani (2FA, TOTP) sozlay olasiz", "Windows’da BitLocker shifrlash, Microsoft Defender tekshiruvi, tarmoqlararo ekran va yangilanishlarni boshqara olasiz", "korxona ma’lumotlari uchun 3-2-1 qoidasiga mos zaxira nusxalash rejasini tuzib, tiklashni sinay olasiz", "fishing xat va xabarlarning belgilarini aniqlab, to‘g‘ri harakat qila olasiz", "kompyuter xavfsizligi auditi natijasini hisobot shaklida rasmiylashtira olasiz"], "plan": ["Oziq-ovqat texnologiyasida axborot xavfsizligi vositalaridan foydalanish"], "file": "11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Texnik tizimlarda axborot texnologiyalari</span></a>
+  <span class="crumb">/ Laboratoriya ishi / 11-laboratoriya ishi</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O‘zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Laboratoriya ishi · Texnik tizimlar · AT</span>
+  <h1>Oziq-ovqat texnologiyasida axborot xavfsizligi vositalaridan foydalanish</h1>
+  <p class="lead">Oziq-ovqat korxonasining eng qimmat «retsepti» faqat sejfda emas — kompyuterda ham saqlanadi: retseptura fayllari, laboratoriya jurnallari, yetkazuvchilar bazasi, buxgalteriya. Bitta zaif parol yoki bitta ochilgan «hisob-faktura.zip» ularni yo‘qotishga yetadi. Bu laboratoriya ishida siz xavfsizlik vositalarini real sozlaysiz — parol menejeri, ikki bosqichli autentifikatsiya, BitLocker, Microsoft Defender, 3-2-1 zaxira — va brauzerdagi pultda parol kuchini o‘lchaysiz, TOTP kodini tekshirasiz, zaxira rejasini tuzasiz hamda fishing xatlarini saralaysiz.</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>11-laboratoriya ishi</b></span>
+    <span class="chip">⏱ <b>2 akademik soat (80 daqiqa)</b></span>
+    <span class="chip">:ik-zavod: <b>Zavod simulyatorlari</b> · Word, Excel, ma’lumotlar</span>
+    <span class="chip">⚡ Himoya — qatlam-qatlam</span>
+  </div>
+  <div class="num">11</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>parol kuchini uzunlik va belgilar to‘plami (entropiya) orqali baholab, kuchli parol yoki parol iborasi (passphrase) tuza olasiz</li><li>parol menejeri (KeePassXC yoki Bitwarden) va ikki bosqichli autentifikatsiyani (2FA, TOTP) sozlay olasiz</li><li>Windows’da BitLocker shifrlash, Microsoft Defender tekshiruvi, tarmoqlararo ekran va yangilanishlarni boshqara olasiz</li><li>korxona ma’lumotlari uchun 3-2-1 qoidasiga mos zaxira nusxalash rejasini tuzib, tiklashni sinay olasiz</li><li>fishing xat va xabarlarning belgilarini aniqlab, to‘g‘ri harakat qila olasiz</li><li>kompyuter xavfsizligi auditi natijasini hisobot shaklida rasmiylashtira olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja (fan dasturi bo‘yicha)</h4><ol class="plan"><li>Oziq-ovqat texnologiyasida axborot xavfsizligi vositalaridan foydalanish</li></ol></div></div><div class="pyto"><p>Xavfsizlik — bitta «sehrli» dastur emas, bir nechta qatlam: kuchli parol + 2FA (kirish), shifrlash (o‘g‘irlik), antivirus va yangilanish (zararli dastur), zaxira (har qanday falokat), ehtiyotkorlik (fishing). Bitta qatlam teshilsa, keyingisi ushlab qoladi. Pultda parolingizni sinab ko‘rsangiz ham u hech qayerga yuborilmaydi — baribir haqiqiy parolingizni yozmang.</p></div></section>
+<div class="hook"><b class="q">Juma kuni kechqurun buxgalter «Yetkazuvchidan hisob-faktura» xatini ochdi…</b><p>Ilovadagi fayl ochilgach, hech narsa bo‘lmagandek tuyuldi. Dushanba kuni ertalab esa serverdagi barcha retseptura va laboratoriya fayllari tushunarsiz kengaytma bilan shifrlangan, ekranda «to‘lov» talabi. Zaxira nusxa bor edi — lekin u o‘sha serverga ulangan tashqi diskda turgan va u ham shifrlangan. Bu stsenariy (to‘lov talab qiluvchi zararli dastur — <b>ransomware</b>) butun dunyoda, jumladan oziq-ovqat korxonalarida ham uchraydi. Uni to‘xtatish mumkin edi: fishingni tanish, antivirus va yangilanishlar, eng muhimi — <b>tarmoqdan uzilgan</b> zaxira nusxa.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Autentifikatsiya","d":"Foydalanuvchi o‘zini kim deb aytsa, o‘sha ekanini tekshirish: parol (bilgan narsa), telefon/kalit (bor narsa), barmoq izi (o‘zi)."},
+   {"t":"2FA / MFA","d":"Ikki (ko‘p) bosqichli autentifikatsiya: paroldan tashqari ikkinchi omil — ilova kodi (TOTP), SMS, apparat kalit. Parol o‘g‘irlansa ham hisob himoyada qoladi."},
+   {"t":"TOTP","d":"Time-based One-Time Password — vaqtga asoslangan bir martalik parol: umumiy maxfiy kalit va joriy vaqtdan har 30 soniyada yangi 6 xonali kod hisoblanadi (RFC 6238)."},
+   {"t":"Entropiya (parol uchun)","d":"Parolni taxmin qilish qiyinligi o‘lchovi, bitlarda: ≈ uzunlik × log₂(belgilar to‘plami). Har +1 bit — taxmin qilish ishi 2 baravar ko‘payadi (agar parol tasodifiy bo‘lsa)."},
+   {"t":"Parol menejeri","d":"Barcha parollarni bitta bosh parol bilan shifrlangan bazada saqlaydigan va kuchli parollar yaratadigan dastur: KeePassXC, Bitwarden va boshqalar."},
+   {"t":"BitLocker","d":"Windows’ning disk shifrlash vositasi (Pro, Enterprise, Education nashrlarida). Noutbuk o‘g‘irlansa ham ma’lumotni tiklash kalitisiz o‘qib bo‘lmaydi."},
+   {"t":"3-2-1 qoidasi","d":"Ma’lumotning kamida 3 nusxasi, kamida 2 xil tashuvchida, kamida 1 tasi boshqa joyda (offsite). Kengaytmasi 3-2-1-1-0: +1 oflayn/o‘zgarmas nusxa, 0 tiklash xatosi."},
+   {"t":"Fishing (phishing)","d":"Ishonchli tashkilot yoki tanish nomidan yuborilgan aldamchi xat/xabar: parol kiritishga, faylni ochishga yoki pul o‘tkazishga undaydi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish pasporti" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi pasporti</h2>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p>Oziq-ovqat korxonasi kompyuter ish joyida axborot xavfsizligi vositalarini (parol siyosati, parol menejeri, 2FA, disk shifrlash, antivirus, tarmoqlararo ekran, zaxira nusxalash) sozlash va tekshirish, fishing hujumlarini aniqlash ko‘nikmasini shakllantirish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-kompyuter: Jihozlar va dasturlar</h4><ul class="clean">
+      <li>Windows 10/11 o‘rnatilgan kompyuter (BitLocker uchun — Pro nashri; laboratoriya kompyuterida faqat o‘qituvchi ruxsati bilan)</li>
+      <li>Windows Security (Microsoft Defender)</li>
+      <li>KeePassXC yoki Bitwarden (bepul)</li>
+      <li>Smartfon va autentifikator ilovasi (Google Authenticator, Microsoft Authenticator va h.k.)</li>
+      <li>Fleshka (BitLocker To Go va zaxira sinovi uchun)</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-vaqt: Vaqt taqsimoti (80 daqiqa)</h4><ul class="clean">
+      <li>10 daq — xavf modeli, nazariy eslatma</li>
+      <li>15 daq — parol laboratoriyasi va menejer</li>
+      <li>15 daq — 2FA (TOTP)</li>
+      <li>20 daq — Windows: Defender, BitLocker, zaxira</li>
+      <li>15 daq — fishing triaj o‘yini + boss</li>
+      <li>5 daq — audit hisoboti</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">Muhim qoidalar</span><p>1) Pultlarda <b>haqiqiy parollaringizni yozmang</b> — mashq uchun o‘ylab topilgan parollar. 2) Universitet kompyuterida BitLocker’ni <b>yoqmang</b> — bu qadamni faqat o‘zingizning qurilmangizda yoki o‘qituvchi bergan sinov fleshkasida bajaring; tiklash kaliti yo‘qolsa, ma’lumot qaytmaydi. 3) Xavfsizlik sozlamalarini o‘chirib ko‘rmang.</p></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma: tahdid → vosita</h2>
+  <div class="table-wrap"><div class="cap">11.1-jadval. Korxonadagi tahdidlar va ularga qarshi vositalar</div>
+  <table><thead><tr><th>Tahdid</th><th>Misol (oziq-ovqat korxonasi)</th><th>Asosiy vosita</th><th>Windows / xizmatda</th></tr></thead><tbody>
+    <tr><td>Parolni taxmin qilish, o‘g‘irlash</td><td>Ombor dasturiga «admin/12345» bilan kirish</td><td>Uzun noyob parol + parol menejeri + 2FA</td><td>Hisob sozlamalari → 2-Step Verification</td></tr>
+    <tr><td>Qurilma o‘g‘irlanishi</td><td>Texnologning retsepturali noutbuki taksida qoldi</td><td>Disk shifrlash</td><td>BitLocker / Device encryption</td></tr>
+    <tr><td>Zararli dastur, ransomware</td><td>«Hisob-faktura.zip» ichida .exe</td><td>Antivirus, yangilanishlar, Controlled folder access</td><td>Windows Security, Windows Update</td></tr>
+    <tr><td>Tarmoq hujumi</td><td>Ochiq Wi-Fi orqali ulanish</td><td>Tarmoqlararo ekran, xavfsiz tarmoq</td><td>Firewall &amp; network protection</td></tr>
+    <tr><td>Ma’lumot yo‘qolishi</td><td>Disk ishdan chiqdi, fayl o‘chirildi</td><td>3-2-1 zaxira, tiklash sinovi</td><td>File History, bulut, tashqi disk</td></tr>
+    <tr><td>Ijtimoiy muhandislik</td><td>«Direktor nomidan» shoshilinch to‘lov so‘rovi</td><td>Xodimlarni o‘qitish, ikkinchi kanal orqali tasdiqlash</td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="Tahdid ↔ himoya vositasi"><script type="application/json">
+  [["Noutbuk o‘g‘irlandi","BitLocker disk shifrlash"],["Parol ma’lumotlar sizib chiqishida e’lon qilindi","2FA va parolni darhol almashtirish"],["Retseptura fayllari shifrlanib, to‘lov talab qilindi","Oflayn zaxira nusxadan tiklash"],["Noma’lum fleshkadagi shubhali fayl","Microsoft Defender bilan tekshirish"],["Ko‘p hisoblarda bir xil parol","Parol menejeri va noyob parollar"],["Eski, yangilanmagan tizimdagi zaiflik","Windows Update"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsizlik vositalari" data-sub="11.1-mavzu">
+  <h2>Oziq-ovqat texnologiyasida axborot xavfsizligi vositalaridan foydalanish</h2>
+  <p class="lead-p">To‘rtta bo‘lim: <b>A</b> — parollar va menejer, <b>B</b> — 2FA, <b>C</b> — Windows himoyasi va zaxira, <b>D</b> — fishing. Har bo‘limda real qadamlar va pultda avtomatik tekshiriladigan topshiriq.</p>
+
+  <h3>A. Parollar: kuch o‘lchagich va parol menejeri</h3>
+  <p>Parolni buzish dasturlari avval eng mashhur parollarni, lug‘at so‘zlarini va ularning oddiy o‘zgarishlarini (Sut2024!, Zavod123) sinaydi. Shuning uchun kuchli parol — <b>uzun</b> va <b>tasodifiy</b>. Eslab qolish oson va kuchli usul — 4–5 tasodifiy so‘zdan iborat <b>parol iborasi</b>: <code>qovun-tarozi-bulut-sakkiz-yashil</code>.</p>
+  <div class="card" id="l11-pw"></div>
+
+  <ol class="steps">
+    <li><div class="st-title">KeePassXC o‘rnatish (rasmiy saytdan)</div><p>Dasturni faqat rasmiy saytdan yuklang. Ishga tushiring → <b>Database → New Database</b> → nomi <code>L11_Familiya</code> → shifrlash sozlamalari standart holatda → <b>bosh parol</b> sifatida parol iborasi (pultda tekshirilgan!) → faylni saqlang (<code>.kdbx</code>).</p></li>
+    <li><div class="st-title">Yozuv qo‘shish va parol generatori</div><p><b>Entries → New Entry</b>: Title — «Ombor dasturi (o‘quv)», Username, Password maydoni yonidagi generator belgisi → uzunlik 20, barcha belgilar turlari → <b>Apply</b>. Kamida 3 ta o‘quv yozuvi qo‘shing.</p></li>
+    <li><div class="st-title">Avtomatik qulflash</div><p><b>Tools → Settings → Security</b>: «Lock databases after inactivity» — masalan, 300 soniya. Kompyuterdan uzoqlashsangiz, baza o‘zi qulflanadi.</p></li>
+    <li><div class="st-title">Muqobil: Bitwarden</div><p>Bulutli menejer kerak bo‘lsa (telefon + kompyuter sinxron): hisob ochishda bosh parolni o‘zingiz kiritasiz, so‘ng <b>Settings → Security → Two-step login</b> ni yoqing. Bosh parolni unutsangiz, xizmat uni tiklay olmaydi — bu shifrlashning narxi.</p></li>
+  </ol>
+
+  <h3>B. Ikki bosqichli autentifikatsiya: TOTP qanday ishlaydi?</h3>
+  <p>Autentifikator ilovasi va server bir xil <b>maxfiy kalit</b>ni biladi (QR-kod orqali bir marta ulashiladi). Har 30 soniyada ikkalasi ham joriy vaqt va kalitdan HMAC-SHA1 asosida bir xil 6 xonali kodni hisoblaydi. Kod tarmoq orqali olinmaydi — shuning uchun telefon internetsiz ham ishlaydi. Quyidagi pult — haqiqiy TOTP algoritmining namoyishi (o‘quv kaliti bilan).</p>
+  <div class="card" id="l11-totp"></div>
+  <ol class="steps">
+    <li><div class="st-title">Google hisobida 2FA</div><p><b>myaccount.google.com → Security (Xavfsizlik) → 2-Step Verification</b> → ko‘rsatmalarga amal qiling → <b>Authenticator</b> bo‘limida QR-kodni ilova bilan skanerlang → ilovadagi kodni kiriting. <b>Backup codes</b> ni yuklab olib, xavfsiz joyda saqlang.</p></li>
+    <li><div class="st-title">Telegram’da ikki bosqichli tekshiruv</div><p><b>Settings → Privacy and Security → Two-Step Verification</b> → qo‘shimcha (bulutli) parol va tiklash e-pochtasi. Endi SMS kodni kimdir qo‘lga kiritsa ham, bu parolsiz hisobga kira olmaydi.</p></li>
+  </ol>
+
+  <h3>C. Windows himoyasi va zaxira nusxalash</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Defender">
+      <ol class="steps">
+        <li><div class="st-title">Holatni tekshirish</div><p><b>Start → Windows Security</b> (Безопасность Windows) → bosh sahifadagi barcha bo‘limlar yashil belgida bo‘lishi kerak.</p></li>
+        <li><div class="st-title">Tez va to‘liq tekshiruv</div><p><b>Virus &amp; threat protection → Quick scan</b>. Fleshka uchun: File Explorer’da diskni o‘ng tugma → <b>Scan with Microsoft Defender</b> (Windows 11 da «Show more options» ichida bo‘lishi mumkin). Chuqur tekshiruv: <b>Scan options → Full scan</b> yoki tizim yuklanishidan oldingi <b>Microsoft Defender Antivirus (offline scan)</b>.</p></li>
+        <li><div class="st-title">Real vaqt himoyasi</div><p><b>Virus &amp; threat protection settings → Manage settings</b>: <i>Real-time protection</i> va <i>Cloud-delivered protection</i> yoqilgan bo‘lsin.</p></li>
+        <li><div class="st-title">Ransomware’dan himoya</div><p><b>Ransomware protection → Manage ransomware protection → Controlled folder access</b> — yoqing; himoyalangan papkalarga retseptura va jurnal papkasini qo‘shing. Ishonchli dastur bloklansa — <i>Allow an app through Controlled folder access</i>.</p></li>
+        <li><div class="st-title">Tarmoqlararo ekran va yangilanish</div><p><b>Firewall &amp; network protection</b>: Domain, Private, Public tarmoqlar uchun ekran yoqilgan. <b>Settings → Windows Update → Check for updates</b> — kutilayotgan yangilanishlarni o‘rnating.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="BitLocker">
+      <ol class="steps">
+        <li><div class="st-title">Mavjudligini tekshirish</div><p><b>Control Panel → System and Security → BitLocker Drive Encryption</b>. Bo‘lim bo‘lmasa (Home nashri), <b>Settings → Privacy &amp; security → Device encryption</b> ni tekshiring — u ayrim qurilmalarda mavjud.</p></li>
+        <li><div class="st-title">Fleshkani shifrlash (BitLocker To Go)</div><p>Sinov fleshkasini ulang → File Explorer’da o‘ng tugma → <b>Turn on BitLocker</b> → <i>Use a password to unlock the drive</i> (parol iborasi) → tiklash kalitini <b>Save to a file</b> (boshqa diskka!) yoki chop eting → <i>Encrypt used disk space only</i> → <b>Start encrypting</b>.</p></li>
+        <li><div class="st-title">Sinov</div><p>Fleshkani chiqarib qayta ulang: Explorer parol so‘raydi. Parolsiz boshqa kompyuterda fayllar o‘qilmaydi. Tiklash kaliti — 48 xonali raqam; uni parol menejerida ham saqlash mumkin.</p></li>
+        <li><div class="st-title">Tizim diski (faqat shaxsiy kompyuterda)</div><p>Xuddi shu oynada C: uchun <b>Turn on BitLocker</b>. Tiklash kalitini Microsoft hisobiga yoki faylga saqlang — BIOS yangilanishi yoki qurilma almashganda u so‘ralishi mumkin.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Zaxira">
+      <ol class="steps">
+        <li><div class="st-title">File History</div><p>Tashqi diskni ulang → <b>Control Panel → System and Security → File History</b> → <b>Turn on</b>. <i>Advanced settings</i>: nusxalash chastotasi (masalan, har soatda) va saqlash muddati. Retseptura papkasi kutubxonada yoki <i>Add folder</i> orqali qo‘shilgan bo‘lsin.</p></li>
+        <li><div class="st-title">Tiklash sinovi</div><p>Sinov faylini o‘zgartiring yoki o‘chiring → File History → <b>Restore personal files</b> → kerakli vaqt → yashil <b>Restore</b> tugmasi. Zaxira «bor»ligi emas, <b>tiklanishi</b> tekshirilgan bo‘lishi muhim.</p></li>
+        <li><div class="st-title">Oflayn nusxa</div><p>Haftasiga bir marta muhim papkani alohida diskka nusxalang va diskni <b>uzib</b>, boshqa xonada saqlang. Ulanib turgan disk ransomware uchun oddiy papka bilan bir xil.</p></li>
+        <li><div class="st-title">Bulutli nusxa</div><p>OneDrive yoki Google Drive for desktop — boshqa joydagi (offsite) nusxa. Diqqat: sinxronlash zaxira emas — o‘chirilgan yoki shifrlangan fayl ham sinxronlanadi; versiyalar tarixi va savat bu holatda yordam beradi.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <h4>:ik-saqlash: 3-2-1 zaxira rejalashtiruvchisi</h4>
+  <p>Kichik sut zavodi laboratoriyasi uchun zaxira rejasini tuzing: har bir nusxa qayerda saqlanishini va qanday tashuvchida ekanini tanlang. Pult 3-2-1 (va 3-2-1-1-0) qoidasini tekshiradi.</p>
+  <div class="card" id="l11-bk"></div>
+
+  <h3>D. Fishing triaj o‘yini</h3>
+  <p>Siz — korxonaning navbatchi xavfsizlik mas’ulisiz. Pochta qutisiga 8 ta xat/xabar keldi. Har biriga hukm chiqaring: <b>Xavfsiz</b> yoki <b>Fishing</b>. Belgilarga e’tibor bering: jo‘natuvchi domeni, havola manzili, shoshiltirish, ilova turi, g‘ayrioddiy so‘rov.</p>
+  <div class="card" id="l11-ph"></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Xavfsizlik vaziyatlari"><script type="application/json">
+  [{"t":"Uzunlik va murakkablik","task":"<p>A parol: <code>Zv#9q!</code> (6 belgi, barcha turlar). B parol: <code>tuz-qovun-chiroq-yomg‘ir</code> (4 tasodifiy so‘z).</p>","predict":{"q":"Qaysi biri tasodifiy taxminga chidamliroq?","o":["A — belgilar murakkab","B — ancha uzun","Bir xil","Hech biri"],"a":1},"result":"<b>B</b> ancha kuchli.","why":"A: 6 belgi, ~94 belgili to‘plam → ≈ 39 bit. B: kamida bir necha ming so‘zli ro‘yxatdan 4 ta tasodifiy so‘z — har so‘z ≈ 11–13 bit, jami ≈ 45–50+ bit va undan ko‘p; uzunlik qo‘shimcha bardosh beradi.","more":"Muhimi — so‘zlar <b>tasodifiy</b> tanlangan bo‘lsin (generator yoki zar), mashhur ibora yoki qo‘shiq satri emas."},
+   {"t":"SMS va ilova","task":"<p>Hisobda SMS orqali 2FA yoqilgan. Firibgar SIM-kartani o‘z nomiga qayta rasmiylashtirishga muvaffaq bo‘ldi (SIM swap).</p>","predict":{"q":"2FA himoya qiladimi?","o":["Ha, to‘liq","Yo‘q — SMS kodlar firibgarga boradi","Faqat kechasi","Parol kerak emas bo‘ladi"],"a":1},"result":"SMS-kodlar yangi SIM egasiga keladi; parol ham ma’lum bo‘lsa — hisob xavf ostida.","why":"SMS ikkinchi omil sifatida eng zaif variantlardan biri.","more":"Imkon bo‘lsa — autentifikator ilovasi yoki apparat kalit; Telegram’da qo‘shimcha bulutli parol."},
+   {"t":"Ulangan zaxira diski","task":"<p>Zaxira har kecha serverga doimiy ulangan tashqi diskka avtomatik yoziladi. Serverga ransomware tushdi.</p>","predict":{"q":"Zaxira saqlanib qoladimi?","o":["Ha, u boshqa disk","Katta ehtimol bilan u ham shifrlanadi","Faqat yarmi","Antivirus albatta to‘xtatadi"],"a":1},"result":"Ulangan disk ham ko‘pincha shifrlanadi.","why":"Ransomware tizimga ko‘rinadigan barcha disk va tarmoq papkalarini qidiradi.","more":"3-2-1-1-0: kamida bitta nusxa <b>oflayn</b> (uzilgan) yoki o‘zgartirib bo‘lmaydigan bo‘lsin va tiklash muntazam sinalsin."},
+   {"t":"Havola matni va manzili","task":"<p>Xatda havola matni: <code>https://drive.google.com/sifat-hisobot</code>. Sichqonchani ustiga olib borganingizda brauzer pastida: <code>http://drive-google.com-login.example.ru/…</code></p>","predict":{"q":"Qaysi manzilga o‘tiladi?","o":["drive.google.com","Pastda ko‘ringan boshqa domen","Ikkalasiga","Hech qayerga"],"a":1},"result":"Haqiqiy manzil — pastda ko‘ringani: <b>boshqa domen</b>.","why":"HTML’da havola matni va manzili alohida: matn istalgancha «chiroyli» bo‘lishi mumkin.","more":"Domenni o‘ngdan chapga o‘qing: <code>…example.ru</code> — asosiy domen shu, «google» so‘zi shunchaki qism nomi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Pultlardagi 4 ta topshiriq (parol ≥ 70 bit, TOTP kodi, 3-2-1 reja, fishing triaji) — avtomatik tekshiriladi. Quyida yana uchtasi.</p>
+  <div class="w-order" data-title="BitLocker To Go: fleshkani shifrlash tartibi"><script type="application/json">
+  ["Sinov fleshkasini ulash va File Explorer’ni ochish","Fleshkada o‘ng tugma → Turn on BitLocker","Use a password to unlock the drive — parol iborasini kiritish","Tiklash kalitini boshqa diskka faylga saqlash","Encrypt used disk space only ni tanlash","Start encrypting va jarayon tugashini kutish","Fleshkani qayta ulab, parol so‘ralishini tekshirish"]
+  </script></div>
+  <div class="w-quiz" data-title="Vaziyatlar: 5 ta savol"><script type="application/json">
+  [{"q":"Laboratoriya noutbukining tiklash kaliti (BitLocker recovery key) qayerda saqlanishi to‘g‘ri?","o":["Noutbukdan alohida: korxona hisobida, parol menejerida yoki seyfdagi qog‘ozda","Shu noutbuk ish stolidagi faylda","Noutbuk ostiga yopishtirilgan qog‘ozda","Hech qayerda — kerak emas"],"a":0,"e":"Kalit shifrlangan disk bilan birga saqlansa, himoyaning ma’nosi qolmaydi."},
+   {"q":"Microsoft Defender’da faqat bitta fleshkani tekshirish yo‘li?","o":["Explorer → disk → o‘ng tugma → Scan with Microsoft Defender","Windows Update → Check","Firewall → Allow an app","Task Manager → End task"],"a":0,"e":"Yoki Windows Security → Scan options → Custom scan → fleshkani tanlash."},
+   {"q":"Direktor nomidan Telegram’da: «Shoshilinch! Yetkazuvchiga 30 mln so‘m o‘tkazing, rekvizitlar ilovada». Birinchi harakat?","o":["Direktor bilan boshqa kanal orqali (telefon, yuzma-yuz) tasdiqlash","Darhol to‘lash","Xabarni yo‘q qilib, hech kimga aytmaslik","Rekvizitlarni javob xatida so‘rash"],"a":0,"e":"Ijtimoiy muhandislikka qarshi asosiy usul — so‘rovni mustaqil kanal orqali tekshirish; keyin xavfsizlik mas’uliga xabar berish."},
+   {"q":"3-2-1 qoidasidagi «1» nimani bildiradi?","o":["Kamida bitta nusxa boshqa joyda (offsite)","Bitta asosiy disk","Bir kunda bir marta nusxa","Bitta parol"],"a":0,"e":"Yong‘in, suv toshqini, o‘g‘irlik binoning ichidagi barcha nusxalarni yo‘q qilishi mumkin."},
+   {"q":"Parol menejerining bosh paroli uchun eng yaxshi tanlov?","o":["Uzun, tasodifiy parol iborasi, boshqa hech qayerda ishlatilmagan","Tug‘ilgan sana","Ish joyidagi Wi-Fi paroli","Qisqa, lekin murakkab 6 belgi"],"a":0,"e":"Bosh parol — barcha parollar kaliti: uzun, noyob va eslab qolinadigan."}]
+  </script></div>
+  <div class="w-tf" data-title="Afsona yoki haqiqat?"><script type="application/json">
+  [{"s":"HTTPS (qulf belgisi) bo‘lgan sayt albatta xavfsiz va ishonchli.","a":false,"e":"HTTPS faqat ulanish shifrlanganini bildiradi. Fishing saytlari ham HTTPS sertifikatiga ega bo‘lishi mumkin."},
+   {"s":"Antivirus bo‘lsa, Windows yangilanishlarini o‘rnatish shart emas.","a":false,"e":"Yangilanishlar tizimdagi zaifliklarni yopadi; antivirus ularning o‘rnini bosmaydi."},
+   {"s":"Parolni har 30 kunda majburan almashtirishdan ko‘ra, uzun noyob parol va 2FA muhimroq.","a":true,"e":"Zamonaviy tavsiyalar (masalan, NIST yo‘riqnomalari) parolni faqat buzilish belgisi bo‘lganda almashtirishni va uzunlikka urg‘u berishni tavsiya qiladi."},
+   {"s":"Notanish fleshkani korxona kompyuteriga «faqat qarab ko‘rish» uchun ulash xavfsiz.","a":false,"e":"Fleshka zararli dastur tarqatish vositasi bo‘lishi mumkin; uni xavfsizlik mas’uliga topshiring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Bitta parol hamma joyda</td><td>Bitta sayt sizib chiqsa — barcha hisoblar xavfda</td><td>Har hisobga noyob parol, parol menejeri</td></tr>
+    <tr><td>Parol monitor chetiga yopishtirilgan</td><td>Xonaga kirgan har kim ko‘radi</td><td>Parol menejeri; qog‘oz bo‘lsa — seyfda</td></tr>
+    <tr><td>2FA backup kodlari saqlanmagan</td><td>Telefon yo‘qolsa — hisobga kirish yo‘qoladi</td><td>Backup kodlarini yuklab, xavfsiz joyda saqlash</td></tr>
+    <tr><td>BitLocker tiklash kaliti shu diskda</td><td>Kalit yo‘qoladi yoki o‘g‘ri bilan birga ketadi</td><td>Alohida joyda, ikki nusxada</td></tr>
+    <tr><td>Zaxira bor, lekin hech qachon tiklab ko‘rilmagan</td><td>Kerak bo‘lganda u buzilgan yoki to‘liq emasligi chiqadi</td><td>Muntazam tiklash sinovi (3-2-1-1-<b>0</b>)</td></tr>
+    <tr><td>Antivirus «sekinlashtiradi» deb o‘chirilgan</td><td>Zararli dastur to‘siqsiz ishlaydi</td><td>Real-time protection doim yoqiq</td></tr>
+    <tr><td>Xatdagi havolani tekshirmasdan bosish</td><td>Parol fishing saytiga kiritiladi</td><td>Hover bilan manzilni ko‘rish; saytni o‘zingiz qo‘lda ochish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: laboratoriya kompyuterining xavfsizlik auditi</h3>
+    <p>O‘zingiz foydalanadigan (uy yoki shaxsiy) kompyuterda quyidagilarni tekshiring, natijani jadvalga yozing va har bir «yo‘q» uchun tuzatish rejasini bering. Hech qanday himoyani o‘chirmang! <span class="xp">+50 XP</span></p>
+    <ul class="checklist">
+      <li data-pts="1">Windows Security bosh sahifasi: barcha bo‘limlar holati (skrinshot)</li>
+      <li data-pts="1">Quick scan natijasi va oxirgi tekshiruv sanasi</li>
+      <li data-pts="1">Windows Update: oxirgi yangilanish sanasi, kutilayotgan yangilanishlar</li>
+      <li data-pts="1">Firewall: uch profil holati</li>
+      <li data-pts="1">Disk shifrlash holati (BitLocker / Device encryption) — yoqilgan yoki sababi bilan «yo‘q»</li>
+      <li data-pts="1">Zaxira: qanday usul, qayerga, oxirgi tiklash sinovi sanasi; pultdagi 3-2-1 rejasi bilan solishtirish</li>
+      <li data-pts="1">Asosiy hisoblar (e-pochta, Telegram) da 2FA holati</li>
+      <li data-pts="1">Xulosa: 3 ta eng muhim xavf va ularni bartaraf etish tartibi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Hisobot shakli" data-sub="Topshirish">
+  <h2>Laboratoriya ishi hisoboti</h2>
+  <ul class="checklist">
+    <li data-pts="1">Titul, ish maqsadi, foydalanilgan vositalar va versiyalari</li>
+    <li data-pts="1">Parol laboratoriyasi: 3 ta o‘quv parolining bahosi (bit, taxminiy vaqt) va xulosa — parollarning o‘zini emas!</li>
+    <li data-pts="1">Parol menejeri: baza yaratilgani va generator sozlamalari skrinshoti (parollar yashirin holatda)</li>
+    <li data-pts="1">2FA: TOTP ishlash tamoyili sxemasi va pultdagi tekshiruv natijasi</li>
+    <li data-pts="2">Defender, Firewall, Update holati; BitLocker To Go (agar bajarilgan bo‘lsa) skrinshotlari</li>
+    <li data-pts="1">3-2-1 zaxira rejasi (pult natijasi) va File History tiklash sinovi</li>
+    <li data-pts="1">Fishing triaji natijasi va 3 ta eng xavfli belgining tavsifi</li>
+    <li data-pts="2">Boss: audit jadvali va tuzatish rejasi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Parol: uzun + tasodifiy + noyob; parol menejeri saqlaydi.</li>
+    <li>2FA: ilova (TOTP) SMS dan ishonchliroq; backup kodlarini saqlang.</li>
+    <li>Shifrlash: BitLocker — o‘g‘irlikdan; kalit alohida joyda.</li>
+    <li>Defender + Update + Firewall — doim yoqiq.</li>
+    <li>Zaxira: 3-2-1 (+1 oflayn, 0 xato) va tiklash sinovi.</li>
+    <li>Fishing: domen, havola, shoshiltirish, ilova — ikkinchi kanal orqali tasdiqlang.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-zavod:</span><b>Retseptura siri</b>Mahsulot retsepturasi — tijorat siri; uning sizib chiqishi raqobatchiga katta ustunlik beradi.</div>
+    <div><span class="e">:ik-tarozi:</span><b>HACCP yozuvlari</b>Nazorat yozuvlari yo‘qolsa yoki o‘zgartirilsa, mahsulot xavfsizligini isbotlash qiyinlashadi.</div>
+    <div><span class="e">:ik-pul:</span><b>Moliyaviy firibgarlik</b>Soxta «yetkazuvchi rekvizitlari» bilan to‘lov — eng keng tarqalgan hujumlardan biri.</div>
+  </div>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Parol entropiyasi taxminan qanday hisoblanadi (tasodifiy parol uchun)?","o":["uzunlik × log₂(belgilar soni)","uzunlik + belgilar soni","belgilar soni ÷ uzunlik","faqat uzunlik"],"a":0,"e":"Masalan, 12 ta kichik harf: 12 × log₂26 ≈ 56 bit."},
+   {"q":"TOTP kodi nimadan hisoblanadi?","o":["Umumiy maxfiy kalit va joriy vaqtdan","Telefon raqamidan","Paroldan","Internetdan yuklab olinadi"],"a":0,"e":"Shuning uchun ilova internetsiz ham ishlaydi; telefon soati to‘g‘ri bo‘lishi muhim."},
+   {"q":"Controlled folder access nima qiladi?","o":["Himoyalangan papkalardagi fayllarni ishonchsiz dasturlar o‘zgartirishiga yo‘l qo‘ymaydi","Papkalarni shifrlaydi","Papkalarni bulutga yuklaydi","Papka parolini o‘rnatadi"],"a":0,"e":"Ransomware’ga qarshi qo‘shimcha qatlam."},
+   {"q":"Qaysi reja 3-2-1 ga mos?","o":["Ish kompyuteri + ofisdagi tashqi HDD + bulut","Ish kompyuteri + shu kompyuterdagi D: disk + fleshka shu stolda","Faqat bulut","Ikki fleshka bitta seyfda"],"a":0,"e":"3 nusxa, 2+ tashuvchi turi, 1 tasi binodan tashqarida (bulut)."},
+   {"q":"Xatdagi eng aniq fishing belgisi qaysi?","o":["Jo‘natuvchi domeni tashkilot domeniga o‘xshatilgan, lekin boshqa (soliq-uz.info.ru kabi)","Xat o‘zbek tilida","Xatda logo bor","Xat ish vaqtida kelgan"],"a":0,"e":"Domen — eng ishonchli tekshiruv nuqtalaridan biri; logo va til osongina ko‘chiriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kuchli parol qanday bo‘ladi? Parol iborasining afzalligi nimada?</summary><p>Uzun, tasodifiy, har hisob uchun noyob. Parol iborasi (4–5 tasodifiy so‘z) uzunligi tufayli kuchli va eslab qolish oson.</p></details>
+    <details class="qa"><summary>Parol menejeri qanday ishlaydi va bosh parol nima uchun juda muhim?</summary><p>Barcha parollar bosh parol asosida shifrlangan bazada saqlanadi. Bosh parol yo‘qolsa — baza ochilmaydi; u buzilsa — hammasi ochiladi.</p></details>
+    <details class="qa"><summary>2FA ning qanday turlari bor? Qaysi biri ishonchliroq?</summary><p>SMS kod, autentifikator ilovasi (TOTP), push-tasdiqlash, apparat kalit. SMS eng zaiflaridan; ilova va apparat kalit ishonchliroq.</p></details>
+    <details class="qa"><summary>TOTP kodi nima uchun har 30 soniyada o‘zgaradi va internet talab qilmaydi?</summary><p>Kod umumiy kalit va joriy vaqt oralig‘i raqamidan HMAC orqali hisoblanadi; server va ilova bir xil hisobni mustaqil bajaradi.</p></details>
+    <details class="qa"><summary>BitLocker nimadan himoya qiladi va nimadan himoya qilmaydi?</summary><p>Qurilma yoki disk o‘g‘irlanganda ma’lumotni o‘qishdan himoya qiladi. Tizim ishlab turganda zararli dastur yoki fishingdan himoya qilmaydi.</p></details>
+    <details class="qa"><summary>Windows Security’dagi asosiy bo‘limlarni sanang.</summary><p>Virus &amp; threat protection (jumladan ransomware protection), Account protection, Firewall &amp; network protection, App &amp; browser control, Device security va boshqalar.</p></details>
+    <details class="qa"><summary>3-2-1 qoidasini va uning 3-2-1-1-0 kengaytmasini tushuntiring.</summary><p>3 nusxa, 2 xil tashuvchi, 1 tasi boshqa joyda; qo‘shimcha 1 oflayn/o‘zgarmas nusxa va tiklash sinovida 0 xato.</p></details>
+    <details class="qa"><summary>Sinxronlash (OneDrive, Google Drive) nima uchun to‘liq zaxira emas?</summary><p>O‘chirilgan yoki shifrlangan fayllar ham sinxronlanadi. Versiyalar tarixi va savat yordam beradi, lekin mustaqil, oflayn nusxa kerak.</p></details>
+    <details class="qa"><summary>Fishing xatining 5 ta belgisini ayting.</summary><p>Shubhali jo‘natuvchi domeni; havola matni va manzili mos emas; shoshiltirish va qo‘rqitish; kutilmagan ilova (.zip, .exe, makrosli hujjat); parol, kod yoki to‘lov so‘rash.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (6 soat): <b>«Biotexnologik laboratoriyalarda axborot xavfsizligi. Biologik va biotexnologik ma’lumotlarni himoyalash usullari. Biotexnologik tadqiqot ma’lumotlarini zaxiralash va tiklash»</b>.</p>
+  <p>Variantingizdagi laboratoriya yoki sex uchun «Axborot xavfsizligi yo‘riqnomasi» (2–3 bet, Word) tayyorlang: himoya qilinadigan ma’lumotlar ro‘yxati, rollar va kirish huquqlari, parol va 2FA qoidalari, zaxira jadvali (3-2-1, chastota, mas’ul, tiklash sinovi), fishingga qarshi harakat tartibi, hodisa yuz berganda kimga xabar beriladi.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Sut zavodi mikrobiologik laboratoriyasi: ekish natijalari jurnali, shtammlar ro‘yxati.",
+   "Non zavodi texnologik bo‘limi: retseptura fayllari, pech rejimlari.",
+   "Sharbat ishlab chiqarish: yetkazuvchilar bazasi, sifat sertifikatlari arxivi.",
+   "Go‘sht kombinati: veterinariya hujjatlari, partiyalar kuzatuvchanlik bazasi.",
+   "Pivo-alkogolsiz ichimliklar sexi: achitqi kulturalari jurnali, fermentatsiya datchiklari ma’lumoti.",
+   "Konditer fabrikasi: yangi mahsulot ishlanmalari (tijorat siri), tatib ko‘rish natijalari.",
+   "Universitet biotexnologiya laboratoriyasi: tajriba ma’lumotlari, magistrlik dissertatsiyasi fayllari.",
+   "Maktab oshxonasi tarmog‘i: menyu va ozuqaviy qiymat jadvallari, yetkazib berish hujjatlari.",
+   "Mineral suv zavodi: laboratoriya tahlillari, quyish liniyasi SCADA ma’lumotlari.",
+   "Yog‘-moy zavodi: xomashyo sifati jurnali, buxgalteriya bilan almashinuv fayllari.",
+   "Fermer xo‘jaligi qayta ishlash sexi: mahsulot sotuvi, Telegram orqali buyurtmalar.",
+   "Oziq-ovqat ekspertiza markazi: mijozlar namunalari va sinov bayonnomalari."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Himoya qilinadigan ma’lumotlar va tahdidlar aniq ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Rollar, kirish huquqlari, parol va 2FA qoidalari asoslangan</td><td>1</td></tr>
+    <tr><td>Zaxira jadvali 3-2-1 ga mos, tiklash sinovi rejalashtirilgan</td><td>2</td></tr>
+    <tr><td>Fishing va hodisaga javob tartibi, rasmiylashtirish sifati</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Parol</b>Uzunlik va tasodifiylik — kuch; parol iborasi + menejer — qulaylik.</div>
+    <div><b>2FA</b>Ikkinchi omil parol o‘g‘irlansa ham hisobni saqlaydi; TOTP — vaqt va umumiy kalitdan.</div>
+    <div><b>Shifrlash</b>BitLocker — o‘g‘irlangan qurilmadagi ma’lumot himoyasi; kalit alohida.</div>
+    <div><b>Defender</b>Real vaqt himoyasi, skanerlash, Controlled folder access, Firewall, Update.</div>
+    <div><b>3-2-1-1-0</b>Uch nusxa, ikki tashuvchi, bitta offsite, bitta oflayn, nol tiklash xatosi.</div>
+    <div><b>Fishing</b>Domen, havola, shoshiltirish, ilova — shubha bo‘lsa, ikkinchi kanal orqali tekshiring.</div>
+    <div><b>Qatlamlar</b>Hech bir vosita yolg‘iz yetarli emas — himoya qatlam-qatlam quriladi.</div>
+  </div>
+</section>
+
+<style>
+  .l11-c h4{margin-top:0}
+  .l11-c input[type=text],.l11-c input[type=password]{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 1rem var(--f-mono)}
+  .l11-c .l11-bar{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin:10px 0 6px;border:1px solid var(--line-2)}
+  .l11-c .l11-bar i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+  .l11-c .l11-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
+  .l11-c .l11-kp div{padding:7px 9px;border-radius:10px;background:var(--surface-2);font-size:.82rem;color:var(--text-2)}
+  .l11-c .l11-kp b{display:block;font:700 1.05rem var(--f-mono);color:var(--text)}
+  .l11-c .l11-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .l11-c .l11-msg{margin-top:8px;font-size:.9rem;min-height:1.3em}
+  .l11-c .l11-led{display:inline-block;width:12px;height:12px;border-radius:50%;background:#7A8594;vertical-align:-1px;margin-right:6px}
+  .l11-c .l11-led.ok{background:#22C55E;box-shadow:0 0 8px #22C55E}
+  .l11-c .l11-led.no{background:#FB7185;box-shadow:0 0 8px #FB7185}
+  .l11-c ul.l11-fl{margin:6px 0 0;padding-left:1.1em;font-size:.86rem;color:var(--text-2)}
+  #l11-totp .l11-code{font:700 2.2rem/1 var(--f-mono);letter-spacing:.18em;color:var(--accent);margin:6px 0}
+  #l11-totp .l11-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:700px){#l11-totp .l11-g{grid-template-columns:1fr}}
+  #l11-totp .l11-dev{border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+  #l11-totp .l11-ring{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+  #l11-totp .l11-ring i{display:block;height:100%;background:var(--accent)}
+  #l11-totp small{color:var(--muted)}
+  #l11-bk table{border-collapse:collapse;width:100%;font-size:.86rem}
+  #l11-bk td,#l11-bk th{padding:5px 6px;border-bottom:1px solid var(--line-2);text-align:left}
+  #l11-bk select{padding:5px 7px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font-size:.84rem;max-width:100%}
+  #l11-bk .l11-w{overflow-x:auto}
+  #l11-bk .l11-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
+  #l11-bk .l11-rules div{padding:7px 9px;border-radius:10px;background:var(--surface-2);font-size:.85rem}
+  #l11-ph .l11-mail{border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;background:var(--surface);margin-top:10px}
+  #l11-ph .l11-hd{font:600 .8rem var(--f-mono);color:var(--muted);word-break:break-all}
+  #l11-ph .l11-sb{font-weight:700;margin:4px 0}
+  #l11-ph .l11-bd{font-size:.9rem;color:var(--text-2)}
+  #l11-ph .l11-bd code{word-break:break-all}
+  #l11-ph .l11-ex{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:.88rem;display:none}
+  #l11-ph .l11-ex.ok{display:block;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4)}
+  #l11-ph .l11-ex.no{display:block;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.4)}
+  #l11-ph .l11-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  #l11-ph .l11-sc{margin-left:auto;font:700 1rem var(--f-mono)}
+</style>
+<script>
+(function(){
+  /* ---------- A. Parol kuchi ---------- */
+  var pw=document.getElementById('l11-pw');
+  if(pw){
+    pw.classList.add('l11-c');
+    var WORDS=['olma','anor','bodom','bulut','chiroq','daryo','dala','gilos','g‘isht','havo','jo‘xori','kitob','ko‘prik','lola','limon','mayiz','non','nok','oqim','osmon','paxta','qovun','qaymoq','quyosh','sabzi','sharbat','tarvuz','tarozi','tosh','tuz','uzum','yomg‘ir','yulduz','zaytun','zanjir','shamol','ombor','qozon','choynak','ko‘za','ipak','tog‘','bog‘','soat','kalit','qatiq','pishloq','asal','yong‘oq','o‘rik','shaftoli','behi','sholg‘om','karam','piyoz','rayhon','arpa','bug‘doy','tegirmon','pech','qadoq','idish','bochka'];
+    var BAD=['parol','password','qwerty','123456','12345678','admin','sut','zavod','uzbekistan','toshkent','andijon','salom','iloveyou','111111','abc123','qwerty123','1q2w3e','user','test'];
+    pw.innerHTML='<h4>:ik-qulf: Parol laboratoriyasi <small style="font-weight:400;color:var(--muted)">(hech qayerga yuborilmaydi va saqlanmaydi)</small></h4>'+
+      '<input type="text" class="l11-in" spellcheck="false" autocomplete="off" placeholder="O‘quv parolini yozing (haqiqiy parolingizni emas!)" aria-label="O‘quv paroli">'+
+      '<div class="l11-bar"><i></i></div><div class="l11-kp"></div><ul class="l11-fl"></ul>'+
+      '<div class="l11-row"><button class="btn sm l11-rnd" type="button">:ik-aralash: Tasodifiy parol (16 belgi)</button><button class="btn sm l11-gen" type="button">:ik-aralash: Demo ibora (6 so‘z)</button><button class="btn sm primary l11-chk" type="button">:ik-tekshir: Topshiriqni tekshirish</button></div>'+
+      '<div class="l11-msg"><span class="l11-led"></span>Topshiriq: kamida <b>70 bit</b> bahoga ega, lug‘at/mashhur parol bo‘lmagan parol tuzing.</div>';
+    var inp=pw.querySelector('.l11-in');
+    function cs(t){ var n=0; if(/[a-z]/.test(t)) n+=26; if(/[A-Z]/.test(t)) n+=26; if(/[0-9]/.test(t)) n+=10; if(/[^A-Za-z0-9]/.test(t)) n+=33; return n; }
+    function est(s){
+      var fl=[], low=s.toLowerCase(), n=cs(s), bits=s.length?s.length*Math.log(Math.max(n,1))/Math.LN2:0;
+      var toks=s.split(/[-_ .,+]+/).filter(Boolean), hits=toks.filter(function(w){ return WORDS.indexOf(w.toLowerCase())>=0; }).length;
+      if(hits>=2){ var wb=Math.log(WORDS.length)/Math.LN2, b2=0;
+        toks.forEach(function(w){ b2+= WORDS.indexOf(w.toLowerCase())>=0 ? wb : w.length*Math.log(Math.max(cs(w),1))/Math.LN2; });
+        bits=Math.min(bits,b2);
+        fl.push('Ibora pult ro‘yxatidagi '+hits+' ta so‘zdan iborat. Ro‘yxatda atigi '+WORDS.length+' so‘z, ya’ni har so‘z ≈ '+wb.toFixed(1).replace('.',',')+' bit. Real generatorlar 7 776 so‘zli ro‘yxat ishlatadi (har so‘z ≈ 12,9 bit): 6 so‘z ≈ 77 bit.'); }
+      if(hits<2){ var runs=s.match(/[A-Za-z‘’']{5,}|[A-Za-z]{1,4}|[^A-Za-z]+/g)||[], wb3=0, wl=0;
+        runs.forEach(function(r){ if(/^[A-Za-z‘’']{5,}$/.test(r)){ wl++; wb3+=Math.min(r.length*Math.log(cs(r))/Math.LN2,12)+1; } else if(/^[ \-_.]$/.test(r)) wb3+=1; else wb3+=r.length*Math.log(Math.max(cs(r),1))/Math.LN2; });
+        if(wl && wb3<bits){ bits=wb3; fl.push('So‘zga o‘xshash qismlar: '+wl+' ta. Har biri lug‘at hujumida taxminan 13 bit deb baholandi (tasodifiy harflar bo‘lsa, haqiqiy kuch biroz yuqori).'); } }
+      BAD.forEach(function(b){ if(low.indexOf(b)>=0){ fl.push('Mashhur/lug‘at qismi: «'+b+'» — buzish dasturlari uni birinchi sinaydi.'); bits=Math.min(bits,20+Math.max(0,s.length-b.length)*4); } });
+      if(/(.)\1\1/.test(s)){ fl.push('Bir xil belgi takrorlangan (aaa, 111).'); bits-=8; }
+      if(/(0123|1234|2345|3456|4567|5678|6789|abcd|qwer|asdf)/i.test(s)){ fl.push('Ketma-ketlik (1234, qwer) — oson taxmin qilinadi.'); bits-=10; }
+      if(/(19|20)\d\d/.test(s)){ fl.push('Yil ko‘rinishidagi raqamlar — tug‘ilgan yil kabi taxmin qilinadi.'); bits-=6; }
+      if(s.length && s.length<12) fl.push('Uzunlik 12 belgidan kam.');
+      if(s.length && hits<2 && !fl.length) fl.push('Baho «belgilar tasodifiy» degan farazga asoslangan. Agar parol so‘z yoki ibora bo‘lsa, haqiqiy kuchi pastroq.');
+      return {bits:Math.max(0,bits),n:n,fl:fl};
+    }
+    function tfmt(sec){ if(sec<1) return '< 1 soniya'; var u=[['yil',31557600],['kun',86400],['soat',3600],['daqiqa',60],['soniya',1]]; for(var i=0;i<u.length;i++){ if(sec>=u[i][1]){ var v=sec/u[i][1]; if(u[i][0]==='yil' && v>1e6) return '> million yil'; return (v<10?v.toFixed(1):Math.round(v)).toString().replace('.',',')+' '+u[i][0]; } } }
+    function upd(){
+      var s=inp.value, e=est(s), b=Math.round(e.bits), sec=Math.pow(2,Math.max(0,e.bits-1))/1e10;
+      var col=b<40?'#FB7185':b<60?'#F59E0B':b<80?'#60A5FA':'#22C55E';
+      var bar=pw.querySelector('.l11-bar i'); bar.style.width=Math.min(100,b/1.2)+'%'; bar.style.background=col;
+      pw.querySelector('.l11-kp').innerHTML='<div>Uzunlik<b>'+s.length+'</b></div><div>Belgilar to‘plami<b>'+e.n+'</b></div><div>Taxminiy kuch<b style="color:'+col+'">'+b+' bit</b></div><div>Oflayn hujumda*<b>'+(s?tfmt(sec):'—')+'</b></div>';
+      pw.querySelector('.l11-fl').innerHTML=e.fl.map(function(f){ return '<li>'+f.replace(/</g,'&lt;')+'</li>'; }).join('')+'<li style="list-style:none;margin-left:-1.1em;color:var(--muted)">* Faraz: hujumchi sekundiga 10 milliard taxmin qiladi (tez xesh, kuchli videokartalar). Bu juda taxminiy model — real vaqt tizimga bog‘liq.</li>';
+      return e;
+    }
+    inp.addEventListener('input',upd);
+    function rnd(k){ var a=new Uint32Array(k); window.crypto.getRandomValues(a); return a; }
+    pw.querySelector('.l11-gen').addEventListener('click',function(){ inp.value=Array.prototype.map.call(rnd(6),function(x){ return WORDS[x%WORDS.length]; }).join('-'); upd(); });
+    pw.querySelector('.l11-rnd').addEventListener('click',function(){ var C='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!#$%&*+-=?@^_'; inp.value=Array.prototype.map.call(rnd(16),function(x){ return C.charAt(x%C.length); }).join(''); upd(); });
+    pw.querySelector('.l11-chk').addEventListener('click',function(){ var e=upd(), ok=e.bits>=70 && !BAD.some(function(b){ return inp.value.toLowerCase().indexOf(b)>=0; });
+      pw.querySelector('.l11-msg').innerHTML='<span class="l11-led '+(ok?'ok':'no')+'"></span>'+(ok?'Qabul qilindi: '+Math.round(e.bits)+' bit. Endi shunga o‘xshash, lekin <b>boshqa</b> iborani bosh parol sifatida o‘ylab toping.':'Hali yetarli emas ('+Math.round(e.bits)+' bit). Uzunlikni oshiring yoki 5–6 tasodifiy so‘zdan ibora tuzing.'); });
+    upd();
+  }
+
+  /* ---------- B. TOTP (RFC 6238) ---------- */
+  var tw=document.getElementById('l11-totp');
+  if(tw){
+    tw.classList.add('l11-c');
+    var SECRET='JBSWY3DPEHPK3PXP';
+    tw.innerHTML='<h4>:ik-telefon: TOTP namoyishi: ilova ↔ server</h4><div class="l11-g">'+
+      '<div class="l11-dev"><b>Autentifikator ilovasi</b><br><small>O‘quv hisobi: lab@sutzavod.example · kalit '+SECRET+'</small><div class="l11-code">------</div><div class="l11-ring"><i></i></div><small class="l11-left"></small></div>'+
+      '<div class="l11-dev"><b>Server (kirish sahifasi)</b><br><small>Ilovadagi joriy kodni kiriting</small><input type="text" inputmode="numeric" maxlength="6" class="l11-ti" placeholder="6 xonali kod" style="margin-top:8px" aria-label="TOTP kod"><div class="l11-row"><button class="btn sm primary l11-tv" type="button">:ik-kalit: Kirish</button></div><div class="l11-msg"><span class="l11-led"></span>Topshiriq: ilovadagi kodni serverga kiriting.</div></div></div>'+
+      '<small>Server ±1 vaqt oralig‘ini (±30 s) qabul qiladi — telefon soati biroz farq qilsa ham ishlaydi. Algoritm: HMAC-SHA1(kalit, ⌊vaqt/30⌋) → dinamik kesish → 6 xona.</small>';
+    var codeEl=tw.querySelector('.l11-code'), ring=tw.querySelector('.l11-ring i'), left=tw.querySelector('.l11-left'), subtle=window.crypto&&window.crypto.subtle, keyP=null;
+    function b32(s){ var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567', bits='', out=[]; s.replace(/=+$/,'').split('').forEach(function(c){ bits+=('00000'+A.indexOf(c).toString(2)).slice(-5); }); for(var i=0;i+8<=bits.length;i+=8) out.push(parseInt(bits.substr(i,8),2)); return new Uint8Array(out); }
+    function code(step){ if(!keyP) keyP=subtle.importKey('raw',b32(SECRET),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+      var msg=new Uint8Array(8), x=step; for(var i=7;i>=0;i--){ msg[i]=x&255; x=Math.floor(x/256); }
+      return keyP.then(function(k){ return subtle.sign('HMAC',k,msg); }).then(function(sig){ var h=new Uint8Array(sig), o=h[19]&15, bin=((h[o]&127)<<24)|(h[o+1]<<16)|(h[o+2]<<8)|h[o+3]; return ('000000'+(bin%1000000)).slice(-6); }); }
+    var last=-1;
+    function tick(){ var t=Date.now()/1000, st=Math.floor(t/30), rem=30-(t%30); ring.style.width=(rem/30*100)+'%'; left.textContent='Yangi kodga '+Math.ceil(rem)+' s';
+      if(st!==last && subtle){ last=st; code(st).then(function(c){ codeEl.textContent=c.slice(0,3)+' '+c.slice(3); }).catch(function(){ codeEl.textContent='xato'; }); } }
+    if(!subtle){ codeEl.textContent='— — —'; left.textContent='Bu brauzer muhitida Web Crypto API mavjud emas (xavfsiz HTTPS yoki localhost kerak).'; }
+    else { tick(); setInterval(tick,500); }
+    tw.querySelector('.l11-tv').addEventListener('click',function(){ var v=tw.querySelector('.l11-ti').value.replace(/\D/g,''), msg=tw.querySelector('.l11-msg');
+      if(!subtle){ msg.innerHTML='<span class="l11-led no"></span>Web Crypto mavjud emas.'; return; }
+      if(v.length!==6){ msg.innerHTML='<span class="l11-led no"></span>Kod 6 ta raqamdan iborat.'; return; }
+      var st=Math.floor(Date.now()/30000);
+      Promise.all([code(st-1),code(st),code(st+1)]).then(function(cs){ var ok=cs.indexOf(v)>=0;
+        msg.innerHTML='<span class="l11-led '+(ok?'ok':'no')+'"></span>'+(ok?'Kirish tasdiqlandi. Server xuddi shu kodni o‘zi hisobladi — kod tarmoq orqali «yuborilmagan».':'Kod mos emas yoki eskirgan. Ilovadagi joriy kodni kiriting.'); }); });
+  }
+
+  /* ---------- C. 3-2-1 ---------- */
+  var bk=document.getElementById('l11-bk');
+  if(bk){
+    bk.classList.add('l11-c');
+    var LOC=[['—','',''],['Ish kompyuteri (SSD)','ichki disk','ofis'],['Shu kompyuterdagi ikkinchi bo‘lim (D:)','ichki disk','ofis'],['Doim ulangan tashqi HDD','tashqi disk','ofis'],['Haftalik tashqi HDD, uzilib seyfda (ofisda)','tashqi disk (oflayn)','ofis'],['Haftalik tashqi HDD, direktor uyida','tashqi disk (oflayn)','boshqa joy'],['Fleshka, stol tortmasida','fleshka','ofis'],['Ofisdagi tarmoq ombori (NAS)','NAS','ofis'],['Bulut (OneDrive / Google Drive, versiyalar bilan)','bulut','boshqa joy']];
+    var h='<h4>:ik-saqlash: Zaxira rejasi: «Laboratoriya» papkasi</h4><div class="l11-w"><table><thead><tr><th>Nusxa</th><th>Joylashuv / tashuvchi</th></tr></thead><tbody>';
+    for(var i=0;i<4;i++) h+='<tr><td>'+(i===0?'1 (asosiy)':(i+1)+(i===3?' (ixtiyoriy)':''))+'</td><td><select data-c="'+i+'">'+LOC.map(function(l,j){ return '<option value="'+j+'"'+(i===0&&j===1?' selected':'')+'>'+l[0]+'</option>'; }).join('')+'</select></td></tr>';
+    h+='</tbody></table></div><div class="l11-row" style="font-size:.88rem"><label><input type="checkbox" class="l11-rt"> Oyiga bir marta tiklash sinovi o‘tkaziladi</label></div><div class="l11-rules"></div><div class="l11-row"><button class="btn sm primary l11-bc" type="button">:ik-tekshir: Rejani tekshirish</button></div><div class="l11-msg"><span class="l11-led"></span>Topshiriq: 3-2-1 qoidasiga mos reja tuzing (bonus: 3-2-1-1-0).</div>';
+    bk.innerHTML=h;
+    function an(){ var cs=[]; Array.prototype.forEach.call(bk.querySelectorAll('select'),function(s){ var v=+s.value; if(v>0) cs.push(LOC[v]); });
+      var uniq={}; cs.forEach(function(c){ uniq[c[0]]=1; }); var copies=Object.keys(uniq).length;
+      var media={}; cs.forEach(function(c){ media[c[1].replace(' (oflayn)','')]=1; }); var mt=Object.keys(media).length;
+      var off=cs.some(function(c){ return c[2]==='boshqa joy'; }), offl=cs.some(function(c){ return /oflayn/.test(c[1]); }), rt=bk.querySelector('.l11-rt').checked;
+      var R=[[copies>=3,'3 nusxa: '+copies],[mt>=2,'2 xil tashuvchi: '+mt],[off,'1 offsite: '+(off?'bor':'yo‘q')],[offl,'+1 oflayn: '+(offl?'bor':'yo‘q')],[rt,'0 xato (tiklash sinovi): '+(rt?'bor':'yo‘q')]];
+      bk.querySelector('.l11-rules').innerHTML=R.map(function(r){ return '<div><span class="l11-led '+(r[0]?'ok':'no')+'"></span>'+r[1]+'</div>'; }).join('');
+      return R; }
+    Array.prototype.forEach.call(bk.querySelectorAll('select, .l11-rt'),function(e){ e.addEventListener('change',an); });
+    bk.querySelector('.l11-bc').addEventListener('click',function(){ var R=an(), base=R[0][0]&&R[1][0]&&R[2][0], full=base&&R[3][0]&&R[4][0];
+      var note=''; var vals=Array.prototype.map.call(bk.querySelectorAll('select'),function(s){ return +s.value; });
+      if(vals.indexOf(2)>=0) note+=' Eslatma: shu kompyuterdagi D: bo‘limi alohida nusxa hisoblanmaydi — disk ishdan chiqsa, ikkalasi ham yo‘qoladi.';
+      if(vals.indexOf(3)>=0) note+=' Doim ulangan disk ransomware’dan himoyalanmagan.';
+      bk.querySelector('.l11-msg').innerHTML='<span class="l11-led '+(base?'ok':'no')+'"></span>'+(full?'A’lo: 3-2-1-1-0 bajarildi!':base?'3-2-1 bajarildi. Bonus uchun oflayn nusxa va tiklash sinovini qo‘shing.':'Reja 3-2-1 ga mos emas — qizil qoidalarni tuzating.')+note; });
+    an();
+  }
+
+  /* ---------- D. Fishing ---------- */
+  var ph=document.getElementById('l11-ph');
+  if(ph){
+    ph.classList.add('l11-c');
+    var M=[
+      {f:'Soliq xizmati &lt;info@soliq-uz.tax-notice.ru&gt;',s:'Sizning korxonangizga jarima! 24 soat ichida to‘lang',b:'Hurmatli rahbar! Hisobotingizda xatolik aniqlandi. Jarima va hisob bloklanishining oldini olish uchun havola orqali kiring: <code>http://soliq-uz.tax-notice.ru/login</code>',a:1,e:'Domen davlat tashkilotiga o‘xshatilgan, lekin asosiy domen <b>tax-notice.ru</b>. Qo‘rqitish va 24 soat muddat — klassik bosim.'},
+      {f:'Dilnoza Karimova (texnolog) &lt;d.karimova@sutzavod.example&gt;',s:'Yangi qatiq retsepturasi — tekshirib bering',b:'Salom! Kecha kelishganimizdek, 2,5 % qatiq retsepturasining yangi variantini Drive’dagi umumiy papkaga joyladim («03_Retseptura»). Dushanbagacha izoh qoldirsangiz.',a:0,e:'Ichki domen, oldindan kelishilgan ish, ilova yoki parol so‘ralmayapti, fayl o‘zingizga ma’lum joyda. Shubha bo‘lsa — papkani o‘zingiz Drive orqali oching.'},
+      {f:'Agro Supply LLC &lt;billing@agro-supp1y.com&gt;',s:'INVOICE #4471 — to‘lov kechikdi',b:'Ilovadagi hisob-fakturani ko‘rib chiqing: <code>Invoice_4471.pdf.exe</code> (zip ichida). Rekvizitlarimiz o‘zgardi, yangi hisobga o‘tkazing.',a:1,e:'«supp1y» — l o‘rniga 1. Ikki kengaytmali .pdf.exe — bajariladigan fayl. «Rekvizitlar o‘zgardi» — moliyaviy firibgarlikning tipik belgisi: yetkazuvchiga ma’lum telefon orqali tasdiqlang.'},
+      {f:'Microsoft 365 &lt;no-reply@m365-security-alert.com&gt;',s:'Pochta qutingiz 99 % to‘ldi — hisob o‘chiriladi',b:'Hisobni saqlab qolish uchun parolingizni tasdiqlang: <code>https://m365-security-alert.com/verify?user=ombor</code>',a:1,e:'Parolni «tasdiqlash» so‘rovi va begona domen. Haqiqiy xizmat holatini o‘zingiz rasmiy sayt yoki administrator orqali tekshirasiz.'},
+      {f:'Google Drive &lt;drive-shares-dm-noreply@google.com&gt;',s:'Bobur Aliyev sizga «Haftalik sifat paneli» jadvalini ulashdi',b:'Bobur Aliyev (b.aliyev@sutzavod.example) sizni Viewer sifatida qo‘shdi. Kecha yig‘ilishda aytilgan panel.',a:0,e:'Haqiqiy Google domeni, ulashgan odam — tanish hamkasb, kutilgan hujjat. Baribir: havolani bosish o‘rniga Drive’ning «Shared with me» bo‘limidan ochish eng xavfsiz yo‘l.'},
+      {f:'SMS: 3700',s:'Kartangiz bloklandi',b:'Hurmatli mijoz! Kartangiz xavfsizlik sababli bloklandi. Blokdan chiqarish uchun SMS kodni ushbu raqamga yuboring yoki <code>bank-uz-card.top</code> saytiga kiring.',a:1,e:'Banklar SMS kodni hech kimga yuborishni so‘ramaydi. Noma’lum domen (.top), shoshiltirish. Bankning rasmiy raqamiga o‘zingiz qo‘ng‘iroq qiling.'},
+      {f:'Telegram: «Direktor A.Rasulov» (yangi hisob)',s:'Shoshilinch topshiriq',b:'Hozir yig‘ilishdaman, qo‘ng‘iroq qilolmayman. Bugun yetkazuvchiga 30 mln so‘m o‘tkazing, rekvizitlarni yuboraman. Hech kimga aytmang.',a:1,e:'Yangi hisob, maxfiylik va shoshilinch to‘lov — «direktor nomidan firibgarlik». Direktor bilan boshqa kanal orqali tasdiqlang.'},
+      {f:'IT bo‘limi &lt;it@sutzavod.example&gt;',s:'Shanba kuni 10:00–12:00 serverda texnik ishlar',b:'Shanba kuni ombor dasturi 2 soat ishlamaydi. Hech qanday harakat talab qilinmaydi. Savollar bo‘lsa — ichki 105 raqami.',a:0,e:'Ichki domen, ma’lumot xarakteridagi xabar, hech narsa so‘ralmayapti, aloqa uchun ma’lum ichki raqam.'}
+    ];
+    var ans=M.map(function(){ return null; });
+    ph.innerHTML='<div class="l11-top"><h4 style="margin:0">:ik-xat: Kiruvchi xatlar: 8 ta</h4><span class="l11-sc">0 / 8</span></div>'+M.map(function(m,i){ return '<div class="l11-mail" data-i="'+i+'"><div class="l11-hd">'+(i+1)+'. '+m.f+'</div><div class="l11-sb">'+m.s+'</div><div class="l11-bd">'+m.b+'</div><div class="l11-row"><button class="btn sm" type="button" data-v="0">:ik-ok: Xavfsiz</button><button class="btn sm" type="button" data-v="1">:ik-ogoh: Fishing</button></div><div class="l11-ex"></div></div>'; }).join('')+'<div class="l11-msg"><span class="l11-led"></span>Topshiriq: kamida 7 ta to‘g‘ri hukm.</div>';
+    Array.prototype.forEach.call(ph.querySelectorAll('.l11-mail'),function(card){ var i=+card.getAttribute('data-i');
+      Array.prototype.forEach.call(card.querySelectorAll('button[data-v]'),function(b){ b.addEventListener('click',function(){
+        var v=+b.getAttribute('data-v'), ok=(v===M[i].a); ans[i]=ok;
+        var ex=card.querySelector('.l11-ex'); ex.className='l11-ex '+(ok?'ok':'no'); ex.innerHTML=(ok?'<b>To‘g‘ri.</b> ':'<b>Noto‘g‘ri.</b> Bu — '+(M[i].a?'fishing':'xavfsiz xabar')+'. ')+M[i].e;
+        var got=ans.filter(function(x){ return x===true; }).length, done=ans.filter(function(x){ return x!==null; }).length;
+        ph.querySelector('.l11-sc').textContent=got+' / '+M.length;
+        if(done===M.length){ ph.querySelector('.l11-msg').innerHTML='<span class="l11-led '+(got>=7?'ok':'no')+'"></span>'+(got>=7?'Triaj bajarildi: '+got+' / 8. Fishing deb topilganlarni xavfsizlik mas’uliga yuboring va o‘chiring.':'Natija '+got+' / 8. Izohlarni o‘qing va sahifani yangilab qayta urinib ko‘ring.'); }
+      }); }); });
+  }
+})();
+</script>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo‘limlarni o‘qing, mashqlar va topshiriqlarni bajaring.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><small>← Oldingi dars</small><b>10-laboratoriya ishi. Internet va bulutli texnologiyalar yordamida oziq-ovqat ma’lumotlarini qayta ishlash</b></a><a class="next" href="12_Oziq_ovqat_mahsulotlarini_ishlab_chiqarish_jarayoni_boyicha_y.html"><small>Keyingi dars →</small><b>12-laboratoriya ishi. Oziq-ovqat mahsulotlarini ishlab chiqarish jarayoni bo‘yicha yakuniy raqamli loyiha</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · «Texnik tizimlarda axborot texnologiyalari» fan dasturi (TTAT1206) asosida · Andijon davlat universiteti · <a href="../index.html">Kurs sahifasi</a> · <a href="https://eduhakimov.github.io/" rel="author">:ik-uy: Bosh sahifa · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'tt26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'tt26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('tt26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('tt26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+
+</body>
+</html>

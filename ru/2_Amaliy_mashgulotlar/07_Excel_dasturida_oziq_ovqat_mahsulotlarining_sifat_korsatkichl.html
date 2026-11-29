@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практическое занятие 7. Анализ показателей качества пищевых продуктов в программе Excel — Информационные технологии в технических системах</title>
+<meta name="description" content="Лаборатория ежедневно выдаёт десятки цифр: жирность, кислотность, плотность, влажность, пористость… Сегодня вы будете анализировать их в Excel: посчитаете среднее и стандартное отклонение, с помощью IF/AND автоматически выведете для каждой партии заключение «Yaroqli/Brak», подсчитаете COUNTIF и закрасите">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html">
+<meta name="theme-color" content="#0E1116">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
+<script src="../../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
+/* «Oziq-ovqat zavodining raqamli boshqaruv pulti» mavzusi */
+:root{--accent:#F59E0B;--accent-2:#22C55E;--accent-rgb:245,158,11;--bg:#0E1116;--bg-2:#151A22;--text:#EEF1F5;--text-2:#B3BCC8;--muted:#7A8594;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"IBM Plex Sans Condensed","Segoe UI",system-ui,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"IBM Plex Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#B45309;--accent-2:#15803D;--accent-rgb:180,83,9;--bg:#F6F5F1;--bg-2:#ECEAE3;--text:#17191E;--text-2:#454A55;--muted:#767C88;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:repeating-linear-gradient(135deg,rgba(245,158,11,.035) 0 12px,transparent 12px 24px),radial-gradient(1000px 480px at 85% -15%,rgba(34,197,94,.10),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"◈"}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
+
+</style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html">
+</head>
+<body data-prog="ttat">
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "ttat", "title": "Анализ показателей качества пищевых продуктов в программе Excel", "lead": "Лаборатория ежедневно выдаёт десятки цифр: жирность, кислотность, плотность, влажность, пористость… Сегодня вы будете <b>анализировать их в Excel</b>: посчитаете среднее и стандартное отклонение, с помощью <b>IF/AND</b> автоматически выведете для каждой партии заключение «Yaroqli/Brak», подсчитаете через <b>COUNTIF</b> и закрасите в красный значения, вышедшие за норму, <b>условным форматированием</b>. Всё автоматически проверяется в мини-Excel-тренажёре на странице.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете разместить результаты лабораторных измерений в правильно построенной таблице Excel (одна строка — одна партия, один столбец — один показатель)", "вы сможете оценивать стабильность качества функциями AVERAGE, MIN, MAX, STDEV.S и коэффициентом вариации", "вы сможете с помощью IF и AND автоматически выводить заключение о соответствии норме для каждой партии", "вы сможете через COUNTIF подсчитывать число и долю годных и бракованных партий", "вы сможете применять правила условного форматирования (Conditional Formatting) через меню и выделять выходящие за границы значения", "вы сможете разделять продукцию на сорта вложенным IF и превращать результат в заключение для технолога"], "plan": ["Анализ показателей качества пищевых продуктов в программе Excel"], "file": "07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Информационные технологии в технических системах</span></a>
+  <span class="crumb">/ Практическое занятие / Практическое занятие 7</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цветовую тему" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Усвоение: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Практическое занятие · Технические системы · ИТ</span>
+  <h1>Анализ показателей качества пищевых продуктов в программе Excel</h1>
+  <p class="lead">Лаборатория ежедневно выдаёт десятки цифр: жирность, кислотность, плотность, влажность, пористость… Сегодня вы будете <b>анализировать их в Excel</b>: посчитаете среднее и стандартное отклонение, с помощью <b>IF/AND</b> автоматически выведете для каждой партии заключение «Yaroqli/Brak», подсчитаете через <b>COUNTIF</b> и закрасите в красный значения, вышедшие за норму, <b>условным форматированием</b>. Всё автоматически проверяется в мини-Excel-тренажёре на странице.</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>Практическое занятие 7</b></span>
+    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
+    <span class="chip">:ik-zavod: <b>Заводские симуляторы</b> · Word, Excel, данные</span>
+    <span class="chip">⚡ От цифры — к решению</span>
+  </div>
+  <div class="num">07</div>
+</header>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете разместить результаты лабораторных измерений в правильно построенной таблице Excel (одна строка — одна партия, один столбец — один показатель)</li><li>вы сможете оценивать стабильность качества функциями AVERAGE, MIN, MAX, STDEV.S и коэффициентом вариации</li><li>вы сможете с помощью IF и AND автоматически выводить заключение о соответствии норме для каждой партии</li><li>вы сможете через COUNTIF подсчитывать число и долю годных и бракованных партий</li><li>вы сможете применять правила условного форматирования (Conditional Formatting) через меню и выделять выходящие за границы значения</li><li>вы сможете разделять продукцию на сорта вложенным IF и превращать результат в заключение для технолога</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Анализ показателей качества пищевых продуктов в программе Excel</li></ol></div></div><div class="pyto"><p>Правило практики: написав формулу, <b>проверьте одну партию вручную</b>. Например, в P-03 жирность 3,18% — ниже нормы, значит, результат обязан быть «Brak». Если совпало — заполните формулу вниз.</p></div></section>
+<div class="hook"><b class="q">Почему 3 партии из 10 вернули, но этого никто не заметил утром?</b><p>На молочном заводе в Андижане лаборант записывает в тетрадь жирность, кислотность и плотность каждой партии. Цифры верны, только… никто не <b>сравнил их с нормой</b>. Вечером из магазина вернулись именно те партии, что вышли за норму. В Excel это можно было сделать за 10 секунд: одна формула IF напишет «Brak», а условное форматирование закрасит ячейку красным. Сегодня вы соберёте такого «автоматического контролёра» сами.</p></div>
+
+<section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
+  <h2>Ключевые понятия</h2>
+  <div class="w-flip" data-title="8 терминов"><script type="application/json">
+  [
+   {"t":"Показатель качества","d":"Величина, выражающая свойство продукта измеряемым числом: жирность молока (%), кислотность (°T), плотность (кг/м³); влажность и пористость хлеба (%)."},
+   {"t":"Норма","d":"Допустимая граница показателя: устанавливается в стандарте, технических условиях или технологической инструкции предприятия. Например, «не менее 3,2%» или «от 16 до 21»."},
+   {"t":"Среднее значение (AVERAGE)","d":"Сумма значений, делённая на их число. Пустые ячейки не учитываются. В русском Excel — СРЗНАЧ."},
+   {"t":"Стандартное отклонение (STDEV.S)","d":"Показывает, насколько значения «разбросаны» вокруг среднего. Если мало — процесс стабилен. Для выборки — STDEV.S (старое имя STDEV), для всей совокупности — STDEV.P."},
+   {"t":"Коэффициент вариации (CV)","d":"Отношение стандартного отклонения к среднему, в процентах: CV = s / x̄ × 100%. Позволяет сравнивать стабильность показателей в разных единицах."},
+   {"t":"IF и AND","d":"IF (ЕСЛИ) возвращает одно значение, если условие истинно, и другое, если ложно. AND (И) даёт TRUE только при выполнении всех условий."},
+   {"t":"COUNTIF","d":"Подсчитывает ячейки диапазона, соответствующие условию: =COUNTIF(F2:F11;\"Brak\"). В русском Excel — СЧЁТЕСЛИ. Регистр букв в тексте не различает."},
+   {"t":"Условное форматирование","d":"Conditional Formatting (Условное форматирование) — правило, автоматически меняющее цвет ячейки в зависимости от её значения. Изменилось значение — изменился и цвет."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
+  <h2>Теоретическая справка</h2>
+  <p>В лекции (лекция 5) вы изучили организацию результатов опытов в электронной таблице и статистические расчёты, а на практических занятиях 5–6 считали рецептуру и расход сырья. Сегодня применим эти навыки к <b>контролю качества</b>. Логика работы проста: <b>измерение → таблица → статистика → сравнение с нормой → заключение → визуальное выделение</b>.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 130" role="img" aria-label="Этапы анализа качества">
+      <defs><marker id="a07-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker></defs>
+      <g font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle">
+        <rect x="6" y="30" width="104" height="60" rx="10" fill="rgba(245,158,11,.10)" stroke="#F59E0B"/><text x="58" y="56" fill="currentColor">Измерение</text><text x="58" y="74" fill="#F59E0B" font-size="10">лаборатория</text>
+        <rect x="128" y="30" width="104" height="60" rx="10" fill="rgba(245,158,11,.10)" stroke="#F59E0B"/><text x="180" y="56" fill="currentColor">Таблица</text><text x="180" y="74" fill="#F59E0B" font-size="10">1 строка = партия</text>
+        <rect x="250" y="30" width="104" height="60" rx="10" fill="rgba(34,197,94,.10)" stroke="#22C55E"/><text x="302" y="56" fill="currentColor">Статистика</text><text x="302" y="74" fill="#22C55E" font-size="10">AVERAGE, STDEV</text>
+        <rect x="372" y="30" width="104" height="60" rx="10" fill="rgba(34,197,94,.10)" stroke="#22C55E"/><text x="424" y="56" fill="currentColor">Норма</text><text x="424" y="74" fill="#22C55E" font-size="10">IF + AND</text>
+        <rect x="494" y="30" width="104" height="60" rx="10" fill="rgba(96,165,250,.10)" stroke="#60A5FA"/><text x="546" y="56" fill="currentColor">Итоги</text><text x="546" y="74" fill="#60A5FA" font-size="10">COUNTIF, %</text>
+        <rect x="616" y="30" width="98" height="60" rx="10" fill="rgba(251,113,133,.10)" stroke="#FB7185"/><text x="665" y="56" fill="currentColor">Цвет</text><text x="665" y="74" fill="#FB7185" font-size="10">условный формат</text>
+        <path d="M110 60 H126 M232 60 H248 M354 60 H370 M476 60 H492 M598 60 H614" stroke="#F59E0B" stroke-width="2" marker-end="url(#a07-ar)"/>
+        <text x="360" y="118" fill="currentColor" font-size="11" opacity=".75">Формула пишется один раз — завтра эта же формула будет работать и для 1000 партий</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 7.1.</b> 6 этапов анализа показателей качества</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">Таблица 7.1. Функции, которые понадобятся сегодня (английский / русский Excel)</div>
+  <table><thead><tr><th>Задача</th><th>Пример формулы</th><th>Русское название</th><th>Примечание</th></tr></thead><tbody>
+    <tr><td>Среднее</td><td><code>=AVERAGE(B2:B11)</code></td><td>СРЗНАЧ</td><td>пустая ячейка не учитывается</td></tr>
+    <tr><td>Наименьшее / наибольшее</td><td><code>=MIN(B2:B11)</code>, <code>=MAX(B2:B11)</code></td><td>МИН, МАКС</td><td>размах = MAX − MIN</td></tr>
+    <tr><td>Стандартное отклонение</td><td><code>=STDEV.S(B2:B11)</code></td><td>СТАНДОТКЛОН.В</td><td>старая <code>STDEV</code> тоже работает</td></tr>
+    <tr><td>Коэффициент вариации</td><td><code>=B13/B12*100</code></td><td>—</td><td>отдельной функции нет, считается формулой</td></tr>
+    <tr><td>Заключение по нескольким условиям</td><td><code>=IF(AND(B2&gt;=3.2;C2&gt;=16;C2&lt;=21);"Yaroqli";"Brak")</code></td><td>ЕСЛИ, И</td><td>текст в кавычках</td></tr>
+    <tr><td>Подсчёт по условию</td><td><code>=COUNTIF(F2:F11;"Yaroqli")</code></td><td>СЧЁТЕСЛИ</td><td>Бывает и условие вида <code>"&gt;21"</code></td></tr>
+    <tr><td>Округление</td><td><code>=ROUND(B13;3)</code></td><td>ОКРУГЛ</td><td>лишние цифры в отчёте не нужны</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Разделитель: точка с запятой или запятая?</span><p>На компьютере с региональными настройками русскими или узбекскими Excel разделяет аргументы <b>точкой с запятой</b> (<code>;</code>) и пишет дробь через <b>запятую</b> (<code>3,2</code>). В английских настройках аргументы разделяются <b>запятой</b>, а дробь пишется через <b>точку</b> (<code>3.2</code>). Это зависит от настройки Windows «Region» (Регион). Тренажёр на странице принимает оба разделителя, а дробь пишется через <b>точку</b>.</p></div>
+  <div class="w-tf" data-title="Разминка: 4 суждения"><script type="application/json">
+  [{"s":"<code>=AVERAGE(B2:B11)</code> считает пустую ячейку нулём.","a":false,"e":"AVERAGE пустые ячейки вообще не учитывает. А ячейка с записанным 0 учитывается — эта разница важна!"},
+   {"s":"Чем меньше стандартное отклонение, тем стабильнее производственный процесс.","a":true,"e":"Малое s — значения плотно сгруппированы вокруг среднего, качество от партии к партии меняется мало."},
+   {"s":"<code>=COUNTIF(F2:F11;\"brak\")</code> считает и ячейки, где написано «Brak».","a":true,"e":"COUNTIF не различает регистр букв в текстовом условии."},
+   {"s":"Условное форматирование меняет значение в ячейке.","a":false,"e":"Оно меняет только внешний вид (цвет, шрифт, значок). Значение и формулы остаются прежними."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Тренажёр анализа качества" data-sub="Тема 7.1">
+  <h2>Анализ показателей качества пищевых продуктов в программе Excel</h2>
+  <p class="lead-p">Ситуация: вы — молодой специалист лаборатории молочного завода. За смену проверено 10 партий пастеризованного молока. Технолог просит: «По каждой партии — заключение, общая статистика и список вышедших за норму — за 20 минут!»</p>
+
+  <div class="callout info"><span class="ct">Нормы для учебного примера (условные)</span><p>Приведённые границы взяты <b>для упражнения</b>; на реальном предприятии их берут из действующего стандарта и технологической инструкции:<br>жирность — <b>не менее 3,2%</b>; кислотность — <b>от 16 до 21 °T</b> (обе границы включаются); плотность — <b>не менее 1027 кг/м³</b>.</p></div>
+
+  <h3>Типовое задание: в настоящем Excel шаг за шагом</h3>
+  <ol class="steps">
+    <li><div class="st-title">Структура таблицы</div><p>С A1 — заголовки: <b>Партия | Жирность, % | Кислотность, °T | Плотность, кг/м³ | (пусто) | Заключение</b>. Каждая партия — одна строка (строки 2–11). Единицу пишите в заголовке, а не в ячейке: в ячейке должно быть только число, иначе Excel примет её за текст.</p></li>
+    <li><div class="st-title">Закрепите заголовок</div><p><b>View → Freeze Panes → Freeze Top Row</b> (Вид → Закрепить области → Закрепить верхнюю строку). В длинной таблице заголовок остаётся виден при прокрутке вниз.</p></li>
+    <li><div class="st-title">Блок статистики</div><p>В A12–A16: Среднее, Ст. отклонение, CV %, Min, Max. В B12 — <code>=AVERAGE(B2:B11)</code>, в B13 — <code>=STDEV.S(B2:B11)</code>, в B14 — <code>=B13/B12*100</code>, в B15 — <code>=MIN(B2:B11)</code>, в B16 — <code>=MAX(B2:B11)</code>. Затем выделите B12:B16 и протяните маркер заполнения (fill handle) <b>вправо</b> до столбца D — формулы скопируются, подстроившись под столбцы C и D.</p></li>
+    <li><div class="st-title">Формула заключения</div><p>В F2: <code>=IF(AND(B2&gt;=3.2;C2&gt;=16;C2&lt;=21;D2&gt;=1027);"Yaroqli";"Brak")</code>. <b>Дважды щёлкните</b> маркер заполнения — формула сама скопируется до 11-й строки.</p></li>
+    <li><div class="st-title">Подсчёт</div><p>В F12 — <code>=COUNTIF(F2:F11;"Yaroqli")</code>, в F13 доля брака: <code>=COUNTIF(F2:F11;"Brak")/COUNTA(F2:F11)*100</code>.</p></li>
+    <li><div class="st-title">Условное форматирование</div><p>Выделите C2:C11 → <b>Home → Conditional Formatting → Highlight Cells Rules → Greater Than…</b> (Главная → Условное форматирование → Правила выделения ячеек → Больше…) → <code>21</code> → «Light Red Fill with Dark Red Text» (Светло-красная заливка и темно-красный текст) → OK. Так же для F2:F11 — <b>Text that Contains…</b> (Текст содержит…) → <code>Brak</code>.</p></li>
+    <li><div class="st-title">Проверка формул</div><p><b>Formulas → Show Formulas</b> (Формулы → Показать формулы) или <kbd>Ctrl</kbd>+<kbd>`</kbd> — во всех ячейках вместо результата видна формула. Здесь вы проверяете, правильно ли сместились ссылки.</p></li>
+  </ol>
+
+  <h3>Мини-Excel-тренажёр: «Пульт молочной лаборатории»</h3>
+  <p>Теперь сделайте ту же работу в тренажёре на странице. Серые ячейки — данные лаборатории (менять нельзя). <b>Панель миссий</b> справа отмечает зелёным огоньком каждое правильно выполненное задание — это ваши <b>самостоятельные задания</b> (1–9).</p>
+  <div class="callout tip"><span class="ct">Работа с тренажёром</span><p>Щёлкните ячейку → напишите в строке <b>fx</b> вверху → <kbd>Enter</kbd> (или кнопка ✓). Если при вводе формулы (например, после <code>=AVERAGE(</code>) щёлкнуть другую ячейку, её адрес добавится в формулу; если щёлкнуть с <kbd>Shift</kbd> — добавится диапазон (<code>B2:B11</code>). «Заполнить вниз» копирует формулу выбранной ячейки до 11-й строки, «Заполнить вправо» — до столбца D (ссылки смещаются как в Excel). Работают и русские имена: СРЗНАЧ, ЕСЛИ, И, СЧЁТЕСЛИ, СТАНДОТКЛОН.В.</p></div>
+
+  <div class="card a07-xl" id="a07-sut">
+    <div class="a07-head"><span class="a07-led on"></span><b>МОЛОКО-ЛАБ · Смена №2</b><span class="a07-tag">10 партий</span></div>
+    <div class="a07-bar"><span class="a07-nb">A1</span><span class="a07-fx">fx</span><input class="a07-in" type="text" spellcheck="false" autocomplete="off" aria-label="Строка формул"><button class="btn sm primary a07-ok" type="button">✓</button></div>
+    <div class="a07-tools"><button class="btn sm a07-fd" type="button">↓ Заполнить вниз</button><button class="btn sm a07-fr" type="button">→ Заполнить вправо</button><button class="btn sm a07-cl" type="button">Очистить</button><button class="btn sm a07-sf" type="button">Показать формулы</button><button class="btn sm a07-rs" type="button">Начать заново</button></div>
+    <div class="a07-main">
+      <div class="a07-wrap"><div class="table-wrap"><table class="a07-t"></table></div></div>
+      <div class="a07-side">
+        <div class="a07-cf">
+          <b>Условное форматирование</b>
+          <div class="a07-cfrow"><label>Диапазон <input class="a07-cr" type="text" value="C2:C11"></label></div>
+          <div class="a07-cfrow"><label>Правило <select class="a07-ct"><option value="gt">Greater Than (Больше)</option><option value="lt">Less Than (Меньше)</option><option value="btw">Between (Между)</option><option value="eq">Equal To (Равно)</option><option value="txt">Text that Contains (Текст содержит)</option></select></label></div>
+          <div class="a07-cfrow"><label>Значение <input class="a07-ca" type="text" value=""></label><label class="a07-cbw">и <input class="a07-cb" type="text" value=""></label></div>
+          <div class="a07-cfrow"><label>Формат <select class="a07-cc"><option value="r">Светло-красный фон, тёмно-красный текст</option><option value="y">Жёлтый фон, тёмно-жёлтый текст</option><option value="g">Зелёный фон, тёмно-зелёный текст</option></select></label></div>
+          <div class="a07-cfrow"><button class="btn sm primary a07-cfa" type="button">Применить (OK)</button><button class="btn sm a07-cfx" type="button">Удалить правила</button></div>
+          <div class="a07-cfl"></div>
+        </div>
+        <ul class="a07-ms"></ul>
+      </div>
+    </div>
+    <div class="a07-st">Выберите ячейку.</div>
+  </div>
+
+  <h3>Практические задания: сначала прогноз, потом проверка</h3>
+  <div class="w-trials" data-title="Предскажите результат формулы заранее"><script type="application/json">
+  [{"t":"Пустая ячейка и среднее","task":"<p>B2=10, B3=20, B4 — <b>пусто</b>, B5=30. Формула: <code>=AVERAGE(B2:B5)</code></p>","predict":{"q":"Сколько получится?","o":["15","20","60","#DIV/0!"],"a":1},"result":"<code>20</code>","why":"AVERAGE пустую ячейку не учитывает: (10+20+30)/3 = 20. Если бы в B4 было записано 0 — получилось бы (10+20+0+30)/4 = 15.","more":"Для образца, не измеренного в лаборатории, не пишите 0 — оставьте ячейку пустой или сделайте примечание «не измерено»."},
+   {"t":"Цепочка сравнений","task":"<p>C2=18. Студент записал формулу так: <code>=16&lt;=C2&lt;=21</code></p>","predict":{"q":"Что вернёт Excel?","o":["TRUE","FALSE","#VALUE!","18"],"a":1},"result":"<code>FALSE</code>","why":"Excel считает слева направо: <code>16&lt;=18</code> → TRUE, затем <code>TRUE&lt;=21</code>. При сравнении Excel считает логическое значение «больше» любого числа, поэтому результат FALSE.","more":"Правильно: <code>=AND(C2&gt;=16;C2&lt;=21)</code>. Двойное неравенство из математики в Excel не работает."},
+   {"t":"Выборка или совокупность?","task":"<p>Два измерения: 3,2 и 3,4. Одно — <code>=STDEV.S(…)</code>, другое — <code>=STDEV.P(…)</code>.</p>","predict":{"q":"Какой даёт большее значение?","o":["STDEV.S","STDEV.P","Одинаковые","Оба неверны"],"a":0},"result":"STDEV.S ≈ 0,1414; STDEV.P = 0,1","why":"STDEV.S делит сумму на (n − 1), а STDEV.P — на n. При малой выборке разница заметна.","more":"В лаборатории обычно берут <b>выборку</b> из партии, поэтому используют STDEV.S."},
+   {"t":"Граничное значение","task":"<p>К диапазону C2:C11 применено правило «Greater Than… 21». В партии P-08 кислотность ровно <b>21 °T</b>.</p>","predict":{"q":"Станет ли ячейка P-08 красной?","o":["Ha","Нет","Станет только жёлтой","Появится ошибка"],"a":1},"result":"Нет — цвет не изменится","why":"«Greater Than» — строго больше (&gt;). 21 = 21, условие не выполняется. Это соответствует и норме: 21 °T допустимо.","more":"Если бы норма гласила «должно быть меньше 21», правило «Greater Than or Equal» пришлось бы ставить через формулу."},
+   {"t":"Число как текст","task":"<p>Лаборант написал в D5 <code>1028 kg</code>. Формула в F5: <code>=IF(D5&gt;=1027;\"Yaroqli\";\"Brak\")</code></p>","predict":{"q":"Каков результат?","o":["Yaroqli","Brak","#VALUE!","0"],"a":0},"result":"<code>Yaroqli</code> — но это случайность!","why":"«1028 kg» — текст. При сравнении Excel считает текст больше любого числа, поэтому даже «900 kg» вышло бы «Yaroqli». А AVERAGE эту ячейку вообще пропустит.","more":"Единицу пишите в заголовке, в ячейке — только число. Проверка: числа-тексты обычно выравниваются влево и помечаются зелёным треугольником."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Дополнительные задания" data-sub="Практика">
+  <h2>Дополнительные задания</h2>
+  <p class="lead-p">Помимо 9 миссий в тренажёре — ещё три задания: сопоставить функции с задачами, восстановить путь по меню и «охота за ошибкой».</p>
+  <div class="w-match" data-title="10. Задача ↔ функция"><script type="application/json">
+  [["Средняя жирность за смену","AVERAGE / СРЗНАЧ"],
+   ["Разброс от партии к партии","STDEV.S / СТАНДОТКЛОН.В"],
+   ["Сколько партий «Brak»","COUNTIF / СЧЁТЕСЛИ"],
+   ["Соответствие сразу 3 нормам","AND / И"],
+   ["Выдать «Yaroqli» или «Brak»","IF / ЕСЛИ"],
+   ["Дробь с 2 знаками в отчёте","ROUND / ОКРУГЛ"],
+   ["Наибольшая кислотность","MAX / МАКС"]]
+  </script></div>
+  <div class="w-order" data-title="11. Восстановите путь по меню" data-desc="Расставьте в правильном порядке действия в Excel, чтобы выделить красным ячейки с кислотностью выше 21 °T."><script type="application/json">
+  ["Выделить диапазон C2:C11","Открыть вкладку Home (Главная)","Нажать Conditional Formatting (Условное форматирование)","Выбрать Highlight Cells Rules → Greater Than… (Больше…)","Записать в поле значения 21","Выбрать формат Light Red Fill with Dark Red Text и нажать OK"]
+  </script></div>
+  <div class="w-quiz" data-title="12. Охота за ошибкой: что неверно в формуле?"><script type="application/json">
+  [{"q":"<code>=IF(B2&gt;=3,2;\"Yaroqli\";\"Brak\")</code> в F2 даёт ошибку в Excel с английскими настройками. Причина?","o":["В английских настройках дробь пишется через точку: 3.2","В IF нельзя писать текст","Оператора &gt;= не существует","Вместо кавычек нужен апостроф"],"a":0,"e":"В английских региональных настройках запятая — разделитель аргументов, поэтому 3,2 разбивается на два аргумента."},
+   {"q":"Вы заполнили формулу <code>=B13/B12*100</code> вправо. Какая формула появится в C14?","o":["=C13/C12*100","=B13/B12*100","=C14/C13*100","=$B$13/$B$12*100"],"a":0,"e":"Относительные ссылки смещаются на один столбец: B → C."},
+   {"q":"Почему <code>=COUNTIF(F2:F11;Brak)</code> даёт 0 или ошибку?","o":["Текстовое условие записано без кавычек","COUNTIF не считает текст","Неверный диапазон","Слово Brak должно быть строчными буквами"],"a":0,"e":"Brak без кавычек — для Excel неизвестное имя. Правильно: \"Brak\"."},
+   {"q":"Доля брака: <code>=COUNTIF(F2:F11;\"Brak\")/10</code>. Что будет, если завтра в таблицу добавят ещё 5 партий?","o":["Доля получится неверной, потому что 10 записано вручную","Excel автоматически поделит на 15","Формула даст #REF!","Ничего не изменится, результат верный"],"a":0,"e":"Лучше вместо «зашитых» чисел использовать COUNTA(F2:F16) или превратить таблицу в «умную» через Ctrl+T."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
+  <h2>Частые ошибки</h2>
+  <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный ответ</th></tr></thead><tbody>
+    <tr><td>Записать в ячейку <code>3,25%</code> или <code>1028 kg</code></td><td>значение превращается в текст, AVERAGE его пропускает, IF работает неверно</td><td>в ячейке только число, единица — в заголовке</td></tr>
+    <tr><td><code>=16&lt;=C2&lt;=21</code></td><td>всегда FALSE</td><td><code>=AND(C2&gt;=16;C2&lt;=21)</code></td></tr>
+    <tr><td>Записать дробь не тем знаком (<code>3.2</code> ↔ <code>3,2</code>)</td><td>число остаётся текстом или формула ломается</td><td>Смотрите региональные настройки Windows: Region → Additional settings</td></tr>
+    <tr><td>Записать 0 для неизмеренного образца</td><td>«ломаются» среднее и стандартное отклонение</td><td>оставьте ячейку пустой, причину напишите в примечании</td></tr>
+    <tr><td>Применять STDEV.P к выборке</td><td>разброс занижается</td><td>для лабораторной выборки — STDEV.S</td></tr>
+    <tr><td>Поставить условное форматирование на одну ячейку, затем копировать вручную</td><td>десятки повторяющихся правил, Manage Rules запутывается</td><td>сначала выделите весь диапазон и поставьте одно правило</td></tr>
+    <tr><td>«Зашить» границу нормы в формулу (<code>&gt;=3.2</code>)</td><td>при изменении нормы придётся переписывать все формулы</td><td>запишите норму в отдельную ячейку и берите её абсолютной ссылкой, например <code>$H$2</code></td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Профессиональная привычка: таблица норм</span><p>Сделайте маленькую таблицу в H1:I4: «Жир min | 3.2», «Кислота min | 16», «Кислота max | 21», «Плотность min | 1027». В формуле: <code>=IF(AND(B2&gt;=$I$1;C2&gt;=$I$2;C2&lt;=$I$3;D2&gt;=$I$4);"Yaroqli";"Brak")</code>. Клавиша <kbd>F4</kbd> ставит в ссылке знаки <code>$</code>. Теперь при изменении нормы вы правите одну ячейку.</p></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Проект">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: присвоение сортов на хлебозаводе</h3>
+    <p>Лаборатория хлебозавода прислала результаты по 8 партиям. Условные учебные нормы: <b>«Oliy»</b> — влажность ≤ 44% <b>и</b> пористость ≥ 70%; <b>«1-nav»</b> — влажность ≤ 46% <b>и</b> пористость ≥ 65%; всё остальное — <b>«Brak»</b>. Номинальная масса — 500 г. <span class="xp">+60 XP</span></p>
+    <p><b>Задачи:</b> (1) E2:E9 — сорт вложенным IF; (2) F2:F9 — отклонение массы от номинала, %: <code>(D2−500)/500×100</code>; (3) E10 — число партий «Brak»; (4) E11 — доля брака, % (через COUNTIF и COUNTA).</p>
+    <p><b>Подсказка:</b> во вложенном IF сначала проверяйте самое строгое условие: <code>=IF(AND(…);"Oliy";IF(AND(…);"1-nav";"Brak"))</code>.</p>
+    <div class="card a07-xl" id="a07-non">
+      <div class="a07-head"><span class="a07-led on"></span><b>ХЛЕБ-ЛАБ · Линия №1</b><span class="a07-tag">8 партий</span></div>
+      <div class="a07-bar"><span class="a07-nb">A1</span><span class="a07-fx">fx</span><input class="a07-in" type="text" spellcheck="false" autocomplete="off" aria-label="Строка формул"><button class="btn sm primary a07-ok" type="button">✓</button></div>
+      <div class="a07-tools"><button class="btn sm a07-fd" type="button">↓ Заполнить вниз</button><button class="btn sm a07-cl" type="button">Очистить</button><button class="btn sm a07-sf" type="button">Показать формулы</button><button class="btn sm a07-rs" type="button">Начать заново</button></div>
+      <div class="a07-main">
+        <div class="a07-wrap"><div class="table-wrap"><table class="a07-t"></table></div></div>
+        <div class="a07-side"><ul class="a07-ms"></ul></div>
+      </div>
+      <div class="a07-st">Выберите ячейку.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.a07-xl{padding:0;overflow:hidden;border:1px solid var(--line-2)}
+.a07-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,rgba(245,158,11,.16),rgba(34,197,94,.08));font-family:var(--f-mono);font-size:.9rem}
+.a07-tag{margin-left:auto;font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--text-2)}
+.a07-led{width:10px;height:10px;border-radius:50%;background:#555;box-shadow:inset 0 0 2px #000;flex:none}
+.a07-led.on{background:#22C55E;box-shadow:0 0 8px #22C55E}
+.a07-bar{display:flex;gap:6px;align-items:center;padding:8px;border-top:1px solid var(--line);background:var(--surface)}
+.a07-nb{min-width:48px;text-align:center;font:600 .85rem var(--f-mono);padding:6px;border-radius:8px;background:var(--surface-2);color:var(--accent)}
+.a07-fx{font:italic 700 .95rem var(--f-mono);color:var(--muted)}
+.a07-in{flex:1;min-width:0;font:500 .95rem var(--f-mono);padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--text)}
+.a07-in:focus{outline:2px solid var(--accent);outline-offset:0}
+.a07-tools{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;background:var(--surface-2);border-top:1px solid var(--line)}
+.a07-main{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0;border-top:1px solid var(--line)}
+@media (max-width:860px){.a07-main{grid-template-columns:1fr}}
+.a07-wrap{overflow:auto;max-height:520px;background:var(--surface)}
+.a07-t{border-collapse:collapse;font:.82rem var(--f-mono);min-width:100%}
+.a07-t th{position:sticky;top:0;z-index:2;background:var(--bg-2);color:var(--text-2);font-weight:600;padding:3px 6px;border:1px solid var(--line)}
+.a07-t tbody th{position:sticky;left:0;z-index:1;min-width:28px}
+.a07-t td{border:1px solid var(--line);padding:4px 7px;min-width:70px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell;height:26px;color:var(--text)}
+.a07-t td.nu{text-align:right}
+.a07-t td.lk{background:var(--surface-2);color:var(--text-2)}
+.a07-t td.hd{font-weight:700;color:var(--accent);background:var(--surface-2)}
+.a07-t td.fo{color:#22C55E;font-weight:600}
+.a07-t td.er{color:var(--bad);font-weight:700}
+.a07-t td.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.a07-t td.cf-r{background:rgba(251,113,133,.28)!important;color:#FECDD3!important}
+.a07-t td.cf-y{background:rgba(251,191,36,.28)!important;color:#FDE68A!important}
+.a07-t td.cf-g{background:rgba(52,211,153,.25)!important;color:#A7F3D0!important}
+[data-theme="light"] .a07-t td.cf-r{color:#9F1239!important}
+[data-theme="light"] .a07-t td.cf-y{color:#92400E!important}
+[data-theme="light"] .a07-t td.cf-g{color:#065F46!important}
+.a07-side{min-width:0;border-left:1px solid var(--line);padding:10px;background:var(--bg-2);font-size:.88rem}
+@media (max-width:860px){.a07-side{border-left:0;border-top:1px solid var(--line)}}
+.a07-cf{display:grid;gap:6px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed var(--line-2)}
+.a07-cfrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.a07-cfrow label{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px;align-items:center;flex:1 1 100%;min-width:0}
+.a07-cf input,.a07-cf select{width:100%;box-sizing:border-box;min-width:0;font:.82rem var(--f-mono);padding:5px 7px;border-radius:7px;border:1px solid var(--line-2);background:var(--bg);color:var(--text)}
+.a07-cfl{font:.78rem var(--f-mono);color:var(--text-2)}
+.a07-ms{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.a07-ms li{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;background:var(--surface);line-height:1.35}
+.a07-ms li.ok{background:rgba(34,197,94,.12)}
+.a07-ms li .a07-led{margin-top:4px}
+.a07-st{padding:8px 12px;font:.85rem var(--f-mono);border-top:1px solid var(--line);color:var(--text-2);min-height:20px}
+</style>
+<script>
+(function(){
+  function cIdx(s){var n=0;for(var i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n-1;}
+  function cNm(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+  function pr(ref){var m=/^\$?([A-Z]+)\$?(\d+)$/.exec(String(ref).toUpperCase());return m?{c:cIdx(m[1]),r:parseInt(m[2],10)}:null;}
+  var AL={'СУММ':'SUM','СРЗНАЧ':'AVERAGE','МИН':'MIN','МАКС':'MAX','СЧЁТ':'COUNT','СЧЕТ':'COUNT','СЧЁТЗ':'COUNTA','СЧЕТЗ':'COUNTA','СЧЁТЕСЛИ':'COUNTIF','СЧЕТЕСЛИ':'COUNTIF','ЕСЛИ':'IF','И':'AND','ИЛИ':'OR','НЕ':'NOT','ОКРУГЛ':'ROUND','СТАНДОТКЛОН':'STDEV','СТАНДОТКЛОН.В':'STDEV.S','СТАНДОТКЛОН.Г':'STDEV.P','СРЗНАЧЕСЛИ':'AVERAGEIF','МЕДИАНА':'MEDIAN','ABS':'ABS'};
+  function E(c){return {e:c};}
+  function mk(cfg){
+    var w=document.getElementById(cfg.id); if(!w) return;
+    var raw={},lock={},rules=[],cache={},busy={},sel='A1',showF=false,done={};
+    function reset(){raw={};lock={};rules=[];for(var k in cfg.data){raw[k]=String(cfg.data[k]);lock[k]=1;}}
+    reset();
+    var tb=w.querySelector('.a07-t'),inp=w.querySelector('.a07-in'),nb=w.querySelector('.a07-nb'),st=w.querySelector('.a07-st'),ms=w.querySelector('.a07-ms');
+    /* --- formula engine --- */
+    function isNumS(s){return /^-?\d+(\.\d+)?$/.test(s);}
+    function val(ref){ref=ref.replace(/\$/g,'').toUpperCase();if(ref in cache)return cache[ref];if(busy[ref])return E('#CIRC!');var r=raw[ref],v;
+      if(r==null||r==='')v=null;else if(r.charAt(0)==='='){busy[ref]=1;try{v=ev(r.slice(1));if(v&&v.rng)v=E('#VALUE!');}catch(x){v=(x&&x.e)?x:E('#XATO');}busy[ref]=0;}
+      else{var t=r.trim().replace(',','.');v=isNumS(t)?parseFloat(t):r;}
+      cache[ref]=v;return v;}
+    function sc(v){if(v&&v.rng)throw E('#VALUE!');if(v&&v.e)throw v;return v;}
+    function num(v){v=sc(v);if(v===null||v===undefined)return 0;if(typeof v==='boolean')return v?1:0;if(typeof v==='number')return v;var t=String(v).trim().replace(',','.');if(isNumS(t))return parseFloat(t);throw E('#VALUE!');}
+    function str(v){v=sc(v);if(v===null)return '';if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='number')return String(Math.round(v*1e6)/1e6);return String(v);}
+    function rk(v){return v===null?0:(typeof v==='number'?1:(typeof v==='string'?2:3));}
+    function cmp(a,b,o){a=sc(a);b=sc(b);if(a===null)a=(typeof b==='string')?'':0;if(b===null)b=(typeof a==='string')?'':0;var d;
+      if(typeof a===typeof b){if(typeof a==='string'){a=a.toLowerCase();b=b.toLowerCase();}d=a<b?-1:(a>b?1:0);}else d=rk(a)-rk(b);
+      return o==='='?d===0:o==='<>'?d!==0:o==='<'?d<0:o==='>'?d>0:o==='<='?d<=0:d>=0;}
+    function rng(a,b){var p=pr(a),q=pr(b),o=[];if(!p||!q)throw E('#REF!');for(var r=Math.min(p.r,q.r);r<=Math.max(p.r,q.r);r++)for(var c=Math.min(p.c,q.c);c<=Math.max(p.c,q.c);c++)o.push(val(cNm(c)+r));return o;}
+    function tok(s){var t=[],i=0,m,rest;while(i<s.length){var ch=s.charAt(i);if(/\s/.test(ch)){i++;continue;}rest=s.slice(i);
+      if(ch==='"'){var j=s.indexOf('"',i+1);if(j<0)throw E('#XATO');t.push({k:'v',v:s.slice(i+1,j)});i=j+1;continue;}
+      m=/^\d+(\.\d+)?/.exec(rest);if(m){t.push({k:'v',v:parseFloat(m[0])});i+=m[0].length;continue;}
+      m=/^(\$?[A-Za-z]{1,3}\$?\d+)(:(\$?[A-Za-z]{1,3}\$?\d+))?(?![A-Za-z0-9_.(])/.exec(rest);
+      if(m){if(m[3])t.push({k:'g',a:m[1],b:m[3]});else t.push({k:'r',v:m[1]});i+=m[0].length;continue;}
+      m=/^[A-Za-zА-Яа-яЁё_][A-Za-zА-Яа-яЁё0-9_.]*/.exec(rest);
+      if(m){var nm=m[0].toUpperCase();i+=m[0].length;if(nm==='TRUE'||nm==='ИСТИНА'){t.push({k:'v',v:true});continue;}if(nm==='FALSE'||nm==='ЛОЖЬ'){t.push({k:'v',v:false});continue;}
+        if(s.charAt(i)!=='(')throw E('#NAME?');t.push({k:'f',v:AL[nm]||nm});continue;}
+      m=/^(<=|>=|<>)/.exec(rest);if(m){t.push({k:'o',v:m[0]});i+=2;continue;}
+      if('+-*/^&=<>()'.indexOf(ch)>=0){t.push({k:'o',v:ch});i++;continue;}
+      if(ch===';'||ch===','){t.push({k:'s'});i++;continue;}
+      throw E('#XATO');}
+      return t;}
+    function crit(c){c=sc(c);if(typeof c==='number')return function(v){return v===c;};c=String(c);var m=/^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(c),op=m[1]||'=',rh=m[2],rt=rh.trim().replace(',','.');
+      if(rt!==''&&isNumS(rt)){var rn=parseFloat(rt);return function(v){if(typeof v!=='number')return op==='<>';return cmp(v,rn,op);};}
+      var low=rh.toLowerCase(),re=null;if(/[*?]/.test(low))re=new RegExp('^'+low.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$');
+      return function(v){var s=(v===null||v===undefined)?'':String(v).toLowerCase();var eq=re?re.test(s):s===low;return op==='<>'?!eq:(op==='='?eq:false);};}
+    function nums(args){var o=[];args.forEach(function(a){if(a&&a.rng){a.rng.forEach(function(v){if(v&&v.e)throw v;if(typeof v==='number')o.push(v);});}else o.push(num(a));});return o;}
+    function bools(args){var o=[];args.forEach(function(a){if(a&&a.rng){a.rng.forEach(function(v){if(v&&v.e)throw v;if(typeof v==='boolean'||typeof v==='number')o.push(!!v);});}else o.push(num(a)!==0);});return o;}
+    function sd(a,p){var n=a.length;if(n<(p?1:2))throw E('#DIV/0!');var m=a.reduce(function(x,y){return x+y;},0)/n;var s=a.reduce(function(x,y){return x+(y-m)*(y-m);},0);return Math.sqrt(s/(p?n:n-1));}
+    function call(f,a){var x;switch(f){
+      case 'SUM':return nums(a).reduce(function(p,q){return p+q;},0);
+      case 'AVERAGE':x=nums(a);if(!x.length)throw E('#DIV/0!');return x.reduce(function(p,q){return p+q;},0)/x.length;
+      case 'MIN':x=nums(a);return x.length?Math.min.apply(null,x):0;
+      case 'MAX':x=nums(a);return x.length?Math.max.apply(null,x):0;
+      case 'MEDIAN':x=nums(a).sort(function(p,q){return p-q;});if(!x.length)throw E('#NUM!');return x.length%2?x[(x.length-1)/2]:(x[x.length/2-1]+x[x.length/2])/2;
+      case 'COUNT':return nums(a.filter(function(q){return q&&q.rng;})).length;
+      case 'COUNTA':x=0;a.forEach(function(q){if(q&&q.rng)q.rng.forEach(function(v){if(v!==null&&v!=='')x++;});else x++;});return x;
+      case 'STDEV':case 'STDEV.S':return sd(nums(a),false);
+      case 'STDEV.P':return sd(nums(a),true);
+      case 'ROUND':var k=Math.pow(10,a.length>1?num(a[1]):0);return Math.round(num(a[0])*k)/k;
+      case 'ABS':return Math.abs(num(a[0]));
+      case 'IF':if(a.length<2)throw E('#XATO');return num(a[0])!==0?sc(a[1]):(a.length>2?sc(a[2]):false);
+      case 'AND':x=bools(a);return x.length>0&&x.every(function(b){return b;});
+      case 'OR':x=bools(a);return x.some(function(b){return b;});
+      case 'NOT':return num(a[0])===0;
+      case 'COUNTIF':if(!(a[0]&&a[0].rng))throw E('#VALUE!');var fn=crit(a[1]);return a[0].rng.filter(function(v){if(v&&v.e)return false;return fn(v);}).length;
+      case 'AVERAGEIF':if(!(a[0]&&a[0].rng))throw E('#VALUE!');var g=crit(a[1]),src=(a[2]&&a[2].rng)?a[2].rng:a[0].rng,s=0,n=0;a[0].rng.forEach(function(v,i){if(g(v)&&typeof src[i]==='number'){s+=src[i];n++;}});if(!n)throw E('#DIV/0!');return s/n;
+      default:throw E('#NAME?');}}
+    function ev(src){var T=tok(src),p=0;
+      function pk(){return T[p];}function isO(v){var t=T[p];return t&&t.k==='o'&&t.v===v;}
+      function cm(){var a=ct();while(T[p]&&T[p].k==='o'&&/^(=|<>|<|>|<=|>=)$/.test(T[p].v)){var o=T[p++].v,b=ct();a=cmp(a,b,o);}return a;}
+      function ct(){var a=ad();while(isO('&')){p++;var b=ad();a=str(a)+str(b);}return a;}
+      function ad(){var a=mu();while(isO('+')||isO('-')){var o=T[p++].v,b=mu();a=o==='+'?num(a)+num(b):num(a)-num(b);}return a;}
+      function mu(){var a=pw();while(isO('*')||isO('/')){var o=T[p++].v,b=pw();if(o==='*')a=num(a)*num(b);else{var d=num(b);if(d===0)throw E('#DIV/0!');a=num(a)/d;}}return a;}
+      function pw(){var a=un();while(isO('^')){p++;a=Math.pow(num(a),num(un()));}return a;}
+      function un(){if(isO('-')){p++;return -num(un());}if(isO('+')){p++;return num(un());}return pm();}
+      function pm(){var t=T[p++];if(!t)throw E('#XATO');if(t.k==='v')return t.v;if(t.k==='r')return val(t.v);if(t.k==='g')return {rng:rng(t.a,t.b)};
+        if(t.k==='o'&&t.v==='('){var v=cm();if(!isO(')'))throw E('#XATO');p++;return v;}
+        if(t.k==='f'){if(!isO('('))throw E('#XATO');p++;var args=[];if(!isO(')')){args.push(cm());while(pk()&&pk().k==='s'){p++;args.push(cm());}}if(!isO(')'))throw E('#XATO');p++;return call(t.v,args);}
+        throw E('#XATO');}
+      var r=cm();if(p<T.length)throw E('#XATO');return r;}
+    function shift(f,dr,dc){return f.split('"').map(function(seg,i){if(i%2)return seg;return seg.replace(/(\$?)([A-Za-z]{1,3})(\$?)(\d+)(?![A-Za-z0-9_.(])/g,function(m0,d1,c,d2,r,off,full){var pv=off>0?full.charAt(off-1):'';if(/[A-Za-z0-9_.]/.test(pv))return m0;var ci=cIdx(c.toUpperCase()),ri=parseInt(r,10);if(!d1)ci+=dc;if(!d2)ri+=dr;if(ci<0||ri<1)return '#REF!';return d1+cNm(ci)+d2+ri;});}).join('"');}
+    function fmt(v){if(v===null||v===undefined)return '';if(v.e)return v.e;if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='number'){if(!isFinite(v))return '#NUM!';var r=Math.round(v*10000)/10000;return String(r);}return String(v);}
+    /* --- UI --- */
+    var cols=cfg.cols,rows=cfg.rows,h='<thead><tr><th></th>';
+    for(var c=0;c<cols;c++)h+='<th>'+cNm(c)+'</th>';h+='</tr></thead><tbody>';
+    for(var r=1;r<=rows;r++){h+='<tr><th>'+r+'</th>';for(c=0;c<cols;c++)h+='<td data-r="'+cNm(c)+r+'"></td>';h+='</tr>';}
+    tb.innerHTML=h+'</tbody>';
+    var tds={};Array.prototype.forEach.call(tb.querySelectorAll('td'),function(td){tds[td.getAttribute('data-r')]=td;});
+    function inCF(ref){var cls='';rules.forEach(function(ru){var p=pr(ref),a=pr(ru.a),b=pr(ru.b);if(!p||!a||!b)return;if(p.r<Math.min(a.r,b.r)||p.r>Math.max(a.r,b.r)||p.c<Math.min(a.c,b.c)||p.c>Math.max(a.c,b.c))return;var v=val(ref),hit=false;
+      if(ru.t==='txt')hit=v!==null&&!v.e&&String(v).toLowerCase().indexOf(String(ru.x).toLowerCase())>=0;
+      else if(typeof v==='number'){var x=parseFloat(ru.x),y=parseFloat(ru.y);hit=ru.t==='gt'?v>x:ru.t==='lt'?v<x:ru.t==='eq'?v===x:(v>=Math.min(x,y)&&v<=Math.max(x,y));}
+      if(hit&&!cls)cls='cf-'+ru.col;});return cls;}
+    function hl(ref){return inCF(ref);}
+    var S={val:function(ref){var v=val(ref);return v;},raw:function(ref){return raw[ref]||'';},hl:hl,rules:function(){return rules;}};
+    function draw(){cache={};busy={};
+      for(var ref in tds){var td=tds[ref],v=val(ref),rw=raw[ref]||'';td.textContent=showF&&rw.charAt(0)==='='?rw:fmt(v);
+        var cl=[];if(lock[ref])cl.push(cfg.hdr&&cfg.hdr.test(ref)?'hd':'lk');if(typeof v==='number')cl.push('nu');if(rw.charAt(0)==='='&&!lock[ref])cl.push(v&&v.e?'er':'fo');if(ref===sel)cl.push('sel');var k=hl(ref);if(k)cl.push(k);td.className=cl.join(' ');td.title=rw;}
+      var n=0,lis='';cfg.ms.forEach(function(m,i){var ok=false;try{ok=!!m.ok(S);}catch(x){ok=false;}if(ok)done[i]=1;if(done[i])n++;
+        lis+='<li class="'+(done[i]?'ok':'')+'"><span class="a07-led'+(done[i]?' on':'')+'"></span><span><b>'+(cfg.start+i)+'.</b> '+m.t+'</span></li>';});
+      ms.innerHTML=lis;
+      if(window.KG&&window.KG.setScore)window.KG.setScore(cfg.id,n,cfg.ms.length,cfg.label);
+      if(n===cfg.ms.length&&!w.getAttribute('data-win')){w.setAttribute('data-win','1');if(window.KG)window.KG.toast(':ik-kubok: '+cfg.win);}
+      var lst=w.querySelector('.a07-cfl');if(lst)lst.textContent=rules.length?rules.map(function(ru){return ru.a+':'+ru.b+' '+({gt:'>',lt:'<',eq:'=',btw:'oraliq',txt:'matn'})[ru.t]+' '+ru.x+(ru.t==='btw'?'…'+ru.y:'')}).join(' | '):'Правил нет';}
+    function pick(ref){sel=ref;nb.textContent=ref;inp.value=raw[ref]||'';draw();st.textContent=lock[ref]?'Эта ячейка — данные лаборатории (заблокирована).':(raw[ref]?'Значение: '+fmt(val(ref)):'Пустая ячейка. Введите формулу или значение.');}
+    function commit(){if(lock[sel]){st.textContent='Заблокированную ячейку изменить нельзя — выберите пустую ячейку.';return;}
+      var v=inp.value.trim();if(v.charAt(0)==='=')v='='+v.slice(1).replace(/([^"]*)("[^"]*"|$)/g,function(m,a,b){return a.toUpperCase().replace(/\s+/g,'')+b;});
+      raw[sel]=v;cache={};var res=val(sel);st.textContent=(res&&res.e)?'Xato '+res.e+': проверьте формулу (скобки, разделитель, имя функции).':'Сохранено: '+sel+' = '+fmt(res);
+      var p=pr(sel);if(p&&p.r<rows){pick(cNm(p.c)+(p.r+1));}else draw();}
+    tb.addEventListener('mousedown',function(e){var td=e.target.closest('td');if(!td)return;var ref=td.getAttribute('data-r');
+      if(document.activeElement===inp&&/^=/.test(inp.value)&&/[=(;,+\-*/<>&^:]$/.test(inp.value)){e.preventDefault();inp.value+=ref;inp.setAttribute('data-last',ref);return;}
+      if(document.activeElement===inp&&e.shiftKey&&inp.getAttribute('data-last')&&/^=/.test(inp.value)){e.preventDefault();inp.value+=':'+ref;inp.removeAttribute('data-last');return;}
+      pick(ref);});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();commit();}else if(e.key==='Escape'){inp.value=raw[sel]||'';}});
+    w.querySelector('.a07-ok').addEventListener('click',commit);
+    function fill(dr){var p=pr(sel),f=raw[sel];if(!p||!f){st.textContent='Сначала выберите ячейку с формулой.';return;}if(lock[sel]){st.textContent='Из заблокированной ячейки копировать нельзя.';return;}
+      var cnt=0;if(dr){for(var r2=p.r+1;r2<=cfg.fillTo;r2++){var t=cNm(p.c)+r2;if(lock[t])continue;raw[t]=f.charAt(0)==='='?shift(f,r2-p.r,0):f;cnt++;}}
+      else{for(var c2=p.c+1;c2<=cfg.fillCol;c2++){var t2=cNm(c2)+p.r;if(lock[t2])continue;raw[t2]=f.charAt(0)==='='?shift(f,0,c2-p.c):f;cnt++;}}
+      st.textContent=cnt?cnt+' ячеек скопировано. Ссылки сместились — проверьте через «Показать формулы».':'Нет места для копирования (до'+(dr?cfg.fillTo+'-й строки':cNm(cfg.fillCol)+' (последний столбец)')+').';draw();}
+    var b;if(b=w.querySelector('.a07-fd'))b.addEventListener('click',function(){fill(1);});
+    if(b=w.querySelector('.a07-fr'))b.addEventListener('click',function(){fill(0);});
+    w.querySelector('.a07-cl').addEventListener('click',function(){if(lock[sel])return;delete raw[sel];inp.value='';draw();});
+    w.querySelector('.a07-sf').addEventListener('click',function(){showF=!showF;this.textContent=showF?'Показать результаты':'Показать формулы';draw();});
+    w.querySelector('.a07-rs').addEventListener('click',function(){if(!confirm('Все формулы будут удалены. Продолжить?'))return;reset();done={};w.removeAttribute('data-win');pick('A1');});
+    var cfa=w.querySelector('.a07-cfa');
+    if(cfa){var ctS=w.querySelector('.a07-ct'),cbw=w.querySelector('.a07-cbw');function tog(){cbw.style.display=ctS.value==='btw'?'':'none';}ctS.addEventListener('change',tog);tog();
+      cfa.addEventListener('click',function(){var rr=w.querySelector('.a07-cr').value.trim().toUpperCase().replace(/\$/g,''),m=/^([A-Z]+\d+):([A-Z]+\d+)$/.exec(rr);if(!m){st.textContent='Запишите диапазон в виде C2:C11.';return;}
+        var x=w.querySelector('.a07-ca').value.trim().replace(',','.'),y=w.querySelector('.a07-cb').value.trim().replace(',','.');if(x===''){st.textContent='Заполните поле значения.';return;}
+        if(ctS.value!=='txt'&&isNaN(parseFloat(x))){st.textContent='Введите число для этого правила.';return;}
+        rules.push({a:m[1],b:m[2],t:ctS.value,x:x,y:y,col:w.querySelector('.a07-cc').value});st.textContent='Правило добавлено: Home → Conditional Formatting → Highlight Cells Rules.';draw();});
+      w.querySelector('.a07-cfx').addEventListener('click',function(){rules=[];st.textContent='Все правила удалены (Clear Rules from Entire Sheet).';draw();});}
+    pick(cfg.startCell||'A1');
+  }
+  /* ---------- 1) Sut laboratoriyasi ---------- */
+  var D={A1:'Partiya',B1:'Жир, %',C1:'Кислотность, °T',D1:'Zichlik',E1:'',F1:'Итоги'};
+  var sut=[['P-01',3.25,17,1028],['P-02',3.31,18,1029],['P-03',3.18,19,1027],['P-04',3.40,22,1028],['P-05',3.22,17,1030],['P-06',3.28,20,1027],['P-07',3.35,16,1031],['P-08',3.21,21,1029],['P-09',3.30,18,1026],['P-10',3.27,19,1028]];
+  sut.forEach(function(r,i){D['A'+(i+2)]=r[0];D['B'+(i+2)]=r[1];D['C'+(i+2)]=r[2];D['D'+(i+2)]=r[3];});
+  D.A12='Среднее';D.A13='Ст. откл.';D.A14='CV, %';D.A15='Min';D.A16='Max';D.E12='Yaroqli:';D.E13='Брак, %:';delete D.E1;
+  function col(k){return sut.map(function(r){return r[k];});}
+  function mean(a){return a.reduce(function(x,y){return x+y;},0)/a.length;}
+  function ssd(a){var m=mean(a);return Math.sqrt(a.reduce(function(x,y){return x+(y-m)*(y-m);},0)/(a.length-1));}
+  function near(v,t,eps){return typeof v==='number'&&Math.abs(v-t)<=(eps||0.001);}
+  function hasF(S,ref,re){return re.test(S.raw(ref).toUpperCase());}
+  function verdict(r){return (r[1]>=3.2&&r[2]>=16&&r[2]<=21&&r[3]>=1027)?'yaroqli':'brak';}
+  mk({id:'a07-sut',cols:6,rows:16,fillTo:11,fillCol:4,start:1,label:'Молочная лаборатория: 9 миссий',win:'Анализ молочной лаборатории выполнен полностью!',data:D,hdr:/^[A-F]1$|^A1[2-6]$|^E1[23]$/,startCell:'B12',ms:[
+    {t:'B12: средняя жирность за смену — функцией AVERAGE (СРЗНАЧ).',ok:function(S){return near(S.val('B12'),mean(col(1)))&&hasF(S,'B12',/AVERAGE|СРЗНАЧ/);}},
+    {t:'C12 и D12: средняя кислотность и плотность (заполните вправо).',ok:function(S){return near(S.val('C12'),mean(col(2)))&&near(S.val('D12'),mean(col(3)));}},
+    {t:'B13: стандартное отклонение жирности — STDEV.S (или STDEV).',ok:function(S){return near(S.val('B13'),ssd(col(1)),0.0005)&&hasF(S,'B13',/STDEV|СТАНДОТКЛОН/);}},
+    {t:'B14: коэффициент вариации по жирности, % (B13/B12*100).',ok:function(S){return near(S.val('B14'),ssd(col(1))/mean(col(1))*100,0.01)&&/B13/.test(S.raw('B14').toUpperCase());}},
+    {t:'B15:D16: MIN и MAX по всем трём показателям.',ok:function(S){return [1,2,3].every(function(k){var c=['','B','C','D'][k],a=col(k);return near(S.val(c+'15'),Math.min.apply(null,a))&&near(S.val(c+'16'),Math.max.apply(null,a))&&hasF(S,c+'15',/MIN|МИН/)&&hasF(S,c+'16',/MAX|МАКС/);});}},
+    {t:'F2:F11: «Yaroqli» или «Brak» через IF + AND (4 нормы).',ok:function(S){return sut.every(function(r,i){var v=S.val('F'+(i+2));return typeof v==='string'&&v.toLowerCase()===verdict(r)&&hasF(S,'F'+(i+2),/IF|ЕСЛИ/);});}},
+    {t:'F12: число партий «Yaroqli» — COUNTIF (СЧЁТЕСЛИ).',ok:function(S){return S.val('F12')===sut.filter(function(r){return verdict(r)==='yaroqli';}).length&&hasF(S,'F12',/COUNTIF|СЧЁТЕСЛИ|СЧЕТЕСЛИ/);}},
+    {t:'F13: доля брака, % (COUNTIF … / COUNTA … *100).',ok:function(S){return near(S.val('F13'),30,0.01)&&hasF(S,'F13',/COUNTIF|СЧЁТЕСЛИ|СЧЕТЕСЛИ/);}},
+    {t:'Условное форматирование: кислотность больше 21 и ячейки со словом «Brak» в столбце F — красные.',ok:function(S){var a=sut.every(function(r,i){return (S.hl('C'+(i+2))==='cf-r')===(r[2]>21);}),b=sut.every(function(r,i){return (S.hl('F'+(i+2))==='cf-r')===(verdict(r)==='brak');});return a&&b;}}
+  ]});
+  /* ---------- 2) Non zavodi (boss) ---------- */
+  var N={A1:'Partiya',B1:'Влажность, %',C1:'Пористость, %',D1:'Масса, г',E1:'Nav',F1:'Отклонение, %',D10:'Число брака:',D11:'Брак, %:'};
+  var non=[['N-1',43.5,72,501],['N-2',45.0,68,497],['N-3',44.0,70,503],['N-4',47.2,66,495],['N-5',42.8,74,499],['N-6',45.9,64,498],['N-7',46.0,65,502],['N-8',44.5,71,488]];
+  non.forEach(function(r,i){N['A'+(i+2)]=r[0];N['B'+(i+2)]=r[1];N['C'+(i+2)]=r[2];N['D'+(i+2)]=r[3];});
+  function nav(r){return (r[1]<=44&&r[2]>=70)?'oliy':((r[1]<=46&&r[2]>=65)?'1-nav':'brak');}
+  mk({id:'a07-non',cols:6,rows:11,fillTo:9,fillCol:6,start:1,label:'Босс: сорта хлеба',win:'Boss level побеждён! Сорта хлеба определены.',data:N,hdr:/^[A-F]1$|^D1[01]$/,startCell:'E2',ms:[
+    {t:'E2:E9: «Oliy» / «1-nav» / «Brak» вложенным IF.',ok:function(S){return non.every(function(r,i){var v=S.val('E'+(i+2));return typeof v==='string'&&v.toLowerCase()===nav(r);});}},
+    {t:'F2:F9: отклонение массы от 500 г, %.',ok:function(S){return non.every(function(r,i){return near(S.val('F'+(i+2)),(r[3]-500)/500*100,0.001);});}},
+    {t:'E10: число партий «Brak» (COUNTIF).',ok:function(S){return S.val('E10')===non.filter(function(r){return nav(r)==='brak';}).length&&/COUNTIF|СЧЁТЕСЛИ|СЧЕТЕСЛИ/.test(S.raw('E10').toUpperCase());}},
+    {t:'E11: доля брака, % (число 8 не писать в формуле вручную).',ok:function(S){return near(S.val('E11'),25,0.01)&&!/\/8(\D|$)/.test(S.raw('E11'));}}
+  ]});
+})();
+</script>
+
+<section class="sec" data-toc="Закрепление" data-sub="Упражнения">
+  <h2>Закрепление</h2>
+  <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
+    <li>Одна строка — одна партия, один столбец — один показатель; в ячейке только число.</li>
+    <li>Среднее — AVERAGE, разброс — STDEV.S, относительный разброс — CV = s / x̄ × 100%.</li>
+    <li>Несколько норм сразу — <code>IF(AND(…);"Yaroqli";"Brak")</code>; двойное неравенство — два сравнения внутри AND.</li>
+    <li>Подсчёт — COUNTIF, доля — COUNTIF / COUNTA × 100.</li>
+    <li>Цвет — Home → Conditional Formatting; правило ставится на весь диапазон один раз.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-zavod:</span><b>Молочный завод</b>Журнал лаборатории каждой смены вносится в Excel, столбец с IF автоматически «ловит» партию.</div>
+    <div><span class="e">:ik-grafik:</span><b>Хлебозавод</b>CV влажности и пористости показывает, насколько стабилен режим замеса и выпечки.</div>
+    <div><span class="e">:ik-qalqon:</span><b>HACCP</b>Журнал критических контрольных точек (например, температуры пастеризации) быстро просматривается с помощью условного форматирования.</div>
+  </div>
+  <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
+  [{"q":"На двух молочных заводах средняя жирность одинакова (3,28%), но на заводе 1 STDEV.S = 0,03, а на заводе 2 — 0,12. Какой вывод верен?","o":["На заводе 1 процесс стабильнее","На заводе 2 качество выше","Одинаково, потому что средние равны","Стандартное отклонение не связано с качеством"],"a":0,"e":"Даже при одинаковом среднем малый разброс означает, что партии похожи друг на друга, процесс под контролем."},
+   {"q":"Какое условие верно проверяет, что кислотность находится в диапазоне 16–21 °T?","o":["<code>AND(C2&gt;=16;C2&lt;=21)</code>","<code>16&lt;=C2&lt;=21</code>","<code>OR(C2&gt;=16;C2&lt;=21)</code>","<code>AND(C2&gt;16;C2&lt;21)</code>"],"a":0,"e":"Обе границы включаются, и оба условия должны выполняться одновременно — AND."},
+   {"q":"F2:F11 da 7 ta «Yaroqli» va 3 ta «Brak». <code>=COUNTIF(F2:F11;\"Brak\")/COUNTA(F2:F11)*100</code> natijasi?","o":["30","3","0,3","70"],"a":0,"e":"3 / 10 × 100 = 30 (%)."},
+   {"q":"Какой путь по меню верен, чтобы отметить жёлтым ячейки с жирностью ниже нормы?","o":["Home → Conditional Formatting → Highlight Cells Rules → Less Than…","Insert → Chart → Column","Data → Sort → Smallest to Largest","Review → Protect Sheet"],"a":0,"e":"Русский интерфейс: Главная → Условное форматирование → Правила выделения ячеек → Меньше…"},
+   {"q":"В каком порядке правильно писать условия во вложенном IF: «Oliy» (самое строгое), «1-nav», «Brak»?","o":["Сначала самое строгое условие (Oliy), затем 1-nav, остальное Brak","Сначала Brak, потом 1-nav, в конце Oliy","Порядок не важен","Каждое отдельным IF, без вложенности"],"a":0,"e":"Если первым написать более мягкое условие, партии «Oliy» тоже станут «1-nav»: они ведь тоже подходят под условие 1-nav."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
+  <h2>Контрольные вопросы</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Каковы основные правила размещения результатов лаборатории в таблице Excel?</summary><p>Одна строка — одна партия (образец), один столбец — один показатель; в первой строке заголовки и единицы; в ячейках только числа; неизмеренное значение — пустая ячейка; объединённые (merged) ячейки в области данных не используются.</p></details>
+    <details class="qa"><summary>Что показывают AVERAGE, STDEV.S и CV?</summary><p>AVERAGE — центральное (типичное) значение показателя; STDEV.S — среднее отклонение измерений от среднего (разброс); CV — отношение разброса к среднему в процентах, позволяет сравнивать стабильность показателей в разных единицах.</p></details>
+    <details class="qa"><summary>Чем различаются STDEV.S и STDEV.P?</summary><p>STDEV.S — для выборки: сумму квадратов отклонений делит на (n − 1). STDEV.P — для всей совокупности: делит на n. В лаборатории из партии берут выборку, поэтому используют STDEV.S.</p></details>
+    <details class="qa"><summary>Почему в Excel нельзя записать <code>=16&lt;=C2&lt;=21</code>?</summary><p>Excel считает слева направо: первое сравнение даёт TRUE/FALSE, затем логическое значение сравнивается с числом, и результат получается неверным. Правильная запись — <code>AND(C2&gt;=16;C2&lt;=21)</code>.</p></details>
+    <details class="qa"><summary>Какие условия принимает COUNTIF?</summary><p>Число (<code>21</code>), текст (<code>"Brak"</code>), сравнение (<code>"&gt;21"</code>, <code>"&lt;&gt;Brak"</code>) и шаблон (<code>"*brak*"</code>). Регистр букв в тексте не различается.</p></details>
+    <details class="qa"><summary>Как ставится и как удаляется правило условного форматирования?</summary><p>Выделяется диапазон и выбирается Home → Conditional Formatting → Highlight Cells Rules (Greater Than, Less Than, Between, Text that Contains…). Редактирование — Manage Rules (Управление правилами), удаление — Clear Rules (Удалить правила).</p></details>
+    <details class="qa"><summary>В чём недостаток записи границ нормы прямо в формулу?</summary><p>При изменении нормы придётся переписывать все формулы. Правильнее записать нормы в отдельные ячейки и брать их абсолютной ссылкой (<code>$I$1</code>).</p></details>
+    <details class="qa"><summary>Что такое Analysis ToolPak и как его включить?</summary><p>Надстройка Excel для статистического анализа (Пакет анализа). File → Options → Add-ins → Manage: Excel Add-ins → Go… → Analysis ToolPak. После этого Data → Data Analysis → Descriptive Statistics одним нажатием выводит среднее, стандартное отклонение, min, max и другие показатели.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
+  <h2>Самостоятельная работа</h2>
+  <p>Тема самостоятельного обучения по программе дисциплины: <b>«Расчёт эффективности биотехнологического процесса с помощью Excel. Электронный расчёт состава продукта в пищевой биотехнологии»</b> (6 часов).</p>
+  <p>По вашему варианту составьте таблицу условных (учебных) данных не менее чем по <b>12 партиям</b> и выполните в Excel: (1) по каждому показателю AVERAGE, STDEV.S, CV, MIN, MAX; (2) нормы в отдельной таблице, столбец заключения — IF/AND (с абсолютными ссылками); (3) число и доля годных/бракованных через COUNTIF; (4) не менее двух правил условного форматирования; (5) заключение на полстраницы: какой показатель самый нестабильный и по какой причине это может быть. Сохраните файл как <code>Familiya_A07_variant.xlsx</code>.</p>
+  <div class="w-variant" data-title="Индивидуальное задание: продукт и показатели"><script type="application/json">
+  ["Йогурт: кислотность (°T), жирность (%), сухие вещества (%)",
+   "Пшеничный хлеб: влажность (%), пористость (%), кислотность (град.), масса (г)",
+   "Яблочный сок: сухие вещества (°Brix), кислотность (pH), плотность (г/см³)",
+   "Томатная паста: сухие вещества (%), pH, содержание соли (%)",
+   "Макароны: влажность (%), увеличение массы после варки (%), ломкость (%)",
+   "Сыр: влажность (%), жирность (%), соль (%), pH",
+   "Подсолнечное масло: кислотное число (мг KOH/г), перекисное число, влажность (%)",
+   "Мороженое: жирность (%), сахар (%), увеличение объёма — overrun (%)",
+   "Печенье: влажность (%), сахар (%), ломкость, масса (г)",
+   "Вишнёвое варенье: сухие вещества (%), pH, содержание сахара (%)",
+   "Пшеничная мука: влажность (%), содержание клейковины (%), зольность (%)",
+   "Минеральная вода: pH, общая минерализация (г/л), температура (°C)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
+  <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
+    <tr><td>Таблица составлена правильно (заголовок, единицы, только числа, закреплённый заголовок)</td><td>1</td></tr>
+    <tr><td>Статистические показатели (AVERAGE, STDEV.S, CV, MIN, MAX) верны</td><td>1</td></tr>
+    <tr><td>Заключение IF/AND связано с таблицей норм абсолютными ссылками</td><td>1</td></tr>
+    <tr><td>COUNTIF, доля и не менее 2 правил условного форматирования</td><td>1</td></tr>
+    <tr><td>Содержательное письменное заключение (самый нестабильный показатель, вероятные причины)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Итоги" data-sub="Завершение">
+  <h2>Итоги</h2>
+  <div class="takeaways">
+    <div><b>Чистая таблица</b>Строка — партия, столбец — показатель, в ячейке только число. Тогда любая формула работает правильно.</div>
+    <div><b>Центр и разброс</b>AVERAGE показывает «обычное» значение, STDEV.S — стабильность; CV приводит их к процентам.</div>
+    <div><b>Автоматическое заключение</b><code>IF(AND(…))</code> мгновенно сравнивает каждую партию с нормой.</div>
+    <div><b>Двойное неравенство</b>В Excel — только внутри AND: <code>AND(C2&gt;=16;C2&lt;=21)</code>.</div>
+    <div><b>Подсчёт и доля</b>COUNTIF — число, COUNTIF / COUNTA × 100 — доля; без «зашитых» цифр.</div>
+    <div><b>Сигнал для глаз</b>Условное форматирование закрашивает вышедшее за норму значение красным — само значение не меняет.</div>
+    <div><b>Разделение по сортам</b>Во вложенном IF самое строгое условие стоит первым.</div>
+    <div><b>Следующий шаг</b>На практическом занятии 8 превратим эти результаты в диаграммы и графики.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Ваши результаты за урок</h2>
+  <p style="color:var(--text-2);margin:0">Результаты сохраняются в этом браузере. Прочитайте все разделы, выполните упражнения и задания.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Мои заметки</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
+</section>
+<nav class="pager"><a class="prev" href="06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><small>← Предыдущее занятие</small><b>Практическое занятие 6. Расчёт расхода сырья и количества готовой продукции в программе Excel</b></a><a class="next" href="08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html"><small>Следующее занятие →</small><b>Практическое занятие 8. Представление данных о пищевых продуктах с помощью диаграмм и графиков</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · На основе программы дисциплины «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'tt26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'tt26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('tt26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('tt26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Раздел'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' разд.'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Вкладка '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Тест','Проверьте свои знания');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Вопрос '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Верно!</b> ':'<b>Неверно.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Назад'); var nextBtn=el('button','btn sm primary','Далее →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Результат':'Далее →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Тест'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Отлично! Вы хорошо усвоили тему.':p>=71?'Хороший результат. Просмотрите вопросы, в которых вы ошиблись.':p>=56?'Удовлетворительно. Прочитайте тему ещё раз.':'Перечитайте тему и пройдите тест ещё раз.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' правильных ответов (из '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Пройти заново</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Предыдущий результат: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Верно / Неверно','Верно ли утверждение?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">Верно</button><button class="btn sm" type="button" data-v="0">Неверно</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'Верно':'Неверно')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Верно/Неверно'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Ещё раз'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Сопоставление','Найдите пару');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Нажмите элемент в левом столбце, затем подходящий к нему элемент в правом.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Сначала выберите в левом столбце'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Отлично!</b> Всё сопоставлено. Ошибок: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Сопоставление'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Последовательность','Расставьте в правильном порядке');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Перетащите элементы или используйте кнопки ↑ ↓, чтобы расставить их в правильном порядке, затем нажмите «Проверить».'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Проверить'), rs=el('button','btn sm','↻ Перемешать'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Правильный порядок!</b> Отлично.':'<b>'+got+' / '+data.length+'</b> эл. стоят на своём месте. Переставьте отмеченные красным.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Последовательность'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Какая клавиша?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Верно: <b>'+right+'</b> / '+total+'</span><span>Подряд: <b>'+streak+'</b></span><span>Рекорд: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Горячие клавиши'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Карта интерфейса','Нажимайте на точки, чтобы изучить');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Выберите точку</b><p>Нажимайте на пронумерованные точки на изображении — здесь появится назначение каждого элемента.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' изучено'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Индивидуальное задание','Найдите свой вариант');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Ваш номер в журнале:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="например, 7"><button class="btn primary sm" type="button">Показать</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Введите число');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Ваш вариант — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' — при повторении списка этот номер соответствует варианту '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Выполнено'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Выполнено':'Выполнено'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' балл.'):(n+' / '+items.length+' выполнено'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' б.</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Начать</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Продолжить';return;} bs[0].textContent='Пауза'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Начать';toast('⏰ Время вышло!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Начать'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Сохранение…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Сохранено'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>прочитанные разделы</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>выполненные упражнения</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>общий результат по упражнениям</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>выполненные практические шаги</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Удалить все результаты и отметки этого урока?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Выполнено: <b>'+d+' / '+data.length+'</b>'+(p?' · Верных прогнозов: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Прогнозы к опытам'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Свернуть все':'Развернуть все'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Опыт '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Задание — выполните</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Наблюдайте</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Сначала сделайте прогноз</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Результат</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Почему так? — пояснение</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Попробуйте ещё раз</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Мои наблюдения и вывод</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Показать результат и пояснение</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Выполнено':'Выполнено')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Если сначала сделать прогноз, учиться эффективнее. Всё равно открыть пояснение?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Выполнено':'Выполнено'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+
+</body>
+</html>

@@ -662,7 +662,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Паспорт работы" data-sub="Лабораторная">
+<section class="sec" data-toc="Паспорт работы" data-sub="Лаборатория">
   <h2>Паспорт лабораторной работы</h2>
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p>Рассчитать в Excel формулами по рецептуре содержание белков, жиров, углеводов и энергетическую ценность пищевого продукта (печенья, молочной каши, катыка и т. д.) на 100 г и на одну порцию, оформить результат в виде таблицы для этикетки.</p></div>
@@ -707,9 +707,9 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="callout def"><span class="ct">Основные формулы</span><p>
     <code>E (ккал) = 4 × Белки + 9 × Жиры + 4 × Углеводы</code> &nbsp;(вещества в граммах)<br>
     <code>X₁₀₀ = X_партии / M_гот × 100</code> &nbsp;— значение в 100 г готового продукта<br>
-    <code>X_порции = X₁₀₀ × m_порции / 100</code></p></div>
+    <code>X_porsiya = X₁₀₀ × m_porsiya / 100</code></p></div>
   <p>Внимание: кДж можно получить двумя способами — с коэффициентами 17/37/17 или ккал × 4,184. Результаты немного отличаются (коэффициенты округлены). Способ, использованный на этикетке, должен соответствовать требованию действующего нормативного документа; в лабораторной работе мы используем 17/37/17.</p>
-  <div class="w-tf" data-title="Разминка: 4 суждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"1 г жира даёт более чем вдвое больше энергии, чем 1 г углеводов.","a":true,"e":"9 ккал и 4 ккал: 9/4 = 2,25 раза."},
    {"s":"Если при выпечке вода испаряется, калорийность на 100 г продукта уменьшается.","a":false,"e":"Наоборот, увеличивается: веществ столько же, масса уменьшилась — на 100 г приходится больше вещества."},
    {"s":"Сахар — почти чистый углевод, поэтому 100 г сахара ≈ 400 ккал.","a":true,"e":"99,8 г × 4 ≈ 399 ккал."},
@@ -736,8 +736,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li><div class="st-title">Новая книга и лист</div><p><b>File → New → Blank workbook</b> (Файл → Создать → Пустая книга). Дважды щёлкните ярлык листа и назовите его <code>Pechene</code>. Заголовки начиная с A1: <code>Xomashyo | Massa, g | Oqsil/100g | Yog‘/100g | Uglevod/100g | Oqsil, g | Yog‘, g | Uglevod, g</code>.</p></li>
     <li><div class="st-title">Ввод данных и правило проверки</div><p>В A2:E6 введите таблицу 7.2. Выделите C2:E6 и <b>Data → Data Tools → Data Validation</b> (Данные → Проверка данных): <i>Allow: Decimal, between 0 and 100</i>. Теперь, если кто-то введёт 105 или −3, Excel отклонит — в 100 г не может быть больше 100 г вещества.</p></li>
     <li><div class="st-title">Перевод в граммы и заполнение вниз</div><p>В F2 <code>=B2*C2/100</code>, в G2 <code>=B2*D2/100</code>, в H2 <code>=B2*E2/100</code>. Выделите F2:H2 и протяните маркер заполнения (fill handle) в правом нижнем углу до 6-й строки или щёлкните его дважды. Относительные ссылки сами подстроятся под строки 3, 4, 5, 6.</p></li>
-    <li><div class="st-title">Строка итогов</div><p>В A7 — <code>Итого</code>. В B7 — <code>=SUM(B2:B6)</code> (<code>=СУММ(B2:B6)</code>), так же F7:H7. Быстрый путь: выделите B7 и <b>Home → Editing → AutoSum</b> (Alt+=). F7 можно найти и без формул в столбце F: <code>=SUMPRODUCT(B2:B6,C2:C6)/100</code>.</p></li>
-    <li><div class="st-title">Энергия</div><p>В A8 — <code>Энергия, ккал (партия)</code>, в B8 — <code>=4*F7+9*G7+4*H7</code>. В A9 — <code>Готовый продукт, г</code>, в B9 — масса, взвешенная в лаборатории, — <code>880</code> (при выпечке потеряна влага).</p></li>
+    <li><div class="st-title">Строка итогов</div><p>В A7 — <code>Jami</code>. В B7 — <code>=SUM(B2:B6)</code> (<code>=СУММ(B2:B6)</code>), так же F7:H7. Быстрый путь: выделите B7 и <b>Home → Editing → AutoSum</b> (Alt+=). F7 можно найти и без формул в столбце F: <code>=SUMPRODUCT(B2:B6,C2:C6)/100</code>.</p></li>
+    <li><div class="st-title">Энергия</div><p>В A8 — <code>Energiya, kkal (partiya)</code>, в B8 — <code>=4*F7+9*G7+4*H7</code>. В A9 — <code>Tayyor mahsulot, g</code>, в B9 — масса, взвешенная в лаборатории, — <code>880</code> (при выпечке потеряна влага).</p></li>
     <li><div class="st-title">100 г и порция</div><p>B10: <code>=B8/$B$9*100</code> (ккал/100 г). Для белков/100 г C10: <code>=F7/$B$9*100</code>. <b>$B$9</b> — абсолютная ссылка: при копировании формулы в соседние ячейки ячейка массы готового продукта «не убежит». B11 — масса порции <code>30</code>, B12: <code>=B10*B11/100</code>, B13: <code>=ROUND(B12;0)</code>.</p></li>
     <li><div class="st-title">Показ формул и форматирование</div><p><b>Formulas → Formula Auditing → Show Formulas</b> (Ctrl+`) — сделайте скриншот для отчёта. Затем снова выключите. В ячейках результата оставьте 1 знак после запятой через <b>Home → Number → Decrease Decimal</b>. Чтобы увидеть зависимости, выберите B12 и <b>Formulas → Trace Precedents</b>.</p></li>
   </ol>
@@ -879,7 +879,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>Закрепление</h2>
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
     <li>E = 4·белки + 9·жиры + 4·углеводы (в граммах); для кДж 17/37/17.</li>
-    <li>Итого по партии: <code>SUMPRODUCT(масса; состав)/100</code>.</li>
+    <li>Итого по партии: <code>SUMPRODUCT(massa; tarkib)/100</code>.</li>
     <li>На 100 г — разделите на <b>готовую</b> массу и умножьте на 100.</li>
     <li>Порция = значение на 100 г × порция / 100.</li>
     <li>Постоянная ячейка — абсолютная ссылка <code>$B$9</code>; итоговое число — ROUND.</li>
@@ -1162,8 +1162,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><small>← Предыдущий урок</small><b>Лабораторная работа 6. Расчёт расхода сырья и выхода продукта в Excel</b></a><a class="next" href="08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><small>Следующий урок →</small><b>Лабораторная работа 8. Создание графиков и диаграмм по показателям качества продукта в Excel</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · по программе дисциплины «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><small>← Предыдущее занятие</small><b>Лабораторная работа 6. Расчёт расхода сырья и выхода продукции в Excel</b></a><a class="next" href="08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><small>Следующее занятие →</small><b>Лабораторная работа 8. Создание графиков и диаграмм по показателям качества продукции в Excel</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

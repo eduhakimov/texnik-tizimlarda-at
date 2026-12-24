@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лабораторная работа 6. Расчёт расхода сырья и выхода продукта в Excel — Информационные технологии в технических системах</title>
+<title>Лабораторная работа 6. Расчёт расхода сырья и выхода продукции в Excel — Информационные технологии в технических системах</title>
 <meta name="description" content="Сколько пасты получится из 10 тонн помидоров и куда «уйдут» остальные 8 тонн? Сегодня на примере консервного цеха вы составите материальный баланс: поэтапные потери, масса пасты и испаряемой воды через баланс сухих веществ, выход продукта (%) и норма расхода сырья. Сначала поэкспериментируйте на «Пульте баланса»">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html">
@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L06", "kind": "laboratoriya", "num": 6, "prog": "ttat", "title": "Расчёт расхода сырья и выхода продукта в Excel", "lead": "Сколько пасты получится из 10 тонн помидоров и куда «уйдут» остальные 8 тонн? Сегодня на примере консервного цеха вы составите <b>материальный баланс</b>: поэтапные потери, масса пасты и испаряемой воды через <b>баланс сухих веществ</b>, выход продукта (%) и норма расхода сырья. Сначала поэкспериментируете на «Пульте баланса», затем рассчитаете формулами в Excel-тренажёре и автоматизируете аудит смены с помощью функции IF.", "duration": "2 академических часа (80 минут)", "goals": ["составить уравнение материального баланса (вход = готовый продукт + отходы + испарённая вода + потери) и проверить разницу баланса в Excel", "рассчитать формулами цепочку поэтапных потерь (вход → потеря → выход → вход следующего этапа)", "определить массу концентрированного продукта (пасты) и испаряемую воду через баланс сухих веществ", "рассчитать выход продукта (%), долю потерь и норму расхода сырья (кг/т)", "использовать PRODUCT для обратного расчёта нужного сырья по плану и IF в аудите смены"], "plan": ["Расчёт расхода сырья и выхода продукта в Excel"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L06", "kind": "laboratoriya", "num": 6, "prog": "ttat", "title": "Расчёт расхода сырья и выхода продукции в Excel", "lead": "Сколько пасты получится из 10 тонн помидоров и куда «уйдут» остальные 8 тонн? Сегодня на примере консервного цеха вы составите <b>материальный баланс</b>: поэтапные потери, масса пасты и испаряемой воды через <b>баланс сухих веществ</b>, выход продукта (%) и норма расхода сырья. Сначала поэкспериментируете на «Пульте баланса», затем рассчитаете формулами в Excel-тренажёре и автоматизируете аудит смены с помощью функции IF.", "duration": "2 академических часа (80 минут)", "goals": ["составить уравнение материального баланса (вход = готовый продукт + отходы + испарённая вода + потери) и проверить разницу баланса в Excel", "рассчитать формулами цепочку поэтапных потерь (вход → потеря → выход → вход следующего этапа)", "определить массу концентрированного продукта (пасты) и испаряемую воду через баланс сухих веществ", "рассчитать выход продукта (%), долю потерь и норму расхода сырья (кг/т)", "использовать PRODUCT для обратного расчёта нужного сырья по плану и IF в аудите смены"], "plan": ["Расчёт расхода сырья и выхода продукции в Excel"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>Информационные технологии в технических системах</span></a>
@@ -632,7 +632,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <main>
 <header class="hero">
   <span class="kicker">Лабораторная работа · Технические системы · ИТ</span>
-  <h1>Расчёт расхода сырья и выхода продукта в Excel</h1>
+  <h1>Расчёт расхода сырья и выхода продукции в Excel</h1>
   <p class="lead">Сколько пасты получится из 10 тонн помидоров и куда «уйдут» остальные 8 тонн? Сегодня на примере консервного цеха вы составите <b>материальный баланс</b>: поэтапные потери, масса пасты и испаряемой воды через <b>баланс сухих веществ</b>, выход продукта (%) и норма расхода сырья. Сначала поэкспериментируете на «Пульте баланса», затем рассчитаете формулами в Excel-тренажёре и автоматизируете аудит смены с помощью функции IF.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лабораторная работа 6</b></span>
@@ -642,7 +642,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>составить уравнение материального баланса (вход = готовый продукт + отходы + испарённая вода + потери) и проверить разницу баланса в Excel</li><li>рассчитать формулами цепочку поэтапных потерь (вход → потеря → выход → вход следующего этапа)</li><li>определить массу концентрированного продукта (пасты) и испаряемую воду через баланс сухих веществ</li><li>рассчитать выход продукта (%), долю потерь и норму расхода сырья (кг/т)</li><li>использовать PRODUCT для обратного расчёта нужного сырья по плану и IF в аудите смены</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Расчёт расхода сырья и выхода продукта в Excel</li></ol></div></div><div class="pyto"><p>Правило лаборатории: в конце каждого расчёта ставьте ячейку <b>разницы баланса</b>: <code>=Вход − (все выходы)</code>. Если она не равна нулю, где-то ошибка в формуле или измерении. Опытный технолог первым делом смотрит именно на эту ячейку.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>составить уравнение материального баланса (вход = готовый продукт + отходы + испарённая вода + потери) и проверить разницу баланса в Excel</li><li>рассчитать формулами цепочку поэтапных потерь (вход → потеря → выход → вход следующего этапа)</li><li>определить массу концентрированного продукта (пасты) и испаряемую воду через баланс сухих веществ</li><li>рассчитать выход продукта (%), долю потерь и норму расхода сырья (кг/т)</li><li>использовать PRODUCT для обратного расчёта нужного сырья по плану и IF в аудите смены</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Расчёт расхода сырья и выхода продукции в Excel</li></ol></div></div><div class="pyto"><p>Правило лаборатории: в конце каждого расчёта ставьте ячейку <b>разницы баланса</b>: <code>=Kirish − (hamma chiqishlar)</code>. Если она не равна нулю, где-то ошибка в формуле или измерении. Опытный технолог первым делом смотрит именно на эту ячейку.</p></div></section>
 <div class="hook"><b class="q">Поступило 10 000 кг помидоров, вышло 1 787 кг пасты. Оставшиеся 8 213 кг украдены?</b><p>Новый бухгалтер, увидев отчёт консервного цеха, встревожился: «выход всего 18 %!». Технолог же спокоен: помидор примерно на 95 % состоит из воды, а паста получается выпариванием и сгущением. Настоящие потери — отходы сортировки, протирания (кожура и семена) и остатки при фасовке, остальное — <b>испарённая вода</b>. Чтобы доказать эти цифры, достаточно одного инструмента — <b>материального баланса</b>. Сегодня мы составим его в Excel и «учтём» каждый килограмм.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Словарь">
@@ -661,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Порядок работы" data-sub="Лабораторная">
+<section class="sec" data-toc="Порядок работы" data-sub="Лаборатория">
   <h2>О лабораторной работе</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p style="margin:0">Сформировать навык составления в Microsoft Excel материального баланса и баланса сухих веществ при производстве пищевого продукта (томатной пасты), расчёта потерь по этапам, выхода продукта, нормы расхода сырья и нужного сырья на план, а также автоматического сравнения результатов смены с нормой.</p></div>
@@ -693,8 +693,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>Теоретическая справка</h2>
   <p>Упрощённая схема производства томатной пасты: <b>приёмка → сортировка → мойка → измельчение и нагрев → протирание (отделение кожуры и семян) → выпаривание (в вакуум-аппарате) → нагрев и фасовка → стерилизация</b>. С точки зрения баланса бывает два вида «исчезновения»:</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">1. Потери массы (отходы)</h4><p style="margin:0">На каждом этапе отделяется p % входа. Цепочка: <code>Выход = Вход × (1 − p/100)</code>, вход следующего этапа = выход предыдущего. После нескольких этапов: <code>M = M₀ · k₁ · k₂ · … · kₙ</code>.</p></div>
-    <div class="card"><h4 style="margin-top:0">2. Испарённая вода (концентрирование)</h4><p style="margin:0">Сухие вещества остаются, вода уходит: <code>M_паста = M_масса · x_масса / x_паста</code>; <code>W = M_масса − M_паста</code>. Например, 5 % → 25 %: масса уменьшается в 5 раз.</p></div>
+    <div class="card"><h4 style="margin-top:0">1. Потери массы (отходы)</h4><p style="margin:0">На каждом этапе отделяется p % входа. Цепочка: <code>Chiqish = Kirish × (1 − p/100)</code>, вход следующего этапа = выход предыдущего. После нескольких этапов: <code>M = M₀ · k₁ · k₂ · … · kₙ</code>.</p></div>
+    <div class="card"><h4 style="margin-top:0">2. Испарённая вода (концентрирование)</h4><p style="margin:0">Сухие вещества остаются, вода уходит: <code>M_pasta = M_massa · x_massa / x_pasta</code>; <code>W = M_massa − M_pasta</code>. Например, 5 % → 25 %: масса уменьшается в 5 раз.</p></div>
   </div>
   <div class="table-wrap"><div class="cap">Таблица 6.1. Учебные технологические данные (реальные значения зависят от сорта сырья, оборудования и норм предприятия)</div>
   <table><thead><tr><th>Этап / параметр</th><th>Учебное значение</th><th>На что влияет</th></tr></thead><tbody>
@@ -716,7 +716,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </section>
 
 <section class="sec" data-toc="Расчёт баланса" data-sub="Тема 6.1">
-  <h2>Расчёт расхода сырья и выхода продукта в Excel</h2>
+  <h2>Расчёт расхода сырья и выхода продукции в Excel</h2>
   <p class="lead-p">Работа идёт в три этапа: <b>эксперимент на пульте</b> (как влияют параметры), <b>формулы в тренажёре</b> (цепочка, баланс СВ, выход) и <b>настоящий Excel</b> (диаграмма и шаблон).</p>
 
   <div class="hayot">
@@ -889,7 +889,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: аудит смены</h3>
-    <p>Пришёл отчёт вечерней смены: поступившие помидоры, отходы и масса готовой пасты, а также сухие вещества, измеренные в лаборатории. В испарённой воде СВ считаются отсутствующими, поэтому <b>потери СВ</b> = поступившие СВ − СВ в отходах − СВ в пасте. Заполните: D4:D6 — СВ, кг; B8 — испарённая вода и прочие потери, кг; D9 — потери СВ, кг; D10 — потери СВ, %; D12 — формула вывода: с <code>IF</code>, если D10 ≤ D11, то <code>"Me’yorda"</code>, иначе <code>"Tekshirish kerak"</code>; D13 — выход пасты, %. Проверка проверяет и при подстановке данных другой смены (обе ветви IF). <span class="xp">+80 XP</span></p>
+    <p>Пришёл отчёт вечерней смены: масса поступивших помидоров, отходов и готовой пасты, а также измеренные в лаборатории сухие вещества. Считается, что в испарённой воде сухих веществ (СВ) нет, поэтому <b>потери СВ</b> = поступившие СВ − СВ в отходах − СВ в пасте. Заполните: D4:D6 — СВ, кг; B8 — испарённая вода и прочие потери, кг; D9 — потери СВ, кг; D10 — потери СВ, %; D12 — формула вывода: через <code>IF</code>, если D10 ≤ D11, то <code>"Me’yorda"</code>, иначе <code>"Tekshirish kerak"</code>; D13 — выход пасты, %. Проверка подставляет и данные другой смены (обе ветви IF). <span class="xp">+80 XP</span></p>
     <div class="card l06-xl" id="l06-s3"></div>
   </div>
 </section>
@@ -1138,8 +1138,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><small>← Предыдущий урок</small><b>Лабораторная работа 5. Расчёт рецептуры пищевого продукта в Excel</b></a><a class="next" href="07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><small>Следующий урок →</small><b>Лабораторная работа 7. Расчёт пищевой ценности пищевого продукта в Excel</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · по программе дисциплины «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><small>← Предыдущее занятие</small><b>Лабораторная работа 5. Расчёт рецептуры пищевого продукта в Excel</b></a><a class="next" href="07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><small>Следующее занятие →</small><b>Лабораторная работа 7. Расчёт пищевой ценности пищевого продукта в Excel</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

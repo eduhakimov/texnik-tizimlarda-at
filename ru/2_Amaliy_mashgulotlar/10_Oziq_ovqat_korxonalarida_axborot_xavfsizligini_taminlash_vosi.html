@@ -637,8 +637,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Практическое занятие 10</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-zavod: <b>Заводские симуляторы</b> · Word, Excel, данные</span>
-    <span class="chip">⚡ Надёжный пароль, бдительный взгляд</span>
+    <span class="chip">:ik-zavod: <b>Симуляторы завода</b> · Word, Excel, данные</span>
+    <span class="chip">⚡ Надёжный пароль, зоркий глаз</span>
   </div>
   <div class="num">10</div>
 </header>
@@ -688,7 +688,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <tr><td>Шифрование файла Excel/Word</td><td>File → Info → Protect Workbook (в Word — Protect Document) → Encrypt with Password</td><td>без пароля файл не откроется</td></tr>
     <tr><td>Защита листа</td><td>Review → Protect Sheet (в русской версии: Рецензирование → Защитить лист)</td><td>защищает формулы и ячейки от случайных изменений (это не шифрование!)</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="Разминка: 4 утверждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Review → Protect Sheet шифрует файл Excel так, что посторонний не может его прочитать.","a":false,"e":"Protect Sheet лишь ограничивает редактирование. Чтобы файл нельзя было прочитать, нужно File → Info → Protect Workbook → Encrypt with Password."},
    {"s":"Папка, синхронизируемая с облаком, — полноценная резервная копия.","a":false,"e":"Если ransomware зашифрует файлы, синхронизация отправит в облако и зашифрованную копию. Нужны история версий или отдельная офлайн-копия."},
    {"s":"Длинная парольная фраза часто надёжнее короткого, но сложного пароля.","a":true,"e":"Надёжность пароля быстро растёт с длиной. Фраза из 4–5 случайных слов и надёжна, и запоминается."},
@@ -752,7 +752,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [{"t":"Скрытое расширение","task":"<p>К письму приложен файл <code>Faktura_mart.pdf.exe</code>. В Windows отключено «Показывать расширения имён файлов».</p>","predict":{"q":"Что пользователь увидит в Explorer?","o":["Faktura_mart.pdf — совсем как PDF","Faktura_mart.pdf.exe","Только .exe","Ничего"],"a":0},"result":"<code>Faktura_mart.pdf</code> — последнее расширение скрыто","why":"Когда известные расширения скрыты, не видно только последнего .exe, а второе «.pdf» остаётся частью имени.","more":"Включите File Explorer → View → Show → File name extensions (Windows 11) — настоящее расширение всегда будет видно."},
    {"t":"Защита листа","task":"<p>В Excel с паролем включили <b>Review → Protect Sheet</b>. Файл на флешке попал в руки постороннего.</p>","predict":{"q":"Сможет ли он увидеть данные?","o":["Да — файл открывается, ограничено только редактирование","Нет — файл вообще не откроется","Только первую строку","Только формулы"],"a":0},"result":"Да, сможет увидеть","why":"Protect Sheet — это не шифрование, а лишь ограничение редактирования.","more":"Для конфиденциального файла: File → Info → Protect Workbook → Encrypt with Password."},
    {"t":"Синхронизируемая папка и ransomware","task":"<p>Папка с рецептурой синхронизируется с облаком. Файлы на компьютере зашифрованы ransomware.</p>","predict":{"q":"Что будет с копиями в облаке?","o":["Их тоже заменят зашифрованной версией","Облако автоматически остановит атаку","Файлы в облаке будут удалены","Ничего не случится"],"a":0},"result":"Зашифрованные версии синхронизируются","why":"Синхронизация копирует любое изменение — в том числе вредоносное.","more":"У многих облачных сервисов есть история версий файлов; но самый надёжный путь — офлайн (отключённая) резервная копия."},
-   {"t":"Короткий, но «сложный» пароль","task":"<p>Два пароля: <code>N@n#7</code> (5 символов, 4 типа) и <code>дыня-холод-мельница-облако</code> (26 символов).</p>","predict":{"q":"Какой из них надёжнее?","o":["Длинная парольная фраза","N@n#7","Одинаково","Оба слабые"],"a":0},"result":"Парольная фраза значительно надёжнее","why":"Все варианты 5-символьного пароля современное оборудование перебирает очень быстро. Длина умножает число вариантов с каждым добавленным символом.","more":"При этом не используйте известные фразы и строки из песен: слова должны быть случайными."}]
+   {"t":"Короткий, но «сложный» пароль","task":"<p>Два пароля: <code>N@n#7</code> (5 символов, 4 типа) и <code>qovun-sovuq-tegirmon-bulut</code> (26 символов).</p>","predict":{"q":"Какой из них надёжнее?","o":["Длинная парольная фраза","N@n#7","Одинаково","Оба слабые"],"a":0},"result":"Парольная фраза значительно надёжнее","why":"Все варианты 5-символьного пароля современное оборудование перебирает очень быстро. Длина умножает число вариантов с каждым добавленным символом.","more":"При этом не используйте известные фразы и строки из песен: слова должны быть случайными."}]
   </script></div>
 </section>
 
@@ -964,7 +964,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><span class="e">:ik-saqlash:</span><b>Журнал HACCP</b>Потерянный журнал — проблема на аудите. Резервная копия вернёт его за несколько минут.</div>
   </div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какой пароль самый надёжный?","o":["<code>мельница-дыня-облако-жёлтый-7</code>","<code>Andijon2006</code>","<code>P@ssw0rd</code>","<code>qwerty123!</code>"],"a":0,"e":"Длинная фраза из случайных слов; остальные основаны на словарном слове, годе или клавиатурной последовательности."},
+  [{"q":"Какой пароль самый надёжный?","o":["<code>tegirmon-qovun-bulut-sariq-7</code>","<code>Andijon2006</code>","<code>P@ssw0rd</code>","<code>qwerty123!</code>"],"a":0,"e":"Длинная фраза из случайных слов; остальные основаны на словарном слове, годе или клавиатурной последовательности."},
    {"q":"Какая функция Windows защищает важные папки от изменений ransomware?","o":["Controlled folder access","Windows Hello","Disk Cleanup","Night light"],"a":0,"e":"Windows Security → Virus &amp; threat protection → Ransomware protection."},
    {"q":"Бухгалтеру пришло письмо с gmail от имени директора: «срочно оплатите сегодня, никому не говорите». Правильное действие?","o":["Проверить звонком по известному директору номеру","Немедленно оплатить","Ответить на письмо и попросить подтверждение","Открыть вложение и посмотреть реквизиты"],"a":0,"e":"Проверка по другому каналу — самый эффективный способ против мошенничества от имени директора."},
    {"q":"Что означает «1» в правиле 3-2-1?","o":["Минимум одна копия в другом месте (офлайн или в облаке)","Один пароль","Один раз в день","Один антивирус"],"a":0,"e":"3 копии, 2 разных носителя, 1 — вне основного места: защита от пожара, кражи или ransomware."},
@@ -1036,8 +1036,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_Internet_orqali_oziq_ovqat_texnologiyasiga_oid_ilmiy_va_texni.html"><small>← Предыдущий урок</small><b>Практическое занятие 9. Поиск научной и технической информации по пищевой технологии в Интернете</b></a><a class="next" href="11_Google_Docs_Sheets_va_Slides_yordamida_oziq_ovqat_texnologiya.html"><small>Следующий урок →</small><b>Практическое занятие 11. Работа с данными по пищевой технологии в Google Docs, Sheets и Slides</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе дисциплины «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="09_Internet_orqali_oziq_ovqat_texnologiyasiga_oid_ilmiy_va_texni.html"><small>← Предыдущее занятие</small><b>Практическое занятие 9. Поиск научной и технической информации по пищевой технологии в Интернете</b></a><a class="next" href="11_Google_Docs_Sheets_va_Slides_yordamida_oziq_ovqat_texnologiya.html"><small>Следующее занятие →</small><b>Практическое занятие 11. Работа с данными по пищевой технологии в Google Docs, Sheets и Slides</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实验课 5. 在 Excel 中计算食品产品配方 — 技术系统中的信息技术</title>
+<title>实验课 5. 在Excel中计算食品产品配方 — 技术系统中的信息技术</title>
 <meta name="description" content="肉制品车间的工艺员每天都要回答同一个问题：“今天的批量是 742 kg — 每种原料各称多少？”今天你将在 Excel 中一次性写对熔煮香肠的配方，做成能立刻套用到任何批量的模板：绝对引用（$B$1）和混合引用（$B4、C$">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html">
@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L05", "kind": "laboratoriya", "num": 5, "prog": "ttat", "title": "在 Excel 中计算食品产品配方", "lead": "肉制品车间的工艺员每天都要回答同一个问题：“今天的批量是 742 kg — 每种原料各称多少？”今天你将在 Excel 中<b>一次性</b>写对熔煮香肠的配方，做成能立刻套用到任何批量的模板：绝对引用（<code>$B$1</code>）和混合引用（<code>$B4</code>、<code>C$3</code>）、命名单元格、用 ROUND 保证称量精度、占比和原料成本。一切都在本页的迷你 Excel 练习器中完成 — 使用真实公式和自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够用公式把配方从“每 100 kg 主要原料”的形式换算到任意批量", "能够说明相对、绝对和混合引用在复制时的行为，并用 F4 键切换", "能够借助混合引用，用一个公式填满整张二维表（多种批量）", "能够为单元格命名（Name Box），用 ROUND 按称量精度取整，并用 SUM 检查平衡", "能够把配方模板做成输入单元格开放、公式受保护的形式"], "plan": ["在 Excel 中计算食品产品配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L05", "kind": "laboratoriya", "num": 5, "prog": "ttat", "title": "在Excel中计算食品产品配方", "lead": "肉制品车间的工艺员每天都要回答同一个问题：“今天的批量是 742 kg — 每种原料各称多少？”今天你将在 Excel 中<b>一次性</b>写对熔煮香肠的配方，做成能立刻套用到任何批量的模板：绝对引用（<code>$B$1</code>）和混合引用（<code>$B4</code>、<code>C$3</code>）、命名单元格、用 ROUND 保证称量精度、占比和原料成本。一切都在本页的迷你 Excel 练习器中完成 — 使用真实公式和自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够用公式把配方从“每 100 kg 主要原料”的形式换算到任意批量", "能够说明相对、绝对和混合引用在复制时的行为，并用 F4 键切换", "能够借助混合引用，用一个公式填满整张二维表（多种批量）", "能够为单元格命名（Name Box），用 ROUND 按称量精度取整，并用 SUM 检查平衡", "能够把配方模板做成输入单元格开放、公式受保护的形式"], "plan": ["在Excel中计算食品产品配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -632,22 +632,22 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <main>
 <header class="hero">
   <span class="kicker">实验课 · 技术系统 · IT</span>
-  <h1>在 Excel 中计算食品产品配方</h1>
+  <h1>在Excel中计算食品产品配方</h1>
   <p class="lead">肉制品车间的工艺员每天都要回答同一个问题：“今天的批量是 742 kg — 每种原料各称多少？”今天你将在 Excel 中<b>一次性</b>写对熔煮香肠的配方，做成能立刻套用到任何批量的模板：绝对引用（<code>$B$1</code>）和混合引用（<code>$B4</code>、<code>C$3</code>）、命名单元格、用 ROUND 保证称量精度、占比和原料成本。一切都在本页的迷你 Excel 练习器中完成 — 使用真实公式和自动检查。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实验课 5</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-zavod: <b>工厂模拟器</b> · Word、Excel、数据</span>
-    <span class="chip">⚡ 一个公式 — 所有批量</span>
+    <span class="chip">⚡ 一个公式，所有批次</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够用公式把配方从“每 100 kg 主要原料”的形式换算到任意批量</li><li>能够说明相对、绝对和混合引用在复制时的行为，并用 F4 键切换</li><li>能够借助混合引用，用一个公式填满整张二维表（多种批量）</li><li>能够为单元格命名（Name Box），用 ROUND 按称量精度取整，并用 SUM 检查平衡</li><li>能够把配方模板做成输入单元格开放、公式受保护的形式</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在 Excel 中计算食品产品配方</li></ol></div></div><div class="pyto"><p>实验课规则：写公式之前先问自己<b>“复制时什么不该动？”</b>批量 — 永远不动：<code>$B$1</code>。原料所在行 — 只向下走：<code>$B4</code>。批量所在列 — 只向右走：<code>C$3</code>。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够用公式把配方从“每 100 kg 主要原料”的形式换算到任意批量</li><li>能够说明相对、绝对和混合引用在复制时的行为，并用 F4 键切换</li><li>能够借助混合引用，用一个公式填满整张二维表（多种批量）</li><li>能够为单元格命名（Name Box），用 ROUND 按称量精度取整，并用 SUM 检查平衡</li><li>能够把配方模板做成输入单元格开放、公式受保护的形式</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算食品产品配方</li></ol></div></div><div class="pyto"><p>实验课规则：写公式之前先问自己<b>“复制时什么不该动？”</b>批量 — 永远不动：<code>$B$1</code>。原料所在行 — 只向下走：<code>$B4</code>。批量所在列 — 只向右走：<code>C$3</code>。</p></div></section>
 <div class="hook"><b class="q">为什么第 3 行之后所有原料的用量都错了？</b><p>当班工艺员在 C3 单元格写了 <code>=B3*B1/100</code> — 结果正确：371 kg 牛肉。然后他把公式向下“拖”着复制…… 结果鸡胸肉那一行出现了 <code>#VALUE!</code> 错误，其余原料则小得离谱。公式本身没有错，它是<b>忠实</b>的：复制时 <code>B1</code> 也跟着向下“走”，变成了 <code>B2</code>、<code>B3</code>。一个 <code>$</code> 符号就能消除这个问题 — 今天我们把它“写”进你的手指肌肉里。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"配方（рецептура）","d":"构成产品的原料和辅料的规定用量。肉制品的配方通常按“每 100 kg 主要（未腌制）原料”给出。"},
    {"t":"批量（batch）","d":"一次生产的产品数量。每次都要把配方重新换算到当次批量。"},
@@ -661,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="工作步骤" data-sub="实验课">
+<section class="sec" data-toc="操作步骤" data-sub="实验室">
   <h2>关于本实验课</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养在 Microsoft Excel 中创建受保护模板的技能：该模板基于绝对引用、混合引用和命名单元格，能把肉制品（熔煮香肠）配方换算到任意批量，并计算原料占比和成本。</p></div>
@@ -689,8 +689,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </ul>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p>肉制品配方通常按<b>每 100 kg 主要（未腌制）原料</b>给出：主要原料之和为 100 kg，盐、香辛料和水则另外加在这 100 kg 之外。换算到批量的公式很简单：</p>
   <div class="callout def"><b>批量中的用量</b> = 每 100 kg 的用量 × 批量 / 100。&nbsp; <b>占比，%</b> = 成分 / 总质量 × 100。</div>
   <div class="table-wrap"><div class="cap">表 5.1. 熔煮香肠教学配方（已简化；实际配方取自工艺规程和规范性文件）</div>
@@ -723,8 +723,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="配方计算" data-sub="主题 5.1">
-  <h2>在 Excel 中计算食品产品配方</h2>
+<section class="sec" data-toc="配方计算" data-sub="主题5.1">
+  <h2>在Excel中计算食品产品配方</h2>
   <p class="lead-p">工作分三个阶段：<b>在练习器中做卡片</b>、<b>在真实 Excel 中做模板</b>（命名、验证、保护）和<b>测验</b>。在练习器中点击单元格 — 公式栏会显示其内容；输入后按 Enter。<kbd>F4</kbd> 在公式栏中有效（手机上 — “F4”按钮）。</p>
 
   <div class="hayot">
@@ -1016,7 +1016,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li>名称：Name Box → <code>Partiya</code>；称量：<code>ROUND(x;2)</code>。</li>
     <li>模板：Data Validation + Locked/Unlocked + Protect Sheet + 合计 100 % 检查。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"C3: =B3*$B$1/100。公式被复制到 D7。结果公式？","o":["=C7*$B$1/100","=B7*$B$1/100","=C7*$C$5/100","=B3*$B$1/100"],"a":0,"e":"相对的 B3 → 向右 1 列、向下 4 行 = C7；$B$1 锁定。"},
    {"q":"只锁定行的引用：","o":["C$3","$C3","$C$3","C3"],"a":0,"e":"数字前面的 $ — 锁定行。"},
    {"q":"批量 850 kg，食盐 2 kg/100 kg。批量所需的盐？","o":["17 kg","1,7 kg","170 kg","42,5 kg"],"a":0,"e":"2 × 850 / 100 = 17."},
@@ -1077,8 +1077,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Word_dasturida_oziq_ovqat_mahsulotining_sifat_korsatkichlari.html"><small>← 上一课</small><b>实验课 4. 在 Word 中创建食品产品质量指标表</b></a><a class="next" href="06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><small>下一课 →</small><b>实验课 6. 在 Excel 中计算原料消耗和产品得率</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“技术系统中的信息技术”课程大纲（TTAT1206）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="04_Word_dasturida_oziq_ovqat_mahsulotining_sifat_korsatkichlari.html"><small>← 上一课</small><b>实验课 4. 在Word中创建食品产品质量指标表</b></a><a class="next" href="06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><small>下一课 →</small><b>实验课 6. 在Excel中计算原料消耗和产品得率</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

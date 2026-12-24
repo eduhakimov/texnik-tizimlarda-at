@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 5。在 Excel 中计算食品产品的配方 — 技术系统中的信息技术</title>
+<title>实践课 5. 在Excel中计算食品产品配方 — 技术系统中的信息技术</title>
 <meta name="description" content="今天你要做车间工艺师最常重复的工作：核算配方。把按 100 kg 面粉给出的面包配方换算到任意批量，求出每种原料的占比和金额，把家庭食谱换成“面包师百分比”，对牛奶进行标准化。一切都在页面上的">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html">
@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "ttat", "title": "在 Excel 中计算食品产品的配方", "lead": "今天你要做车间工艺师最常重复的工作：<b>核算配方</b>。把按 100 kg 面粉给出的面包配方换算到任意批量，求出每种原料的占比和金额，把家庭食谱换成“面包师百分比”，对牛奶进行标准化。一切都在页面上的<b>Excel 模拟器</b>里完成，使用真实的公式，并有自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够把配方规范地组织成 Excel 表格：原料、标准用量、批量、占比、价格、金额各列", "能够区分相对引用和绝对引用（B2 与 $B$10），并用 F4 键加上 $", "能够用填充柄把公式向下复制，并在最后一行检查结果", "能够用 SUM、ROUND、ROUNDUP、IF 和 AND 函数完成配方核算", "能够按“面包师百分比”（baker’s percentage）把配方放大到任意数量", "能够在 Excel 中把质量平衡公式用于牛奶标准化"], "plan": ["在 Excel 中计算食品产品的配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "ttat", "title": "在Excel中计算食品产品配方", "lead": "今天你要做车间工艺师最常重复的工作：<b>核算配方</b>。把按 100 kg 面粉给出的面包配方换算到任意批量，求出每种原料的占比和金额，把家庭食谱换成“面包师百分比”，对牛奶进行标准化。一切都在页面上的<b>Excel 模拟器</b>里完成，使用真实的公式，并有自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够把配方规范地组织成 Excel 表格：原料、标准用量、批量、占比、价格、金额各列", "能够区分相对引用和绝对引用（B2 与 $B$10），并用 F4 键加上 $", "能够用填充柄把公式向下复制，并在最后一行检查结果", "能够用 SUM、ROUND、ROUNDUP、IF 和 AND 函数完成配方核算", "能够按“面包师百分比”（baker’s percentage）把配方放大到任意数量", "能够在 Excel 中把质量平衡公式用于牛奶标准化"], "plan": ["在Excel中计算食品产品配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -631,23 +631,23 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">实践课 · 技术系统 · 信息技术</span>
-  <h1>在 Excel 中计算食品产品的配方</h1>
+  <span class="kicker">实践课 · 技术系统 · IT</span>
+  <h1>在Excel中计算食品产品配方</h1>
   <p class="lead">今天你要做车间工艺师最常重复的工作：<b>核算配方</b>。把按 100 kg 面粉给出的面包配方换算到任意批量，求出每种原料的占比和金额，把家庭食谱换成“面包师百分比”，对牛奶进行标准化。一切都在页面上的<b>Excel 模拟器</b>里完成，使用真实的公式，并有自动检查。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 5</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-zavod: <b>工厂模拟器</b> · Word、Excel、数据</span>
-    <span class="chip">⚡ 一个公式——任意批量</span>
+    <span class="chip">⚡ 一个公式适用任何批次</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够把配方规范地组织成 Excel 表格：原料、标准用量、批量、占比、价格、金额各列</li><li>能够区分相对引用和绝对引用（B2 与 $B$10），并用 F4 键加上 $</li><li>能够用填充柄把公式向下复制，并在最后一行检查结果</li><li>能够用 SUM、ROUND、ROUNDUP、IF 和 AND 函数完成配方核算</li><li>能够按“面包师百分比”（baker’s percentage）把配方放大到任意数量</li><li>能够在 Excel 中把质量平衡公式用于牛奶标准化</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在 Excel 中计算食品产品的配方</li></ol></div></div><div class="pyto"><p>实践守则：写好公式之后，先<b>手工检查一行</b>（例如 2 kg × 350 / 100 = 7 kg）。吻合了——再向下填充，并看<b>最后一行</b>的公式：这样就知道 $ 加得对不对。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够把配方规范地组织成 Excel 表格：原料、标准用量、批量、占比、价格、金额各列</li><li>能够区分相对引用和绝对引用（B2 与 $B$10），并用 F4 键加上 $</li><li>能够用填充柄把公式向下复制，并在最后一行检查结果</li><li>能够用 SUM、ROUND、ROUNDUP、IF 和 AND 函数完成配方核算</li><li>能够按“面包师百分比”（baker’s percentage）把配方放大到任意数量</li><li>能够在 Excel 中把质量平衡公式用于牛奶标准化</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算食品产品配方</li></ol></div></div><div class="pyto"><p>实践守则：写好公式之后，先<b>手工检查一行</b>（例如 2 kg × 350 / 100 = 7 kg）。吻合了——再向下填充，并看<b>最后一行</b>的公式：这样就知道 $ 加得对不对。</p></div></section>
 <div class="hook"><b class="q">昨天 200 kg 面粉，今天 350 kg，明天 520 kg。每次都用计算器？</b><p>面包坊的配方通常按<b>每 100 kg 面粉</b>给出。而班组长每天面对不同的批量：订单增加了，面粉袋少送了，新客户要“无糖”面包……用计算器每次重算 6–10 种原料，既费时间又容易出错。而在 Excel 里，表格只要<b>做对一次</b>：在批量单元格里写上新数字——所有用量、占比和成本立刻重新计算。今天我们就来做这样一张“活的”配方工作表。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"配方（recipe formulation）","d":"制作产品所需的原料清单及其标准用量。在面包工业中通常以 100 kg 面粉为基准。"},
    {"t":"批量（batch）","d":"一次制作的产品数量。配方要按批量成比例地重新计算。"},
@@ -689,8 +689,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="配方核算" data-sub="主题 5.1">
-  <h2>在 Excel 中计算食品产品的配方</h2>
+<section class="sec" data-toc="配方核算" data-sub="主题5.1">
+  <h2>在Excel中计算食品产品配方</h2>
   <p class="lead-p">今天的工作分三个阶段：<b>(1)</b> 示范任务——小麦面包配方（一起一步步做）；<b>(2)</b> 自主任务——把家庭食谱换成面包师百分比，并核算糕点订单；<b>(3)</b> boss——牛奶标准化。所有工作表都会立即检查结果。</p>
 
   <figure class="fig">
@@ -737,7 +737,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主任务" data-sub="实操">
+<section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
   <p class="lead-p">两张工作表共 9 个任务：由易到难。每个任务都会检查公式：结果要正确，单元格里必须是<b>公式</b>，需要时必须有 <b>$</b>。</p>
 
@@ -831,7 +831,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><span class="e">:ik-savat:</span><b>糕点店</b>订单数量一变，原料清单和成本立刻更新——可以马上向客户报价。</div>
     <div><span class="e">:ik-tarozi:</span><b>乳品厂</b>标准化核算要对每一罐车重复——Excel 模板能减少错误。</div>
   </div>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"C2 中的 <code>=B2*$B$10/100</code> 公式被复制到 C5。C5 中的公式是什么？","o":["<code>=B5*$B$10/100</code>","<code>=B5*$B$13/100</code>","<code>=B2*$B$10/100</code>","<code>=E5*$B$10/100</code>"],"a":0,"e":"相对引用向下移动 3 行，绝对引用 $B$10 不变。"},
    {"q":"100 kg 面粉配 1.3 kg 盐。420 kg 面粉需要多少盐？","o":["5.46 kg","4.2 kg","1.3 kg","54.6 kg"],"a":0,"e":"1.3 × 420 / 100 = 5.46 kg。"},
    {"q":"面包师百分比中水是 65%，40 kg 面粉需要多少 kg 水？","o":["26 kg","65 kg","40.65 kg","2.6 kg"],"a":0,"e":"40 × 65 / 100 = 26 kg。"},
@@ -1278,8 +1278,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Word_dasturida_oziq_ovqat_mahsulotlarining_texnologik_jarayon.html"><small>← 上一课</small><b>实践课 4。在 Word 中用表格和 SmartArt 表示食品产品的工艺流程</b></a><a class="next" href="06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><small>下一课 →</small><b>实践课 6。在 Excel 中计算原料消耗和成品数量</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206）编写 · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="04_Word_dasturida_oziq_ovqat_mahsulotlarining_texnologik_jarayon.html"><small>← 上一课</small><b>实践课 4. 在Word中用表格和SmartArt表示食品产品的工艺流程</b></a><a class="next" href="06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><small>下一课 →</small><b>实践课 6. 在Excel中计算原料消耗和成品数量</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

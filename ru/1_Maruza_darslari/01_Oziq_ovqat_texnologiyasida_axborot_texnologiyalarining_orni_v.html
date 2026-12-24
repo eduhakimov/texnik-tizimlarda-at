@@ -637,7 +637,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лекция 1</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-zavod: <b>Заводские симуляторы</b> · Word, Excel, данные</span>
+    <span class="chip">:ik-zavod: <b>Симуляторы завода</b> · Word, Excel, данные</span>
     <span class="chip">⚡ Нервная система завода</span>
   </div>
   <div class="num">01</div>
@@ -771,7 +771,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </figure>
 
   <div class="table-wrap"><div class="cap">Таблица 1.3. Уровни пирамиды на примере молочного завода</div>
-  <table><thead><tr><th>Уровень</th><th>Кто/что использует</th><th>Пример на молочном заводе</th></tr></thead><tbody>
+  <table><thead><tr><th>Степень</th><th>Кто/что использует</th><th>Пример на молочном заводе</th></tr></thead><tbody>
     <tr><td>Датчик и исполнительный механизм</td><td>Устройства</td><td>Термосопротивление измеряет температуру молока в пастеризаторе; возвратный клапан направляет молоко</td></tr>
     <tr><td>PLC</td><td>Автоматика</td><td>Если температура ниже установленного режима, переводит клапан в положение «возврат»</td></tr>
     <tr><td>SCADA</td><td>Оператор</td><td>На экране схема линии, график температуры, красный сигнал и историческая запись</td></tr>
@@ -915,7 +915,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <h3>Прослеживаемость: от штрих-кода до партии</h3>
   <p>На каждой упаковке в магазине есть <b>штрих-код</b>. Самый распространённый формат EAN-13 состоит из 13 цифр: первые цифры — префикс страны или организации (эти номера распределяет международная организация GS1; Узбекистану выделен префикс <code>478</code>), затем код предприятия и продукта, а последняя, 13-я цифра — <b>контрольная цифра</b>. Контрольная цифра нужна, чтобы определить, что сканер считал код с ошибкой. Штрих-код обозначает <b>вид</b> продукции; конкретную <b>партию</b> показывают отдельно напечатанные на упаковке номер партии и дата производства (в современных кодах QR и GS1 они могут записываться вместе).</p>
-  <div class="callout def"><span class="ct">Как вычисляется контрольная цифра EAN-13</span><p>Первые 12 цифр: цифры на нечётных местах (1, 3, 5, …) умножаются на 1, на чётных (2, 4, 6, …) — на 3, и всё складывается. Число, дополняющее сумму до ближайшего большего кратного 10, — контрольная цифра: <code>(10 − сумма mod 10) mod 10</code>.</p></div>
+  <div class="callout def"><span class="ct">Как вычисляется контрольная цифра EAN-13</span><p>Первые 12 цифр: цифры на нечётных местах (1, 3, 5, …) умножаются на 1, на чётных (2, 4, 6, …) — на 3, и всё складывается. Число, дополняющее сумму до ближайшего большего кратного 10, — контрольная цифра: <code>(10 − yig‘indi mod 10) mod 10</code>.</p></div>
 
   <div class="card" id="m01-ean">
     <style>
@@ -1075,7 +1075,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><span class="ph"></span><a class="next" href="02_Kompyuter_tizimlari_va_dasturiy_taminotning_oziq_ovqat_texnol.html"><small>Следующее занятие →</small><b>Лекция 2. Применение компьютерных систем и программного обеспечения в пищевой технологии</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · На основе программы дисциплины «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

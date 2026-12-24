@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 7. Using databases in food technology — Information Technology in Technical Systems</title>
+<title>Lecture 7. Using databases in food technology — Information Technologies in Technical Systems</title>
 <meta name="description" content="Behind a single yogurt tub from the shop stands a whole “digital trail”: which farm the milk came from and how much, its acidity, which starter strain was used, the batch pH and the laboratory conclusion. All of this is stored in a database. In this lesson you will learn how a plant database is structured,">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html">
@@ -614,7 +614,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "ttat", "title": "Using databases in food technology", "lead": "Behind a single yogurt tub from the shop stands a whole “digital trail”: which farm the milk came from and how much, its acidity, which starter strain was used, the batch pH and the laboratory conclusion. All of this is stored in a <b>database</b>. In this lesson you will learn how a plant database is structured, how to ask it questions with SQL queries, and about the world’s biological databases that work with genetic, genomic and proteomic data.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the difference between a spreadsheet and a database, and the concepts of table, record, field, primary key and foreign key", "you can read the structure of linked tables for a food plant in the form “supplier → raw material → batch → analysis”", "you can get the data you need from a batch database using SELECT, WHERE, ORDER BY, JOIN, GROUP BY and UPDATE queries", "you can say what genetic, genomic and proteomic data consist of and in which databases (GenBank, UniProt, PDB, KEGG) they are stored", "you can read a sequence in FASTA format and calculate the GC content and a motif with a program", "you can justify the importance of the FAIR principles and metadata for the effective use of biological data"], "plan": ["Storing and organizing genetic, genomic, proteomic and other biological data, and the possibilities for using them effectively"], "file": "07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technology in Technical Systems</span></a>
+  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>
   <span class="crumb">/ Lecture / Lecture 7</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -638,7 +638,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <span class="chip">:ik-kitob: <b>Lecture 7</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>
-    <span class="chip">⚡ The digital trail of every batch</span>
+    <span class="chip">⚡ The digital trace of every batch</span>
   </div>
   <div class="num">07</div>
 </header>
@@ -689,7 +689,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <rect x="10" y="40" width="150" height="120" rx="10" fill="#22C55E" fill-opacity=".10" stroke="#22C55E" stroke-width="2"/>
         <rect x="10" y="40" width="150" height="26" rx="10" fill="#22C55E" fill-opacity=".35"/>
         <text x="85" y="58" text-anchor="middle" class="svg-text" font-weight="700">yetkazuvchi</text>
-        <text x="20" y="86" class="svg-text">PK id</text><text x="20" y="106" class="svg-muted">nomi</text><text x="20" y="126" class="svg-muted">tuman</text>
+        <text x="20" y="86" class="svg-text">PK id</text><text x="20" y="106" class="svg-muted">name</text><text x="20" y="126" class="svg-muted">tuman</text>
         <rect x="190" y="40" width="160" height="160" rx="10" fill="#60A5FA" fill-opacity=".10" stroke="#60A5FA" stroke-width="2"/>
         <rect x="190" y="40" width="160" height="26" rx="10" fill="#60A5FA" fill-opacity=".35"/>
         <text x="270" y="58" text-anchor="middle" class="svg-text" font-weight="700">xomashyo</text>
@@ -697,10 +697,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <rect x="380" y="40" width="160" height="160" rx="10" fill="#F59E0B" fill-opacity=".10" stroke="#F59E0B" stroke-width="2"/>
         <rect x="380" y="40" width="160" height="26" rx="10" fill="#F59E0B" fill-opacity=".35"/>
         <text x="460" y="58" text-anchor="middle" class="svg-text" font-weight="700">partiya</text>
-        <text x="390" y="86" class="svg-text">PK id</text><text x="390" y="106" class="svg-muted">mahsulot</text><text x="390" y="126" fill="#F59E0B">FK xomashyo_id</text><text x="390" y="146" class="svg-muted">sana, miqdor_kg</text><text x="390" y="166" class="svg-muted">ph, holat</text>
+        <text x="390" y="86" class="svg-text">PK id</text><text x="390" y="106" class="svg-muted">product</text><text x="390" y="126" fill="#F59E0B">FK xomashyo_id</text><text x="390" y="146" class="svg-muted">sana, miqdor_kg</text><text x="390" y="166" class="svg-muted">ph, holat</text>
         <rect x="570" y="40" width="140" height="140" rx="10" fill="#FB7185" fill-opacity=".10" stroke="#FB7185" stroke-width="2"/>
         <rect x="570" y="40" width="140" height="26" rx="10" fill="#FB7185" fill-opacity=".35"/>
-        <text x="640" y="58" text-anchor="middle" class="svg-text" font-weight="700">tahlil</text>
+        <text x="640" y="58" text-anchor="middle" class="svg-text" font-weight="700">analysis</text>
         <text x="580" y="86" class="svg-text">PK id</text><text x="580" y="106" fill="#F59E0B">FK partiya_id</text><text x="580" y="126" class="svg-muted">korsatkich</text><text x="580" y="146" class="svg-muted">qiymat, natija</text>
         <path d="M160 82 C175 82,180 102,190 102" fill="none" stroke="#F59E0B" stroke-width="2"/>
         <path d="M350 82 C365 82,370 122,380 122" fill="none" stroke="#F59E0B" stroke-width="2"/>
@@ -916,7 +916,7 @@ WHERE id = 'P-1005';
 
   <h3>How a sequence is stored: the FASTA format</h3>
   <p>DNA is written with four “letters”: <b>A</b> (adenine), <b>T</b> (thymine), <b>G</b> (guanine), <b>C</b> (cytosine). A protein is written with 20 amino acid letters. The most widespread way of storing such sequences is the <b>FASTA</b> format: the first line is a header with the <code>&gt;</code> sign (identifier and description), and the following lines hold the sequence itself.</p>
-  <pre class="code"><span class="code-cap">FASTA (training sample, not a real gene)</span><span class="tc">&gt;namuna_01 Streptococcus thermophilus | o‘quv fragmenti</span>
+  <pre class="code"><span class="code-cap">FASTA (study sample, not a real gene)</span><span class="tc">&gt;namuna_01 Streptococcus thermophilus | o‘quv fragmenti</span>
 ATGACCGAATTCGGTGCATTAGCGGCTAAAGGTCTGGAATTCAAACGCTTAG
 GCTTAACGGATCCGTTGCAGGCAATCGGCGTTAA</pre>
   <p>One of the simplest calculations on a biological sequence is the <b>GC content</b>: the share of G and C letters in the sequence (in percent). It differs markedly between species and is used to characterize a strain. The program below reads the sequence, counts each letter, calculates the GC content, searches for the <b>GAATTC</b> motif (the site recognized by the EcoRI restriction enzyme) and prints the complementary strand.</p>
@@ -985,7 +985,7 @@ ORDER BY genom_mb;
   <h3>Using biological databases in food technology</h3>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-qalqon: Halal compliance and detecting adulteration</h4><p>To identify the species of meat in sausage or minced meat, DNA is extracted from the sample and species-specific gene fragments are searched for by PCR. The reference sequences for comparison are taken from databases such as GenBank. The same method is used to detect fish species substitution or honey adulteration.</p></div>
-    <div class="card"><h4 style="margin-top:0">Allergens</h4><p>Milk, wheat (gluten — gliadin and glutenin), peanut and egg proteins are strong allergens. Protein databases store their sequences and structures; the similarity of a new product’s protein to known allergens can be assessed in advance on a computer.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-yurak: Allergens</h4><p>Milk, wheat (gluten — gliadin and glutenin), peanut and egg proteins are strong allergens. Protein databases store their sequences and structures; the similarity of a new product’s protein to known allergens can be assessed in advance on a computer.</p></div>
     <div class="card"><h4 style="margin-top:0">:ik-zavod: Starter and strain selection</h4><p>From a genome database you can check that a strain has no antibiotic resistance genes or genes for producing harmful substances. This is an important part of assessing the safety of probiotics and starters.</p></div>
     <div class="card"><h4 style="margin-top:0">:ik-asbob: Enzymes and biotechnology</h4><p>Today the cheese enzyme chymosin is in most cases produced by fermentation with microorganisms (fermentation-produced chymosin). Protein and gene databases are the basis for choosing its gene and inserting it into the producing organism.</p></div>
   </div>
@@ -1007,7 +1007,7 @@ ORDER BY genom_mb;
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>The right way</th></tr></thead><tbody>
     <tr><td>All data in one big table, the farm name typed by hand in every row</td><td>“Bo‘ston fermasi”, “Boston ferma”, “Bo‘ston f.” — three different entries; the report breaks</td><td>A separate <b>yetkazuvchi</b> table and a foreign key</td></tr>
-    <tr><td><code>WHERE</code> forgotten in <code>UPDATE</code> or <code>DELETE</code></td><td>All rows change or are deleted</td><td>First check with <code>SELECT … WHERE …</code>, keep a backup copy</td></tr>
+    <tr><td><code>UPDATE</code> forgotten in <code>DELETE</code> or <code>WHERE</code></td><td>All rows change or are deleted</td><td>First check with <code>SELECT … WHERE …</code>, keep a backup copy</td></tr>
     <tr><td>Writing text without quotes: <code>WHERE holat = karantin</code></td><td>SQL takes it for a column name — an error</td><td><code>WHERE holat = 'karantin'</code></td></tr>
     <tr><td>Entering a decimal with a comma: <code>4,5</code></td><td>In SQL a comma is a separator; the values shift</td><td>With a dot: <code>4.5</code></td></tr>
     <tr><td>A column with no unit given: <code>kislotalik = 18</code> (°T? %?)</td><td>Another laboratory misinterprets the result</td><td>Write the unit in the column name or in the metadata</td></tr>
@@ -1041,7 +1041,7 @@ ORDER BY genom_mb;
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Check">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 7"><script type="application/json">
   [{"q":"What is a single row in a database (for example, one batch) called?","o":["Record","Field","Table","Index"],"a":0,"e":"A row is a record; a column is a field."},
@@ -1119,8 +1119,8 @@ ORDER BY genom_mb;
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><small>← Previous lesson</small><b>Lecture 6. Performing calculations for food products using Microsoft Excel</b></a><a class="next" href="08_Oziq_ovqat_ishlab_chiqarish_jarayonlarida_kompyuter_tarmoqlar.html"><small>Next lesson →</small><b>Lecture 8. Computer networks and Internet technologies in food production processes</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the course program “Information Technology in Technical Systems” (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><small>← Previous lesson</small><b>Lecture 6. Performing calculations on food products with Microsoft Excel</b></a><a class="next" href="08_Oziq_ovqat_ishlab_chiqarish_jarayonlarida_kompyuter_tarmoqlar.html"><small>Next lesson →</small><b>Lecture 8. Computer networks and Internet technologies in food production processes</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Technologies in Technical Systems” course syllabus (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

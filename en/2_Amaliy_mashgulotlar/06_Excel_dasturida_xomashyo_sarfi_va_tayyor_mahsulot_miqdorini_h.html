@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 6. Calculating raw material consumption and the amount of finished product in Excel — Information Technologies in Technical Systems</title>
+<title>Practical class 6. Calculating raw material consumption and the quantity of finished product in Excel — Information Technologies in Technical Systems</title>
 <meta name="description" content="A plant manager has two key questions: “How much raw material is needed to fulfil the plan?” and “How much finished product will the incoming raw material yield?”. Today you will calculate the losses at each stage of a juice line as a chain, find the consumption norm, and from a weekly plan work out the raw milk demand and compare the actual consumption of shifts with the norm.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html">
@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "ttat", "title": "Calculating raw material consumption and the amount of finished product in Excel", "lead": "A plant manager has two key questions: <b>“How much raw material is needed to fulfil the plan?”</b> and <b>“How much finished product will the incoming raw material yield?”</b>. Today you will calculate the losses at each stage of a juice line as a chain, find the consumption norm, work out the raw milk demand from a weekly plan, and compare the actual consumption of shifts with the norm. Everything is in the Excel simulator, with automatic checking.", "duration": "2 academic hours (80 minutes)", "goals": ["calculate the input, output and loss mass for each stage of a technological line with chained formulas", "find the overall product yield (%) and the consumption norm (kg of raw material / 1 t of product)", "express a percentage loss correctly: C2*(1-B2/100) or C2*(1-B2%)", "calculate the raw material demand for a plan and the number of tankers and trucks with ROUNDUP", "compare actual consumption with the norm, find the deviation in percent and evaluate it with IF and COUNTIF", "calculate the required amount of raw material backwards with Goal Seek"], "plan": ["Calculating raw material consumption and the amount of finished product in Excel"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "ttat", "title": "Calculating raw material consumption and the quantity of finished product in Excel", "lead": "A plant manager has two key questions: <b>“How much raw material is needed to fulfil the plan?”</b> and <b>“How much finished product will the incoming raw material yield?”</b>. Today you will calculate the losses at each stage of a juice line as a chain, find the consumption norm, work out the raw milk demand from a weekly plan, and compare the actual consumption of shifts with the norm. Everything is in the Excel simulator, with automatic checking.", "duration": "2 academic hours (80 minutes)", "goals": ["calculate the input, output and loss mass for each stage of a technological line with chained formulas", "find the overall product yield (%) and the consumption norm (kg of raw material / 1 t of product)", "express a percentage loss correctly: C2*(1-B2/100) or C2*(1-B2%)", "calculate the raw material demand for a plan and the number of tankers and trucks with ROUNDUP", "compare actual consumption with the norm, find the deviation in percent and evaluate it with IF and COUNTIF", "calculate the required amount of raw material backwards with Goal Seek"], "plan": ["Calculating raw material consumption and the quantity of finished product in Excel"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>
@@ -632,17 +632,17 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <main>
 <header class="hero">
   <span class="kicker">Practical class · Technical systems · IT</span>
-  <h1>Calculating raw material consumption and the amount of finished product in Excel</h1>
+  <h1>Calculating raw material consumption and the quantity of finished product in Excel</h1>
   <p class="lead">A plant manager has two key questions: <b>“How much raw material is needed to fulfil the plan?”</b> and <b>“How much finished product will the incoming raw material yield?”</b>. Today you will calculate the losses at each stage of a juice line as a chain, find the consumption norm, work out the raw milk demand from a weekly plan, and compare the actual consumption of shifts with the norm. Everything is in the Excel simulator, with automatic checking.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 6</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>
-    <span class="chip">⚡ Every kilogram counted</span>
+    <span class="chip">⚡ Every kilogram counts</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>calculate the input, output and loss mass for each stage of a technological line with chained formulas</li><li>find the overall product yield (%) and the consumption norm (kg of raw material / 1 t of product)</li><li>express a percentage loss correctly: C2*(1-B2/100) or C2*(1-B2%)</li><li>calculate the raw material demand for a plan and the number of tankers and trucks with ROUNDUP</li><li>compare actual consumption with the norm, find the deviation in percent and evaluate it with IF and COUNTIF</li><li>calculate the required amount of raw material backwards with Goal Seek</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Calculating raw material consumption and the amount of finished product in Excel</li></ol></div></div><div class="pyto"><p>Rule of practice: losses are <b>multiplied, not added</b>. Losses of 2% and 30% are not 32%: 0.98 × 0.70 = 0.686, so the total loss is 31.4%. That is why each stage is calculated from the <b>output</b> of the stage before it.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>calculate the input, output and loss mass for each stage of a technological line with chained formulas</li><li>find the overall product yield (%) and the consumption norm (kg of raw material / 1 t of product)</li><li>express a percentage loss correctly: C2*(1-B2/100) or C2*(1-B2%)</li><li>calculate the raw material demand for a plan and the number of tankers and trucks with ROUNDUP</li><li>compare actual consumption with the norm, find the deviation in percent and evaluate it with IF and COUNTIF</li><li>calculate the required amount of raw material backwards with Goal Seek</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Calculating raw material consumption and the quantity of finished product in Excel</li></ol></div></div><div class="pyto"><p>Rule of practice: losses are <b>multiplied, not added</b>. Losses of 2% and 30% are not 32%: 0.98 × 0.70 = 0.686, so the total loss is 31.4%. That is why each stage is calculated from the <b>output</b> of the stage before it.</p></div></section>
 <div class="hook"><b class="q">How many kilograms of juice come out of 5 tonnes of apples?</b><p>A new technologist heard the rule “70% of an apple is juice” and promised 3.5 tonnes of juice from 5 tonnes of apples. In the end about 3.1 tonnes of juice came out and the order was not fulfilled. Where is the mistake? A “little” is lost in washing, sorting (rotten fruit), crushing, the filter and filling too. Each is one or two percent — but they are multiplied <b>as a chain</b>. Today we build this chain in Excel and learn to calculate exactly the raw material demand for any order.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -661,8 +661,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 6.1. Main calculation formulas</div>
   <table><thead><tr><th>What is found</th><th>Mathematical form</th><th>Excel formula (example)</th></tr></thead><tbody>
     <tr><td>Stage output</td><td>M<sub>out</sub> = M<sub>in</sub> · (1 − y/100)</td><td><code>=C2*(1-B2/100)</code></td></tr>
@@ -687,7 +687,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </section>
 
 <section class="sec" data-toc="Raw material and product" data-sub="Topic 6.1">
-  <h2>Calculating raw material consumption and the amount of finished product in Excel</h2>
+  <h2>Calculating raw material consumption and the quantity of finished product in Excel</h2>
   <p class="lead-p">First we feel the effect of losses on the line “panel”, then we build the same calculation in an Excel sheet with formulas. After that come independent tasks — the raw milk demand from a plan and shift reports.</p>
 
   <h3>Line panel: apple juice</h3>
@@ -1308,7 +1308,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><small>← Previous lesson</small><b>Practical class 5. Calculating the recipe of food products in Excel</b></a><a class="next" href="07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><small>Next lesson →</small><b>Practical class 7. Analyzing the quality indicators of food products in Excel</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · based on the course program “Information Technologies in Technical Systems” (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Technologies in Technical Systems” course syllabus (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

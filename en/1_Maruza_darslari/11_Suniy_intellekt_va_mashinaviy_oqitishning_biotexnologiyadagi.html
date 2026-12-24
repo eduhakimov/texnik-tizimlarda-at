@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 11. Applying artificial intelligence and machine learning in biotechnology — Information Technology in Technical Systems</title>
+<title>Lecture 11. Application of artificial intelligence and machine learning in biotechnology — Information Technologies in Technical Systems</title>
 <meta name="description" content="An experienced technologist spends years learning when yogurt fermentation ends, whether meat is fresh or spoiling, and which starter strain belongs to a “similar” group. Machine learning builds models that “learn” this experience from data. In this lesson you will practice data preparation, feature extraction, classification, regression and clustering algorithms">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html">
@@ -611,10 +611,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "ttat", "title": "Applying artificial intelligence and machine learning in biotechnology", "lead": "An experienced technologist spends years learning when yogurt fermentation ends, whether meat is fresh or spoiling, and which starter strain belongs to a “similar” group. <b>Machine learning</b> builds models that “learn” this experience from data. In this lesson you will run data preparation, feature extraction, classification, regression and clustering algorithms in Python on small examples, evaluate the model results and see the possibilities for optimizing biotechnological processes.", "duration": "2 academic hours (80 minutes)", "goals": ["you can distinguish the concepts of artificial intelligence, machine learning and deep learning and give examples of their use in biotechnology and food", "you can carry out the data preparation steps (empty values, units, erroneous measurements, normalization) and explain the idea of feature extraction", "you can build a model that predicts fermentation time with regression in scikit-learn", "you can show in the simulator the idea of classification (decision tree, k-nearest neighbors) and clustering (k-means) algorithms", "you can evaluate a model with the confusion matrix, accuracy, recall, MAE and R², and interpret it from the point of view of food safety", "you can justify optimizing a biotechnological process with a model, and its limits (overfitting, data quality)"], "plan": ["Applying data preparation, feature extraction, classification, regression and clustering algorithms, evaluating model results, and the possibilities for optimizing biotechnological processes"], "file": "11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "ttat", "title": "Application of artificial intelligence and machine learning in biotechnology", "lead": "An experienced technologist spends years learning when yogurt fermentation ends, whether meat is fresh or spoiling, and which starter strain belongs to a “similar” group. <b>Machine learning</b> builds models that “learn” this experience from data. In this lesson you will run data preparation, feature extraction, classification, regression and clustering algorithms in Python on small examples, evaluate the model results and see the possibilities for optimizing biotechnological processes.", "duration": "2 academic hours (80 minutes)", "goals": ["you can distinguish the concepts of artificial intelligence, machine learning and deep learning and give examples of their use in biotechnology and food", "you can carry out the data preparation steps (empty values, units, erroneous measurements, normalization) and explain the idea of feature extraction", "you can build a model that predicts fermentation time with regression in scikit-learn", "you can show in the simulator the idea of classification (decision tree, k-nearest neighbors) and clustering (k-means) algorithms", "you can evaluate a model with the confusion matrix, accuracy, recall, MAE and R², and interpret it from the point of view of food safety", "you can justify optimizing a biotechnological process with a model, and its limits (overfitting, data quality)"], "plan": ["Applying data preparation, feature extraction, classification, regression and clustering algorithms, evaluating model results, and the possibilities for optimizing biotechnological processes"], "file": "11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technology in Technical Systems</span></a>
+  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>
   <span class="crumb">/ Lecture / Lecture 11</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -632,13 +632,13 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <main>
 <header class="hero">
   <span class="kicker">Lecture · Technical systems · IT</span>
-  <h1>Applying artificial intelligence and machine learning in biotechnology</h1>
+  <h1>Application of artificial intelligence and machine learning in biotechnology</h1>
   <p class="lead">An experienced technologist spends years learning when yogurt fermentation ends, whether meat is fresh or spoiling, and which starter strain belongs to a “similar” group. <b>Machine learning</b> builds models that “learn” this experience from data. In this lesson you will run data preparation, feature extraction, classification, regression and clustering algorithms in Python on small examples, evaluate the model results and see the possibilities for optimizing biotechnological processes.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 11</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>
-    <span class="chip">⚡ The experience is in the data, the conclusion is in the model</span>
+    <span class="chip">⚡ The experiment lives in data, the conclusion in the model</span>
   </div>
   <div class="num">11</div>
 </header>
@@ -1004,7 +1004,7 @@ for k in range(km.n_clusters):
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Check">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 11"><script type="application/json">
   [{"q":"What is the branch of AI that learns from data, without a person writing the program’s rules, called?","o":["Machine learning","Database","SCADA","Encryption"],"a":0,"e":"Machine learning."},
@@ -1080,7 +1080,7 @@ for k in range(km.n_clusters):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><small>← Previous lesson</small><b>Lecture 10. Automated information systems in food production</b></a><a class="next" href="12_Oziq_ovqat_texnologiyasida_zamonaviy_raqamli_texnologiyalar_v.html"><small>Next lesson →</small><b>Lecture 12. Modern digital technologies and promising directions in food technology</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the course program “Information Technology in Technical Systems” (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Technologies in Technical Systems” course syllabus (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

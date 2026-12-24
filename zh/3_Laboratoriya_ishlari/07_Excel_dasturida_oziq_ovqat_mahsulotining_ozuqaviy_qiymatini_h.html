@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实验课 7. 在 Excel 中计算食品产品的营养价值 — 技术系统中的信息技术</title>
+<title>实验课 7. 在Excel中计算食品产品的营养价值 — 技术系统中的信息技术</title>
 <meta name="description" content="每个包装上的“每 100 g 产品中：蛋白质……g，脂肪……g，碳水化合物……g，能量……kcal”是谁、怎么算出来的？在这次实验课中，你将以工艺员的身份，从配方出发，用 Excel 公式计算营养价值：4/9/4 系数、SUMPRODUCT（СУММПРОИЗВ）、每 100 g 和每份的数值、取整。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html">
@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L07", "kind": "laboratoriya", "num": 7, "prog": "ttat", "title": "在 Excel 中计算食品产品的营养价值", "lead": "每个包装上的“每 100 g 产品中：蛋白质……g，脂肪……g，碳水化合物……g，能量……kcal”是谁、怎么算出来的？在这次实验课中，你将以工艺员的身份，从配方出发，用 Excel 公式计算<b>营养价值</b>：4/9/4 系数、SUMPRODUCT（СУММПРОИЗВ）、每 100 g 和每份的数值、取整。一切都在浏览器里的迷你 Excel 练习器中练习，并有自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够根据产品中蛋白质、脂肪和碳水化合物的含量，用 4/9/4 kcal/g（17/37/17 kJ/g）系数计算能量值", "能够考虑配方中每种原料的占比，用 SUM 和 SUMPRODUCT 函数求出整批产品营养成分的总量", "能够考虑烘烤或煮制时的质量损失，求出成品每 100 g 和每份的营养价值", "能够正确使用相对与绝对引用（$B$9）、ROUND（ОКРУГЛ）和数据验证（Data Validation）工具", "能够根据计算结果准备产品标签（etiketka）上的营养成分表", "能够按规定格式撰写实验课报告"], "plan": ["在 Excel 中计算食品产品的营养价值"], "file": "07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L07", "kind": "laboratoriya", "num": 7, "prog": "ttat", "title": "在Excel中计算食品产品的营养价值", "lead": "每个包装上的“每 100 g 产品中：蛋白质……g，脂肪……g，碳水化合物……g，能量……kcal”是谁、怎么算出来的？在这次实验课中，你将以工艺员的身份，从配方出发，用 Excel 公式计算<b>营养价值</b>：4/9/4 系数、SUMPRODUCT（СУММПРОИЗВ）、每 100 g 和每份的数值、取整。一切都在浏览器里的迷你 Excel 练习器中练习，并有自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够根据产品中蛋白质、脂肪和碳水化合物的含量，用 4/9/4 kcal/g（17/37/17 kJ/g）系数计算能量值", "能够考虑配方中每种原料的占比，用 SUM 和 SUMPRODUCT 函数求出整批产品营养成分的总量", "能够考虑烘烤或煮制时的质量损失，求出成品每 100 g 和每份的营养价值", "能够正确使用相对与绝对引用（$B$9）、ROUND（ОКРУГЛ）和数据验证（Data Validation）工具", "能够根据计算结果准备产品标签（etiketka）上的营养成分表", "能够按规定格式撰写实验课报告"], "plan": ["在Excel中计算食品产品的营养价值"], "file": "07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -632,23 +632,23 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <main>
 <header class="hero">
   <span class="kicker">实验课 · 技术系统 · IT</span>
-  <h1>在 Excel 中计算食品产品的营养价值</h1>
+  <h1>在Excel中计算食品产品的营养价值</h1>
   <p class="lead">每个包装上的“每 100 g 产品中：蛋白质……g，脂肪……g，碳水化合物……g，能量……kcal”是谁、怎么算出来的？在这次实验课中，你将以工艺员的身份，从配方出发，用 Excel 公式计算<b>营养价值</b>：4/9/4 系数、SUMPRODUCT（СУММПРОИЗВ）、每 100 g 和每份的数值、取整。一切都在浏览器里的迷你 Excel 练习器中练习，并有自动检查。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实验课 7</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-zavod: <b>工厂模拟器</b> · Word、Excel、数据</span>
-    <span class="chip">⚡ 标签上的每个数字 — 都是公式</span>
+    <span class="chip">⚡ 标签上的每个数字都来自公式</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够根据产品中蛋白质、脂肪和碳水化合物的含量，用 4/9/4 kcal/g（17/37/17 kJ/g）系数计算能量值</li><li>能够考虑配方中每种原料的占比，用 SUM 和 SUMPRODUCT 函数求出整批产品营养成分的总量</li><li>能够考虑烘烤或煮制时的质量损失，求出成品每 100 g 和每份的营养价值</li><li>能够正确使用相对与绝对引用（$B$9）、ROUND（ОКРУГЛ）和数据验证（Data Validation）工具</li><li>能够根据计算结果准备产品标签（etiketka）上的营养成分表</li><li>能够按规定格式撰写实验课报告</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在 Excel 中计算食品产品的营养价值</li></ol></div></div><div class="pyto"><p>今天的基本规则：<b>先算克，后算 kcal</b>。先求出每种原料带来多少克蛋白质、脂肪、碳水化合物，把它们加起来，最后才乘以 4/9/4。还要记住：烤熟的饼干比面团轻 — 换算到 100 g 时要取<b>成品质量</b>。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够根据产品中蛋白质、脂肪和碳水化合物的含量，用 4/9/4 kcal/g（17/37/17 kJ/g）系数计算能量值</li><li>能够考虑配方中每种原料的占比，用 SUM 和 SUMPRODUCT 函数求出整批产品营养成分的总量</li><li>能够考虑烘烤或煮制时的质量损失，求出成品每 100 g 和每份的营养价值</li><li>能够正确使用相对与绝对引用（$B$9）、ROUND（ОКРУГЛ）和数据验证（Data Validation）工具</li><li>能够根据计算结果准备产品标签（etiketka）上的营养成分表</li><li>能够按规定格式撰写实验课报告</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算食品产品的营养价值</li></ol></div></div><div class="pyto"><p>今天的基本规则：<b>先算克，后算 kcal</b>。先求出每种原料带来多少克蛋白质、脂肪、碳水化合物，把它们加起来，最后才乘以 4/9/4。还要记住：烤熟的饼干比面团轻 — 换算到 100 g 时要取<b>成品质量</b>。</p></div></section>
 <div class="hook"><b class="q">为什么同一种饼干，面团和成品的“每 100 g 热量”不一样？</b><p>工艺员为面团做了计算：每 100 g 面团约 377 kcal。而出炉的饼干变轻了 — 一部分水分蒸发了，但蛋白质、脂肪和糖都还在。结果每 100 g <b>成品</b>饼干的能量更高 — 超过 400 kcal。如果标签上写的是按面团算的数字，消费者就会被误导，监管部门在检查时也会发现不符合项。今天我们学习用 Excel 公式来避免这类错误。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">点开卡片前，先自己说出定义。这些术语是计算的“字母表”。</p>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"营养价值（nutritional value）","d":"产品中蛋白质、脂肪、碳水化合物、维生素和矿物质的含量以及能量值。标签上通常按每 100 g（100 ml）产品给出。"},
    {"t":"能量值（热量）","d":"产品在体内消化时释放的能量：kcal 或 kJ。1 kcal = 4,184 kJ。"},
@@ -662,7 +662,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="实验任务书" data-sub="实验课">
+<section class="sec" data-toc="实验任务书" data-sub="实验室">
   <h2>实验课任务书</h2>
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p>在 Excel 中用公式根据配方计算食品产品（饼干、牛奶粥、Qatiq 等）每 100 g 和每份的蛋白质、脂肪、碳水化合物含量及能量值，并把结果整理成标签表格的形式。</p></div>
@@ -693,8 +693,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="callout warn"><span class="ct">安全与纪律</span><p>不要在机房里进食，也不要把饮料放在键盘旁。每 10 分钟保存一次文件（<b>Ctrl+S</b>）。文件名：<code>L07_Familiya_Mahsulot.xlsx</code>。</p></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p>食品的能量值根据其中的主要营养成分 — <b>蛋白质、脂肪和碳水化合物</b> — 的含量计算。实际中使用通用系数：</p>
   <div class="table-wrap"><div class="cap">表 7.1. 能量系数（通用数值）</div>
   <table><thead><tr><th>营养成分</th><th>kcal / g</th><th>kJ / g</th><th>备注</th></tr></thead><tbody>
@@ -707,9 +707,9 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="callout def"><span class="ct">基本公式</span><p>
     <code>E (kcal) = 4 × 蛋白质 + 9 × 脂肪 + 4 × 碳水化合物</code> &nbsp;（成分以克计）<br>
     <code>X₁₀₀ = X_批 / M_成品 × 100</code> &nbsp;— 每 100 g 成品中的数值<br>
-    <code>X_份 = X₁₀₀ × m_份 / 100</code></p></div>
+    <code>X_porsiya = X₁₀₀ × m_porsiya / 100</code></p></div>
   <p>注意：kJ 有两种求法 — 用 17/37/17 系数，或 kcal × 4,184。结果略有差异（系数是取整过的）。标签上采用哪种方法应符合现行规范性文件的要求；本实验课使用 17/37/17。</p>
-  <div class="w-tf" data-title="热身：4 个观点"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"1 g 脂肪提供的能量是 1 g 碳水化合物的两倍多。","a":true,"e":"9 kcal 和 4 kcal：9/4 = 2,25 倍。"},
    {"s":"烘烤时水分蒸发，每 100 g 产品的热量会减少。","a":false,"e":"恰恰相反，会增加：成分没变，质量减少了 — 每 100 g 中含有更多成分。"},
    {"s":"糖几乎是纯碳水化合物，所以 100 g 糖 ≈ 400 kcal。","a":true,"e":"99,8 g × 4 ≈ 399 kcal。"},
@@ -718,7 +718,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </section>
 
 <section class="sec" data-toc="营养价值计算" data-sub="主题 7.1">
-  <h2>在 Excel 中计算食品产品的营养价值</h2>
+  <h2>在Excel中计算食品产品的营养价值</h2>
   <p class="lead-p">示范任务：<b>“牛奶”饼干</b>（1 kg 面团）。先在真实的 Excel 中一步步做，然后在下面的练习器中用公式填写同一张表并自动检查。</p>
 
   <div class="table-wrap"><div class="cap">表 7.2. 配方与原料成分（教学用的近似手册数值，每 100 g 原料）</div>
@@ -879,7 +879,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟速记</h4><ol>
     <li>E = 4·蛋白质 + 9·脂肪 + 4·碳水化合物（以克计）；kJ 用 17/37/17。</li>
-    <li>批量合计：<code>SUMPRODUCT(质量; 含量)/100</code>。</li>
+    <li>批量合计：<code>SUMPRODUCT(massa; tarkib)/100</code>。</li>
     <li>换算到 100 g — 除以<b>成品</b>质量，再乘以 100。</li>
     <li>每份 = 每 100 g 数值 × 份量 / 100。</li>
     <li>不变的单元格 — 绝对引用 <code>$B$9</code>；最终数字 — ROUND。</li>
@@ -889,7 +889,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><span class="e">:ik-tarozi:</span><b>质量实验室</b>把实验室分析结果与计算结果对照，检查是否遵守了配方。</div>
     <div><span class="e">:ik-yurak:</span><b>营养食堂</b>医院和学校食堂在规划每份热量时也使用同样的计算。</div>
   </div>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"每 100 g 产品含蛋白质 10 g，脂肪 10 g，碳水化合物 50 g。能量？","o":["330 kkal","280 kkal","700 kkal","170 kkal"],"a":0,"e":"40 + 90 + 200 = 330 kcal。"},
    {"q":"烘烤时质量从 1000 g 减到 850 g。每 100 g 的热量如何变化？","o":["≈ 增加 1,18 倍","≈ 减少 15 %","不变","增加一倍"],"a":0,"e":"成分守恒，质量变为 0,85 倍：1/0,85 ≈ 1,18。"},
    {"q":"如果把公式 <code>=B8/$B$9*100</code> 复制到右边的单元格，会怎样？","o":["=C8/$B$9*100","=C8/$C$9*100","=B8/$B$9*100","=C9/$B$10*100"],"a":0,"e":"相对部分（B8）移动，绝对部分（$B$9）不变。"},
@@ -1162,8 +1162,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><small>← 上一课</small><b>实验课 6. 在 Excel 中计算原料消耗和产品得率</b></a><a class="next" href="08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><small>下一课 →</small><b>实验课 8. 在 Excel 中按质量指标创建图表</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“技术系统中的信息技术”课程大纲（TTAT1206）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><small>← 上一课</small><b>实验课 6. 在Excel中计算原料消耗和产品得率</b></a><a class="next" href="08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><small>下一课 →</small><b>实验课 8. 在Excel中创建产品质量指标的图表和图形</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

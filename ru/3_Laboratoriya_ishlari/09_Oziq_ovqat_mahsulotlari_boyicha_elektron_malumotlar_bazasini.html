@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лабораторная работа 9. Создание электронной базы данных по пищевым продуктам — Информационные технологии в технических системах</title>
+<title>Лабораторная работа 9. Формирование электронной базы данных по пищевым продуктам — Информационные технологии в технических системах</title>
 <meta name="description" content="В магазин поступила жалоба на упаковку катыка. Завод должен ответить за несколько минут: из какого молока, с какой фермы и в какой день изготовлена эта партия и какие ещё продукты получены из этого молока? В листах Excel на это уходят часы, а в правильно составленной электронной базе данных —">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html">
@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L09", "kind": "laboratoriya", "num": 9, "prog": "ttat", "title": "Создание электронной базы данных по пищевым продуктам", "lead": "В магазин поступила жалоба на упаковку катыка. Завод должен ответить за несколько минут: из какого молока, с какой фермы и в какой день изготовлена эта партия и какие ещё продукты получены из этого молока? В листах Excel на это уходят часы, а в правильно составленной <b>электронной базе данных</b> — один SQL-запрос. В этой лабораторной работе вы спроектируете небольшую базу молочного завода, создадите таблицы, внесёте данные и решите запросами задачу прослеживаемости.", "duration": "2 академических часа (80 минут)", "goals": ["разделять данные пищевого предприятия (поставщик, приход сырья, продукт, партия) на отдельные связанные таблицы", "правильно выбирать первичный ключ (PRIMARY KEY), внешний ключ (FOREIGN KEY) и типы данных", "создавать таблицы, вносить и изменять данные командами CREATE TABLE, INSERT, UPDATE", "использовать в запросах SELECT условия WHERE, ORDER BY, JOIN, GROUP BY и агрегатные функции", "создавать таблицы, связи и запросы в Microsoft Access или DB Browser for SQLite", "самостоятельно составлять запрос прослеживания партии до сырья (traceability)"], "plan": ["Создание электронной базы данных по пищевым продуктам"], "file": "09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L09", "kind": "laboratoriya", "num": 9, "prog": "ttat", "title": "Формирование электронной базы данных по пищевым продуктам", "lead": "В магазин поступила жалоба на упаковку катыка. Завод должен ответить за несколько минут: из какого молока, с какой фермы и в какой день изготовлена эта партия и какие ещё продукты получены из этого молока? В листах Excel на это уходят часы, а в правильно составленной <b>электронной базе данных</b> — один SQL-запрос. В этой лабораторной работе вы спроектируете небольшую базу молочного завода, создадите таблицы, внесёте данные и решите запросами задачу прослеживаемости.", "duration": "2 академических часа (80 минут)", "goals": ["разделять данные пищевого предприятия (поставщик, приход сырья, продукт, партия) на отдельные связанные таблицы", "правильно выбирать первичный ключ (PRIMARY KEY), внешний ключ (FOREIGN KEY) и типы данных", "создавать таблицы, вносить и изменять данные командами CREATE TABLE, INSERT, UPDATE", "использовать в запросах SELECT условия WHERE, ORDER BY, JOIN, GROUP BY и агрегатные функции", "создавать таблицы, связи и запросы в Microsoft Access или DB Browser for SQLite", "самостоятельно составлять запрос прослеживания партии до сырья (traceability)"], "plan": ["Формирование электронной базы данных по пищевым продуктам"], "file": "09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>Информационные технологии в технических системах</span></a>
@@ -632,7 +632,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <main>
 <header class="hero">
   <span class="kicker">Лабораторная работа · Технические системы · ИТ</span>
-  <h1>Создание электронной базы данных по пищевым продуктам</h1>
+  <h1>Формирование электронной базы данных по пищевым продуктам</h1>
   <p class="lead">В магазин поступила жалоба на упаковку катыка. Завод должен ответить за несколько минут: из какого молока, с какой фермы и в какой день изготовлена эта партия и какие ещё продукты получены из этого молока? В листах Excel на это уходят часы, а в правильно составленной <b>электронной базе данных</b> — один SQL-запрос. В этой лабораторной работе вы спроектируете небольшую базу молочного завода, создадите таблицы, внесёте данные и решите запросами задачу прослеживаемости.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лабораторная работа 9</b></span>
@@ -642,7 +642,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>разделять данные пищевого предприятия (поставщик, приход сырья, продукт, партия) на отдельные связанные таблицы</li><li>правильно выбирать первичный ключ (PRIMARY KEY), внешний ключ (FOREIGN KEY) и типы данных</li><li>создавать таблицы, вносить и изменять данные командами CREATE TABLE, INSERT, UPDATE</li><li>использовать в запросах SELECT условия WHERE, ORDER BY, JOIN, GROUP BY и агрегатные функции</li><li>создавать таблицы, связи и запросы в Microsoft Access или DB Browser for SQLite</li><li>самостоятельно составлять запрос прослеживания партии до сырья (traceability)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Создание электронной базы данных по пищевым продуктам</li></ol></div></div><div class="pyto"><p>Золотое правило проектирования базы: <b>каждый факт хранится только в одном месте</b>. Название поставщика — только в таблице «поставщик», а в партии — лишь его номер (id). Тогда при смене названия вы исправляете в одном месте — все запросы обновляются сами.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>разделять данные пищевого предприятия (поставщик, приход сырья, продукт, партия) на отдельные связанные таблицы</li><li>правильно выбирать первичный ключ (PRIMARY KEY), внешний ключ (FOREIGN KEY) и типы данных</li><li>создавать таблицы, вносить и изменять данные командами CREATE TABLE, INSERT, UPDATE</li><li>использовать в запросах SELECT условия WHERE, ORDER BY, JOIN, GROUP BY и агрегатные функции</li><li>создавать таблицы, связи и запросы в Microsoft Access или DB Browser for SQLite</li><li>самостоятельно составлять запрос прослеживания партии до сырья (traceability)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Формирование электронной базы данных по пищевым продуктам</li></ol></div></div><div class="pyto"><p>Золотое правило проектирования базы: <b>каждый факт хранится только в одном месте</b>. Название поставщика — только в таблице «поставщик», а в партии — лишь его номер (id). Тогда при смене названия вы исправляете в одном месте — все запросы обновляются сами.</p></div></section>
 <div class="hook"><b class="q">3 000 строк в Excel — или 4 таблицы в базе?</b><p>Небольшой молочный завод целый год вёл всё в одном листе Excel: в каждой строке дата, название фермы, район фермы, масса молока, жирность, кислотность, название продукта, объём партии, pH… Название фермы в одном месте «Bo‘ston FX», в другом «Boston f/x», в третьем «Bo‘ston fermer». Когда пришла жалоба, отфильтровать «все партии из молока этой фермы» стало невозможно. База данных решает эту проблему структурой: каждое — в своей таблице, а таблицы связаны <b>ключами</b>.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Словарь">
@@ -661,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Паспорт работы" data-sub="Лабораторная">
+<section class="sec" data-toc="Паспорт работы" data-sub="Лаборатория">
   <h2>Паспорт лабораторной работы</h2>
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p>На примере молочного завода спроектировать реляционную базу данных по пищевым продуктам, создать таблицы и связи между ними, внести данные, а затем с помощью SQL-запросов выбирать, сортировать, группировать и прослеживать партии.</p></div>
@@ -699,15 +699,15 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="10" y="20" width="150" height="100" rx="10" fill="rgba(96,165,250,.12)" stroke="#60A5FA" stroke-width="2"/>
         <text x="85" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">yetkazuvchi</text>
-        <text x="20" y="62" fill="#F59E0B">id  PK</text><text x="20" y="80" fill="#B3BCC8">nomi</text><text x="20" y="98" fill="#B3BCC8">tuman</text>
+        <text x="20" y="62" fill="#F59E0B">id  PK</text><text x="20" y="80" fill="#B3BCC8">название</text><text x="20" y="98" fill="#B3BCC8">tuman</text>
         <rect x="200" y="20" width="170" height="140" rx="10" fill="rgba(34,197,94,.12)" stroke="#22C55E" stroke-width="2"/>
         <text x="285" y="40" text-anchor="middle" fill="#22C55E" font-weight="700">kirim (сырое молоко)</text>
         <text x="210" y="62" fill="#F59E0B">id  PK</text><text x="210" y="80" fill="#FB7185">yetkazuvchi_id  FK</text><text x="210" y="98" fill="#B3BCC8">sana, massa_kg</text><text x="210" y="116" fill="#B3BCC8">yog</text><text x="210" y="134" fill="#B3BCC8">kislotalik</text>
         <rect x="410" y="20" width="160" height="160" rx="10" fill="rgba(245,158,11,.12)" stroke="#F59E0B" stroke-width="2"/>
         <text x="490" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">partiya</text>
-        <text x="420" y="62" fill="#F59E0B">id  PK</text><text x="420" y="80" fill="#FB7185">mahsulot_id  FK</text><text x="420" y="98" fill="#FB7185">kirim_id  FK</text><text x="420" y="116" fill="#B3BCC8">sana, miqdor</text><text x="420" y="134" fill="#B3BCC8">ph</text><text x="420" y="152" fill="#B3BCC8">holat</text>
+        <text x="420" y="62" fill="#F59E0B">id  PK</text><text x="420" y="80" fill="#FB7185">mahsulot_id  FK</text><text x="420" y="98" fill="#FB7185">kirim_id  FK</text><text x="420" y="116" fill="#B3BCC8">sana, miqdor</text><text x="420" y="134" fill="#B3BCC8">ph</text><text x="420" y="152" fill="#B3BCC8">статус</text>
         <rect x="410" y="195" width="280" height="50" rx="10" fill="rgba(167,139,250,.12)" stroke="#A78BFA" stroke-width="2"/>
-        <text x="550" y="214" text-anchor="middle" fill="#A78BFA" font-weight="700">mahsulot</text>
+        <text x="550" y="214" text-anchor="middle" fill="#A78BFA" font-weight="700">товар</text>
         <text x="420" y="234" fill="#B3BCC8"><tspan fill="#F59E0B">id PK</tspan>, nomi, turi, yog, saqlash_kun, narx</text>
         <g stroke="#7A8594" stroke-width="2" fill="none"><path d="M160 62 L200 80"/><path d="M370 62 L410 98"/><path d="M590 80 L640 80 L640 195"/></g>
         <g fill="#7A8594" font-size="11"><text x="165" y="58">1</text><text x="188" y="94">N</text><text x="374" y="58">1</text><text x="396" y="112">N</text><text x="575" y="76">N</text><text x="646" y="190">1</text></g>
@@ -730,7 +730,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </section>
 
 <section class="sec" data-toc="Электронная база" data-sub="Тема 9.1">
-  <h2>Создание электронной базы данных по пищевым продуктам</h2>
+  <h2>Формирование электронной базы данных по пищевым продуктам</h2>
   <p class="lead-p">Сначала создадим базу в программе на компьютере (вариант A или B), а затем в браузерных SQL-заданиях будем писать запросы к этой же базе.</p>
 
   <div class="tabs">
@@ -888,7 +888,7 @@ CREATE TABLE tahlil (
 );
   </script></div>
 
-  <div class="w-sql" data-title="6. Новый поставщик и продукт (INSERT)" data-desc="1) таблица yetkazuvchi: id 5, nomi ‘Qorasuv sut FX’, tuman ‘Qo‘rg‘ontepa’. 2) таблица mahsulot: id 7, nomi ‘Ayron 1,5%’, turi ‘ayron’, yog 1.5, saqlash_kun 5, narx 7000." data-tekshir="SELECT (SELECT COUNT(*) FROM yetkazuvchi WHERE id=5 AND nomi='Qorasuv sut FX' AND tuman='Qo‘rg‘ontepa'), (SELECT COUNT(*) FROM mahsulot WHERE id=7 AND nomi='Ayron 1,5%' AND turi='ayron' AND yog=1.5 AND saqlash_kun=5 AND narx=7000), (SELECT COUNT(*) FROM yetkazuvchi), (SELECT COUNT(*) FROM mahsulot)">
+  <div class="w-sql" data-title="6. Новый поставщик и продукт (INSERT)" data-desc="1) поставщик: id 5, название ‘Qorasuv sut FX’, район ‘Qo‘rg‘ontepa’. 2) продукт: id 7, название ‘Ayron 1,5%’, тип ‘ayron’, yog 1.5, saqlash_kun 5, narx 7000." data-tekshir="SELECT (SELECT COUNT(*) FROM yetkazuvchi WHERE id=5 AND nomi='Qorasuv sut FX' AND tuman='Qo‘rg‘ontepa'), (SELECT COUNT(*) FROM mahsulot WHERE id=7 AND nomi='Ayron 1,5%' AND turi='ayron' AND yog=1.5 AND saqlash_kun=5 AND narx=7000), (SELECT COUNT(*) FROM yetkazuvchi), (SELECT COUNT(*) FROM mahsulot)">
   <script type="text/plain" class="baza">
 CREATE TABLE yetkazuvchi (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, tuman TEXT);
 INSERT INTO yetkazuvchi VALUES (1,'Bo‘ston FX','Asaka'),(2,'Yashil vodiy FX','Marhamat'),(3,'Oltin sut MChJ','Andijon'),(4,'Navro‘z agro','Xo‘jaobod');
@@ -1173,8 +1173,8 @@ ORDER BY p.id;
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><small>← Предыдущий урок</small><b>Лабораторная работа 8. Создание графиков и диаграмм по показателям качества продукта в Excel</b></a><a class="next" href="10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><small>Следующий урок →</small><b>Лабораторная работа 10. Обработка данных о пищевых продуктах с помощью интернета и облачных технологий</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · по программе дисциплины «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><small>← Предыдущее занятие</small><b>Лабораторная работа 8. Создание графиков и диаграмм по показателям качества продукции в Excel</b></a><a class="next" href="10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><small>Следующее занятие →</small><b>Лабораторная работа 10. Обработка данных о пищевых продуктах с помощью Интернета и облачных технологий</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Информационные технологии в технических системах» (TTAT1206) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

@@ -614,7 +614,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <script type="application/json" id="lesson-meta">{"id": "L05", "kind": "laboratoriya", "num": 5, "prog": "ttat", "title": "Calculating a food product recipe in Excel", "lead": "A meat-shop technologist answers the same question every day: “Today’s batch is 742 kg — how much of each raw material do we weigh?”. Today you will write the cooked sausage recipe in Excel correctly <b>once</b> and build a template that carries it to any batch instantly: absolute (<code>$B$1</code>) and mixed (<code>$B4</code>, <code>C$3</code>) references, a named cell, dosing-unit precision with ROUND, share and raw-material cost. Everything is in the mini-Excel trainer on the page — with real formulas and automatic checking.", "duration": "2 academic hours (80 minutes)", "goals": ["recalculate a recipe from the “per 100 kg of main raw material” form to any batch size using formulas", "explain how relative, absolute and mixed references behave when copied, and switch between them with the F4 key", "use mixed references to spread a single formula over a whole two-dimensional table (for several batch sizes)", "name a cell (Name Box), round to the dosing-unit precision with ROUND, and check the balance with SUM", "set up a recipe template with the input cells open and the formulas protected"], "plan": ["Calculating a food product recipe in Excel"], "file": "05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>\n  <span class="crumb">/ Lab work / Lab work 5</span>
+  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>
+  <span class="crumb">/ Lab work / Lab work 5</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -630,11 +631,14 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lab work · Technical Systems · IT</span>
+  <span class="kicker">Lab work · Technical systems · IT</span>
   <h1>Calculating a food product recipe in Excel</h1>
   <p class="lead">A meat-shop technologist answers the same question every day: “Today’s batch is 742 kg — how much of each raw material do we weigh?”. Today you will write the cooked sausage recipe in Excel correctly <b>once</b> and build a template that carries it to any batch instantly: absolute (<code>$B$1</code>) and mixed (<code>$B4</code>, <code>C$3</code>) references, a named cell, dosing-unit precision with ROUND, share and raw-material cost. Everything is in the mini-Excel trainer on the page — with real formulas and automatic checking.</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>Lab work 5</b></span>\n    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>\n    <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>\n    <span class="chip">⚡ One formula — all batches</span>
+    <span class="chip">:ik-kitob: <b>Lab work 5</b></span>
+    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
+    <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>
+    <span class="chip">⚡ One formula — all batches</span>
   </div>
   <div class="num">05</div>
 </header>
@@ -657,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Procedure" data-sub="Laboratory">
+<section class="sec" data-toc="Work procedure" data-sub="Lab">
   <h2>About the lab work</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Objective</h4><p style="margin:0">To gain the skill of creating, in Microsoft Excel, a protected template for a meat product (cooked sausage) that recalculates the recipe to any batch size and determines the share and cost of each raw material, based on absolute and mixed references and named cells.</p></div>
@@ -685,8 +689,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </ul>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>A meat product recipe is usually given <b>per 100 kg of main (unsalted) raw material</b>: the main raw materials add up to 100 kg, while salt, spices and water are listed in addition to those 100 kg. The formula for converting to a batch is simple:</p>
   <div class="callout def"><b>Quantity in the batch</b> = quantity per 100 kg × Batch size / 100. &nbsp; <b>Share, %</b> = component / total mass × 100.</div>
   <div class="table-wrap"><div class="cap">Table 5.1. Teaching recipe of cooked sausage (simplified; a real recipe is taken from the technological instruction and the regulatory document)</div>
@@ -1073,8 +1077,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Word_dasturida_oziq_ovqat_mahsulotining_sifat_korsatkichlari.html"><small>← Previous lesson</small><b>Lab work 4. Creating a food product quality indicators table in Word</b></a><a class="next" href="06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><small>Next lesson →</small><b>Lab work 6. Calculating raw-material consumption and product yield in Excel</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Technologies in Technical Systems” course program (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="04_Word_dasturida_oziq_ovqat_mahsulotining_sifat_korsatkichlari.html"><small>← Previous lesson</small><b>Lab work 4. Creating a table of food product quality indicators in Word</b></a><a class="next" href="06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><small>Next lesson →</small><b>Lab work 6. Calculating raw material consumption and product yield in Excel</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Technologies in Technical Systems” course syllabus (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

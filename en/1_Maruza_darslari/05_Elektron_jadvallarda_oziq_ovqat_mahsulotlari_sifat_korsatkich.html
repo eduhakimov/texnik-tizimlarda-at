@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 5. Analyzing quality indicators of food products in spreadsheets — Information Technology in Technical Systems</title>
+<title>Lecture 5. Analyzing food product quality indicators in spreadsheets — Information Technologies in Technical Systems</title>
 <meta name="description" content="A cheese sample has just come out of the drying oven and the balance shows the new mass. Now you have to calculate the moisture percentage, the fat in dry matter, the mean and the spread, and find the sample that falls outside the norm — by hand this takes 20 minutes for six samples, in a spreadsheet it takes one formula and one">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html">
@@ -611,10 +611,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "ttat", "title": "Analyzing quality indicators of food products in spreadsheets", "lead": "A cheese sample has just come out of the drying oven and the balance shows the new mass. Now you have to calculate the moisture percentage, the fat in dry matter, the mean and the spread, and find the sample that falls outside the norm — by hand this takes 20 minutes for six samples, in a spreadsheet it takes one formula and a single “fill down”. In this lesson you will learn how to organize experimental results correctly in a table, and how to work with formulas, functions, percentages, ratios and statistical calculations in a real working mini-spreadsheet simulator.", "duration": "2 academic hours (80 minutes)", "goals": ["you can organize experimental results in a spreadsheet by the principle “one row — one sample, one column — one indicator”", "you can write formulas for the main quality indicators of food products (moisture, acidity, fat content, fat in dry matter)", "you understand the difference between relative (without $) and absolute ($B$11) references in a formula and can apply them correctly", "you can use the functions SUM, AVERAGE, MIN, MAX, COUNT, MEDIAN, STDEV.S, ROUND, IF, COUNTIF", "you can calculate percentages, ratios, deviation from the norm and the coefficient of variation", "you can use conditional formatting to highlight values that fall outside the norm automatically"], "plan": ["Organizing experimental results as a table, using formulas and functions, and performing calculations of the mean, percentage, ratio and other statistics"], "file": "05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "ttat", "title": "Analyzing food product quality indicators in spreadsheets", "lead": "A cheese sample has just come out of the drying oven and the balance shows the new mass. Now you have to calculate the moisture percentage, the fat in dry matter, the mean and the spread, and find the sample that falls outside the norm — by hand this takes 20 minutes for six samples, in a spreadsheet it takes one formula and a single “fill down”. In this lesson you will learn how to organize experimental results correctly in a table, and how to work with formulas, functions, percentages, ratios and statistical calculations in a real working mini-spreadsheet simulator.", "duration": "2 academic hours (80 minutes)", "goals": ["you can organize experimental results in a spreadsheet by the principle “one row — one sample, one column — one indicator”", "you can write formulas for the main quality indicators of food products (moisture, acidity, fat content, fat in dry matter)", "you understand the difference between relative (without $) and absolute ($B$11) references in a formula and can apply them correctly", "you can use the functions SUM, AVERAGE, MIN, MAX, COUNT, MEDIAN, STDEV.S, ROUND, IF, COUNTIF", "you can calculate percentages, ratios, deviation from the norm and the coefficient of variation", "you can use conditional formatting to highlight values that fall outside the norm automatically"], "plan": ["Organizing experimental results as a table, using formulas and functions, and performing calculations of the mean, percentage, ratio and other statistics"], "file": "05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technology in Technical Systems</span></a>
+  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>
   <span class="crumb">/ Lecture / Lecture 5</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -632,7 +632,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <main>
 <header class="hero">
   <span class="kicker">Lecture · Technical systems · IT</span>
-  <h1>Analyzing quality indicators of food products in spreadsheets</h1>
+  <h1>Analyzing food product quality indicators in spreadsheets</h1>
   <p class="lead">A cheese sample has just come out of the drying oven and the balance shows the new mass. Now you have to calculate the moisture percentage, the fat in dry matter, the mean and the spread, and find the sample that falls outside the norm — by hand this takes 20 minutes for six samples, in a spreadsheet it takes one formula and a single “fill down”. In this lesson you will learn how to organize experimental results correctly in a table, and how to work with formulas, functions, percentages, ratios and statistical calculations in a real working mini-spreadsheet simulator.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 5</b></span>
@@ -665,7 +665,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </section>
 
 <section class="sec" data-toc="Quality indicators in a spreadsheet" data-sub="Lesson topic">
-  <h2>Analyzing quality indicators of food products in spreadsheets</h2>
+  <h2>Analyzing food product quality indicators in spreadsheets</h2>
   <p class="lead-p">A spreadsheet (Microsoft Excel, Google Sheets, LibreOffice Calc) is a big “worksheet” made of cells. Each cell holds a number, text or a formula. For a quality control laboratory it is the most widely used tool: the results log, calculations, comparison with the norm and charts — all in one file.</p>
 
   <h3>Quality indicators and their formulas</h3>
@@ -989,9 +989,9 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Check">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
-  <div class="w-quiz" data-title="Final test for Lecture 5"><script type="application/json">
+  <div class="w-quiz" data-title="Final test on Lecture 5"><script type="application/json">
   [{"q":"Which character does a formula start with in a spreadsheet?","o":["=","#","$","%"],"a":0,"e":"The “=” sign tells the spreadsheet that this is a calculation."},
    {"q":"What does D2:D7 mean?","o":["The cells of column D from row 2 to row 7","Only cells D2 and D7","D2 divided by D7","Columns 2–7"],"a":0,"e":"The colon means a range."},
    {"q":"The correct formula for calculating moisture by the drying method (B — before drying, C — after):","o":["=(B2-C2)/B2*100","=B2-C2/B2*100","=C2/B2*100","=(B2-C2)*100/C2"],"a":0,"e":"Lost mass ÷ initial mass × 100."},
@@ -1063,8 +1063,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Microsoft_Word_yordamida_oziq_ovqat_texnologiyasiga_oid_texni.html"><small>← Previous lesson</small><b>Lecture 4. Creating technical documents for food technology using Microsoft Word</b></a><a class="next" href="06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><small>Next lesson →</small><b>Lecture 6. Performing calculations for food products using Microsoft Excel</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the course program “Information Technology in Technical Systems” (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="04_Microsoft_Word_yordamida_oziq_ovqat_texnologiyasiga_oid_texni.html"><small>← Previous lesson</small><b>Lecture 4. Creating technical documents on food technology with Microsoft Word</b></a><a class="next" href="06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><small>Next lesson →</small><b>Lecture 6. Performing calculations on food products with Microsoft Excel</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Technologies in Technical Systems” course syllabus (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

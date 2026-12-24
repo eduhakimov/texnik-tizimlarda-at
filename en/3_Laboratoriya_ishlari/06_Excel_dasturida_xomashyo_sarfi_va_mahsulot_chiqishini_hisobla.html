@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab work 6. Calculating raw-material consumption and product yield in Excel — Information Technologies in Technical Systems</title>
+<title>Lab work 6. Calculating raw material consumption and product yield in Excel — Information Technologies in Technical Systems</title>
 <meta name="description" content="How much paste comes from 10 tons of tomatoes, and where do the remaining 8 tons “go”? Today, using a cannery as an example, you will build a material balance: step-by-step losses, the water to be evaporated and the paste mass via the dry matter balance, product yield (%) and the raw-material consumption rate. First experiment on the “Balance panel”, then calc">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html">
@@ -611,10 +611,11 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L06", "kind": "laboratoriya", "num": 6, "prog": "ttat", "title": "Calculating raw-material consumption and product yield in Excel", "lead": "How much paste comes from 10 tons of tomatoes, and where do the remaining 8 tons “go”? Today, using a cannery as an example, you will build a <b>material balance</b>: step-by-step losses, the water to be evaporated and the paste mass via the <b>dry matter balance</b>, product yield (%) and the raw-material consumption rate. First you experiment on the “Balance panel”, then you calculate with formulas in the Excel trainer and automate the shift audit with the IF function.", "duration": "2 academic hours (80 minutes)", "goals": ["build the material balance equation (input = finished product + waste + evaporated water + losses) and check the balance difference in Excel", "calculate the chain of step-by-step losses (input → loss → output → input of the next stage) with formulas", "determine the mass of the concentrated product (paste) and the water to be evaporated via the dry matter balance", "calculate product yield (%), the share of losses and the raw-material consumption rate (kg/t)", "use PRODUCT to back-calculate the required raw material from a plan, and IF in a shift audit"], "plan": ["Calculating raw-material consumption and product yield in Excel"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L06", "kind": "laboratoriya", "num": 6, "prog": "ttat", "title": "Calculating raw material consumption and product yield in Excel", "lead": "How much paste comes from 10 tons of tomatoes, and where do the remaining 8 tons “go”? Today, using a cannery as an example, you will build a <b>material balance</b>: step-by-step losses, the water to be evaporated and the paste mass via the <b>dry matter balance</b>, product yield (%) and the raw-material consumption rate. First you experiment on the “Balance panel”, then you calculate with formulas in the Excel trainer and automate the shift audit with the IF function.", "duration": "2 academic hours (80 minutes)", "goals": ["build the material balance equation (input = finished product + waste + evaporated water + losses) and check the balance difference in Excel", "calculate the chain of step-by-step losses (input → loss → output → input of the next stage) with formulas", "determine the mass of the concentrated product (paste) and the water to be evaporated via the dry matter balance", "calculate product yield (%), the share of losses and the raw-material consumption rate (kg/t)", "use PRODUCT to back-calculate the required raw material from a plan, and IF in a shift audit"], "plan": ["Calculating raw material consumption and product yield in Excel"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>\n  <span class="crumb">/ Lab work / Lab work 6</span>
+  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>
+  <span class="crumb">/ Lab work / Lab work 6</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -630,15 +631,18 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lab work · Technical Systems · IT</span>
-  <h1>Calculating raw-material consumption and product yield in Excel</h1>
+  <span class="kicker">Lab work · Technical systems · IT</span>
+  <h1>Calculating raw material consumption and product yield in Excel</h1>
   <p class="lead">How much paste comes from 10 tons of tomatoes, and where do the remaining 8 tons “go”? Today, using a cannery as an example, you will build a <b>material balance</b>: step-by-step losses, the water to be evaporated and the paste mass via the <b>dry matter balance</b>, product yield (%) and the raw-material consumption rate. First you experiment on the “Balance panel”, then you calculate with formulas in the Excel trainer and automate the shift audit with the IF function.</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>Lab work 6</b></span>\n    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>\n    <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>\n    <span class="chip">⚡ In — out — balance</span>
+    <span class="chip">:ik-kitob: <b>Lab work 6</b></span>
+    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
+    <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>
+    <span class="chip">⚡ In — out — balance</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>build the material balance equation (input = finished product + waste + evaporated water + losses) and check the balance difference in Excel</li><li>calculate the chain of step-by-step losses (input → loss → output → input of the next stage) with formulas</li><li>determine the mass of the concentrated product (paste) and the water to be evaporated via the dry matter balance</li><li>calculate product yield (%), the share of losses and the raw-material consumption rate (kg/t)</li><li>use PRODUCT to back-calculate the required raw material from a plan, and IF in a shift audit</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Calculating raw-material consumption and product yield in Excel</li></ol></div></div><div class="pyto"><p>Lab rule: at the end of every calculation put a <b>balance difference</b> cell: <code>=Input − (all outputs)</code>. If it is not zero, a formula or a measurement is wrong somewhere. An experienced technologist looks at this cell first.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>build the material balance equation (input = finished product + waste + evaporated water + losses) and check the balance difference in Excel</li><li>calculate the chain of step-by-step losses (input → loss → output → input of the next stage) with formulas</li><li>determine the mass of the concentrated product (paste) and the water to be evaporated via the dry matter balance</li><li>calculate product yield (%), the share of losses and the raw-material consumption rate (kg/t)</li><li>use PRODUCT to back-calculate the required raw material from a plan, and IF in a shift audit</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Calculating raw material consumption and product yield in Excel</li></ol></div></div><div class="pyto"><p>Lab rule: at the end of every calculation put a <b>balance difference</b> cell: <code>=Kirish − (hamma chiqishlar)</code>. If it is not zero, a formula or a measurement is wrong somewhere. An experienced technologist looks at this cell first.</p></div></section>
 <div class="hook"><b class="q">10 000 kg of tomatoes came in, 1 787 kg of paste came out. Were the remaining 8 213 kg stolen?</b><p>A newly arrived accountant looked at the cannery report and got worried: “the yield is only 18 %!”. The technologist is calm: about 95 % of a tomato is water, and paste is obtained by evaporating it to thicken. The real loss is the waste from sorting, wiping (skins and seeds) and residues in packaging, and the rest is <b>evaporated water</b>. One tool is enough to prove these numbers — the <b>material balance</b>. Today we will build it in Excel and “account for” every kilogram.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -657,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Procedure" data-sub="Laboratory">
+<section class="sec" data-toc="Work procedure" data-sub="Lab">
   <h2>About the lab work</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Objective</h4><p style="margin:0">To gain the skill of building, in Microsoft Excel, the material and dry matter balance of food product (tomato paste) production, calculating stage losses, product yield, the raw-material consumption rate and the raw material needed for a plan, and automatically comparing shift results with the norm.</p></div>
@@ -685,12 +689,12 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </ul>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>A simplified scheme of tomato paste production: <b>receiving → sorting → washing → crushing and heating → wiping (separating skins and seeds) → evaporation (in a vacuum apparatus) → heating and packaging → sterilization</b>. From the balance point of view there are two kinds of “disappearance”:</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">1. Mass losses (waste)</h4><p style="margin:0">At each stage p % of the input is removed. The chain: <code>Output = Input × (1 − p/100)</code>, the next stage input = the previous stage output. After several stages: <code>M = M₀ · k₁ · k₂ · … · kₙ</code>.</p></div>
-    <div class="card"><h4 style="margin-top:0">2. Evaporated water (concentration)</h4><p style="margin:0">The dry matter stays, the water leaves: <code>M_paste = M_mass · x_mass / x_paste</code>; <code>W = M_mass − M_paste</code>. For example, 5 % → 25 %: the mass becomes 5 times smaller.</p></div>
+    <div class="card"><h4 style="margin-top:0">1. Mass losses (waste)</h4><p style="margin:0">At each stage p % of the input is removed. The chain: <code>Chiqish = Kirish × (1 − p/100)</code>, the next stage input = the previous stage output. After several stages: <code>M = M₀ · k₁ · k₂ · … · kₙ</code>.</p></div>
+    <div class="card"><h4 style="margin-top:0">2. Evaporated water (concentration)</h4><p style="margin:0">The dry matter stays, the water leaves: <code>M_pasta = M_massa · x_massa / x_pasta</code>; <code>W = M_massa − M_pasta</code>. For example, 5 % → 25 %: the mass becomes 5 times smaller.</p></div>
   </div>
   <div class="table-wrap"><div class="cap">Table 6.1. Teaching technological data (real values depend on the raw-material grade, the equipment and company norms)</div>
   <table><thead><tr><th>Stage / parameter</th><th>Teaching value</th><th>What it affects</th></tr></thead><tbody>
@@ -712,7 +716,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </section>
 
 <section class="sec" data-toc="Balance calculation" data-sub="Topic 6.1">
-  <h2>Calculating raw-material consumption and product yield in Excel</h2>
+  <h2>Calculating raw material consumption and product yield in Excel</h2>
   <p class="lead-p">The work has three stages: <b>an experiment on the panel</b> (how the parameters have an effect), <b>formulas in the trainer</b> (chain, DM balance, yield) and <b>real Excel</b> (chart and template).</p>
 
   <div class="hayot">
@@ -885,7 +889,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: shift audit</h3>
-    <p>A report from the evening shift has arrived: the tomatoes received, the waste and the mass of finished paste, and the dry matter measured in the laboratory. Evaporated water is assumed to contain no DM, so <b>DM loss</b> = DM received − DM in waste − DM in the paste. Fill in: D4:D6 — DM, kg; B8 — evaporated water and other losses, kg; D9 — DM loss, kg; D10 — DM loss, %; D12 — the conclusion formula: with <code>IF</code>, if D10 ≤ D11 then <code>"Me’yorda"</code> (within norm), otherwise <code>"Tekshirish kerak"</code> (needs checking); D13 — paste yield, %. The check also tests by entering the data of another shift (both branches of IF). <span class="xp">+80 XP</span></p>
+    <p>The evening shift report has arrived: the mass of incoming tomatoes, waste and finished paste, plus the dry matter measured in the laboratory. The evaporated water is assumed to contain no dry matter (DM), so <b>DM loss</b> = incoming DM − DM in waste − DM in paste. Fill in: D4:D6 — DM, kg; B8 — evaporated water and other losses, kg; D9 — DM loss, kg; D10 — DM loss, %; D12 — a conclusion formula: using <code>IF</code>, <code>"Me’yorda"</code> if D10 ≤ D11, otherwise <code>"Tekshirish kerak"</code>; D13 — paste yield, %. The check also tests with another shift's data (both branches of IF). <span class="xp">+80 XP</span></p>
     <div class="card l06-xl" id="l06-s3"></div>
   </div>
 </section>
@@ -1092,7 +1096,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <details class="qa"><summary>How are product yield and consumption rate related?</summary><p>Consumption rate (kg/t) = 1000 / (yield/100). If the yield increases, the consumption rate decreases.</p></details>
     <details class="qa"><summary>How do you back-calculate the required raw material from a plan?</summary><p>Convert the plan mass by the DM balance to the mass before concentration (× x_paste / x_mass), then divide by the product of the retention coefficients: in Excel =B10/PRODUCT(C5:C8).</p></details>
     <details class="qa"><summary>What cell do you add in Excel to check the balance?</summary><p>Balance difference: =Input − (sum of all outputs). If it is not zero, a formula or the data is wrong.</p></details>
-    <details class="qa"><summary>How is the IF function used in a shift audit?</summary><p>The calculated indicator is compared with the norm: =IF(D10&lt;=D11;"Me’yorda";"Tekshirish kerak") — the conclusion updates automatically when the data change. (“Me’yorda” — within norm, “Tekshirish kerak” — needs checking.)</p></details>
+    <details class="qa"><summary>How is the IF function used in a shift audit?</summary><p>The calculated figure is compared with the standard: =IF(D10&lt;=D11;"Me’yorda";"Tekshirish kerak") — the conclusion updates automatically when the data change.</p></details>
     <details class="qa"><summary>What is Goal Seek for? Give an example.</summary><p>It automatically picks the input cell so that the result cell equals the required value: for example, finding what the DM in the paste must be for the yield to be 18 %.</p></details>
   </div>
 </section>
@@ -1135,7 +1139,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><small>← Previous lesson</small><b>Lab work 5. Calculating a food product recipe in Excel</b></a><a class="next" href="07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><small>Next lesson →</small><b>Lab work 7. Calculating the nutritional value of a food product in Excel</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Technologies in Technical Systems” course program (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Technologies in Technical Systems” course syllabus (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

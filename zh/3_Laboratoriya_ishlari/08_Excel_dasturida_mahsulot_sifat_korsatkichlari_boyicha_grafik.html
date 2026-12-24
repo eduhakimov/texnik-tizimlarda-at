@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实验课 8. 在 Excel 中按产品质量指标创建图表 — 技术系统中的信息技术</title>
+<title>实验课 8. 在Excel中创建产品质量指标的图表和图形 — 技术系统中的信息技术</title>
 <meta name="description" content="质量实验室每天都会产出几十个数据：pH、水分、酸度、脂肪含量、次品数。数据在表格里是“沉默”的，而选对的图表一眼就能说话：“发酵结束了”“第 3 批超标了”“一半次品来自包装”。在这次实验课中，你将在 Excel 中">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html">
@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L08", "kind": "laboratoriya", "num": 8, "prog": "ttat", "title": "在 Excel 中按产品质量指标创建图表", "lead": "质量实验室每天都会产出几十个数据：pH、水分、酸度、脂肪含量、次品数。数据在表格里是“沉默”的，而选对的图表一眼就能说话：“发酵结束了”“第 3 批超标了”“一半次品来自包装”。在这次实验课中，你将学会在 Excel 中为质量指标选择正确的图表类型、给标题和坐标轴加上带单位的名称、添加标准线和趋势线 — 你的每个决定都由图表构建器自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够根据数据类型（时间序列、类别、占比、两个变量之间的关系）选择合适的图表类型", "能够在 Excel 中创建图表，并设置标题、坐标轴名称（含单位）、图例和数据标签", "能够通过组合（Combo）图表添加标准（规范）线和次坐标轴", "能够在散点图上显示趋势线、其方程和 R² 值，并加以解释", "能够计算质量指标的平均值、标准差和控制界限，并绘制控制图", "能够把图表复制到 Word 报告中，并给出科学的解释"], "plan": ["在 Excel 中按产品质量指标创建图表"], "file": "08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L08", "kind": "laboratoriya", "num": 8, "prog": "ttat", "title": "在Excel中创建产品质量指标的图表和图形", "lead": "质量实验室每天都会产出几十个数据：pH、水分、酸度、脂肪含量、次品数。数据在表格里是“沉默”的，而选对的图表一眼就能说话：“发酵结束了”“第 3 批超标了”“一半次品来自包装”。在这次实验课中，你将学会在 Excel 中为质量指标选择正确的图表类型、给标题和坐标轴加上带单位的名称、添加标准线和趋势线 — 你的每个决定都由图表构建器自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够根据数据类型（时间序列、类别、占比、两个变量之间的关系）选择合适的图表类型", "能够在 Excel 中创建图表，并设置标题、坐标轴名称（含单位）、图例和数据标签", "能够通过组合（Combo）图表添加标准（规范）线和次坐标轴", "能够在散点图上显示趋势线、其方程和 R² 值，并加以解释", "能够计算质量指标的平均值、标准差和控制界限，并绘制控制图", "能够把图表复制到 Word 报告中，并给出科学的解释"], "plan": ["在Excel中创建产品质量指标的图表和图形"], "file": "08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -632,22 +632,22 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <main>
 <header class="hero">
   <span class="kicker">实验课 · 技术系统 · IT</span>
-  <h1>在 Excel 中按产品质量指标创建图表</h1>
+  <h1>在Excel中创建产品质量指标的图表和图形</h1>
   <p class="lead">质量实验室每天都会产出几十个数据：pH、水分、酸度、脂肪含量、次品数。数据在表格里是“沉默”的，而选对的图表一眼就能说话：“发酵结束了”“第 3 批超标了”“一半次品来自包装”。在这次实验课中，你将学会在 Excel 中为质量指标选择正确的图表类型、给标题和坐标轴加上带单位的名称、添加标准线和趋势线 — 你的每个决定都由图表构建器自动检查。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实验课 8</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-zavod: <b>工厂模拟器</b> · Word、Excel、数据</span>
-    <span class="chip">⚡ 选对图表 — 快速决策</span>
+    <span class="chip">⚡ 图表选对，决策就快</span>
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够根据数据类型（时间序列、类别、占比、两个变量之间的关系）选择合适的图表类型</li><li>能够在 Excel 中创建图表，并设置标题、坐标轴名称（含单位）、图例和数据标签</li><li>能够通过组合（Combo）图表添加标准（规范）线和次坐标轴</li><li>能够在散点图上显示趋势线、其方程和 R² 值，并加以解释</li><li>能够计算质量指标的平均值、标准差和控制界限，并绘制控制图</li><li>能够把图表复制到 Word 报告中，并给出科学的解释</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在 Excel 中按产品质量指标创建图表</li></ol></div></div><div class="pyto"><p>选择图表之前先问自己一个问题：<b>“我想展示什么？”</b>展示变化（随时间）— 折线；比较 — 柱形；占比 — 饼图；两个量的关系 — 散点。没有标题、没有单位的图表 — 就是“沉默”的图表。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够根据数据类型（时间序列、类别、占比、两个变量之间的关系）选择合适的图表类型</li><li>能够在 Excel 中创建图表，并设置标题、坐标轴名称（含单位）、图例和数据标签</li><li>能够通过组合（Combo）图表添加标准（规范）线和次坐标轴</li><li>能够在散点图上显示趋势线、其方程和 R² 值，并加以解释</li><li>能够计算质量指标的平均值、标准差和控制界限，并绘制控制图</li><li>能够把图表复制到 Word 报告中，并给出科学的解释</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中创建产品质量指标的图表和图形</li></ol></div></div><div class="pyto"><p>选择图表之前先问自己一个问题：<b>“我想展示什么？”</b>展示变化（随时间）— 折线；比较 — 柱形；占比 — 饼图；两个量的关系 — 散点。没有标题、没有单位的图表 — 就是“沉默”的图表。</p></div></section>
 <div class="hook"><b class="q">为什么总工艺师把漂亮的 3D 饼图退了回来？</b><p>年轻的化验员用一张五颜六色的 3D 饼图展示了酸奶发酵时 pH 的变化：7 个扇区，每个代表一小时。总工艺师看了一眼说：“我怎么从这里知道什么时候该停止发酵？”饼图展示的是<b>占比</b>，而 pH 不是“占比”— 它随时间<b>变化</b>。同样的数据画成带 4,6 标准线的折线图，答案一秒钟就能看出：“第 5 小时”。今天我们就练习这项技能 — 为数据选择合适的图表。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"图表（chart）","d":"表格数据的图形表示。在 Excel 中：Insert → Charts（Вставка → Диаграммы）。"},
    {"t":"数据系列（series）","d":"图表中同一颜色的一组数值，例如“pH”或“标准”。名称显示在图例中。"},
@@ -661,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="实验任务书" data-sub="实验课">
+<section class="sec" data-toc="实验任务书" data-sub="实验室">
   <h2>实验课任务书</h2>
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p>用 Excel 图表呈现食品产品质量指标（pH、水分、酸度、脂肪含量、次品）的实验室数据，显示标准和趋势，并对结果做出科学解释。</p></div>
@@ -690,7 +690,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </ol>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
+<section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论回顾：什么时候用哪种图表？</h2>
   <div class="table-wrap"><div class="cap">表 8.1. 目的 → 图表类型（以食品实验室为例）</div>
   <table><thead><tr><th>你想展示什么？</th><th>图表类型（Excel）</th><th>示例</th><th>不要选</th></tr></thead><tbody>
@@ -708,7 +708,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </section>
 
 <section class="sec" data-toc="图形与图表" data-sub="主题 8.1">
-  <h2>在 Excel 中按产品质量指标创建图表</h2>
+  <h2>在Excel中创建产品质量指标的图表和图形</h2>
   <p class="lead-p">示范任务：乳品厂实验室在<b>qatiq 发酵</b>过程中每小时测一次 pH。计划在 pH ≈ 4,6 时停止发酵（企业工艺规程中的假设值）。任务 — 把这一点画成直观的图表。</p>
   <div class="table-wrap"><div class="cap">表 8.2. 发酵记录（教学数据）</div>
   <table><thead><tr><th>A: 时间, 小时</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody>
@@ -721,7 +721,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li><div class="st-title">纵向建立表格</div><p>A1：<code>Vaqt, soat</code>，B1：<code>pH</code>，C1：<code>Me’yor</code>。A2:A8 填 0…6，B2:B8 填 pH 数值，C2 填 <code>4,6</code> 并向下填充。单位写在表头里 — Excel 会自动把它们带到坐标轴和图例中。</p></li>
     <li><div class="st-title">插入图表</div><p>选中 B1:C8（不要选时间列！）。<b>Insert → Charts → Insert Line or Area Chart → Line with Markers</b>（Вставка → Диаграммы → График → График с маркерами）。</p></li>
     <li><div class="st-title">把时间设为 X 轴</div><p>在图表上右键 → <b>Select Data</b>（Выбрать данные）→ <i>Horizontal (Category) Axis Labels</i> → <b>Edit</b> → 选中 A2:A8 → OK。现在 X 轴上显示的是 0…6 小时，而不是 1、2、3。</p></li>
-    <li><div class="st-title">标题和坐标轴名称</div><p>选中图表 → <b>Chart Design → Add Chart Element → Chart Title → Above Chart</b>：<code>Qatiq 发酵过程中 pH 的变化</code>。然后 <b>Add Chart Element → Axis Titles → Primary Horizontal</b>：<code>时间, 小时</code>；<b>Primary Vertical</b>：<code>pH</code>。（快捷方法：图表旁边的“+” — Chart Elements 按钮。）</p></li>
+    <li><div class="st-title">标题和坐标轴名称</div><p>选中图表 → <b>Chart Design → Add Chart Element → Chart Title → Above Chart</b>：<code>Qatiq 发酵过程中 pH 的变化</code>。然后 <b>Add Chart Element → Axis Titles → Primary Horizontal</b>：<code>Vaqt, soat</code>；<b>Primary Vertical</b>：<code>pH</code>。（快捷方法：图表旁边的“+” — Chart Elements 按钮。）</p></li>
     <li><div class="st-title">突出标准线</div><p>点击“标准”线 → <b>Format Data Series</b>（Ctrl+1）→ <i>Fill &amp; Line → Line → Dash type</i>：虚线，颜色 — 红色；<i>Marker → None</i>。如果标准系列属于另一种图表类型（例如柱形 + 折线）：<b>Chart Design → Change Chart Type → Combo</b>。</p></li>
     <li><div class="st-title">坐标轴范围</div><p>右键 Y 轴 → <b>Format Axis → Axis Options → Bounds</b>：Minimum <code>4</code>，Maximum <code>7</code>。如果 Excel 自动从 0 开始，pH 的变化看起来会“扁平”。<i>注意：</i>在柱形图中坐标轴不从 0 开始会夸大差异 — 要在结论中提到这一点。</p></li>
     <li><div class="st-title">复制到报告</div><p>选中图表按 Ctrl+C → 在 Word 中 <b>Home → Paste → Paste Special → Microsoft Excel Chart Object</b> 或 “Keep Source Formatting &amp; Link Data”。下方加题注：<i>“图 8.1. Qatiq 发酵过程中的 pH 动态”</i>（<b>References → Insert Caption</b>）。</p></li>
@@ -863,7 +863,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><span class="e">:ik-qidiruv:</span><b>审核</b>在 HACCP 审核中，巴氏杀菌温度曲线可以证明关键控制点处于受控状态。</div>
     <div><span class="e">:ik-kitob:</span><b>科学论文</b>实验结果用散点图和趋势方程来呈现 — 结论依靠数字。</div>
   </div>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"表示牛奶脂肪含量（%）和密度（kg/m³）之间关系的最合适图表？","o":["散点图（Scatter）+ 趋势线","饼图","柱形图","水平柱形图"],"a":0,"e":"两个数值量 — 散点图。"},
    {"q":"在图表中正确添加标准线的方法？","o":["把标准做成单独一列，在 Combo 图表中作为 Line 系列","用 Insert → Shapes → Line 画","写在标题里","让 Y 轴从标准值开始"],"a":0,"e":"这样标准与数据相关联，图表变化时它也不会错位。"},
    {"q":"Line 图中 X 轴如何工作？","o":["类别轴：数值等间距排列","真正的数值轴","对数轴","只用于日期"],"a":0,"e":"因此对不均匀的 X 要选 Scatter。"},
@@ -1079,8 +1079,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><small>← 上一课</small><b>实验课 7. 在 Excel 中计算食品产品的营养价值</b></a><a class="next" href="09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><small>下一课 →</small><b>实验课 9. 建立食品产品电子数据库</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“技术系统中的信息技术”课程大纲（TTAT1206）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><small>← 上一课</small><b>实验课 7. 在Excel中计算食品产品的营养价值</b></a><a class="next" href="09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><small>下一课 →</small><b>实验课 9. 建立食品产品的电子数据库</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

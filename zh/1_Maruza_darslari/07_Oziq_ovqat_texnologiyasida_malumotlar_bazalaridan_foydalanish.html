@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讲座 7. 在食品技术中使用数据库 — 技术系统中的信息技术</title>
+<title>讲座 7. 食品技术中数据库的使用 — 技术系统中的信息技术</title>
 <meta name="description" content="从商店买来的一盒酸奶背后，有一整条“数字足迹”：牛奶来自哪家牧场、有多少、酸度如何、用了哪种发酵剂菌株、批次 pH 值以及实验室结论。这一切都保存在数据库中。本课你将学习企业数据库是如何构成的、如何用 SQL 查询向它提问，以及处理遗传、基因组和蛋白质组数据的世界生物数据库。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html">
@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "ttat", "title": "在食品技术中使用数据库", "lead": "从商店买来的一盒酸奶背后，有一整条“数字足迹”：牛奶来自哪家牧场、有多少、酸度如何、用了哪种发酵剂菌株、批次 pH 值以及实验室结论。这一切都保存在<b>数据库</b>中。本课你将学习企业数据库是如何构成的、如何用 SQL 查询向它提问，以及处理遗传、基因组和蛋白质组数据的世界生物数据库。", "duration": "2 个学时（80 分钟）", "goals": ["能够说明电子表格与数据库的区别，以及表、记录、字段、主键和外键的概念", "能够读懂食品企业“供应商 → 原料 → 批次 → 分析”这种相互关联的表结构", "能够用 SELECT、WHERE、ORDER BY、JOIN、GROUP BY 和 UPDATE 查询从批次数据库中取得所需数据", "能够说出遗传、基因组和蛋白质组数据包含什么，以及它们保存在哪些数据库中（GenBank、UniProt、PDB、KEGG）", "能够读取 FASTA 格式的序列，并用程序计算 GC 含量和基序", "能够论证 FAIR 原则和元数据对有效利用生物数据的重要性"], "plan": ["保存、整理遗传、基因组、蛋白质组及其他生物数据，并有效利用这些数据的可能性"], "file": "07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "ttat", "title": "食品技术中数据库的使用", "lead": "从商店买来的一盒酸奶背后，有一整条“数字足迹”：牛奶来自哪家牧场、有多少、酸度如何、用了哪种发酵剂菌株、批次 pH 值以及实验室结论。这一切都保存在<b>数据库</b>中。本课你将学习企业数据库是如何构成的、如何用 SQL 查询向它提问，以及处理遗传、基因组和蛋白质组数据的世界生物数据库。", "duration": "2 个学时（80 分钟）", "goals": ["能够说明电子表格与数据库的区别，以及表、记录、字段、主键和外键的概念", "能够读懂食品企业“供应商 → 原料 → 批次 → 分析”这种相互关联的表结构", "能够用 SELECT、WHERE、ORDER BY、JOIN、GROUP BY 和 UPDATE 查询从批次数据库中取得所需数据", "能够说出遗传、基因组和蛋白质组数据包含什么，以及它们保存在哪些数据库中（GenBank、UniProt、PDB、KEGG）", "能够读取 FASTA 格式的序列，并用程序计算 GC 含量和基序", "能够论证 FAIR 原则和元数据对有效利用生物数据的重要性"], "plan": ["保存、整理遗传、基因组、蛋白质组及其他生物数据，并有效利用这些数据的可能性"], "file": "07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -632,7 +632,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <main>
 <header class="hero">
   <span class="kicker">讲座 · 技术系统 · IT</span>
-  <h1>在食品技术中使用数据库</h1>
+  <h1>食品技术中数据库的使用</h1>
   <p class="lead">从商店买来的一盒酸奶背后，有一整条“数字足迹”：牛奶来自哪家牧场、有多少、酸度如何、用了哪种发酵剂菌株、批次 pH 值以及实验室结论。这一切都保存在<b>数据库</b>中。本课你将学习企业数据库是如何构成的、如何用 SQL 查询向它提问，以及处理遗传、基因组和蛋白质组数据的世界生物数据库。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 7</b></span>
@@ -648,7 +648,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆一下术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个核心术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"数据库（database）","d":"相互关联的数据的有序集合，存储在计算机中，便于查找和修改。例如：工厂的所有批次及其分析结果。"},
    {"t":"DBMS（数据库管理系统）","d":"用于创建、填充、查询和保护数据库的程序。例如：SQLite、MySQL、PostgreSQL、Microsoft Access、Oracle。"},
@@ -689,7 +689,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <rect x="10" y="40" width="150" height="120" rx="10" fill="#22C55E" fill-opacity=".10" stroke="#22C55E" stroke-width="2"/>
         <rect x="10" y="40" width="150" height="26" rx="10" fill="#22C55E" fill-opacity=".35"/>
         <text x="85" y="58" text-anchor="middle" class="svg-text" font-weight="700">yetkazuvchi</text>
-        <text x="20" y="86" class="svg-text">PK id</text><text x="20" y="106" class="svg-muted">nomi</text><text x="20" y="126" class="svg-muted">tuman</text>
+        <text x="20" y="86" class="svg-text">PK id</text><text x="20" y="106" class="svg-muted">名称</text><text x="20" y="126" class="svg-muted">tuman</text>
         <rect x="190" y="40" width="160" height="160" rx="10" fill="#60A5FA" fill-opacity=".10" stroke="#60A5FA" stroke-width="2"/>
         <rect x="190" y="40" width="160" height="26" rx="10" fill="#60A5FA" fill-opacity=".35"/>
         <text x="270" y="58" text-anchor="middle" class="svg-text" font-weight="700">xomashyo</text>
@@ -697,10 +697,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <rect x="380" y="40" width="160" height="160" rx="10" fill="#F59E0B" fill-opacity=".10" stroke="#F59E0B" stroke-width="2"/>
         <rect x="380" y="40" width="160" height="26" rx="10" fill="#F59E0B" fill-opacity=".35"/>
         <text x="460" y="58" text-anchor="middle" class="svg-text" font-weight="700">partiya</text>
-        <text x="390" y="86" class="svg-text">PK id</text><text x="390" y="106" class="svg-muted">mahsulot</text><text x="390" y="126" fill="#F59E0B">FK xomashyo_id</text><text x="390" y="146" class="svg-muted">sana, miqdor_kg</text><text x="390" y="166" class="svg-muted">ph, holat</text>
+        <text x="390" y="86" class="svg-text">PK id</text><text x="390" y="106" class="svg-muted">商品</text><text x="390" y="126" fill="#F59E0B">FK xomashyo_id</text><text x="390" y="146" class="svg-muted">sana, miqdor_kg</text><text x="390" y="166" class="svg-muted">ph, holat</text>
         <rect x="570" y="40" width="140" height="140" rx="10" fill="#FB7185" fill-opacity=".10" stroke="#FB7185" stroke-width="2"/>
         <rect x="570" y="40" width="140" height="26" rx="10" fill="#FB7185" fill-opacity=".35"/>
-        <text x="640" y="58" text-anchor="middle" class="svg-text" font-weight="700">tahlil</text>
+        <text x="640" y="58" text-anchor="middle" class="svg-text" font-weight="700">分析</text>
         <text x="580" y="86" class="svg-text">PK id</text><text x="580" y="106" fill="#F59E0B">FK partiya_id</text><text x="580" y="126" class="svg-muted">korsatkich</text><text x="580" y="146" class="svg-muted">qiymat, natija</text>
         <path d="M160 82 C175 82,180 102,190 102" fill="none" stroke="#F59E0B" stroke-width="2"/>
         <path d="M350 82 C365 82,370 122,380 122" fill="none" stroke="#F59E0B" stroke-width="2"/>
@@ -916,7 +916,7 @@ WHERE id = 'P-1005';
 
   <h3>序列如何保存：FASTA 格式</h3>
   <p>DNA 用四个“字母”书写：<b>A</b>（腺嘌呤）、<b>T</b>（胸腺嘧啶）、<b>G</b>（鸟嘌呤）、<b>C</b>（胞嘧啶）。蛋白质则用 20 种氨基酸字母。保存这类序列最常用的方式是<b>FASTA</b>格式：第一行以 <code>&gt;</code> 符号开头，写标题（标识符和描述），后面几行是序列本身。</p>
-  <pre class="code"><span class="code-cap">FASTA（教学样例，不是真实基因）</span><span class="tc">&gt;namuna_01 Streptococcus thermophilus | o‘quv fragmenti</span>
+  <pre class="code"><span class="code-cap">FASTA（教学示例，并非真实基因）</span><span class="tc">&gt;namuna_01 Streptococcus thermophilus | o‘quv fragmenti</span>
 ATGACCGAATTCGGTGCATTAGCGGCTAAAGGTCTGGAATTCAAACGCTTAG
 GCTTAACGGATCCGTTGCAGGCAATCGGCGTTAA</pre>
   <p>处理生物序列最简单的计算之一是<b>GC 含量</b>：序列中 G 和 C 字母所占的比例（百分数）。它在不同物种之间差异明显，用于描述菌株特征。下面的程序读取序列，统计每个字母，计算 GC 含量，查找<b>GAATTC</b>基序（EcoRI 限制性内切酶识别的位点），并输出互补链。</p>
@@ -1041,8 +1041,8 @@ ORDER BY genom_mb;
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 7 结业测试"><script type="application/json">
   [{"q":"数据库中的一行（例如一个批次）叫什么？","o":["记录（record）","字段（field）","表（table）","索引"],"a":0,"e":"行——记录；列——字段。"},
    {"q":"批次表中的 <code>xomashyo_id</code> 列是哪种键？","o":["外键","主键","索引键","加密密钥"],"a":0,"e":"它指向原料表的主键。"},
@@ -1119,8 +1119,8 @@ ORDER BY genom_mb;
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><small>← 上一课</small><b>讲座 6. 使用 Microsoft Excel 完成食品产品的计算</b></a><a class="next" href="08_Oziq_ovqat_ishlab_chiqarish_jarayonlarida_kompyuter_tarmoqlar.html"><small>下一课 →</small><b>讲座 8. 计算机网络和 Internet 技术在食品生产过程中的应用</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><small>← 上一课</small><b>讲座 6. 使用Microsoft Excel完成食品产品的计算</b></a><a class="next" href="08_Oziq_ovqat_ishlab_chiqarish_jarayonlarida_kompyuter_tarmoqlar.html"><small>下一课 →</small><b>讲座 8. 食品生产过程中的计算机网络和互联网技术</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -638,7 +638,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <span class="chip">:ik-kitob: <b>讲座 10</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-zavod: <b>工厂模拟器</b> · Word、Excel、数据</span>
-    <span class="chip">⚡ 控制台从不睡觉</span>
+    <span class="chip">⚡ 控制台从不休眠</span>
   </div>
   <div class="num">10</div>
 </header>
@@ -648,7 +648,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆一下术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10 个核心术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"工艺过程自动控制系统","d":"由传感器、控制器、执行机构和软件组成、在人工参与最少的情况下控制工艺过程的系统。"},
    {"t":"传感器（sensor）","d":"把物理量（温度、压力、pH）转换为电信号的设备。是工厂的“感觉器官”。"},
@@ -702,7 +702,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <circle cx="160" cy="78" r="16" fill="none" stroke="#F59E0B" stroke-width="2"/><text x="160" y="83" text-anchor="middle" fill="#F59E0B" font-weight="700">±</text>
         <rect x="200" y="55" width="120" height="46" rx="10" fill="#60A5FA" fill-opacity=".2" stroke="#60A5FA"/><text x="260" y="76" text-anchor="middle" class="svg-text">控制器</text><text x="260" y="93" text-anchor="middle" class="svg-muted">PID</text>
         <rect x="350" y="55" width="120" height="46" rx="10" fill="#FB7185" fill-opacity=".2" stroke="#FB7185"/><text x="410" y="76" text-anchor="middle" class="svg-text">执行机构</text><text x="410" y="93" text-anchor="middle" class="svg-muted">加热器、阀门</text>
-        <rect x="500" y="55" width="160" height="46" rx="10" fill="#22C55E" fill-opacity=".2" stroke="#22C55E"/><text x="580" y="76" text-anchor="middle" class="svg-text">过程</text><text x="580" y="93" text-anchor="middle" class="svg-muted">发酵罐、烤炉</text>
+        <rect x="500" y="55" width="160" height="46" rx="10" fill="#22C55E" fill-opacity=".2" stroke="#22C55E"/><text x="580" y="76" text-anchor="middle" class="svg-text">进程</text><text x="580" y="93" text-anchor="middle" class="svg-muted">发酵罐、烤炉</text>
         <path d="M120 78 H144 M176 78 H200 M320 78 H350 M470 78 H500" stroke="#9CA3AF" stroke-width="2"/>
         <path d="M660 78 H670 V140 H160 V94" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4"/>
         <rect x="360" y="125" width="110" height="30" rx="8" fill="#F59E0B" fill-opacity=".2" stroke="#F59E0B"/><text x="415" y="145" text-anchor="middle" class="svg-text">传感器</text>
@@ -866,7 +866,7 @@ else:
   <h3>自动监控工艺参数</h3>
   <p>每个食品工艺中都有几个“决定性”参数。其中一部分在 HACCP 体系中属于<b>关键控制点</b>（CCP）：超出界限会威胁产品安全，因此要持续测量并自动记录。</p>
   <div class="table-wrap"><div class="cap">表 10.2. 工艺过程与监控参数（典型数值；具体工艺参数由工艺指导书规定）</div>
-  <table><thead><tr><th>工艺过程</th><th>主要参数</th><th>自动动作</th></tr></thead><tbody>
+  <table><thead><tr><th>过程</th><th>主要参数</th><th>自动动作</th></tr></thead><tbody>
     <tr><td>牛奶 HTST 巴氏杀菌</td><td>至少 72 °C，保持 15 s；流量</td><td>温度偏低时——流向转换阀、报警、记入日志</td></tr>
     <tr><td>UHT 处理</td><td>约 135–150 °C，数秒钟</td><td>调节温度和压力，控制无菌包装</td></tr>
     <tr><td>酸奶发酵</td><td>约 42–45 °C；直到 pH 达到 ≈ 4,5–4,6</td><td>恒温；pH 达到后转入冷却</td></tr>
@@ -1070,8 +1070,8 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 10 结业测试"><script type="application/json">
   [{"q":"把物理量转换为电信号的设备叫什么？","o":["Datchik","执行机构","ERP","Router"],"a":0,"e":"传感器——工厂的“感觉器官”。"},
    {"q":"向操作员显示流程画面、趋势和报警的系统是？","o":["SCADA","ERP","PLC","Pt100"],"a":0,"e":"Supervisory Control And Data Acquisition."},
@@ -1145,8 +1145,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"><small>← 上一课</small><b>讲座 9. 食品企业中的信息安全与数据保护</b></a><a class="next" href="11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><small>下一课 →</small><b>讲座 11. 人工智能和机器学习在生物技术中的应用</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"><small>← 上一课</small><b>讲座 9. 食品企业的信息安全与数据保护</b></a><a class="next" href="11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><small>下一课 →</small><b>讲座 11. 人工智能和机器学习在生物技术中的应用</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

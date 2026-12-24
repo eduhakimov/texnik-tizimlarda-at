@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 8. Computer networks and Internet technologies in food production processes — Information Technology in Technical Systems</title>
+<title>Lecture 8. Computer networks and Internet technologies in food production processes — Information Technologies in Technical Systems</title>
 <meta name="description" content="A refrigerated milk truck is on the road, and the temperature in its cargo compartment arrives on the technologist’s phone every minute. At that very moment a lab technician is downloading a new article from an international journal. Both are connected by computer networks and the Internet. In this lesson you will learn how a plant network is">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/08_Oziq_ovqat_ishlab_chiqarish_jarayonlarida_kompyuter_tarmoqlar.html">
@@ -614,7 +614,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "ttat", "title": "Computer networks and Internet technologies in food production processes", "lead": "A refrigerated milk truck is on the road, and the temperature in its cargo compartment arrives on the technologist’s phone every minute. At that very moment a lab technician is downloading a new article from an international journal. Both are connected by <b>computer networks and the Internet</b>. In this lesson you will learn how a plant network is built, about IoT sensors and cold chain monitoring, and about professional ways of searching, sharing and remotely accessing scientific data on the Internet.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the concepts of local (LAN) and global (WAN) network, router, IP address and protocol using a food enterprise as an example", "you can explain how cold chain temperature monitoring works with IoT sensors and the cloud, and what happens to the data when the connection is lost", "you can find scientific and regulatory information from sources such as Google Scholar, PubMed, ScienceDirect, FAO/Codex", "you can build a precise query with search operators (quotation marks, OR, minus, site:, filetype:)", "you can assess the reliability of a source and share scientific data through the cloud, DOI and open repositories", "you can describe the possibilities for safe remote access through VPN, remote desktop and cloud computing"], "plan": ["Possibilities for searching, sharing and remotely accessing scientific data over the Internet"], "file": "08_Oziq_ovqat_ishlab_chiqarish_jarayonlarida_kompyuter_tarmoqlar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technology in Technical Systems</span></a>
+  <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>
   <span class="crumb">/ Lecture / Lecture 8</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -638,7 +638,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <span class="chip">:ik-kitob: <b>Lecture 8</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>
-    <span class="chip">⚡ From the sensor to the cloud</span>
+    <span class="chip">⚡ From sensor to cloud</span>
   </div>
   <div class="num">08</div>
 </header>
@@ -675,13 +675,13 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       <g font-family="IBM Plex Sans, sans-serif" font-size="12">
         <rect x="10" y="20" width="300" height="220" rx="14" fill="#22C55E" fill-opacity=".07" stroke="#22C55E" stroke-dasharray="6 4"/>
         <text x="20" y="40" fill="#22C55E" font-weight="700">PRODUCTION NETWORK (OT)</text>
-        <circle cx="50" cy="90" r="16" fill="#F59E0B" fill-opacity=".3" stroke="#F59E0B"/><text x="50" y="94" text-anchor="middle" class="svg-text">T</text><text x="50" y="122" text-anchor="middle" class="svg-muted">temp.</text>
+        <circle cx="50" cy="90" r="16" fill="#F59E0B" fill-opacity=".3" stroke="#F59E0B"/><text x="50" y="94" text-anchor="middle" class="svg-text">T</text><text x="50" y="122" text-anchor="middle" class="svg-muted">temperature</text>
         <circle cx="110" cy="90" r="16" fill="#F59E0B" fill-opacity=".3" stroke="#F59E0B"/><text x="110" y="94" text-anchor="middle" class="svg-text">pH</text><text x="110" y="122" text-anchor="middle" class="svg-muted">pH meter</text>
         <circle cx="170" cy="90" r="16" fill="#F59E0B" fill-opacity=".3" stroke="#F59E0B"/><text x="170" y="94" text-anchor="middle" class="svg-text">P</text><text x="170" y="122" text-anchor="middle" class="svg-muted">pressure</text>
         <rect x="70" y="150" width="120" height="34" rx="8" fill="#60A5FA" fill-opacity=".2" stroke="#60A5FA"/><text x="130" y="172" text-anchor="middle" class="svg-text">controller (PLC)</text>
         <rect x="210" y="150" width="90" height="34" rx="8" fill="#60A5FA" fill-opacity=".2" stroke="#60A5FA"/><text x="255" y="172" text-anchor="middle" class="svg-text">SCADA</text>
         <path d="M50 106 L110 150 M110 106 L125 150 M170 106 L150 150 M190 167 L210 167" stroke="#9CA3AF" stroke-width="1.5" fill="none"/>
-        <rect x="330" y="110" width="70" height="60" rx="8" fill="#FB7185" fill-opacity=".2" stroke="#FB7185"/><text x="365" y="136" text-anchor="middle" class="svg-text">firewall</text><text x="365" y="154" text-anchor="middle" class="svg-muted">shield</text>
+        <rect x="330" y="110" width="70" height="60" rx="8" fill="#FB7185" fill-opacity=".2" stroke="#FB7185"/><text x="365" y="136" text-anchor="middle" class="svg-text">firewall</text><text x="365" y="154" text-anchor="middle" class="svg-muted">screen</text>
         <path d="M300 167 L330 150" stroke="#9CA3AF" stroke-width="1.5"/>
         <rect x="420" y="20" width="160" height="220" rx="14" fill="#60A5FA" fill-opacity=".07" stroke="#60A5FA" stroke-dasharray="6 4"/>
         <text x="430" y="40" fill="#60A5FA" font-weight="700">OFFICE NETWORK (IT)</text>
@@ -739,7 +739,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       <button type="button" class="m08-sp">Speed: ×1</button>
       <button type="button" class="m08-rs">↺ Reset</button>
     </div>
-    <div class="m08-road"><i></i><span style="left:10px">Andijon</span><span style="right:10px">Toshkent</span><b>:ik-mashina:</b></div>
+    <div class="m08-road"><i></i><span style="left:10px">Andijan</span><span style="right:10px">Tashkent</span><b>:ik-mashina:</b></div>
     <div class="m08-kpi">
       <div class="m08-k m08-kt">Cargo compartment temperature<b>4.0 °C</b></div>
       <div class="m08-k">On the road<b class="m08-kv">0 min</b></div>
@@ -817,7 +817,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>Search operators: console buttons</h3>
   <p>To a search engine you can give not just plain words but a <b>command</b>. The following operators work in Google and many other systems:</p>
   <div class="table-wrap"><div class="cap">Table 8.3. The main search operators</div>
-  <table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+  <table><thead><tr><th>Statement</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
     <tr><td><code>"…"</code></td><td>Exactly this phrase (with the word order)</td><td><code>"sovuq zanjir"</code></td></tr>
     <tr><td><code>OR</code></td><td>Either one or the other (in capital letters)</td><td><code>probiotik OR zakvaska</code></td></tr>
     <tr><td><code>-word</code></td><td>Exclude the results that contain this word</td><td><code>pasterizatsiya -sotiladi</code></td></tr>
@@ -970,7 +970,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li>The OT (production) and IT (office) networks are separated.</li>
     <li>IoT sensor → mobile network → cloud → phone; if the connection drops — store in memory, then transmit.</li>
     <li>Scientific search: Google Scholar, PubMed, ScienceDirect, DOAJ, FAO/Codex, lex.uz.</li>
-    <li>Operators: <code>"phrase"</code>, <code>OR</code>, <code>-word</code>, <code>site:</code>, <code>filetype:</code>.</li>
+    <li>Operators: <code>"ibora"</code>, <code>OR</code>, <code>-so‘z</code>, <code>site:</code>, <code>filetype:</code>.</li>
     <li>Sharing — cloud, collaborative editing, repository + DOI; remote access — only through a VPN.</li>
   </ol></div>
   <div class="hayot">
@@ -987,7 +987,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Check">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 8"><script type="application/json">
   [{"q":"What is the network inside a building that links the computers and the server of a plant laboratory called?","o":["LAN","WAN","PAN","Internet"],"a":0,"e":"A local network — Local Area Network."},
@@ -1061,8 +1061,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><small>← Previous lesson</small><b>Lecture 7. Using databases in food technology</b></a><a class="next" href="09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"><small>Next lesson →</small><b>Lecture 9. Information security and data protection in food enterprises</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the course program “Information Technology in Technical Systems” (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><small>← Previous lesson</small><b>Lecture 7. Using databases in food technology</b></a><a class="next" href="09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"><small>Next lesson →</small><b>Lecture 9. Information security and data protection at food enterprises</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Technologies in Technical Systems” course syllabus (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

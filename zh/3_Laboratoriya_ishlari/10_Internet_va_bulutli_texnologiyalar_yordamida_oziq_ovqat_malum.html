@@ -647,7 +647,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 <section class="sec" data-toc="关键术语" data-sub="词汇表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"云技术（cloud computing）","d":"通过互联网使用计算资源、存储空间和软件，而无需自备服务器。例如：Google Drive、Microsoft OneDrive、Google Sheets、Excel Online。"},
    {"t":"SaaS","d":"Software as a Service——软件即服务：在浏览器中运行，无需安装和更新（Google Workspace、Microsoft 365 网页应用）。"},
@@ -692,7 +692,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="callout warn"><span class="ct">安全</span><p>不要把账号密码告诉任何人，包括老师。实验课中只使用教学数据——不要把企业真实的机密数据上传到个人账号。如果在别人的电脑上操作，结束后务必退出账号（<b>Sign out</b>）。</p></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
+<section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论回顾：数据流</h2>
   <figure class="fig">
     <svg viewBox="0 0 700 170" role="img" aria-label="从 Forms 到 dashboard 的数据流">
@@ -736,13 +736,13 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li><div class="st-title">创建表单</div><p>Google Drive → <b>New → Google Forms → Blank form</b>（Создать → Google Формы）。名称：<code>成品质量——实验室</code>。把表单移动到 <code>01_Forma</code> 文件夹（表单窗口中的文件夹图标）。</p></li>
     <li><div class="st-title">问题及其类型</div><p><i>批号</i>——Short answer；<i>产品</i>——<b>Dropdown</b>（Sut 3,2 %、Qatiq、Yogurt、Kefir）；<i>pH</i> 和 <i>温度，°C</i>——Short answer；<i>测量日期</i>——<b>Date</b>；<i>化验员</i>——Dropdown（姓名列表）。每一项都勾选 <b>Required</b>。</p></li>
     <li><div class="st-title">回答验证</div><p>在 pH 问题上点击三个点 (⋮) → <b>Response validation</b> → <i>Number → Between</i> → <code>3</code> 和 <code>8</code>，错误提示：“pH 必须在 3–8 之间”。温度也同样设置（例如 0–100）。这是数据质量的第一道防线。</p></li>
-    <li><div class="st-title">把回答连接到表格</div><p><b>Responses</b>（Ответы）标签页 → <b>Link to Sheets</b> → <i>Create a new spreadsheet</i> → 名称 <code>质量日志</code>。把表格移动到 <code>02_Jurnal</code> 文件夹。把回答工作表（默认名称类似“Form Responses 1”）重命名为 <code>Javoblar</code>。</p></li>
+    <li><div class="st-title">把回答连接到表格</div><p><b>Responses</b>（Ответы）标签页 → <b>Link to Sheets</b> → <i>Create a new spreadsheet</i> → 名称 <code>Sifat jurnali</code>。把表格移动到 <code>02_Jurnal</code> 文件夹。把回答工作表（默认名称类似“Form Responses 1”）重命名为 <code>Javoblar</code>。</p></li>
     <li><div class="st-title">测试</div><p><b>Preview</b>（眼睛图标）或通过 <b>Send → 链接</b> 在手机上打开表单，提交 5–6 条测试回答。其中一条把 pH 填成 12——表单应该拒绝接受。</p></li>
   </ol>
 
   <h3>:ik-asbob: 第 2 步。日志：用公式处理</h3>
   <ol class="steps">
-    <li><div class="st-title">独立的计算工作表</div><p>点击底部的“+”新建工作表：<code>Hisob</code>。A1：<code>产品</code>，B1：<code>平均 pH</code>，C1：<code>批次数</code>。在 A2:A5 中填入产品名称。</p></li>
+    <li><div class="st-title">独立的计算工作表</div><p>点击底部的“+”新建工作表：<code>Hisob</code>。A1：<code>Mahsulot</code>，B1：<code>O‘rtacha pH</code>，C1：<code>Partiyalar soni</code>。在 A2:A5 中填入产品名称。</p></li>
     <li><div class="st-title">条件平均值与计数</div><p>假设在<i>Javoblar</i>工作表中，C 列是产品，D 列是 pH。B2：<code>=AVERAGEIF(Javoblar!C:C; A2; Javoblar!D:D)</code>，C2：<code>=COUNTIF(Javoblar!C:C; A2)</code>——向下填充。</p></li>
     <li><div class="st-title">用一个公式汇总（可选）</div><p><code>=QUERY(Javoblar!A:F; "select C, avg(D), count(D) where C is not null group by C"; 1)</code>——QUERY 是 Sheets 特有的强大函数：一种类似 SQL 的语言（回忆一下实验课 9！）。</p></li>
     <li><div class="st-title">条件格式</div><p>在<i>Javoblar</i>工作表中选中 pH 列 → <b>Format → Conditional formatting</b> → <i>Custom formula is</i>：为超出标准的值设置条件，例如酸奶：<code>=AND($C2="Qatiq"; $D2&gt;4,6)</code> → 红色背景。（公式的写法取决于表格的语言设置：使用逗号还是分号。）</p></li>
@@ -750,7 +750,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <h3>:ik-asbob: 第 3 步。面板：IMPORTRANGE 与共享</h3>
   <ol class="steps">
-    <li><div class="st-title">独立的面板表格</div><p>在 <code>03_Panel</code> 文件夹中新建 Google Sheets：<code>领导面板</code>。为什么要单独建？不让厂长看到日志本身，以免误改——他只需要汇总后的结果。</p></li>
+    <li><div class="st-title">独立的面板表格</div><p>在 <code>03_Panel</code> 文件夹中新建 Google Sheets：<code>Rahbar paneli</code>。为什么要单独建？不让厂长看到日志本身，以免误改——他只需要汇总后的结果。</p></li>
     <li><div class="st-title">IMPORTRANGE</div><p>A1：<code>=IMPORTRANGE("https://docs.google.com/spreadsheets/d/…/edit"; "Hisob!A1:C5")</code>——第一个参数是<i>质量日志</i>的地址（从浏览器地址栏复制），第二个是工作表名称和区域，放在英文双引号中。单元格中会显示 <b>#REF!</b> → 把鼠标移到上面 → <b>Allow access</b>（Разрешить доступ）。</p></li>
     <li><div class="st-title">图表</div><p>选中 A1:B5 → <b>Insert → Chart</b> → 在 Chart editor 中选择 <i>Column chart</i>，设置标题和坐标轴名称（实验课 8 的规则！）。</p></li>
     <li><div class="st-title">共享</div><p>右上角的 <b>Share</b> 按钮 → 用邮箱添加人员 → 选择角色（Viewer / Commenter / Editor）→ <i>Notify people</i>。下方的 <b>General access</b>：<i>Restricted</i>。齿轮图标（Settings）：根据情况取消勾选“Editors can change permissions and share”和“Viewers and commenters can see the option to download, print, and copy”。</p></li>
@@ -769,7 +769,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主任务" data-sub="练习">
+<section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
   <p class="lead-p">模拟器中的 3 个步骤（表单、权限、IMPORTRANGE）是自动检查的主要任务。下面还有 4 个任务。</p>
   <div class="w-order" data-title="从表单到面板：正确的顺序"><script type="application/json">
@@ -848,7 +848,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><span class="e">:ik-bulut:</span><b>分厂</b>多个车间或分厂的日志通过 IMPORTRANGE 汇总到同一个面板。</div>
     <div><span class="e">:ik-qalqon:</span><b>审计痕迹</b>谁在何时修改了什么，都保存在版本历史中。</div>
   </div>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"在哪里把表单回答连接到 Google Sheets 表格？","o":["Forms → Responses → Link to Sheets","Sheets → Data → Forms","Drive → Share","Forms → Settings → Presentation"],"a":0,"e":"Responses 标签页中的 Sheets 图标或“Link to Sheets”。"},
    {"q":"IMPORTRANGE 的第二个参数怎么写？","o":["\"Hisob!A1:C5\"","Hisob!A1:C5（不加引号）","A1:C5","\"Hisob\";\"A1:C5\""],"a":0,"e":"工作表名称和区域——放在同一个文本字符串中。"},
    {"q":"只需查看的领导应该给哪个权限？","o":["Viewer","Editor","Owner","Commenter + Editor"],"a":0,"e":"最小权限：查看只需 Viewer 即可。"},
@@ -1014,8 +1014,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><small>← 上一课</small><b>实验课 9. 建立食品产品电子数据库</b></a><a class="next" href="11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><small>下一课 →</small><b>实验课 11. 在食品技术中使用信息安全工具</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据课程大纲“技术系统中的信息技术”（TTAT1206）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><small>← 上一课</small><b>实验课 9. 建立食品产品的电子数据库</b></a><a class="next" href="11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><small>下一课 →</small><b>实验课 11. 在食品技术中使用信息安全工具</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -638,7 +638,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <span class="chip">:ik-kitob: <b>Practical class 7</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>
-    <span class="chip">⚡ From a number to a decision</span>
+    <span class="chip">⚡ From number to decision</span>
   </div>
   <div class="num">07</div>
 </header>
@@ -661,8 +661,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>In the lecture (Lecture 5) you saw how to organize experimental results in a spreadsheet and do statistical calculations, and in Practical classes 5–6 you calculated recipes and raw material consumption. Today we apply these skills to <b>quality control</b>. The logic of the work is simple: <b>measure → table → statistics → compare with the norm → conclusion → visual highlighting</b>.</p>
   <figure class="fig">
     <svg viewBox="0 0 720 130" role="img" aria-label="Stages of quality analysis">
@@ -691,7 +691,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <tr><td>Rounding</td><td><code>=ROUND(B13;3)</code></td><td>ОКРУГЛ</td><td>a report does not need extra digits</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">Separator: semicolon or comma?</span><p>On a computer with Russian or Uzbek regional settings, Excel separates arguments with a <b>semicolon</b> (<code>;</code>) and writes decimals with a <b>comma</b> (<code>3,2</code>). With English settings, arguments are separated with a <b>comma</b> and decimals are written with a <b>point</b> (<code>3.2</code>). This depends on the Windows “Region” (Регион) setting. The trainer on the page accepts both separators, and decimals are written with a <b>point</b>.</p></div>
-  <div class="w-tf" data-title="Warm-up: 4 statements"><script type="application/json">
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"<code>=AVERAGE(B2:B11)</code> counts an empty cell as 0.","a":false,"e":"AVERAGE ignores empty cells completely. A cell with 0 written in it is counted — this difference matters!"},
    {"s":"The smaller the standard deviation, the more stable the production process.","a":true,"e":"A small s means the values lie close together around the mean, and quality changes little from batch to batch."},
    {"s":"<code>=COUNTIF(F2:F11;\"brak\")</code> also counts cells written as “Brak”.","a":true,"e":"COUNTIF does not distinguish upper and lower case in a text condition."},
@@ -730,7 +730,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <div class="a07-cf">
           <b>Conditional formatting</b>
           <div class="a07-cfrow"><label>Range <input class="a07-cr" type="text" value="C2:C11"></label></div>
-          <div class="a07-cfrow"><label>Rule <select class="a07-ct"><option value="gt">Greater Than (Больше)</option><option value="lt">Less Than (Меньше)</option><option value="btw">Between (Между)</option><option value="eq">Equal To (Равно)</option><option value="txt">Text that Contains (Текст содержит)</option></select></label></div>
+          <div class="a07-cfrow"><label>Rule <select class="a07-ct"><option value="gt">Greater Than</option><option value="lt">Less Than</option><option value="btw">Between</option><option value="eq">Equal To</option><option value="txt">Text that Contains</option></select></label></div>
           <div class="a07-cfrow"><label>Value <input class="a07-ca" type="text" value=""></label><label class="a07-cbw">and <input class="a07-cb" type="text" value=""></label></div>
           <div class="a07-cfrow"><label>Format <select class="a07-cc"><option value="r">Light red fill, dark red text</option><option value="y">Yellow fill, dark yellow text</option><option value="g">Green fill, dark green text</option></select></label></div>
           <div class="a07-cfrow"><button class="btn sm primary a07-cfa" type="button">Apply (OK)</button><button class="btn sm a07-cfx" type="button">Delete the rules</button></div>
@@ -778,7 +778,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Typing <code>3.25%</code> or <code>1028 kg</code> in a cell</td><td>the value turns into text, AVERAGE skips it, IF works wrongly</td><td>only a number in the cell, the unit in the header</td></tr>
+    <tr><td>Typing <code>3,25%</code> or <code>1028 kg</code> in a cell</td><td>the value turns into text, AVERAGE skips it, IF works wrongly</td><td>only a number in the cell, the unit in the header</td></tr>
     <tr><td><code>=16&lt;=C2&lt;=21</code></td><td>always FALSE</td><td><code>=AND(C2&gt;=16;C2&lt;=21)</code></td></tr>
     <tr><td>Writing a decimal with the wrong sign (<code>3.2</code> ↔ <code>3,2</code>)</td><td>the number stays text or the formula breaks</td><td>Check the Windows regional settings: Region → Additional settings</td></tr>
     <tr><td>Writing 0 for an unmeasured sample</td><td>the mean and the standard deviation “break”</td><td>leave the cell empty, write the reason in a comment</td></tr>
@@ -1107,8 +1107,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><small>← Previous lesson</small><b>Practical class 6. Calculating raw material consumption and the amount of finished product in Excel</b></a><a class="next" href="08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html"><small>Next lesson →</small><b>Practical class 8. Presenting food product data with charts and graphs</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · based on the course program “Information Technologies in Technical Systems” (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><small>← Previous lesson</small><b>Practical class 6. Calculating raw material consumption and the quantity of finished product in Excel</b></a><a class="next" href="08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html"><small>Next lesson →</small><b>Practical class 8. Representing food product data with charts and graphs</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information Technologies in Technical Systems” course syllabus (TTAT1206) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

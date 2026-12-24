@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实验课 9. 建立食品产品电子数据库 — 技术系统中的信息技术</title>
+<title>实验课 9. 建立食品产品的电子数据库 — 技术系统中的信息技术</title>
 <meta name="description" content="商店里有人投诉了一盒 qatiq。工厂必须在几分钟内答复：这批产品用的是哪批牛奶、哪个牧场的、哪天生产的，同一批牛奶还做了哪些产品？在 Excel 表里查这些要花几个小时，而在结构合理的电子数据库里">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html">
@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L09", "kind": "laboratoriya", "num": 9, "prog": "ttat", "title": "建立食品产品电子数据库", "lead": "商店里有人投诉了一盒 qatiq。工厂必须在几分钟内答复：这批产品用的是哪批牛奶、哪个牧场的、哪天生产的，同一批牛奶还做了哪些产品？在 Excel 表里查这些要花几个小时，而在结构合理的<b>电子数据库</b>中 — 只需一条 SQL 查询。在这次实验课中，你将设计乳品厂的小型数据库，创建表、录入数据，并用查询解决可追溯性问题。", "duration": "2 个学时（80 分钟）", "goals": ["能够把食品企业的数据（供应商、原料入库、产品、批次）拆分成相互关联的独立表", "能够正确选择主键（PRIMARY KEY）、外键（FOREIGN KEY）和数据类型", "能够用 CREATE TABLE、INSERT、UPDATE 命令创建表、录入和修改数据", "能够在 SELECT 查询中使用 WHERE、ORDER BY、JOIN、GROUP BY 和聚合函数", "能够在 Microsoft Access 或 DB Browser for SQLite 中创建表、关系和查询", "能够独立编写从批次追溯到原料（traceability）的查询"], "plan": ["建立食品产品电子数据库"], "file": "09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L09", "kind": "laboratoriya", "num": 9, "prog": "ttat", "title": "建立食品产品的电子数据库", "lead": "商店里有人投诉了一盒 qatiq。工厂必须在几分钟内答复：这批产品用的是哪批牛奶、哪个牧场的、哪天生产的，同一批牛奶还做了哪些产品？在 Excel 表里查这些要花几个小时，而在结构合理的<b>电子数据库</b>中 — 只需一条 SQL 查询。在这次实验课中，你将设计乳品厂的小型数据库，创建表、录入数据，并用查询解决可追溯性问题。", "duration": "2 个学时（80 分钟）", "goals": ["能够把食品企业的数据（供应商、原料入库、产品、批次）拆分成相互关联的独立表", "能够正确选择主键（PRIMARY KEY）、外键（FOREIGN KEY）和数据类型", "能够用 CREATE TABLE、INSERT、UPDATE 命令创建表、录入和修改数据", "能够在 SELECT 查询中使用 WHERE、ORDER BY、JOIN、GROUP BY 和聚合函数", "能够在 Microsoft Access 或 DB Browser for SQLite 中创建表、关系和查询", "能够独立编写从批次追溯到原料（traceability）的查询"], "plan": ["建立食品产品的电子数据库"], "file": "09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -632,22 +632,22 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <main>
 <header class="hero">
   <span class="kicker">实验课 · 技术系统 · IT</span>
-  <h1>建立食品产品电子数据库</h1>
+  <h1>建立食品产品的电子数据库</h1>
   <p class="lead">商店里有人投诉了一盒 qatiq。工厂必须在几分钟内答复：这批产品用的是哪批牛奶、哪个牧场的、哪天生产的，同一批牛奶还做了哪些产品？在 Excel 表里查这些要花几个小时，而在结构合理的<b>电子数据库</b>中 — 只需一条 SQL 查询。在这次实验课中，你将设计乳品厂的小型数据库，创建表、录入数据，并用查询解决可追溯性问题。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实验课 9</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-zavod: <b>工厂模拟器</b> · Word、Excel、数据</span>
-    <span class="chip">⚡ 一条查询 — 整条链路</span>
+    <span class="chip">⚡ 一次查询，整条链路</span>
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够把食品企业的数据（供应商、原料入库、产品、批次）拆分成相互关联的独立表</li><li>能够正确选择主键（PRIMARY KEY）、外键（FOREIGN KEY）和数据类型</li><li>能够用 CREATE TABLE、INSERT、UPDATE 命令创建表、录入和修改数据</li><li>能够在 SELECT 查询中使用 WHERE、ORDER BY、JOIN、GROUP BY 和聚合函数</li><li>能够在 Microsoft Access 或 DB Browser for SQLite 中创建表、关系和查询</li><li>能够独立编写从批次追溯到原料（traceability）的查询</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>建立食品产品电子数据库</li></ol></div></div><div class="pyto"><p>数据库设计的黄金法则：<b>每个事实只存储在一个地方</b>。供应商的名称只放在“yetkazuvchi”表里，批次中只放它的编号（id）。这样名称一变，只需在一处修改 — 所有查询都会自动更新。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够把食品企业的数据（供应商、原料入库、产品、批次）拆分成相互关联的独立表</li><li>能够正确选择主键（PRIMARY KEY）、外键（FOREIGN KEY）和数据类型</li><li>能够用 CREATE TABLE、INSERT、UPDATE 命令创建表、录入和修改数据</li><li>能够在 SELECT 查询中使用 WHERE、ORDER BY、JOIN、GROUP BY 和聚合函数</li><li>能够在 Microsoft Access 或 DB Browser for SQLite 中创建表、关系和查询</li><li>能够独立编写从批次追溯到原料（traceability）的查询</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>建立食品产品的电子数据库</li></ol></div></div><div class="pyto"><p>数据库设计的黄金法则：<b>每个事实只存储在一个地方</b>。供应商的名称只放在“yetkazuvchi”表里，批次中只放它的编号（id）。这样名称一变，只需在一处修改 — 所有查询都会自动更新。</p></div></section>
 <div class="hook"><b class="q">Excel 里 3 000 行 — 还是数据库里 4 张表？</b><p>一家小型乳品厂一整年把所有东西都记在一张 Excel 表里：每一行都有日期、牧场名称、牧场所在地区、牛奶质量、脂肪含量、酸度、产品名称、批量、pH……牧场名称在一处写成“Bo‘ston FX”，另一处是“Boston f/x”，第三处是“Bo‘ston fermer”。收到投诉时，要筛选“用这个牧场的牛奶生产的所有批次”就变得不可能了。数据库用结构解决这个问题：每样东西放在自己的表里，表与表之间通过<b>键</b>相连。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"数据库（database）","d":"有序存储、相互关联的数据集合。管理它的程序是数据库管理系统（DBMS）：Access、SQLite、MySQL、PostgreSQL。"},
    {"t":"表、记录、字段","d":"表 — 同一类对象（例如批次）。记录（行）— 一个对象。字段（列）— 它的属性（日期、pH）。"},
@@ -661,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="实验任务书" data-sub="实验课">
+<section class="sec" data-toc="实验任务书" data-sub="实验室">
   <h2>实验课任务书</h2>
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p>以乳品厂为例设计食品产品的关系型数据库，创建表及它们之间的关系，录入数据，并用 SQL 查询进行筛选、排序、分组和批次追溯。</p></div>
@@ -691,7 +691,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </ol>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
+<section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论回顾：数据库的结构</h2>
   <p>我们的“SutBaza”由 4 张表组成。连线 — 是外键：“一个供应商 — 多笔入库”“一笔入库 — 多个批次”“一种产品 — 多个批次”（一对多，1:N 关系）。</p>
   <figure class="fig">
@@ -699,15 +699,15 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="10" y="20" width="150" height="100" rx="10" fill="rgba(96,165,250,.12)" stroke="#60A5FA" stroke-width="2"/>
         <text x="85" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">yetkazuvchi</text>
-        <text x="20" y="62" fill="#F59E0B">id  PK</text><text x="20" y="80" fill="#B3BCC8">nomi</text><text x="20" y="98" fill="#B3BCC8">tuman</text>
+        <text x="20" y="62" fill="#F59E0B">id  PK</text><text x="20" y="80" fill="#B3BCC8">名称</text><text x="20" y="98" fill="#B3BCC8">tuman</text>
         <rect x="200" y="20" width="170" height="140" rx="10" fill="rgba(34,197,94,.12)" stroke="#22C55E" stroke-width="2"/>
         <text x="285" y="40" text-anchor="middle" fill="#22C55E" font-weight="700">入库（原料奶）</text>
         <text x="210" y="62" fill="#F59E0B">id  PK</text><text x="210" y="80" fill="#FB7185">yetkazuvchi_id  FK</text><text x="210" y="98" fill="#B3BCC8">sana, massa_kg</text><text x="210" y="116" fill="#B3BCC8">yog</text><text x="210" y="134" fill="#B3BCC8">kislotalik</text>
         <rect x="410" y="20" width="160" height="160" rx="10" fill="rgba(245,158,11,.12)" stroke="#F59E0B" stroke-width="2"/>
         <text x="490" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">partiya</text>
-        <text x="420" y="62" fill="#F59E0B">id  PK</text><text x="420" y="80" fill="#FB7185">mahsulot_id  FK</text><text x="420" y="98" fill="#FB7185">kirim_id  FK</text><text x="420" y="116" fill="#B3BCC8">sana, miqdor</text><text x="420" y="134" fill="#B3BCC8">ph</text><text x="420" y="152" fill="#B3BCC8">holat</text>
+        <text x="420" y="62" fill="#F59E0B">id  PK</text><text x="420" y="80" fill="#FB7185">mahsulot_id  FK</text><text x="420" y="98" fill="#FB7185">kirim_id  FK</text><text x="420" y="116" fill="#B3BCC8">sana, miqdor</text><text x="420" y="134" fill="#B3BCC8">ph</text><text x="420" y="152" fill="#B3BCC8">状态</text>
         <rect x="410" y="195" width="280" height="50" rx="10" fill="rgba(167,139,250,.12)" stroke="#A78BFA" stroke-width="2"/>
-        <text x="550" y="214" text-anchor="middle" fill="#A78BFA" font-weight="700">mahsulot</text>
+        <text x="550" y="214" text-anchor="middle" fill="#A78BFA" font-weight="700">商品</text>
         <text x="420" y="234" fill="#B3BCC8"><tspan fill="#F59E0B">id PK</tspan>, nomi, turi, yog, saqlash_kun, narx</text>
         <g stroke="#7A8594" stroke-width="2" fill="none"><path d="M160 62 L200 80"/><path d="M370 62 L410 98"/><path d="M590 80 L640 80 L640 195"/></g>
         <g fill="#7A8594" font-size="11"><text x="165" y="58">1</text><text x="188" y="94">N</text><text x="374" y="58">1</text><text x="396" y="112">N</text><text x="575" y="76">N</text><text x="646" y="190">1</text></g>
@@ -730,7 +730,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 </section>
 
 <section class="sec" data-toc="电子数据库" data-sub="主题 9.1">
-  <h2>建立食品产品电子数据库</h2>
+  <h2>建立食品产品的电子数据库</h2>
   <p class="lead-p">我们先在计算机上的程序里创建数据库（方案 A 或 B），然后在浏览器的 SQL 任务中用同一个数据库编写查询。</p>
 
   <div class="tabs">
@@ -888,7 +888,7 @@ CREATE TABLE tahlil (
 );
   </script></div>
 
-  <div class="w-sql" data-title="6. 新供应商和产品（INSERT）" data-desc="1) yetkazuvchi: id 5, nomi ‘Qorasuv sut FX’, tuman ‘Qo‘rg‘ontepa’. 2) mahsulot: id 7, nomi ‘Ayron 1,5%’, turi ‘ayron’, yog 1.5, saqlash_kun 5, narx 7000." data-tekshir="SELECT (SELECT COUNT(*) FROM yetkazuvchi WHERE id=5 AND nomi='Qorasuv sut FX' AND tuman='Qo‘rg‘ontepa'), (SELECT COUNT(*) FROM mahsulot WHERE id=7 AND nomi='Ayron 1,5%' AND turi='ayron' AND yog=1.5 AND saqlash_kun=5 AND narx=7000), (SELECT COUNT(*) FROM yetkazuvchi), (SELECT COUNT(*) FROM mahsulot)">
+  <div class="w-sql" data-title="6. 新供应商和产品（INSERT）" data-desc="1) 供应商：id 5，名称 ‘Qorasuv sut FX’，区 ‘Qo‘rg‘ontepa’. 2) 产品：id 7，名称 ‘Ayron 1,5%’，类型 ‘ayron’, yog 1.5, saqlash_kun 5, narx 7000." data-tekshir="SELECT (SELECT COUNT(*) FROM yetkazuvchi WHERE id=5 AND nomi='Qorasuv sut FX' AND tuman='Qo‘rg‘ontepa'), (SELECT COUNT(*) FROM mahsulot WHERE id=7 AND nomi='Ayron 1,5%' AND turi='ayron' AND yog=1.5 AND saqlash_kun=5 AND narx=7000), (SELECT COUNT(*) FROM yetkazuvchi), (SELECT COUNT(*) FROM mahsulot)">
   <script type="text/plain" class="baza">
 CREATE TABLE yetkazuvchi (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, tuman TEXT);
 INSERT INTO yetkazuvchi VALUES (1,'Bo‘ston FX','Asaka'),(2,'Yashil vodiy FX','Marhamat'),(3,'Oltin sut MChJ','Andijon'),(4,'Navro‘z agro','Xo‘jaobod');
@@ -985,7 +985,7 @@ ORDER BY jami_kg DESC;
     <tr><td>文本不加引号：<code>WHERE turi = qatiq</code></td><td>no such column: qatiq</td><td>文本要放在单引号中：<code>'qatiq'</code></td></tr>
     <tr><td>JOIN 中漏写了 ON 条件</td><td>笛卡尔积 — 多出大量不需要的行</td><td><code>ON m.id = p.mahsulot_id</code></td></tr>
     <tr><td>GROUP BY 中有不带聚合的列</td><td>随机值或报错（取决于 DBMS）</td><td>SELECT 中每个普通列也要出现在 GROUP BY 中</td></tr>
-    <tr><td>把日期存成 ‘05.11.2026’（SQLite）</td><td>排序和范围查询出错</td><td>ISO format: ‘2026-11-05’</td></tr>
+    <tr><td>把日期存成 ‘05.11.2026’（SQLite）</td><td>排序和范围查询出错</td><td>ISO格式：‘2026-11-05’</td></tr>
   </tbody></table></div>
 </section>
 
@@ -1052,7 +1052,7 @@ ORDER BY p.id;
     <div><span class="e">:ik-baza:</span><b>LIMS</b>实验室信息系统也是用类似的关联表来存储样品、分析和结果的。</div>
     <div><span class="e">:ik-savat:</span><b>零售</b>网店的商品卡片也来自数据库：名称、成分、价格、库存。</div>
   </div>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"partiya 表中的 kirim_id 字段是什么键？","o":["外键（FOREIGN KEY）","主键","索引","Agregat"],"a":0,"e":"它指向 kirim 表的主键。"},
    {"q":"保质期等于或少于 7 天的产品条件是？","o":["WHERE saqlash_kun <= 7","WHERE saqlash_kun < 7","WHERE saqlash_kun = 7","HAVING saqlash_kun <= 7"],"a":0,"e":"“等于或小于”— <=。"},
    {"q":"哪个查询能给出每种产品类型的批次数？","o":["SELECT m.turi, COUNT(*) FROM partiya p JOIN mahsulot m ON m.id = p.mahsulot_id GROUP BY m.turi;","SELECT turi, COUNT(*) FROM mahsulot;","SELECT COUNT(turi) FROM partiya;","SELECT * FROM partiya GROUP BY id;"],"a":0,"e":"要把批次与产品连接起来，再按类型分组。"},
@@ -1173,8 +1173,8 @@ ORDER BY p.id;
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><small>← 上一课</small><b>实验课 8. 在 Excel 中按产品质量指标创建图表</b></a><a class="next" href="10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><small>下一课 →</small><b>实验课 10. 利用互联网和云技术处理食品数据</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“技术系统中的信息技术”课程大纲（TTAT1206）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><small>← 上一课</small><b>实验课 8. 在Excel中创建产品质量指标的图表和图形</b></a><a class="next" href="10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><small>下一课 →</small><b>实验课 10. 利用互联网和云技术处理食品数据</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

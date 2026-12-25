@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L09", "kind": "laboratoriya", "num": 9, "prog": "ttat", "title": "建立食品产品的电子数据库", "lead": "商店里有人投诉了一盒 qatiq。工厂必须在几分钟内答复：这批产品用的是哪批牛奶、哪个牧场的、哪天生产的，同一批牛奶还做了哪些产品？在 Excel 表里查这些要花几个小时，而在结构合理的<b>电子数据库</b>中 — 只需一条 SQL 查询。在这次实验课中，你将设计乳品厂的小型数据库，创建表、录入数据，并用查询解决可追溯性问题。", "duration": "2 个学时（80 分钟）", "goals": ["能够把食品企业的数据（供应商、原料入库、产品、批次）拆分成相互关联的独立表", "能够正确选择主键（PRIMARY KEY）、外键（FOREIGN KEY）和数据类型", "能够用 CREATE TABLE、INSERT、UPDATE 命令创建表、录入和修改数据", "能够在 SELECT 查询中使用 WHERE、ORDER BY、JOIN、GROUP BY 和聚合函数", "能够在 Microsoft Access 或 DB Browser for SQLite 中创建表、关系和查询", "能够独立编写从批次追溯到原料（traceability）的查询"], "plan": ["建立食品产品的电子数据库"], "file": "09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L09", "kind": "laboratoriya", "num": 9, "prog": "ttat", "title": "建立食品产品的电子数据库", "lead": "商店里有人投诉了一盒 qatiq。工厂必须在几分钟内答复：这批产品用的是哪批牛奶、哪个牧场的、哪天生产的，同一批牛奶还做了哪些产品？在 Excel 表里查这些要花几个小时，而在结构合理的<b>电子数据库</b>中 — 只需一条 SQL 查询。在这次实验课中，你将设计乳品厂的小型数据库，创建表、录入数据，并用查询解决可追溯性问题。", "duration": "2 个学时（80 分钟）", "goals": ["把食品企业的数据（供应商、原料入库、产品、批次）拆分成相互关联的独立表", "正确选择主键（PRIMARY KEY）、外键（FOREIGN KEY）和数据类型", "用 CREATE TABLE、INSERT、UPDATE 命令创建表、录入和修改数据", "在 SELECT 查询中使用 WHERE、ORDER BY、JOIN、GROUP BY 和聚合函数", "在 Microsoft Access 或 DB Browser for SQLite 中创建表、关系和查询", "独立编写从批次追溯到原料（traceability）的查询"], "plan": ["建立食品产品的电子数据库"], "file": "09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -642,12 +642,12 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够把食品企业的数据（供应商、原料入库、产品、批次）拆分成相互关联的独立表</li><li>能够正确选择主键（PRIMARY KEY）、外键（FOREIGN KEY）和数据类型</li><li>能够用 CREATE TABLE、INSERT、UPDATE 命令创建表、录入和修改数据</li><li>能够在 SELECT 查询中使用 WHERE、ORDER BY、JOIN、GROUP BY 和聚合函数</li><li>能够在 Microsoft Access 或 DB Browser for SQLite 中创建表、关系和查询</li><li>能够独立编写从批次追溯到原料（traceability）的查询</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>建立食品产品的电子数据库</li></ol></div></div><div class="pyto"><p>数据库设计的黄金法则：<b>每个事实只存储在一个地方</b>。供应商的名称只放在“yetkazuvchi”表里，批次中只放它的编号（id）。这样名称一变，只需在一处修改 — 所有查询都会自动更新。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>把食品企业的数据（供应商、原料入库、产品、批次）拆分成相互关联的独立表</li><li>正确选择主键（PRIMARY KEY）、外键（FOREIGN KEY）和数据类型</li><li>用 CREATE TABLE、INSERT、UPDATE 命令创建表、录入和修改数据</li><li>在 SELECT 查询中使用 WHERE、ORDER BY、JOIN、GROUP BY 和聚合函数</li><li>在 Microsoft Access 或 DB Browser for SQLite 中创建表、关系和查询</li><li>独立编写从批次追溯到原料（traceability）的查询</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>建立食品产品的电子数据库</li></ol></div></div><div class="pyto"><p>数据库设计的黄金法则：<b>每个事实只存储在一个地方</b>。供应商的名称只放在“yetkazuvchi”表里，批次中只放它的编号（id）。这样名称一变，只需在一处修改 — 所有查询都会自动更新。</p></div></section>
 <div class="hook"><b class="q">Excel 里 3 000 行 — 还是数据库里 4 张表？</b><p>一家小型乳品厂一整年把所有东西都记在一张 Excel 表里：每一行都有日期、牧场名称、牧场所在地区、牛奶质量、脂肪含量、酸度、产品名称、批量、pH……牧场名称在一处写成“Bo‘ston FX”，另一处是“Boston f/x”，第三处是“Bo‘ston fermer”。收到投诉时，要筛选“用这个牧场的牛奶生产的所有批次”就变得不可能了。数据库用结构解决这个问题：每样东西放在自己的表里，表与表之间通过<b>键</b>相连。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"数据库（database）","d":"有序存储、相互关联的数据集合。管理它的程序是数据库管理系统（DBMS）：Access、SQLite、MySQL、PostgreSQL。"},
    {"t":"表、记录、字段","d":"表 — 同一类对象（例如批次）。记录（行）— 一个对象。字段（列）— 它的属性（日期、pH）。"},
@@ -661,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="实验任务书" data-sub="实验室">
+<section class="sec" data-toc="实验任务书" data-sub="实验">
   <h2>实验课任务书</h2>
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p>以乳品厂为例设计食品产品的关系型数据库，创建表及它们之间的关系，录入数据，并用 SQL 查询进行筛选、排序、分组和批次追溯。</p></div>
@@ -686,7 +686,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li><b>确定字段和类型。</b>每张表的列、数据类型（文本、整数、小数、日期）和主键。</li>
     <li><b>建立关系。</b>外键：入库 → 供应商，批次 → 入库，批次 → 产品。</li>
     <li><b>录入数据</b>（用 INSERT 或表单）并检查正确性。</li>
-    <li><b>查询：</b>筛选、排序、连接、分组。</li>
+    <li><b>查询：</b>选取、排序、连接、分组。</li>
     <li><b>可追溯性查询</b>和报告整理。</li>
   </ol>
 </section>
@@ -1052,7 +1052,7 @@ ORDER BY p.id;
     <div><span class="e">:ik-baza:</span><b>LIMS</b>实验室信息系统也是用类似的关联表来存储样品、分析和结果的。</div>
     <div><span class="e">:ik-savat:</span><b>零售</b>网店的商品卡片也来自数据库：名称、成分、价格、库存。</div>
   </div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"partiya 表中的 kirim_id 字段是什么键？","o":["外键（FOREIGN KEY）","主键","索引","Agregat"],"a":0,"e":"它指向 kirim 表的主键。"},
    {"q":"保质期等于或少于 7 天的产品条件是？","o":["WHERE saqlash_kun <= 7","WHERE saqlash_kun < 7","WHERE saqlash_kun = 7","HAVING saqlash_kun <= 7"],"a":0,"e":"“等于或小于”— <=。"},
    {"q":"哪个查询能给出每种产品类型的批次数？","o":["SELECT m.turi, COUNT(*) FROM partiya p JOIN mahsulot m ON m.id = p.mahsulot_id GROUP BY m.turi;","SELECT turi, COUNT(*) FROM mahsulot;","SELECT COUNT(turi) FROM partiya;","SELECT * FROM partiya GROUP BY id;"],"a":0,"e":"要把批次与产品连接起来，再按类型分组。"},
@@ -1095,7 +1095,7 @@ ORDER BY p.id;
    "学校食堂：菜品、食谱（含营养价值 — 见实验课 7）、菜单日、份数。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>ER 图正确：表、PK/FK、1:N 关系</td><td>1</td></tr>
     <tr><td>表已创建并填入数据，类型正确</td><td>1</td></tr>
     <tr><td>6 条查询运行正确（WHERE、ORDER BY、JOIN、GROUP BY）</td><td>2</td></tr>
@@ -1110,7 +1110,7 @@ ORDER BY p.id;
     <div><b>键</b>PRIMARY KEY 标识记录，FOREIGN KEY 连接各表。</div>
     <div><b>完整性</b>不能为不存在的原料登记批次 — 这不是错误，而是保护。</div>
     <div><b>SELECT</b>WHERE — 筛选，ORDER BY — 排序，JOIN — 连接，GROUP BY — 分组。</div>
-    <div><b>谨慎</b>执行 UPDATE 和 DELETE 之前，先用同样的 WHERE 做 SELECT。</div>
+    <div><b>谨慎操作</b>执行UPDATE和DELETE之前，先用同样的WHERE执行SELECT。</div>
     <div><b>可追溯性</b>四张表的 JOIN — 一条查询从批次追溯到牧场。</div>
     <div><b>工具</b>Access、DB Browser for SQLite 或其他 DBMS — SQL 到处几乎都一样。</div>
   </div>

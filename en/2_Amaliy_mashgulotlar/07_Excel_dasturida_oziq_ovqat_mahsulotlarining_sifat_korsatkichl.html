@@ -642,7 +642,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>place laboratory results in a correctly structured Excel table (one row — one batch, one column — one indicator)</li><li>evaluate the stability of quality with AVERAGE, MIN, MAX, STDEV.S and the coefficient of variation</li><li>produce an automatic conformity conclusion for every batch with IF and AND</li><li>count the number and the share of valid and rejected batches with COUNTIF</li><li>apply Conditional Formatting rules through the menu and highlight out-of-range values</li><li>classify a product into grades with a nested IF and turn the result into a conclusion for the technologist</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Analyzing the quality indicators of food products in Excel</li></ol></div></div><div class="pyto"><p>Rule of practice: after writing a formula, <b>check one batch by hand</b>. For example, in P-03 the fat content is 3.18% — below the norm, so it must come out as “Brak”. If it matches, fill the formula down.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>place laboratory results in a correctly structured Excel table (one row — one batch, one column — one indicator)</li><li>evaluate the stability of quality with AVERAGE, MIN, MAX, STDEV.S and the coefficient of variation</li><li>produce an automatic conformity conclusion for every batch with IF and AND</li><li>count the number and the share of valid and rejected batches with COUNTIF</li><li>apply Conditional Formatting rules through the menu and highlight out-of-range values</li><li>classify a product into grades with a nested IF and turn the result into a conclusion for the technologist</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Analyzing the quality indicators of food products in Excel</li></ol></div></div><div class="pyto"><p>Rule of practice: after writing a formula, <b>check one batch by hand</b>. For example, in P-03 the fat content is 3.18% — below the norm, so it must come out as “Brak”. If it matches, fill the formula down.</p></div></section>
 <div class="hook"><b class="q">Why were 3 batches out of 10 returned, and nobody noticed it in the morning?</b><p>At a dairy plant in Andijan the lab technician writes the fat content, acidity and density of each batch in a notebook. The numbers are right, except… nobody <b>compared them with the norm</b>. In the evening the batches returned from the store turned out to be exactly the ones outside the norm. In Excel this job could have been done in 10 seconds: a single IF formula writes “Brak”, and conditional formatting paints the cell red. Today you will assemble exactly this “automatic inspector” yourself.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -682,7 +682,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </figure>
   <div class="table-wrap"><div class="cap">Table 7.1. The functions needed today (English / Russian Excel)</div>
   <table><thead><tr><th>Task</th><th>Sample formula</th><th>Russian name</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Mean</td><td><code>=AVERAGE(B2:B11)</code></td><td>СРЗНАЧ</td><td>an empty cell is not counted</td></tr>
+    <tr><td>Moderately often</td><td><code>=AVERAGE(B2:B11)</code></td><td>СРЗНАЧ</td><td>an empty cell is not counted</td></tr>
     <tr><td>Smallest / largest</td><td><code>=MIN(B2:B11)</code>, <code>=MAX(B2:B11)</code></td><td>МИН, МАКС</td><td>range (размах) = MAX − MIN</td></tr>
     <tr><td>Standard deviation</td><td><code>=STDEV.S(B2:B11)</code></td><td>СТАНДОТКЛОН.В</td><td>the old <code>STDEV</code> also works</td></tr>
     <tr><td>Coefficient of variation</td><td><code>=B13/B12*100</code></td><td>—</td><td>there is no separate function, use a formula</td></tr>
@@ -709,7 +709,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <ol class="steps">
     <li><div class="st-title">Table structure</div><p>Headers from A1: <b>Batch | Fat, % | Acidity, °T | Density, kg/m³ | (empty) | Conclusion</b>. Each batch is one row (rows 2–11). Write the unit in the header, not in the cell: the cell should contain only a number, otherwise Excel takes it for text.</p></li>
     <li><div class="st-title">Freeze the header</div><p><b>View → Freeze Panes → Freeze Top Row</b> (Вид → Закрепить области → Закрепить верхнюю строку). In a long table the header stays visible when you scroll down.</p></li>
-    <li><div class="st-title">The statistics block</div><p>In A12–A16: Mean, St. deviation, CV %, Min, Max. In B12 <code>=AVERAGE(B2:B11)</code>, in B13 <code>=STDEV.S(B2:B11)</code>, in B14 <code>=B13/B12*100</code>, in B15 <code>=MIN(B2:B11)</code>, in B16 <code>=MAX(B2:B11)</code>. Then select B12:B16 and drag the fill handle <b>to the right</b> as far as column D — the formulas are copied and adapt to columns C and D.</p></li>
+    <li><div class="st-title">The statistics block</div><p>In A12–A16 enter: Mean, St. deviation, CV %, Min, Max. In B12 <code>=AVERAGE(B2:B11)</code>, in B13 <code>=STDEV.S(B2:B11)</code>, in B14 <code>=B13/B12*100</code>, in B15 <code>=MIN(B2:B11)</code>, in B16 <code>=MAX(B2:B11)</code>. Then select B12:B16 and drag the fill handle <b>to the right</b> as far as column D: the formulas are copied and adjust to columns C and D.</p></li>
     <li><div class="st-title">The conclusion formula</div><p>In F2: <code>=IF(AND(B2&gt;=3.2;C2&gt;=16;C2&lt;=21;D2&gt;=1027);"Yaroqli";"Brak")</code>. <b>Double-click</b> the fill handle — the formula copies itself down to row 11.</p></li>
     <li><div class="st-title">Counting</div><p>In F12 <code>=COUNTIF(F2:F11;"Yaroqli")</code>, in F13 the share of rejects: <code>=COUNTIF(F2:F11;"Brak")/COUNTA(F2:F11)*100</code>.</p></li>
     <li><div class="st-title">Conditional formatting</div><p>Select C2:C11 → <b>Home → Conditional Formatting → Highlight Cells Rules → Greater Than…</b> (Главная → Условное форматирование → Правила выделения ячеек → Больше…) → <code>21</code> → “Light Red Fill with Dark Red Text” (Светло-красная заливка и темно-красный текст) → OK. In the same way for F2:F11 use <b>Text that Contains…</b> (Текст содержит…) → <code>Brak</code>.</p></li>
@@ -723,7 +723,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="card a07-xl" id="a07-sut">
     <div class="a07-head"><span class="a07-led on"></span><b>DAIRY-LAB · Shift No. 2</b><span class="a07-tag">10 batches</span></div>
     <div class="a07-bar"><span class="a07-nb">A1</span><span class="a07-fx">fx</span><input class="a07-in" type="text" spellcheck="false" autocomplete="off" aria-label="Formula bar"><button class="btn sm primary a07-ok" type="button">✓</button></div>
-    <div class="a07-tools"><button class="btn sm a07-fd" type="button">↓ Fill down</button><button class="btn sm a07-fr" type="button">→ Fill right</button><button class="btn sm a07-cl" type="button">Clear</button><button class="btn sm a07-sf" type="button">Show formulas</button><button class="btn sm a07-rs" type="button">Restart</button></div>
+    <div class="a07-tools"><button class="btn sm a07-fd" type="button">↓ Fill down</button><button class="btn sm a07-fr" type="button">→ Fill right</button><button class="btn sm a07-cl" type="button">Clearing</button><button class="btn sm a07-sf" type="button">Show formulas</button><button class="btn sm a07-rs" type="button">Restart</button></div>
     <div class="a07-main">
       <div class="a07-wrap"><div class="table-wrap"><table class="a07-t"></table></div></div>
       <div class="a07-side">
@@ -799,7 +799,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div class="card a07-xl" id="a07-non">
       <div class="a07-head"><span class="a07-led on"></span><b>BREAD-LAB · Line No. 1</b><span class="a07-tag">8 batches</span></div>
       <div class="a07-bar"><span class="a07-nb">A1</span><span class="a07-fx">fx</span><input class="a07-in" type="text" spellcheck="false" autocomplete="off" aria-label="Formula bar"><button class="btn sm primary a07-ok" type="button">✓</button></div>
-      <div class="a07-tools"><button class="btn sm a07-fd" type="button">↓ Fill down</button><button class="btn sm a07-cl" type="button">Clear</button><button class="btn sm a07-sf" type="button">Show formulas</button><button class="btn sm a07-rs" type="button">Restart</button></div>
+      <div class="a07-tools"><button class="btn sm a07-fd" type="button">↓ Fill down</button><button class="btn sm a07-cl" type="button">Clearing</button><button class="btn sm a07-sf" type="button">Show formulas</button><button class="btn sm a07-rs" type="button">Restart</button></div>
       <div class="a07-main">
         <div class="a07-wrap"><div class="table-wrap"><table class="a07-t"></table></div></div>
         <div class="a07-side"><ul class="a07-ms"></ul></div>
@@ -988,7 +988,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   var D={A1:'Partiya',B1:'Fat, %',C1:'Acid, °T',D1:'Zichlik',E1:'',F1:'Summary'};
   var sut=[['P-01',3.25,17,1028],['P-02',3.31,18,1029],['P-03',3.18,19,1027],['P-04',3.40,22,1028],['P-05',3.22,17,1030],['P-06',3.28,20,1027],['P-07',3.35,16,1031],['P-08',3.21,21,1029],['P-09',3.30,18,1026],['P-10',3.27,19,1028]];
   sut.forEach(function(r,i){D['A'+(i+2)]=r[0];D['B'+(i+2)]=r[1];D['C'+(i+2)]=r[2];D['D'+(i+2)]=r[3];});
-  D.A12='Mean';D.A13='St. dev.';D.A14='CV, %';D.A15='Min';D.A16='Max';D.E12='Yaroqli:';D.E13='Brak, %:';delete D.E1;
+  D.A12='Moderately often';D.A13='St. dev.';D.A14='CV, %';D.A15='Min';D.A16='Max';D.E12='Yaroqli:';D.E13='Brak, %:';delete D.E1;
   function col(k){return sut.map(function(r){return r[k];});}
   function mean(a){return a.reduce(function(x,y){return x+y;},0)/a.length;}
   function ssd(a){var m=mean(a);return Math.sqrt(a.reduce(function(x,y){return x+(y-m)*(y-m);},0)/(a.length-1));}
@@ -1060,7 +1060,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
   <p>Independent study topic in the course program: <b>“Calculating the efficiency of a biotechnological process with Excel. Calculating the composition of a product electronically in food biotechnology.”</b> (6 hours).</p>
-  <p>For your variant build a table of conditional (study) data for at least <b>12 batches</b> and in Excel do: (1) AVERAGE, STDEV.S, CV, MIN and MAX for each indicator; (2) the norms in a separate table, the conclusion column with IF/AND (with absolute references); (3) the number and share of valid/rejected batches with COUNTIF; (4) at least two conditional formatting rules; (5) a half-page conclusion: which indicator is the least stable and what could be the reason. Save the file as <code>Familiya_A07_variant.xlsx</code>.</p>
+  <p>Make a table of illustrative (training) data for at least <b>12 batches</b> for your variant, and in Excel: (1) AVERAGE, STDEV.S, CV, MIN, MAX for each indicator; (2) the norms in a separate table and a conclusion column using IF/AND (with absolute references); (3) the number and share of passed/rejected batches using COUNTIF; (4) at least two conditional formatting rules; (5) a half-page conclusion: which indicator is the most unstable and what might be the reason. Save the file as <code>Familiya_A07_variant.xlsx</code>.</p>
   <div class="w-variant" data-title="Individual task: the product and indicators"><script type="application/json">
   ["Yogurt: acidity (°T), fat content (%), dry matter (%)",
    "Wheat bread: moisture (%), porosity (%), acidity (degrees), mass (g)",
@@ -1095,7 +1095,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><b>Counting and share</b>COUNTIF — the number, COUNTIF / COUNTA × 100 — the share; no “hard-coded” numbers.</div>
     <div><b>A signal for the eye</b>Conditional formatting paints a value outside the norm red — it does not change the value itself.</div>
     <div><b>Grading</b>In a nested IF the strictest condition comes first.</div>
-    <div><b>Next step</b>In Practical class 8 we turn these results into charts and graphs.</div>
+    <div><b>Next step</b>In Practical class 8 we will turn these results into charts and graphs.</div>
   </div>
 </section>
 <section class="final" id="natija">

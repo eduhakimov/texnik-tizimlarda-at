@@ -642,12 +642,12 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你将学会在 Google Forms 中创建带回答验证（Response validation）的质量指标采集表单</li><li>你将学会把表单回答连接到 Google Sheets 表格，并用 AVERAGEIF、COUNTIF、QUERY 函数进行处理</li><li>你将学会用 IMPORTRANGE 把一个表格中的数据自动传送到另一个表格（例如领导面板）</li><li>你将学会按最小权限原则为文件和文件夹分配访问权限（Viewer、Commenter、Editor、公开链接）</li><li>你将学会通过版本历史（Version history）恢复被删除或损坏的数据</li><li>你将学会通过 IMPORTDATA 和文件导入把互联网上的开放数据引入表格</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>利用互联网和云技术处理食品数据</li></ol></div></div><div class="pyto"><p>云端工作有两条规则：<b>单一数据源</b>（数据只在一处录入，其他地方引用它）和<b>最小权限</b>（给每个人刚好够完成工作的权限，不多给）。我会在模拟器里检验这两条。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>你将学会在 Google Forms 中创建带回答验证（Response validation）的质量指标采集表单</li><li>你将学会把表单回答连接到 Google Sheets 表格，并用 AVERAGEIF、COUNTIF、QUERY 函数进行处理</li><li>你将学会用 IMPORTRANGE 把一个表格中的数据自动传送到另一个表格（例如领导面板）</li><li>你将学会按最小权限原则为文件和文件夹分配访问权限（Viewer、Commenter、Editor、公开链接）</li><li>你将学会通过版本历史（Version history）恢复被删除或损坏的数据</li><li>你将学会通过 IMPORTDATA 和文件导入把互联网上的开放数据引入表格</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>利用互联网和云技术处理食品数据</li></ol></div></div><div class="pyto"><p>云端工作有两条规则：<b>单一数据源</b>（数据只在一处录入，其他地方引用它）和<b>最小权限</b>（给每个人刚好够完成工作的权限，不多给）。我会在模拟器里检验这两条。</p></div></section>
 <div class="hook"><b class="q">“质量日志_最终_正确_v7 (2).xlsx”——是不是很眼熟？</b><p>化验员把文件发到邮箱，工艺师修改后发回，班组长在旧副本上填写，厂长又打开了第三份副本。一周后出现了四个不同的“最新”文件，巴氏杀菌机的一半数据也丢失了。在云技术中，文件不会到处流转：<b>数据只存放在一处</b>，每个人以自己的权限访问，每一次修改都会保存在历史记录中。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="词汇表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"云技术（cloud computing）","d":"通过互联网使用计算资源、存储空间和软件，而无需自备服务器。例如：Google Drive、Microsoft OneDrive、Google Sheets、Excel Online。"},
    {"t":"SaaS","d":"Software as a Service——软件即服务：在浏览器中运行，无需安装和更新（Google Workspace、Microsoft 365 网页应用）。"},
@@ -661,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="实验手册" data-sub="实验室">
+<section class="sec" data-toc="实验手册" data-sub="实验">
   <h2>实验课手册</h2>
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p>借助互联网和云服务（Google Drive、Forms、Sheets），采集食品企业实验室的数据、自动处理、安全地共享给其他用户，并管理修改历史。</p></div>
@@ -753,7 +753,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li><div class="st-title">独立的面板表格</div><p>在 <code>03_Panel</code> 文件夹中新建 Google Sheets：<code>Rahbar paneli</code>。为什么要单独建？不让厂长看到日志本身，以免误改——他只需要汇总后的结果。</p></li>
     <li><div class="st-title">IMPORTRANGE</div><p>A1：<code>=IMPORTRANGE("https://docs.google.com/spreadsheets/d/…/edit"; "Hisob!A1:C5")</code>——第一个参数是<i>质量日志</i>的地址（从浏览器地址栏复制），第二个是工作表名称和区域，放在英文双引号中。单元格中会显示 <b>#REF!</b> → 把鼠标移到上面 → <b>Allow access</b>（Разрешить доступ）。</p></li>
     <li><div class="st-title">图表</div><p>选中 A1:B5 → <b>Insert → Chart</b> → 在 Chart editor 中选择 <i>Column chart</i>，设置标题和坐标轴名称（实验课 8 的规则！）。</p></li>
-    <li><div class="st-title">共享</div><p>右上角的 <b>Share</b> 按钮 → 用邮箱添加人员 → 选择角色（Viewer / Commenter / Editor）→ <i>Notify people</i>。下方的 <b>General access</b>：<i>Restricted</i>。齿轮图标（Settings）：根据情况取消勾选“Editors can change permissions and share”和“Viewers and commenters can see the option to download, print, and copy”。</p></li>
+    <li><div class="st-title">共享</div><p>右上角的<b>Share</b>按钮 → 用email添加人员 → 选择角色（Viewer / Commenter / Editor）→ <i>Notify people</i>。下方的<b>General access</b>设为<i>Restricted</i>。齿轮图标（Settings）：视情况取消勾选“Editors can change permissions and share”和“Viewers and commenters can see the option to download, print, and copy”。</p></li>
   </ol>
 
   <h3>:ik-zavod: 云实验模拟器</h3>
@@ -844,11 +844,11 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li>Version history：命名、比较、恢复。</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">:ik-telefon:</span><b>直接在车间录入</b>化验员通过手机上的表单录入——不会再有从纸质日志重新抄写的错误。</div>
+    <div><span class="e">:ik-telefon:</span><b>直接从车间录入</b>化验员用手机上的表单录入——不再有从纸质记录本转抄的错误。</div>
     <div><span class="e">:ik-bulut:</span><b>分厂</b>多个车间或分厂的日志通过 IMPORTRANGE 汇总到同一个面板。</div>
     <div><span class="e">:ik-qalqon:</span><b>审计痕迹</b>谁在何时修改了什么，都保存在版本历史中。</div>
   </div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在哪里把表单回答连接到 Google Sheets 表格？","o":["Forms → Responses → Link to Sheets","Sheets → Data → Forms","Drive → Share","Forms → Settings → Presentation"],"a":0,"e":"Responses 标签页中的 Sheets 图标或“Link to Sheets”。"},
    {"q":"IMPORTRANGE 的第二个参数怎么写？","o":["\"Hisob!A1:C5\"","Hisob!A1:C5（不加引号）","A1:C5","\"Hisob\";\"A1:C5\""],"a":0,"e":"工作表名称和区域——放在同一个文本字符串中。"},
    {"q":"只需查看的领导应该给哪个权限？","o":["Viewer","Editor","Owner","Commenter + Editor"],"a":0,"e":"最小权限：查看只需 Viewer 即可。"},
@@ -891,7 +891,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    "客户投诉：产品、批次、原因；面板——按原因的帕累托图。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>表单：问题类型和回答验证正确</td><td>1</td></tr>
     <tr><td>日志和面板：公式、IMPORTRANGE、图表可正常运行</td><td>2</td></tr>
     <tr><td>角色表符合最小权限原则，链接已关闭</td><td>1</td></tr>
@@ -902,13 +902,13 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>数据流</b>表单 → 日志 → 面板：数据只录入一次，其余全自动。</div>
+    <div><b>数据流</b>表单 → 记录表 → 看板：数据只录入一次，其余全部自动完成。</div>
     <div><b>质量把关在入口</b>Response validation 从一开始就拦截错误值。</div>
     <div><b>公式</b>AVERAGEIF、COUNTIF、QUERY——放在单独的计算工作表中。</div>
     <div><b>IMPORTRANGE</b>实时连接表格；第一次需要 Allow access。</div>
-    <div><b>权限</b>最小权限：Viewer / Commenter / Editor，General access——Restricted。</div>
-    <div><b>历史</b>Version history——从错误中回退，也是审计痕迹。</div>
-    <div><b>互联网</b>IMPORTDATA、IMPORTHTML、File → Import——开放数据进入表格。</div>
+    <div><b>权限</b>最小权限：Viewer / Commenter / Editor，General access设为Restricted。</div>
+    <div><b>历史记录</b>Version history——纠错回退，并留下审计痕迹。</div>
+    <div><b>互联网</b>IMPORTDATA、IMPORTHTML、File → Import——把公开数据引入表格。</div>
   </div>
 </section>
 

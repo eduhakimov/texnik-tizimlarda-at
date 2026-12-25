@@ -638,11 +638,11 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <span class="chip">:ik-kitob: <b>Lecture 3</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>
-    <span class="chip">⚡ From raw data to conclusion</span>
+    <span class="chip">⚡ From raw data to a conclusion</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>name data collection methods (manual entry, scanner, sensor and logger, instrument export, camera) with examples</li><li>calculate data volume and choose a storage format (CSV, XLSX, database, cloud) with justification</li><li>carry out the steps of cleaning raw data and detect errors and outliers</li><li>calculate and interpret the mean, median, standard deviation and coefficient of variation</li><li>explain what bioinformatics is and the idea of comparing DNA sequences</li><li>show in the simulator how classification with artificial intelligence works and how its accuracy is assessed</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Processing and analyzing biological data and results with special software tools, bioinformatics, statistical analysis and artificial intelligence</li></ol></div></div><div class="pyto"><p>Statistics is not “loving numbers” but the art of “not trusting numbers”. Look at every table with suspicion first: is the unit right, is the comma in the right place, is there an empty cell? In the cleaning simulator you will practise exactly that.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>name data collection methods (manual entry, scanner, sensor and logger, instrument export, camera) with examples</li><li>calculate data volume and choose a storage format (CSV, XLSX, database, cloud) with justification</li><li>carry out the steps of cleaning raw data and detect errors and outliers</li><li>calculate and interpret the mean, median, standard deviation and coefficient of variation</li><li>explain what bioinformatics is and the idea of comparing DNA sequences</li><li>show in the simulator how classification with artificial intelligence works and how its accuracy is assessed</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Processing and analyzing biological data and results with special software tools, bioinformatics, statistical analysis and artificial intelligence</li></ol></div></div><div class="pyto"><p>Statistics is not “loving numbers” but the art of “not trusting numbers”. Look at every table with suspicion first: is the unit right, is the comma in the right place, is there an empty cell? In the cleaning simulator you will practise exactly that.</p></div></section>
 <div class="hook"><b class="q">Can one wrong comma turn a whole batch into “rejects”?</b><p>A lab technician, in a hurry, entered the milk’s fat content as <code>34</code> instead of <code>3,4</code>. At the end of the day the program calculated the average fat content — the result went above 6 %, and the system marked the whole batch “not matching the recipe”. As important as <b>collecting</b> data is <b>checking and processing it correctly</b>. Today we learn to find such errors and to draw reliable conclusions from data.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -678,7 +678,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <tr><td>Export from a laboratory instrument</td><td>An analyzer outputs results to a CSV file</td><td>No retyping, accurate</td><td>The file format differs by instrument</td></tr>
     <tr><td>A camera and images</td><td>The colour and shape of a product on a conveyor</td><td>Catches even differences invisible to the eye</td><td>A large volume, complex analysis</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">The golden rule</span><p>Every record should have at least <b>what</b> was measured (the indicator and unit), <b>when</b> (date and time), <b>where/from what</b> (a sample or batch code) and <b>who or which instrument</b> measured it. Without these, a number can later prove nothing.</p></div>
+  <div class="callout tip"><span class="ct">The golden rule</span><p>Every record must contain at least <b>what</b> was measured (indicator and unit), <b>when</b> (date and time), <b>where/on what</b> (sample or batch code) and <b>who or which instrument</b> did the measuring. Without these, a number can later prove nothing.</p></div>
 
   <h3>2. Storing data: format and volume</h3>
   <div class="table-wrap"><div class="cap">Table 3.2. Storage formats and places</div>
@@ -689,7 +689,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <tr><td>Cloud storage</td><td>Branches, remote access, automatic versions</td><td>Access rights and confidentiality (Lectures 4 and 9)</td></tr>
     <tr><td>A historical archive (SCADA historian)</td><td>Continuous sensor records</td><td>Needs a compression and retention policy</td></tr>
   </tbody></table></div>
-  <p>Data volume is measured in <b>bytes</b>: 1 KB ≈ 1000 bytes, 1 MB ≈ 1000 KB, 1 GB ≈ 1000 MB (in the binary system you multiply by 1024; the difference is small for practical calculation). One sensor record (time, sensor code, value) is only tens of bytes, but there are many sensors and they work non-stop. Try calculating for your own factory in the calculator below.</p>
+  <p>Data volume is measured in <b>bytes</b>: 1 KB ≈ 1000 bytes, 1 MB ≈ 1000 KB, 1 GB ≈ 1000 MB (in the binary system you multiply by 1024; for practical calculations the difference is small). One sensor record (time, sensor code, value) is only a few dozen bytes, but there are many sensors and they work non-stop. Use the calculator below to work it out for your own factory.</p>
 
   <div class="card" id="m03-vol">
     <style>
@@ -746,7 +746,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 <section class="sec" data-toc="Statistics, bioinformatics, AI" data-sub="Topic 3.1">
   <h2>Processing and analyzing biological data and results with special software tools, bioinformatics, statistical analysis and artificial intelligence</h2>
-  <p class="lead-p">Collected and stored data is not yet an answer. Four tools are used to get reliable conclusions from it: <b>special programs</b>, <b>statistical analysis</b>, <b>bioinformatics</b> and <b>artificial intelligence</b>. We will look at them in turn.</p>
+  <p class="lead-p">Collected and stored data is not yet an answer. Four tools are used to draw a reliable conclusion from it: <b>specialized software</b>, <b>statistical analysis</b>, <b>bioinformatics</b> and <b>artificial intelligence</b>. We will look at them one by one.</p>
 
   <h3>Special software tools</h3>
   <div class="table-wrap"><div class="cap">Table 3.3. Programs that work with biological data</div>
@@ -762,7 +762,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>Key indicators of statistical analysis</h3>
   <p>Each sample of the same product differs slightly: this is natural variation. Statistics answers two questions: <b>“what is typical?”</b> (the central value) and <b>“how stable is it?”</b> (the spread).</p>
   <div class="table-wrap"><div class="cap">Table 3.4. Key statistical indicators and Excel functions</div>
-  <table><thead><tr><th>Indicator</th><th>Formula / meaning</th><th>Excel</th></tr></thead><tbody>
+  <table><thead><tr><th>Characteristic</th><th>Formula / meaning</th><th>Excel</th></tr></thead><tbody>
     <tr><td>Arithmetic mean (x̄)</td><td>Σx ÷ n</td><td><code>=AVERAGE(B2:B13)</code></td></tr>
     <tr><td>Median</td><td>The middle of the sorted series</td><td><code>=MEDIAN(B2:B13)</code></td></tr>
     <tr><td>Minimum / maximum, range</td><td>The smallest, the largest, their difference</td><td><code>=MIN(…)</code>, <code>=MAX(…)</code></td></tr>
@@ -865,7 +865,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="callout warn"><span class="ct">An important difference</span><p>An outlier must not be <b>deleted thoughtlessly</b>. First find the cause: if it is an entry error — correct it from the original document; if the measurement is right — it may be a sign of a real problem (for example, water was added to the milk). Every correction and removal is recorded with its reason.</p></div>
 
   <div class="w-trials" data-title="Predict the statistics"><script type="application/json">
-  [{"t":"One wrong value","task":"<p>In the simulator return all rows to the count (“Reset”) and exclude only the empty cell. Leave the 34 % record in the calculation.</p>","predict":{"q":"Which indicator changes less?","o":["Mean","Mediana","Both change equally","SD"],"a":1},"result":"The median hardly changes (around 3,5), while the mean goes above 6 %.","why":"The median is the middle of the sorted series — one very large value hardly shifts it. The mean adds up all the values."},
+  [{"t":"One wrong value","task":"<p>In the simulator return all rows to the count (“Reset”) and exclude only the empty cell. Leave the 34 % record in the calculation.</p>","predict":{"q":"Which indicator changes less?","o":["Moderately often","Mediana","Both change equally","SD"],"a":1},"result":"The median hardly changes (around 3,5), while the mean goes above 6 %.","why":"The median is the middle of the sorted series — one very large value hardly shifts it. The mean adds up all the values."},
    {"t":"Tarqoqlik","task":"<p>Now exclude the 34 % record too and watch the SD.</p>","predict":{"q":"How does the SD change?","o":["It drops sharply","It rises sharply","It does not change","It becomes zero"],"a":0},"result":"The SD falls from about 9 to about 0,15.","why":"The SD relies on the squares of deviations from the mean — one big deviation raises it very strongly."},
    {"t":"A duplicate record","task":"<p>Exclude the duplicate F-08 record.</p>","predict":{"q":"What is the effect on the mean?","o":["Small, but cleaning is still needed","Very large","No effect, and cleaning is not necessary","The mean doubles"],"a":0},"result":"The mean changes slightly.","why":"A duplicate record counts one supplier’s “vote” twice. In a small table the effect may not be noticeable, but in reports and payments it leads to serious errors."}]
   </script></div>
@@ -1074,14 +1074,14 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Life cycle</b>Data is collected, stored and processed into information.</div>
+    <div><b>Life cycle</b>Data is collected, stored and processed, turning into information.</div>
     <div><b>Collecting</b>Manual, form, scanner, sensor/logger, instrument export, camera — the more automated, the fewer the errors.</div>
     <div><b>Storing</b>The format is chosen by volume and use: CSV, XLSX, database, cloud, archive.</div>
     <div><b>Cleaning</b>An impossible value, an empty cell, a duplicate and a format error — before analysis.</div>
     <div><b>Statistics</b>Mean and median — “what is typical”, SD and CV — “how stable”.</div>
     <div><b>Special programs</b>Spreadsheets, statistical packages, instrument software, image analysis, LIMS.</div>
-    <div><b>Bioinformatics</b>Comparing DNA sequences with databases to identify the species and strain.</div>
-    <div><b>Artificial intelligence</b>Learns a rule from examples; its accuracy is assessed on test samples, with attention to the types of error.</div>
+    <div><b>Bioinformatics</b>Identifying a species and strain by comparing DNA sequences with databases.</div>
+    <div><b>Artificial intelligence</b>Learns a rule from examples; its accuracy is assessed on test samples, with the types of errors.</div>
   </div>
 </section>
 <section class="final" id="natija">

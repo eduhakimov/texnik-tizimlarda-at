@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "ttat", "title": "Analyzing food product quality indicators in spreadsheets", "lead": "A cheese sample has just come out of the drying oven and the balance shows the new mass. Now you have to calculate the moisture percentage, the fat in dry matter, the mean and the spread, and find the sample that falls outside the norm — by hand this takes 20 minutes for six samples, in a spreadsheet it takes one formula and a single “fill down”. In this lesson you will learn how to organize experimental results correctly in a table, and how to work with formulas, functions, percentages, ratios and statistical calculations in a real working mini-spreadsheet simulator.", "duration": "2 academic hours (80 minutes)", "goals": ["you can organize experimental results in a spreadsheet by the principle “one row — one sample, one column — one indicator”", "you can write formulas for the main quality indicators of food products (moisture, acidity, fat content, fat in dry matter)", "you understand the difference between relative (without $) and absolute ($B$11) references in a formula and can apply them correctly", "you can use the functions SUM, AVERAGE, MIN, MAX, COUNT, MEDIAN, STDEV.S, ROUND, IF, COUNTIF", "you can calculate percentages, ratios, deviation from the norm and the coefficient of variation", "you can use conditional formatting to highlight values that fall outside the norm automatically"], "plan": ["Organizing experimental results as a table, using formulas and functions, and performing calculations of the mean, percentage, ratio and other statistics"], "file": "05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "ttat", "title": "Analyzing food product quality indicators in spreadsheets", "lead": "A cheese sample has just come out of the drying oven and the balance shows the new mass. Now you have to calculate the moisture percentage, the fat in dry matter, the mean and the spread, and find the sample that falls outside the norm — by hand this takes 20 minutes for six samples, in a spreadsheet it takes one formula and a single “fill down”. In this lesson you will learn how to organize experimental results correctly in a table, and how to work with formulas, functions, percentages, ratios and statistical calculations in a real working mini-spreadsheet simulator.", "duration": "2 academic hours (80 minutes)", "goals": ["organize experimental results in a spreadsheet by the principle “one row — one sample, one column — one indicator”", "write formulas for the main quality indicators of food products (moisture, acidity, fat content, fat in dry matter)", "you understand the difference between relative (without $) and absolute ($B$11) references in a formula and can apply them correctly", "use the functions SUM, AVERAGE, MIN, MAX, COUNT, MEDIAN, STDEV.S, ROUND, IF, COUNTIF", "calculate percentages, ratios, deviation from the norm and the coefficient of variation", "use conditional formatting to highlight values that fall outside the norm automatically"], "plan": ["Organizing experimental results as a table, using formulas and functions, and performing calculations of the mean, percentage, ratio and other statistics"], "file": "05_Elektron_jadvallarda_oziq_ovqat_mahsulotlari_sifat_korsatkich.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>
@@ -638,12 +638,12 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <span class="chip">:ik-kitob: <b>Lecture 5</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-zavod: <b>Factory simulators</b> · Word, Excel, data</span>
-    <span class="chip">⚡ One formula — a hundred samples</span>
+    <span class="chip">⚡ One formula, a hundred samples</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can organize experimental results in a spreadsheet by the principle “one row — one sample, one column — one indicator”</li><li>you can write formulas for the main quality indicators of food products (moisture, acidity, fat content, fat in dry matter)</li><li>you understand the difference between relative (without $) and absolute ($B$11) references in a formula and can apply them correctly</li><li>you can use the functions SUM, AVERAGE, MIN, MAX, COUNT, MEDIAN, STDEV.S, ROUND, IF, COUNTIF</li><li>you can calculate percentages, ratios, deviation from the norm and the coefficient of variation</li><li>you can use conditional formatting to highlight values that fall outside the norm automatically</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Organizing experimental results as a table, using formulas and functions, and performing calculations of the mean, percentage, ratio and other statistics</li></ol></div></div><div class="pyto"><p>In the mini-spreadsheet, formulas work just like in Excel: start with <code>=</code>, type a cell address, press Enter. Don’t be afraid of mistakes — if <code>#DIV/0!</code> or <code>#NAME?</code> appears, that is a lesson too: the spreadsheet itself tells you what you wrote wrong.</p></div></section>
-<div class="hook"><b class="q">Why did the laboratory give up the calculator?</b><p>On a calculator the same operations are repeated for every sample, and one wrong key spoils the whole result. To check the calculation you have to press everything again from the start. In a spreadsheet a formula is written <b>once</b>, applied to all samples <b>in the same way</b>, the result <b>updates itself</b> when the data changes, and at any time you can open the formula and <b>check it</b>. For a quality control laboratory this means speed, accuracy and reliability.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>organize experimental results in a spreadsheet by the principle “one row — one sample, one column — one indicator”</li><li>write formulas for the main quality indicators of food products (moisture, acidity, fat content, fat in dry matter)</li><li>you understand the difference between relative (without $) and absolute ($B$11) references in a formula and can apply them correctly</li><li>use the functions SUM, AVERAGE, MIN, MAX, COUNT, MEDIAN, STDEV.S, ROUND, IF, COUNTIF</li><li>calculate percentages, ratios, deviation from the norm and the coefficient of variation</li><li>use conditional formatting to highlight values that fall outside the norm automatically</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Organizing experimental results as a table, using formulas and functions, and performing calculations of the mean, percentage, ratio and other statistics</li></ol></div></div><div class="pyto"><p>In the mini-spreadsheet, formulas work just like in Excel: start with <code>=</code>, type a cell address, press Enter. Don’t be afraid of mistakes — if <code>#DIV/0!</code> or <code>#NAME?</code> appears, that is a lesson too: the spreadsheet itself tells you what you wrote wrong.</p></div></section>
+<div class="hook"><b class="q">Why did the laboratory give up the calculator?</b><p>On a calculator the same operations are repeated again and again for every sample, and one wrong key spoils the whole result. And to check the calculation you have to key everything in again from the start. In a spreadsheet the formula is written <b>once</b>, applied to all samples <b>identically</b>, the result <b>updates itself</b> when the data changes, and at any time you can open the formula and <b>check</b> it. For a quality control laboratory this means speed, accuracy and confidence.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -670,7 +670,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <h3>Quality indicators and their formulas</h3>
   <div class="table-wrap"><div class="cap">Table 5.1. Common quality indicators</div>
-  <table><thead><tr><th>Indicator</th><th>In which products</th><th>Calculation (simplified)</th><th>In Excel</th></tr></thead><tbody>
+  <table><thead><tr><th>Characteristic</th><th>In which products</th><th>Calculation (simplified)</th><th>In Excel</th></tr></thead><tbody>
     <tr><td>Moisture, %</td><td>Bread, flour, cheese, dried fruit</td><td>(m₁ − m₂) ÷ m₁ × 100</td><td><code>=(B2-C2)/B2*100</code></td></tr>
     <tr><td>Dry matter, %</td><td>Milk, juice, paste</td><td>100 − moisture</td><td><code>=100-D2</code></td></tr>
     <tr><td>Fat in dry matter, %</td><td>Cheese</td><td>fat × 100 ÷ (100 − moisture)</td><td><code>=E2*100/(100-D2)</code></td></tr>
@@ -687,7 +687,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
 
   <h3>How is a formula written?</h3>
-  <p>A formula always starts with <code>=</code>. It can contain numbers, cell addresses, operators (<code>+ - * / ^</code>), parentheses and functions. Operations are carried out in the usual order of mathematics: first parentheses, then powers, multiplication/division, then addition/subtraction.</p>
+  <p>A formula always begins with <code>=</code>. It may contain numbers, cell addresses, operators (<code>+ - * / ^</code>), brackets and functions. Operations are performed in mathematical order: brackets first, then powers, multiplication/division, and then addition/subtraction.</p>
   <div class="table-wrap"><div class="cap">Table 5.2. Examples of operator order (B2 = 5, C2 = 3)</div>
   <table><thead><tr><th>Formula</th><th>Result</th><th>Note</th></tr></thead><tbody>
     <tr><td><code>=B2-C2/B2*100</code></td><td>−55</td><td>First C2/B2*100 = 60, then 5 − 60 — a wrong moisture formula!</td></tr>
@@ -778,10 +778,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   (function(){
     var w=document.getElementById('m05-sheet'); if(!w) return;
     var COLS='ABCDEFG'.split(''), NR=11;
-    var INIT={A1:'Sample',B1:'m1, g',C1:'m2, g',D1:'Moisture, %',E1:'Fat, %',F1:'Fat in d.m., %',G1:'Summary',
+    var INIT={A1:'Example',B1:'m1, g',C1:'m2, g',D1:'Moisture, %',E1:'Fat, %',F1:'Fat in d.m., %',G1:'Summary',
       A2:'P-1',B2:'5.012',C2:'2.836',E2:'26.5',A3:'P-2',B3:'4.987',C3:'2.901',E3:'27.2',A4:'P-3',B4:'5.034',C4:'2.713',E4:'25.1',
       A5:'P-4',B5:'5.006',C5:'2.882',E5:'27.0',A6:'P-5',B6:'4.995',C6:'2.765',E6:'25.9',A7:'P-6',B7:'5.021',C7:'2.958',E7:'27.8',
-      A8:'Mean',A9:'SD',A11:'Limit, %',B11:'45'};
+      A8:'Moderately often',A9:'SD',A11:'Limit, %',B11:'45'};
     var SOL={D2:'=(B2-C2)/B2*100',F2:'=E2*100/(100-D2)',D8:'=AVERAGE(D2:D7)',D9:'=STDEV.S(D2:D7)',E8:'=AVERAGE(E2:E7)',F8:'=AVERAGE(F2:F7)',G2:'=IF(D2>$B$11,"yuqori","me’yorda")'};
     var raw={}, sel='D2', memo={}, stack={};
     var inp=w.querySelector('.m05-in'), nm=w.querySelector('.m05-nm'), tb=w.querySelector('.m05-tb'), res=w.querySelector('.m05-res'), cfBox=w.querySelector('.m05-cf');
@@ -946,7 +946,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 
   <h3>Statistical calculations and how to interpret them</h3>
-  <p>A single number (the mean) does not give a full picture of a process. A report usually gives <b>n</b> (number of samples), <b>the mean</b>, <b>SD</b>, <b>min–max</b> and, if needed, <b>CV</b>. For the data in the simulator, roughly: mean moisture ≈ 43.3 %, SD ≈ 1.9 %, CV ≈ 4.3 %. What does this mean? Most samples lie in the 41–45 % range, and one sample (P-3) is outside the limit — the technologist should check the pressing or salting regime.</p>
+  <p>A single number (the mean) does not give a full picture of the process. A report usually gives <b>n</b> (number of samples), the <b>mean</b>, <b>SD</b>, <b>min–max</b> and, if needed, <b>CV</b>. For the data in the simulator, roughly: mean moisture ≈ 43.3%, SD ≈ 1.9%, CV ≈ 4.3%. What does this mean? Most samples are within 41–45%, one sample (P-3) is out of limits, so the technologist should check the pressing or salting regime.</p>
   <div class="callout info"><span class="ct">Did you know?</span><p>If the “Data Analysis” add-in (Analysis ToolPak) is enabled in Excel, the “Descriptive Statistics” command creates a table of the mean, median, SD, min, max and other indicators in one click. In Google Sheets, the “Explore” panel automatically shows quick statistics for a column.</p></div>
 
   <div class="hayot">
@@ -1013,7 +1013,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <details class="qa"><summary>What is fat in dry matter and how is it calculated?</summary><p>The share of fat disregarding moisture: fat × 100 ÷ (100 − moisture). Convenient for comparing cheese varieties.</p></details>
     <details class="qa"><summary>What is the difference between relative, absolute and mixed references?</summary><p>A relative reference (B2) shifts when copied; an absolute one ($B$11) does not change; in a mixed one only the column ($B2) or only the row (B$11) is fixed.</p></details>
     <details class="qa"><summary>What do the functions AVERAGE, MEDIAN and STDEV.S calculate?</summary><p>The arithmetic mean, the median (the middle of the sorted series) and the sample standard deviation.</p></details>
-    <details class="qa"><summary>Explain the structure of the IF function with an example.</summary><p><code>=IF(condition; if true; if false)</code>, for example <code>=IF(D2&gt;$B$11,"yuqori","me’yorda")</code>.</p></details>
+    <details class="qa"><summary>Explain the structure of the IF function with an example.</summary><p><code>=IF(condition; value if true; value if false)</code>, for example <code>=IF(D2&gt;$B$11,"yuqori","me’yorda")</code>.</p></details>
     <details class="qa"><summary>When is COUNTIF used?</summary><p>To find the number of cells in a range that meet a condition: the number of samples outside the norm, the number of “rejected” batches.</p></details>
     <details class="qa"><summary>How is the percentage deviation from the norm calculated?</summary><p>(actual − norm) ÷ norm × 100 %; the norm cell is written with an absolute reference.</p></details>
     <details class="qa"><summary>What do the errors #DIV/0!, #NAME?, #VALUE! mean?</summary><p>Division by zero; an unknown function name or an invalid expression; a value of the wrong type (for example, adding text to a number).</p></details>
@@ -1044,14 +1044,14 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Spreadsheet</b>The laboratory’s main tool: log, calculation, comparison with the norm and chart in one file.</div>
-    <div><b>Correct structure</b>One row — one sample, one column — one indicator, the unit in the header.</div>
-    <div><b>Formulas</b>Start with “=”; the order of operations and parentheses determine the result.</div>
+    <div><b>Spreadsheet</b>The laboratory’s main tool: logbook, calculation, comparison with the norm and charts in one file.</div>
+    <div><b>Correct structure</b>One row per sample, one column per indicator, the unit in the header.</div>
+    <div><b>Formulas</b>They begin with “=”; the order of operations and brackets determine the result.</div>
     <div><b>References</b>Relative — shifts, absolute $B$11 — stays fixed; the F4 key.</div>
     <div><b>Functions</b>AVERAGE, MEDIAN, STDEV.S, MIN, MAX, COUNT, COUNTIF, IF, ROUND.</div>
     <div><b>Percentage and ratio</b>Moisture, fat in dry matter, yield, change and deviation from the norm.</div>
     <div><b>Statistics</b>A report gives n, the mean, SD, min–max and CV together.</div>
-    <div><b>Conditional formatting</b>Out-of-norm values show up automatically — no need to search by eye.</div>
+    <div><b>Conditional formatting</b>Out-of-norm values show up automatically; no need to search by eye.</div>
   </div>
 </section>
 <section class="final" id="natija">

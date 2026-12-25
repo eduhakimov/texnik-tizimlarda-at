@@ -642,7 +642,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>assess password strength by length and character set (entropy) and build a strong password or passphrase</li><li>set up a password manager (KeePassXC or Bitwarden) and two-step authentication (2FA, TOTP)</li><li>manage BitLocker encryption, Microsoft Defender scans, the firewall and updates in Windows</li><li>build a backup plan that follows the 3-2-1 rule for company data and test restoring</li><li>recognize the signs of phishing emails and messages and react correctly</li><li>write up the result of a computer security audit as a report</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Using information security tools in food technology</li></ol></div></div><div class="pyto"><p>Security is not one “magic” program but several layers: a strong password + 2FA (sign-in), encryption (theft), antivirus and updates (malware), backup (any disaster), caution (phishing). If one layer is breached, the next one holds. Even though the console sends nothing anywhere, still do not type your real password.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>assess password strength by length and character set (entropy) and build a strong password or passphrase</li><li>set up a password manager (KeePassXC or Bitwarden) and two-step authentication (2FA, TOTP)</li><li>manage BitLocker encryption, Microsoft Defender scans, the firewall and updates in Windows</li><li>build a backup plan that follows the 3-2-1 rule for company data and test restoring</li><li>recognize the signs of phishing emails and messages and react correctly</li><li>write up the result of a computer security audit as a report</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Using information security tools in food technology</li></ol></div></div><div class="pyto"><p>Security is not one “magic” program but several layers: a strong password + 2FA (sign-in), encryption (theft), antivirus and updates (malware), backup (any disaster), caution (phishing). If one layer is breached, the next one holds. Even though the console sends nothing anywhere, still do not type your real password.</p></div></section>
 <div class="hook"><b class="q">On Friday evening the accountant opened an email “Invoice from the supplier”…</b><p>After the attachment was opened, nothing seemed to happen. But on Monday morning all the formulation and lab files on the server were encrypted with a strange extension, and a “payment” demand was on the screen. There was a backup — but it sat on an external disk connected to that same server, and it was encrypted too. This scenario (ransomware — <b>ransomware</b>) happens all over the world, food factories included. It could have been stopped: by spotting the phishing, with antivirus and updates and, above all, with a backup <b>disconnected from the network</b>.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -705,18 +705,18 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <p class="lead-p">Four sections: <b>A</b> — passwords and the manager, <b>B</b> — 2FA, <b>C</b> — Windows protection and backup, <b>D</b> — phishing. Each section has real steps and a task checked automatically in the console.</p>
 
   <h3>A. Passwords: a strength meter and a password manager</h3>
-  <p>Password-cracking tools first try the most popular passwords, dictionary words and their simple variations (Milk2024!, Factory123). That is why a strong password is <b>long</b> and <b>random</b>. An easy-to-remember and strong method is a <b>passphrase</b> of 4–5 random words: <code>qovun-tarozi-bulut-sakkiz-yashil</code>.</p>
+  <p>Password-cracking programs first try the most popular passwords, dictionary words and their simple variations (Sut2024!, Zavod123). So a strong password is <b>long</b> and <b>random</b>. An easy-to-remember and strong method is a <b>passphrase</b> of 4–5 random words: <code>qovun-tarozi-bulut-sakkiz-yashil</code>.</p>
   <div class="card" id="l11-pw"></div>
 
   <ol class="steps">
-    <li><div class="st-title">Installing KeePassXC (from the official site)</div><p>Download the program only from the official site. Run it → <b>Database → New Database</b> → name <code>L11_Familiya</code> → leave the encryption settings at the default → use a passphrase as the <b>master password</b> (checked in the console!) → save the file (<code>.kdbx</code>).</p></li>
+    <li><div class="st-title">Installing KeePassXC (from the official site)</div><p>Download the program only from the official site. Run it → <b>Database → New Database</b> → name <code>L11_Familiya</code> → leave the encryption settings at default → as the <b>master password</b> use a passphrase (checked on the panel!) → save the file (<code>.kdbx</code>).</p></li>
     <li><div class="st-title">Adding an entry and the password generator</div><p><b>Entries → New Entry</b>: Title — “Warehouse program (training)”, Username, the generator icon next to the Password field → length 20, all character types → <b>Apply</b>. Add at least 3 training entries.</p></li>
     <li><div class="st-title">Automatic locking</div><p><b>Tools → Settings → Security</b>: “Lock databases after inactivity” — for example, 300 seconds. If you walk away from the computer, the database locks itself.</p></li>
     <li><div class="st-title">Alternative: Bitwarden</div><p>If you need a cloud manager (phone + computer in sync): when opening an account you set the master password yourself, then turn on <b>Settings → Security → Two-step login</b>. If you forget the master password, the service cannot recover it — that is the price of encryption.</p></li>
   </ol>
 
   <h3>B. Two-factor authentication: how does TOTP work?</h3>
-  <p>The authenticator app and the server both know the same <b>secret key</b> (shared once through a QR code). Every 30 seconds both compute the same 6-digit code from the current time and the key using HMAC-SHA1. The code is not received over the network — that is why the phone works without Internet. The console below is a demonstration of the real TOTP algorithm (with a training key).</p>
+  <p>The authenticator app and the server know the same <b>secret key</b> (shared once via a QR code). Every 30 seconds both calculate the same 6-digit code from the current time and the key using HMAC-SHA1. The code is not received over the network, which is why the phone works even without the Internet. The panel below demonstrates the real TOTP algorithm (with a training key).</p>
   <div class="card" id="l11-totp"></div>
   <ol class="steps">
     <li><div class="st-title">2FA in a Google account</div><p><b>myaccount.google.com → Security → 2-Step Verification</b> → follow the instructions → in the <b>Authenticator</b> section scan the QR code with the app → enter the code from the app. Download the <b>Backup codes</b> and keep them in a safe place.</p></li>
@@ -731,7 +731,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <li><div class="st-title">Quick and full scan</div><p><b>Virus &amp; threat protection → Quick scan</b>. For a flash drive: in File Explorer right-click the drive → <b>Scan with Microsoft Defender</b> (in Windows 11 it may be inside “Show more options”). A deep scan: <b>Scan options → Full scan</b> or the pre-boot <b>Microsoft Defender Antivirus (offline scan)</b>.</p></li>
         <li><div class="st-title">Real-time protection</div><p><b>Virus &amp; threat protection settings → Manage settings</b>: <i>Real-time protection</i> and <i>Cloud-delivered protection</i> should be on.</p></li>
         <li><div class="st-title">Ransomware protection</div><p><b>Ransomware protection → Manage ransomware protection → Controlled folder access</b> — turn it on; add the formulation and log folders to the protected folders. If a trusted program is blocked — <i>Allow an app through Controlled folder access</i>.</p></li>
-        <li><div class="st-title">Firewall and updates</div><p><b>Firewall &amp; network protection</b>: the firewall is on for Domain, Private and Public networks. <b>Settings → Windows Update → Check for updates</b> — install pending updates.</p></li>
+        <li><div class="st-title">Firewall and updates</div><p><b>Firewall &amp; network protection</b>: the firewall is on for Domain, Private and Public networks. <b>Settings → Windows Update → Check for updates</b>: install the pending updates.</p></li>
       </ol>
     </div>
     <div class="tab" data-label="BitLocker">
@@ -746,7 +746,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       <ol class="steps">
         <li><div class="st-title">File History</div><p>Connect an external disk → <b>Control Panel → System and Security → File History</b> → <b>Turn on</b>. <i>Advanced settings</i>: the copy frequency (for example, every hour) and the retention period. The formulation folder should be in a library or added through <i>Add folder</i>.</p></li>
         <li><div class="st-title">Restore test</div><p>Change or delete a test file → File History → <b>Restore personal files</b> → the right time → the green <b>Restore</b> button. What matters is not that a backup “exists” but that it has been checked to <b>restore</b>.</p></li>
-        <li><div class="st-title">Offline copy</div><p>Once a week copy the important folder to a separate disk, then <b>disconnect</b> the disk and keep it in another room. A connected disk is no different from an ordinary folder for ransomware.</p></li>
+        <li><div class="st-title">Offline copy</div><p>Once a week, copy your important folder to a separate drive, then <b>disconnect</b> it and keep it in another room. To ransomware, a drive left connected is no different from an ordinary folder.</p></li>
         <li><div class="st-title">Cloud copy</div><p>OneDrive or Google Drive for desktop — an offsite copy. Note: sync is not a backup — a deleted or encrypted file is synced too; version history and the trash help in that case.</p></li>
       </ol>
     </div>
@@ -909,8 +909,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><b>Encryption</b>BitLocker protects the data on a stolen device; the key goes separately.</div>
     <div><b>Defender</b>Real-time protection, scanning, Controlled folder access, Firewall, Update.</div>
     <div><b>3-2-1-1-0</b>Three copies, two media, one offsite, one offline, zero restore errors.</div>
-    <div><b>Phishing</b>Domain, link, urgency, attachment — if in doubt, verify through a second channel.</div>
-    <div><b>Layers</b>No single tool is enough alone — defence is built layer by layer.</div>
+    <div><b>Phishing</b>Domain, link, urgency, attachment: if in doubt, check through a second channel.</div>
+    <div><b>Layers</b>No single tool is enough on its own; protection is built layer by layer.</div>
   </div>
 </section>
 

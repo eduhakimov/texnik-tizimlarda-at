@@ -642,7 +642,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>choose a suitable chart type (column, line, pie, scatter, statistical histogram, combo) according to the type of data and the question</li><li>insert a chart in Excel, choose the data range and switch rows and columns</li><li>add chart elements — title, axis titles, legend, data labels, gridlines — through the menu</li><li>add a trendline, the equation and R² to a scatter chart and interpret the relationship</li><li>spot and fix misleading charts (a truncated axis, a wrong type)</li><li>prepare a chart for a report or presentation and draw a scientific conclusion from it</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Representing food product data with charts and graphs</li></ol></div></div><div class="pyto"><p>Before building a chart, write one sentence: <b>“What should this chart show?”</b> A comparison, a change over time, a share or a relationship? The answer chooses the chart type for you.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>choose a suitable chart type (column, line, pie, scatter, statistical histogram, combo) according to the type of data and the question</li><li>insert a chart in Excel, choose the data range and switch rows and columns</li><li>add chart elements — title, axis titles, legend, data labels, gridlines — through the menu</li><li>add a trendline, the equation and R² to a scatter chart and interpret the relationship</li><li>spot and fix misleading charts (a truncated axis, a wrong type)</li><li>prepare a chart for a report or presentation and draw a scientific conclusion from it</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Representing food product data with charts and graphs</li></ol></div></div><div class="pyto"><p>Before building a chart, write one sentence: <b>“What should this chart show?”</b> A comparison, a change over time, a share or a relationship? The answer chooses the chart type for you.</p></div></section>
 <div class="hook"><b class="q">How can a 7% difference look “three times” bigger?</b><p>A juice producer’s advertisement had two columns: “our vitamin C is three times that of the competitor!” In fact the values were 30 and 32 mg, only the vertical axis started <b>not at 0 but at 29</b>. A chart is a powerful weapon: it shows the truth at a glance, but built wrongly it also deceives. Today we study both sides: building a correct chart and “exposing” a misleading one.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -699,7 +699,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     </svg>
     <figcaption><b>Figure 8.1.</b> The “anatomy” of a chart: every element is added from the Chart Design → Add Chart Element menu</figcaption>
   </figure>
-  <div class="callout info"><span class="ct">Where are the chart elements?</span><p>Select the chart — two tabs appear on the ribbon: <b>Chart Design</b> (in Excel 2016 and earlier versions — <b>Design</b>; in Russian — <b>Конструктор диаграмм</b>) and <b>Format</b> (Формат). The elements: <b>Chart Design → Add Chart Element</b> (Добавить элемент диаграммы) → Axis Titles, Chart Title, Data Labels, Gridlines, Legend, Trendline. A faster way is the <b>“+” (Chart Elements)</b> button next to the chart.</p></div>
+  <div class="callout info"><span class="ct">Where are the chart elements?</span><p>Select the chart and two tabs appear on the ribbon: <b>Chart Design</b> (in Excel 2016 and earlier it is <b>Design</b>; in the Russian version <b>Конструктор диаграмм</b>) and <b>Format</b> (Формат). Elements: <b>Chart Design → Add Chart Element</b> (Добавить элемент диаграммы) → Axis Titles, Chart Title, Data Labels, Gridlines, Legend, Trendline. A quicker way is the <b>“+” (Chart Elements)</b> button next to the chart.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"A pie chart is a good idea for showing the dynamics of 12 months of production.","a":false,"e":"A change over time is a job for a line chart or a column chart. Pie is only for the parts of a whole."},
    {"s":"In Russian Excel the “Гистограмма” button inserts an ordinary column chart.","a":true,"e":"Yes, in the Russian interface a column chart is called “Гистограмма”. The histogram of a statistical distribution is separate — in the “Статистическая” group."},
@@ -748,7 +748,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <label class="a08-ck"><input type="checkbox" class="a08-gl" checked> Gridlines</label>
         <label class="a08-ck"><input type="checkbox" class="a08-tr"> Trendline → Linear (+ equation, R²)</label>
         <div class="a08-sub">Format Axis → Bounds / an extra series</div>
-        <div class="a08-two"><label>Y min <input type="text" class="a08-ym" placeholder="Auto"></label><label>Threshold <input type="text" class="a08-rf" placeholder="no"></label></div>
+        <div class="a08-two"><label>Y min <input type="text" class="a08-ym" placeholder="Auto"></label><label>Limit <input type="text" class="a08-rf" placeholder="no"></label></div>
         <button type="button" class="btn sm a08-boss">Boss: load the broken chart</button>
       </div>
       <div class="a08-view">
@@ -805,7 +805,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="boss">
     <h3>Boss level: save a broken chart for the director</h3>
     <p>A new employee prepared a chart by shop for the bread plant director: it is a <b>pie</b>, the vertical axis starts <b>at 400</b>, there is no title and the legend is turned off. The meeting is tomorrow! <span class="xp">+60 XP</span></p>
-    <p>In the builder above press <b>“Boss: load the broken chart”</b> and bring the chart to these requirements: (1) a <b>column chart</b> comparing January and February by shop; (2) the Y axis <b>from 0</b> (Auto or 0); (3) the title contains the words “ishlab chiqarish” (Uzbek for “production”; type them exactly); (4) the Y-axis title has the unit “t”; (5) the legend is on (2 series!); (6) data labels. When the last light in the missions list is on, the boss is beaten.</p>
+    <p>In the builder above, press the <b>“Boss: load the broken chart”</b> button and bring the chart up to the requirements: (1) a <b>column chart</b> comparing January and February by workshop; (2) the Y axis <b>starting at 0</b> (Auto or 0); (3) the word “production” in the title; (4) the unit “t” in the Y axis title; (5) the legend turned on (there are 2 series!); (6) data labels. When the last light in the mission list turns on, the boss is defeated.</p>
     <p><b>Bonus (oral):</b> draw one scientific-practical conclusion from the chart. For example: “In February samsa production grew by about 16%, while lavash hardly changed — so …”.</p>
   </div>
 </section>
@@ -1033,11 +1033,11 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><b>Start with the question</b>A comparison, time, a share, a relationship or a distribution — each has its own chart.</div>
     <div><b>Russian names</b>“Гистограмма” — column, “График” — line, “Точечная” — scatter, “Круговая” — pie.</div>
     <div><b>Elements</b>Chart Design → Add Chart Element: title, axis titles, legend, labels, trend.</div>
-    <div><b>Honesty</b>In a column chart the axis starts at 0; no 3D and no extra decoration.</div>
+    <div><b>Honesty</b>In a column chart the axis starts at 0; no 3D or unnecessary decoration.</div>
     <div><b>Relationship</b>Scatter + Trendline + R² — shows its strength, not its cause.</div>
     <div><b>Two units</b>A combo chart and a Secondary Axis.</div>
     <div><b>Live link</b>A chart is linked to the table; put it in Word with Link Data.</div>
-    <div><b>Next step</b>In Practical class 9 we search the Internet for reliable scientific sources for your charts.</div>
+    <div><b>Next step</b>In Practical class 9 we will search the Internet for reliable scientific sources for your charts.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "ttat", "title": "在Excel中计算原料消耗和成品数量", "lead": "工厂领导最关心的两个问题：<b>“完成计划需要多少原料？”</b>和<b>“送来的原料能出多少成品？”</b>。今天你将用链式公式计算果汁生产线每个工序的损失，求出消耗定额，按周计划计算生牛奶的需求量，并把各班次的实际消耗与定额进行比对。一切都在 Excel 模拟器里完成，并有自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够用链式公式计算工艺生产线每个工序的输入、输出和损失质量", "能够求出总产出率（%）和消耗定额（kg 原料 / 1 t 产品）", "能够正确表示百分比损失：C2*(1-B2/100) 或 C2*(1-B2%)", "能够用 ROUNDUP 按计划计算原料需求以及罐车和卡车的数量", "能够把实际消耗与定额比较，求出偏差的百分比，并用 IF、COUNTIF 做出判断", "能够借助 Goal Seek（目标值求解）反向计算所需的原料数量"], "plan": ["在Excel中计算原料消耗和成品数量"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "ttat", "title": "在Excel中计算原料消耗和成品数量", "lead": "工厂领导最关心的两个问题：<b>“完成计划需要多少原料？”</b>和<b>“送来的原料能出多少成品？”</b>。今天你将用链式公式计算果汁生产线每个工序的损失，求出消耗定额，按周计划计算生牛奶的需求量，并把各班次的实际消耗与定额进行比对。一切都在 Excel 模拟器里完成，并有自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["用链式公式计算工艺生产线每个工序的输入、输出和损失质量", "求出总产出率（%）和消耗定额（kg 原料 / 1 t 产品）", "正确表示百分比损失：C2*(1-B2/100) 或 C2*(1-B2%)", "用 ROUNDUP 按计划计算原料需求以及罐车和卡车的数量", "把实际消耗与定额比较，求出偏差的百分比，并用 IF、COUNTIF 做出判断", "借助 Goal Seek（目标值求解）反向计算所需的原料数量"], "plan": ["在Excel中计算原料消耗和成品数量"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -642,12 +642,12 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够用链式公式计算工艺生产线每个工序的输入、输出和损失质量</li><li>能够求出总产出率（%）和消耗定额（kg 原料 / 1 t 产品）</li><li>能够正确表示百分比损失：C2*(1-B2/100) 或 C2*(1-B2%)</li><li>能够用 ROUNDUP 按计划计算原料需求以及罐车和卡车的数量</li><li>能够把实际消耗与定额比较，求出偏差的百分比，并用 IF、COUNTIF 做出判断</li><li>能够借助 Goal Seek（目标值求解）反向计算所需的原料数量</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算原料消耗和成品数量</li></ol></div></div><div class="pyto"><p>实践守则：损失<b>不是相加，而是相乘</b>。2% 和 30% 的损失不是 32%：0.98 × 0.70 = 0.686，也就是总损失 31.4%。所以每道工序都要从前一道工序的<b>输出</b>算起。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>用链式公式计算工艺生产线每个工序的输入、输出和损失质量</li><li>求出总产出率（%）和消耗定额（kg 原料 / 1 t 产品）</li><li>正确表示百分比损失：C2*(1-B2/100) 或 C2*(1-B2%)</li><li>用 ROUNDUP 按计划计算原料需求以及罐车和卡车的数量</li><li>把实际消耗与定额比较，求出偏差的百分比，并用 IF、COUNTIF 做出判断</li><li>借助 Goal Seek（目标值求解）反向计算所需的原料数量</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算原料消耗和成品数量</li></ol></div></div><div class="pyto"><p>实践守则：损失<b>不是相加，而是相乘</b>。2% 和 30% 的损失不是 32%：0.98 × 0.70 = 0.686，也就是总损失 31.4%。所以每道工序都要从前一道工序的<b>输出</b>算起。</p></div></section>
 <div class="hook"><b class="q">5 吨苹果能榨出多少千克果汁？</b><p>新工艺师听说“苹果的 70% 是果汁”这条规则，就承诺 5 吨苹果出 3.5 吨果汁。结果只出了约 3.1 吨果汁，订单没能完成。错在哪？苹果在清洗、分选（烂果）、破碎、过滤、灌装时也会“丢一点”。每一步只有一两个百分点——但它们是<b>连锁</b>相乘的。今天我们在 Excel 中建立这条链，并学会为任何订单精确计算原料需求。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"原料消耗","d":"生产产品实际用掉的原料数量（kg、t、l）。"},
    {"t":"产品产出率（yield）","d":"成品质量与所耗原料质量之比，%。例如，5000 kg 苹果出 3098 kg 果汁——61.96%。"},
@@ -704,7 +704,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <h3>在真实的 Excel 中：建立生产线工作表</h3>
   <ol class="steps">
-    <li><div class="st-title">表格结构</div><p>A1:E1：<code>工序 | 损失，% | 输入，kg | 输出，kg | 损失，kg</code>。A2:A7——工序名称，B2:B7——损失百分比。B9——生苹果的质量（输入单元格，涂浅黄色）。</p></li>
+    <li><div class="st-title">表结构</div><p>A1:E1：<code>工序 | 损失，% | 输入，kg | 输出，kg | 损失，kg</code>。A2:A7——工序名称，B2:B7——损失百分比。B9——生苹果的质量（输入单元格，涂浅黄色）。</p></li>
     <li><div class="st-title">链的起点</div><p>C2：<code>=$B$9</code>（第一道工序输入全部原料）。D2：<code>=C2*(1-B2/100)</code>。E2：<code>=C2-D2</code>。</p></li>
     <li><div class="st-title">链的延续</div><p>C3：<code>=D2</code>——下一工序的输入 = 上一工序的输出。把 C3 填充到 C7，把 D2 和 E2 填充到第 7 行（双击填充柄或 Ctrl+D）。</p></li>
     <li><div class="st-title">结果</div><p>B10：<code>=D7</code>（成品果汁），B11：<code>=ROUND(B10/B9*100;2)</code>（产出率，%），B12：<code>=ROUND(B9/B10*1000;1)</code>（消耗定额，kg/t）。</p></li>
@@ -819,10 +819,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-zavod:</span><b>罐头厂</b>旺季时番茄每天来几百吨——按消耗定额核算是供应计划的基础。</div>
-    <div><span class="e">:ik-mashina:</span><b>物流</b>罐车和卡车数量用 ROUNDUP：不能订半辆车。</div>
+    <div><span class="e">:ik-mashina:</span><b>物流</b>奶罐车和货车的数量用ROUNDUP计算：总不能订半辆车。</div>
     <div><span class="e">:ik-grafik:</span><b>班次报表</b>偏差超过 1%——就要检查泄漏、称重或管道里残留的产品。</div>
   </div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"1000 kg 原料经过两道工序：损失 10% 和 20%。能出多少产品？","o":["720 kg","700 kg","800 kg","680 kg"],"a":0,"e":"1000 × 0.9 × 0.8 = 720 kg。"},
    {"q":"生产线产出率 75%。1 t 产品的消耗定额是多少？","o":["1333.3 kg","750 kg","1250 kg","1075 kg"],"a":0,"e":"1000 / 0.75 ≈ 1333.3 kg。"},
    {"q":"在 C3 单元格里，下一工序输入的正确公式是哪个？","o":["<code>=D2</code>","<code>=$B$9</code>","<code>=C2</code>","<code>=D3</code>"],"a":0,"e":"下一道工序的输入是上一道工序的输出。"},
@@ -864,7 +864,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    "含气甜饮料（矿泉水）：糖浆制备、混合、碳酸化、灌装；计划 30 000 l；成分：糖、酸、水。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>工序链正确（C3 = D2 的逻辑），质量平衡检查等于 0</td><td>2</td></tr>
     <tr><td>产出率 %、消耗定额、按计划的需求，以及用 ROUNDUP 算出的运输车辆数</td><td>1</td></tr>
     <tr><td>产品成分表和 Goal Seek 截图</td><td>1</td></tr>
@@ -1242,7 +1242,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   function mk(o){ var r={}; Object.keys(STG).forEach(function(k){ r[k]=STG[k]; }); Object.keys(o).forEach(function(k){ r[k]=o[k]; }); return r; }
   /* 1-varaq: massa balansi */
   XL(document.querySelector('#a06-s1 .a06-host'), {p:'a06x', key:'a06-s1', cols:7, rows:13, w:{A:170},
-    data:mk({A1:'工序',B1:'损失，%',C1:'输入，kg',D1:'输出，kg',E1:'损失，kg',
+    data:mk({A1:'阶段',B1:'损失，%',C1:'输入，kg',D1:'输出，kg',E1:'损失，kg',
       A9:'生苹果，kg',B9:5000, A10:'成品果汁，kg', A11:'产出率，%', A12:'消耗定额，kg/t', A13:'平衡检查'}),
     free:['B9'], hl:['C2','C3','C4','C5','C6','C7','D2','D3','D4','D5','D6','D7','E2','E3','E4','E5','E6','E7','B10','B11','B12','B13'],
     tasks:[
@@ -1280,7 +1280,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     ]});
   /* 4-varaq: bug hunt */
   XL(document.querySelector('#a06-s4 .a06-host'), {p:'a06x', key:'a06-s4', cols:4, rows:7, w:{A:170},
-    data:{A1:'工序',B1:'损失，%',C1:'输入，kg',D1:'输出，kg', A2:'清洗',B2:2, A3:'去梗',B3:4, A4:'Presslash',B4:25, A5:'过滤',B5:3, A7:'生葡萄，kg',B7:2000,
+    data:{A1:'阶段',B1:'损失，%',C1:'输入，kg',D1:'输出，kg', A2:'清洗',B2:2, A3:'去梗',B3:4, A4:'Presslash',B4:25, A5:'过滤',B5:3, A7:'生葡萄，kg',B7:2000,
       C2:'=$B$7',C3:'=D2',C4:'=D3',C5:'=D4'},
     seed:{D2:'=C2*(1-B2)',D3:'=C3*(1-B3)',D4:'=C4*(1-B4)',D5:'=C5*(1-B5)'},
     tasks:[
@@ -1288,7 +1288,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     ]});
   /* 5-varaq: boss */
   XL(document.querySelector('#a06-s5 .a06-host'), {p:'a06x', key:'a06-s5', cols:3, rows:13, w:{A:200},
-    data:mk({A1:'工序',B1:'损失，%',C1:'Koeffitsiyent', A9:'总系数', A10:'订单，kg 果汁',B10:8000, A11:'所需苹果，kg', A12:'卡车（5 t）', A13:'Nazorat'}),
+    data:mk({A1:'阶段',B1:'损失，%',C1:'Koeffitsiyent', A9:'总系数', A10:'订单，kg 果汁',B10:8000, A11:'所需苹果，kg', A12:'卡车（5 t）', A13:'Nazorat'}),
     free:['B10','B2','B3','B4','B5','B6','B7'], hl:['C2','C3','C4','C5','C6','C7','B9','B11','B12','B13'],
     tasks:[
       {t:'系数（C2:C7）', d:'', range:'C2:C7', exp:function(g,r){ return 1-g('B'+r)/100; }, tol:0.0001},

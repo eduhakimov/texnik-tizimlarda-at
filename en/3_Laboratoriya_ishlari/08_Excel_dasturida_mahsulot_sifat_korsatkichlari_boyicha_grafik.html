@@ -642,7 +642,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>choose a suitable chart type depending on the kind of data (time series, categories, shares, the relationship between two variables)</li><li>create a chart in Excel and set up the title, axis titles (with units), legend and data labels</li><li>add a norm (standard) line and a secondary axis with a combo chart</li><li>show a trendline, its equation and the R² value on a scatter chart, and interpret them</li><li>calculate the mean, standard deviation and control limits for quality indicators and build a control chart</li><li>copy a chart into a Word report and interpret it scientifically</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating graphs and charts of product quality indicators in Excel</li></ol></div></div><div class="pyto"><p>Before choosing a chart, ask one question: <b>“What do I want to show?”</b> Change (over time) — a line; comparison — a column; a share — a pie; the relationship of two quantities — a scatter. A chart without a title and units is a “silent” chart.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>choose a suitable chart type depending on the kind of data (time series, categories, shares, the relationship between two variables)</li><li>create a chart in Excel and set up the title, axis titles (with units), legend and data labels</li><li>add a norm (standard) line and a secondary axis with a combo chart</li><li>show a trendline, its equation and the R² value on a scatter chart, and interpret them</li><li>calculate the mean, standard deviation and control limits for quality indicators and build a control chart</li><li>copy a chart into a Word report and interpret it scientifically</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating graphs and charts of product quality indicators in Excel</li></ol></div></div><div class="pyto"><p>Before choosing a chart, ask one question: <b>“What do I want to show?”</b> Change (over time) — a line; comparison — a column; a share — a pie; the relationship of two quantities — a scatter. A chart without a title and units is a “silent” chart.</p></div></section>
 <div class="hook"><b class="q">Why did the chief technologist send back a beautiful 3D pie chart?</b><p>A young lab technician showed the pH change in yogurt fermentation in a colorful 3D pie chart: 7 slices, one for each hour. The chief technologist glanced at it: “How do I know from this when fermentation should be stopped?” A pie chart shows <b>shares</b>, but pH is not a “share” — it <b>changes</b> over time. When the same data is shown in a line chart with a norm line at 4,6, the answer is visible in a second: “at hour 5”. Today we practice exactly this skill — choosing a chart that fits the data.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -683,7 +683,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <ol class="num-list">
     <li><b>Preparing the data.</b> Build the table with column headings (with units!), without empty rows and merged cells.</li>
     <li><b>Defining the goal.</b> What to show: change, comparison, share or relationship.</li>
-    <li><b>Choosing the chart type</b> and building it via Insert → Charts.</li>
+    <li><b>Choosing a chart type</b> and building it via Insert → Charts.</li>
     <li><b>Setting up the elements:</b> title, axis titles, legend, data labels, axis limits.</li>
     <li><b>Additional layers:</b> norm line (Combo), trendline, error bars.</li>
     <li><b>Interpreting and copying:</b> put the chart into a Word report and write a 2–3 sentence scientific conclusion.</li>
@@ -729,7 +729,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="callout tip"><span class="ct">Shortcuts</span><p><b>Alt+F1</b> — a default chart from the selected data on the current sheet; <b>F11</b> — on a separate chart sheet. Saving a chart as a template: right-click → <b>Save as Template</b> — the same style in later reports.</p></div>
 
   <h3>:ik-zavod: Chart builder: “Quality panel”</h3>
-  <p>5 laboratory tasks. In each one choose the <b>chart type</b>, write the <b>title</b> and the <b>axis titles with units</b>, and if needed turn on the norm or trendline and data labels. The chart is drawn instantly. “Check” evaluates it with a technologist’s eye.</p>
+  <p>5 laboratory tasks. In each, choose the <b>chart type</b>, write a <b>title</b> and <b>axis titles with units</b>, and if needed turn on a norm line or trendline and data labels. The chart is drawn at once. “Check” assesses it with a technologist’s eye.</p>
   <div class="card" id="l08-cb"></div>
 
   <h3>Experiments: predict first, then check</h3>
@@ -773,7 +773,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       var xs=ta.value.replace(/;/g,' ').split(/\s+/).map(function(s){ return parseFloat(s.replace(',','.')); }).filter(function(x){ return isFinite(x); });
       var n=xs.length, m=n?xs.reduce(function(a,b){return a+b;},0)/n:NaN, sd=n>1?Math.sqrt(xs.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(n-1)):NaN;
       var L=+lo.value, H=+hi.value, out=xs.filter(function(x){ return x<L||x>H; }).length;
-      var K=[['Count',String(n),'=COUNT(B2:B13)'],['Mean',f(m,2),'=AVERAGE(B2:B13)'],['Min / Max',(n?f(Math.min.apply(null,xs),1)+' / '+f(Math.max.apply(null,xs),1):'—'),'=MIN(…) / =MAX(…)'],['Standard deviation',f(sd,2),'=STDEV.S(B2:B13)'],['Coefficient of variation, %',f(sd/m*100,1),'=STDEV.S(…)/AVERAGE(…)*100'],['x̄ ± 3σ',(isFinite(sd)?f(m-3*sd,1)+' … '+f(m+3*sd,1):'—'),'=AVERAGE(…)±3*STDEV.S(…)'],['Outside the limits',out+' ta','=COUNTIF(B2:B13;">"&H)+COUNTIF(B2:B13;"<"&L)']];
+      var K=[['Count',String(n),'=COUNT(B2:B13)'],['Moderately often',f(m,2),'=AVERAGE(B2:B13)'],['Min / Max',(n?f(Math.min.apply(null,xs),1)+' / '+f(Math.max.apply(null,xs),1):'—'),'=MIN(…) / =MAX(…)'],['Standard deviation',f(sd,2),'=STDEV.S(B2:B13)'],['Coefficient of variation, %',f(sd/m*100,1),'=STDEV.S(…)/AVERAGE(…)*100'],['x̄ ± 3σ',(isFinite(sd)?f(m-3*sd,1)+' … '+f(m+3*sd,1):'—'),'=AVERAGE(…)±3*STDEV.S(…)'],['Outside the limits',out+' ta','=COUNTIF(B2:B13;">"&H)+COUNTIF(B2:B13;"<"&L)']];
       w.querySelector('.l08-kp').innerHTML=K.map(function(k){ return '<div>'+k[0]+'<b>'+k[1]+'</b><code>'+k[2].replace(/</g,'&lt;')+'</code></div>'; }).join('');
       w.querySelector('.l08-pts').innerHTML=xs.map(function(x,i){ return '<span class="'+((x<L||x>H)?'out':'')+'">'+(i+1)+': '+f(x,1)+'</span>'; }).join('');
     }
@@ -923,7 +923,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><b>Scatter</b>For uneven X or two numeric quantities; with a trend equation and R².</div>
     <div><b>Statistics</b>AVERAGE, STDEV.S, COUNTIF — calculation before the chart.</div>
     <div><b>Control chart</b>x̄ ± 3σ — the “panel” of process stability.</div>
-    <div><b>Honesty</b>Do not truncate an axis without reason, avoid 3D and extra decoration.</div>
+    <div><b>Honesty</b>Do not truncate the axis without reason; avoid 3D and unnecessary decoration.</div>
   </div>
 </section>
 
@@ -972,7 +972,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   D.forEach(function(d,i){ h+='<button type="button" data-i="'+i+'"><i></i>'+(i+1)+'. '+d.n+'</button>'; });
   h+='</div><div class="l08-task"></div><div class="l08-g"><div><b>Chart type</b><div class="l08-types">';
   TYPES.forEach(function(t){ h+='<label><input type="radio" name="l08-ty" value="'+t[0]+'"> '+t[1]+'</label>'; });
-  h+='</div><label class="l08-f">Title<input type="text" data-k="title" placeholder="Masalan: Qatiq fermentatsiyasida pH ning o‘zgarishi"></label>'+
+  h+='</div><label class="l08-f">Header<input type="text" data-k="title" placeholder="Masalan: Qatiq fermentatsiyasida pH ning o‘zgarishi"></label>'+
      '<label class="l08-f">X axis title<input type="text" data-k="xt" placeholder="Masalan: Vaqt, soat"></label>'+
      '<label class="l08-f">Y axis title<input type="text" data-k="yt" placeholder="Masalan: pH"></label>'+
      '<div class="l08-ck"><label><input type="checkbox" data-k="leg"> Legend</label><label><input type="checkbox" data-k="lab"> Data labels</label><label><input type="checkbox" data-k="norm"> Norm line</label><label><input type="checkbox" data-k="trend"> Trendline</label></div>'+

@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L05", "kind": "laboratoriya", "num": 5, "prog": "ttat", "title": "在Excel中计算食品产品配方", "lead": "肉制品车间的工艺员每天都要回答同一个问题：“今天的批量是 742 kg — 每种原料各称多少？”今天你将在 Excel 中<b>一次性</b>写对熔煮香肠的配方，做成能立刻套用到任何批量的模板：绝对引用（<code>$B$1</code>）和混合引用（<code>$B4</code>、<code>C$3</code>）、命名单元格、用 ROUND 保证称量精度、占比和原料成本。一切都在本页的迷你 Excel 练习器中完成 — 使用真实公式和自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够用公式把配方从“每 100 kg 主要原料”的形式换算到任意批量", "能够说明相对、绝对和混合引用在复制时的行为，并用 F4 键切换", "能够借助混合引用，用一个公式填满整张二维表（多种批量）", "能够为单元格命名（Name Box），用 ROUND 按称量精度取整，并用 SUM 检查平衡", "能够把配方模板做成输入单元格开放、公式受保护的形式"], "plan": ["在Excel中计算食品产品配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L05", "kind": "laboratoriya", "num": 5, "prog": "ttat", "title": "在Excel中计算食品产品配方", "lead": "肉制品车间的工艺员每天都要回答同一个问题：“今天的批量是742公斤——每种原料称多少？”今天你将在Excel中把熟香肠配方<b>一次</b>写对，做出一个能立即换算到任意批量的模板：绝对引用（<code>$B$1</code>）和混合引用（<code>$B4</code>、<code>C$3</code>）、命名单元格、按配料秤精度用ROUND取整、各原料占比和原料成本。全部在本页的迷你Excel模拟器中完成——用真实公式，并自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["用公式把配方从“每 100 kg 主要原料”的形式换算到任意批量", "说明相对、绝对和混合引用在复制时的行为，并用 F4 键切换", "借助混合引用，用一个公式填满整张二维表（多种批量）", "为单元格命名（Name Box），用 ROUND 按称量精度取整，并用 SUM 检查平衡", "把配方模板做成输入单元格开放、公式受保护的形式"], "plan": ["在Excel中计算食品产品配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -633,7 +633,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <header class="hero">
   <span class="kicker">实验课 · 技术系统 · IT</span>
   <h1>在Excel中计算食品产品配方</h1>
-  <p class="lead">肉制品车间的工艺员每天都要回答同一个问题：“今天的批量是 742 kg — 每种原料各称多少？”今天你将在 Excel 中<b>一次性</b>写对熔煮香肠的配方，做成能立刻套用到任何批量的模板：绝对引用（<code>$B$1</code>）和混合引用（<code>$B4</code>、<code>C$3</code>）、命名单元格、用 ROUND 保证称量精度、占比和原料成本。一切都在本页的迷你 Excel 练习器中完成 — 使用真实公式和自动检查。</p>
+  <p class="lead">肉制品车间的工艺员每天都要回答同一个问题：“今天的批量是742公斤——每种原料称多少？”今天你将在Excel中把熟香肠配方<b>一次</b>写对，做出一个能立即换算到任意批量的模板：绝对引用（<code>$B$1</code>）和混合引用（<code>$B4</code>、<code>C$3</code>）、命名单元格、按配料秤精度用ROUND取整、各原料占比和原料成本。全部在本页的迷你Excel模拟器中完成——用真实公式，并自动检查。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实验课 5</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
@@ -642,12 +642,12 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够用公式把配方从“每 100 kg 主要原料”的形式换算到任意批量</li><li>能够说明相对、绝对和混合引用在复制时的行为，并用 F4 键切换</li><li>能够借助混合引用，用一个公式填满整张二维表（多种批量）</li><li>能够为单元格命名（Name Box），用 ROUND 按称量精度取整，并用 SUM 检查平衡</li><li>能够把配方模板做成输入单元格开放、公式受保护的形式</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算食品产品配方</li></ol></div></div><div class="pyto"><p>实验课规则：写公式之前先问自己<b>“复制时什么不该动？”</b>批量 — 永远不动：<code>$B$1</code>。原料所在行 — 只向下走：<code>$B4</code>。批量所在列 — 只向右走：<code>C$3</code>。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>用公式把配方从“每 100 kg 主要原料”的形式换算到任意批量</li><li>说明相对、绝对和混合引用在复制时的行为，并用 F4 键切换</li><li>借助混合引用，用一个公式填满整张二维表（多种批量）</li><li>为单元格命名（Name Box），用 ROUND 按称量精度取整，并用 SUM 检查平衡</li><li>把配方模板做成输入单元格开放、公式受保护的形式</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算食品产品配方</li></ol></div></div><div class="pyto"><p>实验课规则：写公式之前先问自己<b>“复制时什么不该动？”</b>批量 — 永远不动：<code>$B$1</code>。原料所在行 — 只向下走：<code>$B4</code>。批量所在列 — 只向右走：<code>C$3</code>。</p></div></section>
 <div class="hook"><b class="q">为什么第 3 行之后所有原料的用量都错了？</b><p>当班工艺员在 C3 单元格写了 <code>=B3*B1/100</code> — 结果正确：371 kg 牛肉。然后他把公式向下“拖”着复制…… 结果鸡胸肉那一行出现了 <code>#VALUE!</code> 错误，其余原料则小得离谱。公式本身没有错，它是<b>忠实</b>的：复制时 <code>B1</code> 也跟着向下“走”，变成了 <code>B2</code>、<code>B3</code>。一个 <code>$</code> 符号就能消除这个问题 — 今天我们把它“写”进你的手指肌肉里。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"配方（рецептура）","d":"构成产品的原料和辅料的规定用量。肉制品的配方通常按“每 100 kg 主要（未腌制）原料”给出。"},
    {"t":"批量（batch）","d":"一次生产的产品数量。每次都要把配方重新换算到当次批量。"},
@@ -661,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="操作步骤" data-sub="实验室">
+<section class="sec" data-toc="操作步骤" data-sub="实验">
   <h2>关于本实验课</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养在 Microsoft Excel 中创建受保护模板的技能：该模板基于绝对引用、混合引用和命名单元格，能把肉制品（熔煮香肠）配方换算到任意批量，并计算原料占比和成本。</p></div>
@@ -694,7 +694,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <p>肉制品配方通常按<b>每 100 kg 主要（未腌制）原料</b>给出：主要原料之和为 100 kg，盐、香辛料和水则另外加在这 100 kg 之外。换算到批量的公式很简单：</p>
   <div class="callout def"><b>批量中的用量</b> = 每 100 kg 的用量 × 批量 / 100。&nbsp; <b>占比，%</b> = 成分 / 总质量 × 100。</div>
   <div class="table-wrap"><div class="cap">表 5.1. 熔煮香肠教学配方（已简化；实际配方取自工艺规程和规范性文件）</div>
-  <table><thead><tr><th>原料</th><th>每 100 kg 主要原料，kg</th><th>备注</th></tr></thead><tbody>
+  <table><thead><tr><th>原料</th><th>每 100 kg 主要原料，kg</th><th>说明</th></tr></thead><tbody>
     <tr><td>牛肉（一级）</td><td>50</td><td rowspan="5">主要原料 — 合计 100</td></tr>
     <tr><td>鸡胸肉</td><td>30</td></tr>
     <tr><td>牛脂</td><td>15</td></tr>
@@ -743,7 +743,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li><div class="st-title">准备工作表</div><p>Excel → <span class="menu">Blank workbook</span>。双击工作表标签，命名为“Karta”。A1 — “批量, kg”，B1 — 742。A2:D2 — 表头，A3:B13 — 表 5.1 的数据，A14 — “合计”，B14 — <code>=SUM(B3:B13)</code>。</p></li>
     <li><div class="st-title">绝对引用</div><p>在 C3 输入 <code>=B3*B1/100</code>，把光标放在 <code>B1</code> 上按 <kbd>F4</kbd> → <code>=B3*$B$1/100</code>。按 Enter。</p></li>
     <li><div class="st-title">复制</div><p>选中 C3，<b>双击</b>填充柄（单元格右下角的小方块）— 公式会向下填充，直到相邻列的数据结束。或者选中 C3:C13 后按 <kbd>Ctrl</kbd>+<kbd>D</kbd>。</p></li>
-    <li><div class="st-title">占比和合计</div><p>D3：<code>=C3/$C$14*100</code>（或 <code>=B3/$B$14*100</code> — 结果相同）。C14 和 D14：<span class="menu">Home → AutoSum</span>（<kbd>Alt</kbd>+<kbd>=</kbd>）。D14 得到 100 就是检验。</p></li>
+    <li><div class="st-title">占比和合计</div><p>D3：<code>=C3/$C$14*100</code>（或<code>=B3/$B$14*100</code>——结果相同）。C14和D14：<span class="menu">Home → AutoSum</span>（<kbd>Alt</kbd>+<kbd>=</kbd>）。D14得出100即为验算通过。</p></li>
     <li><div class="st-title">查看公式</div><p><span class="menu">Formulas → Show Formulas</span> 或 <kbd>Ctrl</kbd>+<kbd>`</kbd>（Esc 下方的键）。截一张图放入报告，然后再按一次恢复。</p></li>
   </ol>
 
@@ -770,7 +770,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <p class="lead-p">7 个任务，由易到难。任务 1 仍在练习器中，这次用混合引用。</p>
 
   <h3>1. 批量表（混合引用）</h3>
-  <p>车间一周要做四种批量：300、500、750 和 1000 kg。在 C4 写<b>一个</b>公式（B — 每 100 kg 的用量，第 3 行 — 批量），并把它铺满整个 C4:F9 区域（<b>复制到区域</b> 按钮 — 相当于在 Excel 中复制 C4 再粘贴到 C4:F9）。检查时还会改变 B 列和第 3 行的数值来测试。</p>
+  <p>车间一周要做四种批量：300、500、750和1000公斤。在C4中写<b>一个</b>公式（B列是每100公斤的用量，第3行是批量），并把它扩展到整个C4:F9区域（<b>填充到区域</b>按钮——就像在Excel中复制C4再粘贴到C4:F9）。检查时还会改动B列和第3行的数值来测试。</p>
   <div class="card l05-xl" id="l05-s2"></div>
 
   <div class="w-quiz" data-title="2. 哪个公式正确？" data-desc="批量 — B1，每 100 kg 的用量 — 在 B 列。"><script type="application/json">
@@ -1016,7 +1016,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li>名称：Name Box → <code>Partiya</code>；称量：<code>ROUND(x;2)</code>。</li>
     <li>模板：Data Validation + Locked/Unlocked + Protect Sheet + 合计 100 % 检查。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"C3: =B3*$B$1/100。公式被复制到 D7。结果公式？","o":["=C7*$B$1/100","=B7*$B$1/100","=C7*$C$5/100","=B3*$B$1/100"],"a":0,"e":"相对的 B3 → 向右 1 列、向下 4 行 = C7；$B$1 锁定。"},
    {"q":"只锁定行的引用：","o":["C$3","$C3","$C$3","C3"],"a":0,"e":"数字前面的 $ — 锁定行。"},
    {"q":"批量 850 kg，食盐 2 kg/100 kg。批量所需的盐？","o":["17 kg","1,7 kg","170 kg","42,5 kg"],"a":0,"e":"2 × 850 / 100 = 17."},
@@ -1047,7 +1047,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   ["熔煮香肠（牛肉 + 鸡肉）","Sosiskalar","鸡肉卷","牛肉饼（半成品）","曼蒂馅料","小麦面包（每 100 kg 面粉）","Patir 馕","酸奶（每 1000 kg 混合料）","冰淇淋混合料","苹果果酱","番茄酱","Shirmoy 面包（糕点）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>配方能正确换算到批量（绝对引用或名称）</td><td>1</td></tr>
     <tr><td>带混合引用的二维批量表</td><td>1</td></tr>
     <tr><td>占比、合计 100 % 检查和用 ROUND 保证称量精度</td><td>1</td></tr>

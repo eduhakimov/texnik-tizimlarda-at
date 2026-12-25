@@ -636,19 +636,19 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <p class="lead">在实验室里数培养皿上的菌落，观察发酵罐中 pH 的下降，挑选新的发酵剂（starter）菌株——这些都是生物数据。今天，不必再用纸笔，而可以用计算机来采集、计算，甚至提前建模。在这一课中，你将在模拟器中尝试：计算机系统是如何构成的，食品企业使用哪些软件，以及如何在计算机上对微生物的生长进行建模。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 2</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2个课时（80分钟）</b></span>
     <span class="chip">:ik-zavod: <b>工厂模拟器</b> · Word、Excel、数据</span>
     <span class="chip">⚡ 从试管到处理器</span>
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你将学会把计算机系统解释为硬件、软件和用户的统一体</li><li>你将学会按用途区分食品企业中的计算机类型（工作站、服务器、工业面板、PLC、分析仪）</li><li>你将学会把软件分为系统软件、应用软件和工具软件</li><li>你将学会举例说明食品技术中的生物数据类型（微生物、发酵、成分、传感、遗传）</li><li>你将学会根据菌落数计算 CFU/ml，并解释为什么需要对数刻度</li><li>你将学会在模拟器中展示微生物生长曲线及其计算机建模的意义</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>现代计算机技术在生物数据处理、分析和建模中的意义</li></ol></div></div><div class="pyto"><p>这一课中的发酵模拟器是教学模型。它能正确展现真实过程的一般规律，但具体数值要针对每种发酵剂和牛奶在实验室中确定。试着“搞坏”模型：把温度调到极端值，看看会发生什么。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>你将学会把计算机系统解释为硬件、软件和用户的统一体</li><li>你将学会按用途区分食品企业中的计算机类型（工作站、服务器、工业面板、PLC、分析仪）</li><li>你将学会把软件分为系统软件、应用软件和工具软件</li><li>你将学会举例说明食品技术中的生物数据类型（微生物、发酵、成分、传感、遗传）</li><li>你将学会根据菌落数计算 CFU/ml，并解释为什么需要对数刻度</li><li>你将学会在模拟器中展示微生物生长曲线及其计算机建模的意义</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>现代计算机技术在生物数据处理、分析和建模中的意义</li></ol></div></div><div class="pyto"><p>这一课中的发酵模拟器是教学模型。它能正确展现真实过程的一般规律，但具体数值要针对每种发酵剂和牛奶在实验室中确定。试着“搞坏”模型：把温度调到极端值，看看会发生什么。</p></div></section>
 <div class="hook"><b class="q">能提前知道酸奶什么时候做好吗？</b><p>工厂里，一个发酵罐能装好几吨牛奶。如果发酵多停留 30 分钟，酸奶会过酸；停得太早——又稀又没味。工艺师不会每次都守在罐边等待：传感器测量 pH 并传给计算机，计算机则借助<b>模型</b>提前算出过程何时结束。要做这样的“预测”，需要两样东西：可靠的<b>计算机系统</b>和选得恰当的<b>软件</b>。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="词汇表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"计算机系统","d":"硬件、软件和用户协同工作的整体。"},
    {"t":"硬件（hardware）","d":"计算机的物理部分：处理器、内存、硬盘、输入输出设备、网卡。"},
@@ -694,7 +694,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>软件的类型</h3>
   <p>软件通常分为三类。这种分类在实践中很重要：例如，如果操作系统不更新，运行在其上的应用程序也会变得不安全；而工具软件则让企业能够创建自己的计算工具。</p>
   <div class="table-wrap"><div class="cap">表 2.2. 软件分类</div>
-  <table><thead><tr><th>类型</th><th>作用</th><th>例子</th></tr></thead><tbody>
+  <table><thead><tr><th>类型</th><th>作用</th><th>示例</th></tr></thead><tbody>
     <tr><td><b>系统软件</b></td><td>管理并服务于计算机本身</td><td>Windows、Linux、Android；驱动程序；杀毒软件；压缩工具和磁盘实用程序</td></tr>
     <tr><td><b>应用软件</b>（通用）</td><td>许多领域通用的任务</td><td>Word、Excel、PowerPoint、Google Docs/Sheets、浏览器、邮件</td></tr>
     <tr><td><b>应用软件</b>（行业）</td><td>食品工业特有的任务</td><td>SCADA、MES、ERP、实验室信息系统（LIMS）、配方与营养价值软件</td></tr>
@@ -769,7 +769,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <h3>生物数据的类型</h3>
   <div class="table-wrap"><div class="cap">表 2.3. 食品技术中的生物数据</div>
-  <table><thead><tr><th>数据类型</th><th>测量什么</th><th>例子</th><th>典型计算机工具</th></tr></thead><tbody>
+  <table><thead><tr><th>数据类型</th><th>测量什么</th><th>示例</th><th>典型计算机工具</th></tr></thead><tbody>
     <tr><td>微生物</td><td>微生物的数量和种类</td><td>牛奶中的细菌总数，CFU/ml</td><td>菌落计数器、Excel、LIMS</td></tr>
     <tr><td>发酵动力学</td><td>随时间变化的 pH、酸度、温度</td><td>酸奶发酵时 pH 从 6,6 降到 4,6</td><td>pH 传感器、SCADA 趋势、模型</td></tr>
     <tr><td>生物化学</td><td>酶活性、蛋白质、糖含量</td><td>面团酵母活性、果汁中的糖</td><td>分光光度计软件、表格</td></tr>
@@ -786,7 +786,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <h3>例子：从菌落数到 CFU/ml</h3>
   <p>在微生物分析中，样品要逐级稀释（10 倍、100 倍、1000 倍……），取一定体积的稀释液接种到培养基上，培养后数菌落。每个菌落被认为由一个（或一组）活细胞长成。原始样品中的数量由此求得：</p>
-  <div class="callout def"><span class="ct">公式</span><p><code>CFU/ml = 菌落数 ÷ (稀释度 × 接种体积, ml)</code>。例如，从 10<sup>−5</sup> 稀释液中接种 0,1 ml，长出 156 个菌落：156 ÷ (10<sup>−5</sup> × 0,1) = 1,56 × 10<sup>8</sup> CFU/ml。为了方便处理这样的大数，常使用<b>常用对数</b>：lg(1,56 × 10<sup>8</sup>) ≈ 8,19。</p></div>
+  <div class="callout def"><span class="ct">公式</span><p><code>KOE/ml = koloniyalar soni ÷ (suyultirish darajasi × ekilgan hajm, ml)</code>。例如，从 10<sup>−5</sup> 稀释液中接种 0,1 ml，长出 156 个菌落：156 ÷ (10<sup>−5</sup> × 0,1) = 1,56 × 10<sup>8</sup> CFU/ml。为了方便处理这样的大数，常使用<b>常用对数</b>：lg(1,56 × 10<sup>8</sup>) ≈ 8,19。</p></div>
 
   <div class="card" id="m02-koe">
     <style>
@@ -960,7 +960,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
     <tr><td>把 Excel 称为“系统软件”</td><td>对分类的错误理解</td><td>Excel 是通用应用软件；操作系统、驱动程序、杀毒软件——是系统软件</td></tr>
-    <tr><td>计算 CFU 时忘了接种体积</td><td>结果会差 10 倍（接种 0,1 ml 时）</td><td><code>菌落数 ÷ (稀释度 × 体积)</code>——两者都需要</td></tr>
+    <tr><td>计算 CFU 时忘了接种体积</td><td>结果会差 10 倍（接种 0,1 ml 时）</td><td><code>koloniya ÷ (suyultirish × hajm)</code>——两者都需要</td></tr>
     <tr><td>在线性坐标轴上绘制细菌数量</td><td>图的大部分会“贴在零点上”</td><td>使用对数刻度或 lg 数值</td></tr>
     <tr><td>不经实验就使用模型</td><td>对其他发酵剂或牛奶，模型会给出错误的预测</td><td>模型参数要用实验数据检验并调整</td></tr>
     <tr><td>不清洗原始数据就直接分析</td><td>一个录入错误（例如把 6,6 写成 66）就会破坏平均值</td><td>先检查极端值和空单元格</td></tr>
@@ -974,7 +974,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li>计算机系统 = 硬件 + 软件 + 用户。</li>
     <li>软件类型：系统（OS、驱动）、应用（通用和行业）、工具（Python、R）。</li>
     <li>生物数据：微生物、发酵、生物化学、成分、感官、遗传。</li>
-    <li><code>CFU/ml = 菌落数 ÷ (稀释度 × 体积)</code>；大数用 lg。</li>
+    <li><code>KOE/ml = koloniya ÷ (suyultirish × hajm)</code>；大数用 lg。</li>
     <li>生长阶段：延滞 → 指数 → 稳定 → 衰亡；模型有助于提前计算。</li>
   </ol></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
@@ -1033,7 +1033,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   ["牛奶细菌总数（CFU/ml）测定结果日志","酸奶发酵时 pH 每 30 分钟的变化表","面包面团酵母活性观察表","奶酪成熟期间水分和酸度的变化","用折光仪测定果汁含糖量的结果","开菲尔菌粒活性观察日志","肉制品冷藏期间细菌数量的变化","干果水分与霉菌控制日志","啤酒酵母的生长动态（按光密度）","益生菌饮料中乳酸菌的数量（lg CFU/ml）","面粉的面筋含量和水分批次表","罐头灭菌后的微生物检验结果"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>设备表完整且正确</td><td>1</td></tr>
     <tr><td>电子日志模板包含所有必需的列和单位</td><td>2</td></tr>
     <tr><td>存储细则明确且实用</td><td>1</td></tr>

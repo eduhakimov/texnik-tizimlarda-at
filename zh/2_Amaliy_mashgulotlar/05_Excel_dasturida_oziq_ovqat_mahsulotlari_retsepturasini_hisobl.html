@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "ttat", "title": "在Excel中计算食品产品配方", "lead": "今天你要做车间工艺师最常重复的工作：<b>核算配方</b>。把按 100 kg 面粉给出的面包配方换算到任意批量，求出每种原料的占比和金额，把家庭食谱换成“面包师百分比”，对牛奶进行标准化。一切都在页面上的<b>Excel 模拟器</b>里完成，使用真实的公式，并有自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["能够把配方规范地组织成 Excel 表格：原料、标准用量、批量、占比、价格、金额各列", "能够区分相对引用和绝对引用（B2 与 $B$10），并用 F4 键加上 $", "能够用填充柄把公式向下复制，并在最后一行检查结果", "能够用 SUM、ROUND、ROUNDUP、IF 和 AND 函数完成配方核算", "能够按“面包师百分比”（baker’s percentage）把配方放大到任意数量", "能够在 Excel 中把质量平衡公式用于牛奶标准化"], "plan": ["在Excel中计算食品产品配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "ttat", "title": "在Excel中计算食品产品配方", "lead": "今天你要做车间工艺师最常重复的工作：<b>核算配方</b>。把按 100 kg 面粉给出的面包配方换算到任意批量，求出每种原料的占比和金额，把家庭食谱换成“面包师百分比”，对牛奶进行标准化。一切都在页面上的<b>Excel 模拟器</b>里完成，使用真实的公式，并有自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["把配方规范地组织成 Excel 表格：原料、标准用量、批量、占比、价格、金额各列", "区分相对引用和绝对引用（B2 与 $B$10），并用 F4 键加上 $", "用填充柄把公式向下复制，并在最后一行检查结果", "用 SUM、ROUND、ROUNDUP、IF 和 AND 函数完成配方核算", "按“面包师百分比”（baker’s percentage）把配方放大到任意数量", "在 Excel 中把质量平衡公式用于牛奶标准化"], "plan": ["在Excel中计算食品产品配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -642,12 +642,12 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够把配方规范地组织成 Excel 表格：原料、标准用量、批量、占比、价格、金额各列</li><li>能够区分相对引用和绝对引用（B2 与 $B$10），并用 F4 键加上 $</li><li>能够用填充柄把公式向下复制，并在最后一行检查结果</li><li>能够用 SUM、ROUND、ROUNDUP、IF 和 AND 函数完成配方核算</li><li>能够按“面包师百分比”（baker’s percentage）把配方放大到任意数量</li><li>能够在 Excel 中把质量平衡公式用于牛奶标准化</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算食品产品配方</li></ol></div></div><div class="pyto"><p>实践守则：写好公式之后，先<b>手工检查一行</b>（例如 2 kg × 350 / 100 = 7 kg）。吻合了——再向下填充，并看<b>最后一行</b>的公式：这样就知道 $ 加得对不对。</p></div></section>
-<div class="hook"><b class="q">昨天 200 kg 面粉，今天 350 kg，明天 520 kg。每次都用计算器？</b><p>面包坊的配方通常按<b>每 100 kg 面粉</b>给出。而班组长每天面对不同的批量：订单增加了，面粉袋少送了，新客户要“无糖”面包……用计算器每次重算 6–10 种原料，既费时间又容易出错。而在 Excel 里，表格只要<b>做对一次</b>：在批量单元格里写上新数字——所有用量、占比和成本立刻重新计算。今天我们就来做这样一张“活的”配方工作表。</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>把配方规范地组织成 Excel 表格：原料、标准用量、批量、占比、价格、金额各列</li><li>区分相对引用和绝对引用（B2 与 $B$10），并用 F4 键加上 $</li><li>用填充柄把公式向下复制，并在最后一行检查结果</li><li>用 SUM、ROUND、ROUNDUP、IF 和 AND 函数完成配方核算</li><li>按“面包师百分比”（baker’s percentage）把配方放大到任意数量</li><li>在 Excel 中把质量平衡公式用于牛奶标准化</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算食品产品配方</li></ol></div></div><div class="pyto"><p>实践守则：写好公式之后，先<b>手工检查一行</b>（例如 2 kg × 350 / 100 = 7 kg）。吻合了——再向下填充，并看<b>最后一行</b>的公式：这样就知道 $ 加得对不对。</p></div></section>
+<div class="hook"><b class="q">昨天 200 kg 面粉，今天 350 kg，明天 520 kg。每次都用计算器？</b><p>面包房的配方通常按<b>每100公斤面粉</b>给出。而班长每天面对的批量都不一样：订单增加了，面粉少到了一袋，新客户要“无糖”面包……每次都用计算器重算6–10种原料，既费时间又容易出错。在Excel中只需把表格<b>一次</b>做对：在批量单元格里输入新数字，所有用量、比例和成本立刻重新计算。今天我们就来做这样一张“活的”配方表。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"配方（recipe formulation）","d":"制作产品所需的原料清单及其标准用量。在面包工业中通常以 100 kg 面粉为基准。"},
    {"t":"批量（batch）","d":"一次制作的产品数量。配方要按批量成比例地重新计算。"},
@@ -711,11 +711,11 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <h3>在真实的 Excel 中制作工作表（Windows，Microsoft 365 / Excel 2019+）</h3>
   <ol class="steps">
-    <li><div class="st-title">新建工作簿并保存</div><p><b>File → New → Blank workbook</b>。立即 <b>File → Save As → Browse</b>：文件夹 <code>Amaliy_05</code>，名称 <code>Retseptura_Non_FamiliyaIsm.xlsx</code>。之后每 5–10 分钟按一次 <b>Ctrl+S</b>。</p></li>
+    <li><div class="st-title">新建工作簿并保存</div><p><b>File → New → Blank workbook</b>。马上执行<b>File → Save As → Browse</b>：文件夹<code>Amaliy_05</code>，文件名<code>Retseptura_Non_FamiliyaIsm.xlsx</code>。之后每5–10分钟按一次<b>Ctrl+S</b>。</p></li>
     <li><div class="st-title">标题</div><p>在 A1:F1 写上列名。选中后用 <b>Home → Font → Bold</b>（Ctrl+B）、<b>Home → Alignment → Wrap Text</b> 和 <b>Fill Color</b> 突出显示。双击标题边界来调整列宽。</p></li>
     <li><div class="st-title">初始数据</div><p>在 A2:B7 输入原料和标准用量，在 E2:E7 输入价格。在 B10 填入本批面粉的质量（350）。把输入的数据涂成另一种颜色（例如浅黄色）是个好习惯：哪些单元格是“输入”，哪些是“公式”，一目了然。</p></li>
     <li><div class="st-title">第一个公式和 F4</div><p>在 C2 输入 <code>=B2*B10/100</code>，把光标放到 <code>B10</code> 上按 <b>F4</b>——就变成 <code>$B$10</code>。按 Enter。结果：350。</p></li>
-    <li><div class="st-title">向下填充</div><p>选中 C2，<b>双击</b>填充柄（右下角的方块），或选中 C2:C7 后按 <b>Ctrl+D</b>。点开 C7，检查公式是不是 <code>=B7*$B$10/100</code>。</p></li>
+    <li><div class="st-title">向下填充</div><p>选中C2，<b>双击</b>填充柄（右下角的小方块），或选中C2:C7后按<b>Ctrl+D</b>。点击C7，检查公式是否为<code>=B7*$B$10/100</code>。</p></li>
     <li><div class="st-title">合计、占比、金额</div><p>C8：<b>Home → Editing → AutoSum</b>（Alt+=）→ <code>=SUM(C2:C7)</code>。D2：<code>=ROUND(C2/$C$8*100;1)</code>，F2：<code>=C2*E2</code>——两个都向下填充。F8——再用一次 AutoSum。</p></li>
     <li><div class="st-title">设置格式与检查</div><p>给 F 列设置 <b>Home → Number → Comma Style</b>（千位分隔符）。用 <b>Formulas → Show Formulas</b>（Ctrl+`）查看所有公式，然后再按一次回到普通视图。</p></li>
   </ol>
@@ -831,7 +831,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><span class="e">:ik-savat:</span><b>糕点店</b>订单数量一变，原料清单和成本立刻更新——可以马上向客户报价。</div>
     <div><span class="e">:ik-tarozi:</span><b>乳品厂</b>标准化核算要对每一罐车重复——Excel 模板能减少错误。</div>
   </div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"C2 中的 <code>=B2*$B$10/100</code> 公式被复制到 C5。C5 中的公式是什么？","o":["<code>=B5*$B$10/100</code>","<code>=B5*$B$13/100</code>","<code>=B2*$B$10/100</code>","<code>=E5*$B$10/100</code>"],"a":0,"e":"相对引用向下移动 3 行，绝对引用 $B$10 不变。"},
    {"q":"100 kg 面粉配 1.3 kg 盐。420 kg 面粉需要多少盐？","o":["5.46 kg","4.2 kg","1.3 kg","54.6 kg"],"a":0,"e":"1.3 × 420 / 100 = 5.46 kg。"},
    {"q":"面包师百分比中水是 65%，40 kg 面粉需要多少 kg 水？","o":["26 kg","65 kg","40.65 kg","2.6 kg"],"a":0,"e":"40 × 65 / 100 = 26 kg。"},
@@ -874,7 +874,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    "蛋黄酱，按 1000 kg（油、蛋粉、醋、糖、盐、芥末）→ 1800 kg 批量；微生物：按储存天数统计的酵母菌数量（假设数据）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>配方工作表：所有用量都是公式，批量单元格用绝对引用，结果正确</td><td>2</td></tr>
     <tr><td>已计算占比（ROUND）、合计（SUM）、金额和每 1 kg 成本</td><td>1</td></tr>
     <tr><td>“Mikroorganizmlar”工作表：增长、AVERAGE、MAX 以及用 IF 得出的状态</td><td>1</td></tr>

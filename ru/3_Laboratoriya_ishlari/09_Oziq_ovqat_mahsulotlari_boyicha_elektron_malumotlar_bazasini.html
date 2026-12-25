@@ -642,7 +642,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>разделять данные пищевого предприятия (поставщик, приход сырья, продукт, партия) на отдельные связанные таблицы</li><li>правильно выбирать первичный ключ (PRIMARY KEY), внешний ключ (FOREIGN KEY) и типы данных</li><li>создавать таблицы, вносить и изменять данные командами CREATE TABLE, INSERT, UPDATE</li><li>использовать в запросах SELECT условия WHERE, ORDER BY, JOIN, GROUP BY и агрегатные функции</li><li>создавать таблицы, связи и запросы в Microsoft Access или DB Browser for SQLite</li><li>самостоятельно составлять запрос прослеживания партии до сырья (traceability)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Формирование электронной базы данных по пищевым продуктам</li></ol></div></div><div class="pyto"><p>Золотое правило проектирования базы: <b>каждый факт хранится только в одном месте</b>. Название поставщика — только в таблице «поставщик», а в партии — лишь его номер (id). Тогда при смене названия вы исправляете в одном месте — все запросы обновляются сами.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>разделять данные пищевого предприятия (поставщик, приход сырья, продукт, партия) на отдельные связанные таблицы</li><li>правильно выбирать первичный ключ (PRIMARY KEY), внешний ключ (FOREIGN KEY) и типы данных</li><li>создавать таблицы, вносить и изменять данные командами CREATE TABLE, INSERT, UPDATE</li><li>использовать в запросах SELECT условия WHERE, ORDER BY, JOIN, GROUP BY и агрегатные функции</li><li>создавать таблицы, связи и запросы в Microsoft Access или DB Browser for SQLite</li><li>самостоятельно составлять запрос прослеживания партии до сырья (traceability)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Формирование электронной базы данных по пищевым продуктам</li></ol></div></div><div class="pyto"><p>Золотое правило проектирования базы: <b>каждый факт хранится только в одном месте</b>. Название поставщика — только в таблице «поставщик», а в партии — лишь его номер (id). Тогда при смене названия вы исправляете в одном месте — все запросы обновляются сами.</p></div></section>
 <div class="hook"><b class="q">3 000 строк в Excel — или 4 таблицы в базе?</b><p>Небольшой молочный завод целый год вёл всё в одном листе Excel: в каждой строке дата, название фермы, район фермы, масса молока, жирность, кислотность, название продукта, объём партии, pH… Название фермы в одном месте «Bo‘ston FX», в другом «Boston f/x», в третьем «Bo‘ston fermer». Когда пришла жалоба, отфильтровать «все партии из молока этой фермы» стало невозможно. База данных решает эту проблему структурой: каждое — в своей таблице, а таблицы связаны <b>ключами</b>.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Словарь">
@@ -661,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Паспорт работы" data-sub="Лаборатория">
+<section class="sec" data-toc="Паспорт работы" data-sub="Лабораторная">
   <h2>Паспорт лабораторной работы</h2>
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p>На примере молочного завода спроектировать реляционную базу данных по пищевым продуктам, создать таблицы и связи между ними, внести данные, а затем с помощью SQL-запросов выбирать, сортировать, группировать и прослеживать партии.</p></div>
@@ -686,7 +686,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li><b>Определение полей и типов.</b> Для каждой таблицы столбцы, тип данных (текст, целое число, дробное число, дата) и первичный ключ.</li>
     <li><b>Установка связей.</b> Внешние ключи: приход → поставщик, партия → приход, партия → продукт.</li>
     <li><b>Ввод данных</b> (INSERT или через форму) и проверка их правильности.</li>
-    <li><b>Запросы:</b> выбор, сортировка, объединение, группировка.</li>
+    <li><b>Запросы:</b> выборка, сортировка, объединение, группировка.</li>
     <li><b>Запрос прослеживаемости</b> и оформление отчёта.</li>
   </ol>
 </section>
@@ -699,7 +699,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="10" y="20" width="150" height="100" rx="10" fill="rgba(96,165,250,.12)" stroke="#60A5FA" stroke-width="2"/>
         <text x="85" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">yetkazuvchi</text>
-        <text x="20" y="62" fill="#F59E0B">id  PK</text><text x="20" y="80" fill="#B3BCC8">название</text><text x="20" y="98" fill="#B3BCC8">tuman</text>
+        <text x="20" y="62" fill="#F59E0B">id  PK</text><text x="20" y="80" fill="#B3BCC8">имя</text><text x="20" y="98" fill="#B3BCC8">tuman</text>
         <rect x="200" y="20" width="170" height="140" rx="10" fill="rgba(34,197,94,.12)" stroke="#22C55E" stroke-width="2"/>
         <text x="285" y="40" text-anchor="middle" fill="#22C55E" font-weight="700">kirim (сырое молоко)</text>
         <text x="210" y="62" fill="#F59E0B">id  PK</text><text x="210" y="80" fill="#FB7185">yetkazuvchi_id  FK</text><text x="210" y="98" fill="#B3BCC8">sana, massa_kg</text><text x="210" y="116" fill="#B3BCC8">yog</text><text x="210" y="134" fill="#B3BCC8">kislotalik</text>
@@ -1110,7 +1110,7 @@ ORDER BY p.id;
     <div><b>Ключи</b>PRIMARY KEY определяет запись, FOREIGN KEY связывает таблицы.</div>
     <div><b>Целостность</b>Нельзя записать партию из несуществующего сырья — это не ошибка, а защита.</div>
     <div><b>SELECT</b>WHERE — фильтр, ORDER BY — порядок, JOIN — соединение, GROUP BY — группировка.</div>
-    <div><b>Осторожность</b>Перед UPDATE и DELETE выполняйте SELECT с тем же WHERE.</div>
+    <div><b>Осторожность</b>Перед UPDATE и DELETE выполните SELECT с тем же WHERE.</div>
     <div><b>Прослеживаемость</b>JOIN четырёх таблиц — от партии до фермы одним запросом.</div>
     <div><b>Инструмент</b>Access, DB Browser for SQLite или другая СУБД — SQL почти везде одинаков.</div>
   </div>

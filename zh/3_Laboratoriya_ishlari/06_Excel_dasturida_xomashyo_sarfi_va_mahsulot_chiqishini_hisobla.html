@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L06", "kind": "laboratoriya", "num": 6, "prog": "ttat", "title": "在Excel中计算原料消耗和产品得率", "lead": "10 吨番茄能出多少番茄酱，剩下的 8 吨“去了哪里”？今天以罐头车间为例，你将编制<b>物料平衡</b>：逐工序的损失、通过<b>干物质平衡</b>求出蒸发的水量和番茄酱质量、产品得率（%）以及原料消耗定额。先在“平衡面板”中做试验，然后在 Excel 练习器中用公式计算，并用 IF 函数把班次审核自动化。", "duration": "2 个学时（80 分钟）", "goals": ["能够编制物料平衡方程（投入 = 成品 + 废料 + 蒸发的水 + 损失），并在 Excel 中检查平衡差", "能够用公式计算逐工序损失链（投入 → 损失 → 产出 → 下一工序投入）", "能够通过干物质平衡求出浓缩产品（番茄酱）的质量和蒸发的水量", "能够计算产品得率（%）、损失占比和原料消耗定额（kg/t）", "能够在由计划反推所需原料时使用 PRODUCT，在班次审核中使用 IF 函数"], "plan": ["在Excel中计算原料消耗和产品得率"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L06", "kind": "laboratoriya", "num": 6, "prog": "ttat", "title": "在Excel中计算原料消耗和产品得率", "lead": "10 吨番茄能出多少番茄酱，剩下的 8 吨“去了哪里”？今天以罐头车间为例，你将编制<b>物料平衡</b>：逐工序的损失、通过<b>干物质平衡</b>求出蒸发的水量和番茄酱质量、产品得率（%）以及原料消耗定额。先在“平衡面板”中做试验，然后在 Excel 练习器中用公式计算，并用 IF 函数把班次审核自动化。", "duration": "2 个学时（80 分钟）", "goals": ["编制物料平衡方程（投入 = 成品 + 废料 + 蒸发的水 + 损失），并在 Excel 中检查平衡差", "用公式计算逐工序损失链（投入 → 损失 → 产出 → 下一工序投入）", "通过干物质平衡求出浓缩产品（番茄酱）的质量和蒸发的水量", "计算产品得率（%）、损失占比和原料消耗定额（kg/t）", "在由计划反推所需原料时使用 PRODUCT，在班次审核中使用 IF 函数"], "plan": ["在Excel中计算原料消耗和产品得率"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -642,12 +642,12 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够编制物料平衡方程（投入 = 成品 + 废料 + 蒸发的水 + 损失），并在 Excel 中检查平衡差</li><li>能够用公式计算逐工序损失链（投入 → 损失 → 产出 → 下一工序投入）</li><li>能够通过干物质平衡求出浓缩产品（番茄酱）的质量和蒸发的水量</li><li>能够计算产品得率（%）、损失占比和原料消耗定额（kg/t）</li><li>能够在由计划反推所需原料时使用 PRODUCT，在班次审核中使用 IF 函数</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算原料消耗和产品得率</li></ol></div></div><div class="pyto"><p>实验课规则：每个计算的末尾都要放一个<b>平衡差</b>单元格：<code>=Kirish − (hamma chiqishlar)</code>。如果不为零，说明哪里的公式或测量错了。有经验的工艺员总是先看这个单元格。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>编制物料平衡方程（投入 = 成品 + 废料 + 蒸发的水 + 损失），并在 Excel 中检查平衡差</li><li>用公式计算逐工序损失链（投入 → 损失 → 产出 → 下一工序投入）</li><li>通过干物质平衡求出浓缩产品（番茄酱）的质量和蒸发的水量</li><li>计算产品得率（%）、损失占比和原料消耗定额（kg/t）</li><li>在由计划反推所需原料时使用 PRODUCT，在班次审核中使用 IF 函数</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Excel中计算原料消耗和产品得率</li></ol></div></div><div class="pyto"><p>实验课规则：每个计算的末尾都要放一个<b>平衡差</b>单元格：<code>=Kirish − (hamma chiqishlar)</code>。如果不为零，说明哪里的公式或测量错了。有经验的工艺员总是先看这个单元格。</p></div></section>
 <div class="hook"><b class="q">进了 10 000 kg 番茄，出了 1 787 kg 番茄酱。剩下的 8 213 kg 是被偷了吗？</b><p>新来的会计看了罐头车间的报表后很担心：“得率才 18 %！”而工艺员却很从容：番茄约 95 % 是水，番茄酱是通过蒸发浓缩得到的。真正的损失是挑选、打浆（去皮去籽）的废料以及包装中的残留，其余的是<b>蒸发的水</b>。要证明这些数字，一个工具就够了 — <b>物料平衡</b>。今天我们在 Excel 中编制它，把每一公斤都“记上账”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"物料平衡（материальный баланс）","d":"进入过程的质量等于流出质量之和：投入 = 产品 + 废料 + 蒸发的水 + 损失。质量不会凭空产生，也不会消失。"},
    {"t":"废料（отходы）","d":"在过程中分离出来并计入账目的部分：挑选出的不合格果实、果皮、种子。其中一些会被再加工（例如作饲料）。"},
@@ -661,7 +661,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 </section>
 
-<section class="sec" data-toc="操作步骤" data-sub="实验室">
+<section class="sec" data-toc="操作步骤" data-sub="实验">
   <h2>关于本实验课</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养在 Microsoft Excel 中为食品产品（番茄酱）生产编制物料平衡和干物质平衡，计算各工序的损失、产品得率、原料消耗定额以及计划所需的原料，并把班次结果与标准自动对照的技能。</p></div>
@@ -726,7 +726,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
 
   <h3>第 1 阶段. 平衡面板</h3>
-  <p>改变原料质量、损失和干物质。流程图显示每一公斤去了哪里，下方的方程检查平衡是否闭合。<b>试验：</b>哪个参数对得率影响最大 — 打浆损失还是番茄酱中的 DM？</p>
+  <p>改变原料质量、损耗和干物质含量。流程图显示每一公斤的去向，下面的等式检查物料衡算是否平衡。<b>实验：</b>哪个参数对产出率影响最大——修整损耗，还是凝块中的干物质？</p>
   <div class="card" id="l06-pult">
     <style>
       #l06-pult .l06-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 12px;border-radius:10px;background:#0b0f14;color:#e8edf3;font:600 .8rem var(--f-mono);border:1px solid rgba(245,158,11,.4);margin-bottom:10px}
@@ -1022,7 +1022,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   function chain(M,ps){ var m=M, D=[], C=[], Ev=[]; ps.forEach(function(p){ C.push(m); var d=m*p/100; D.push(d); m-=d; Ev.push(m); }); return {C:C,D:D,E:Ev,out:m,los:D.reduce(function(a,b){return a+b;},0)}; }
 
   var e1=document.getElementById('l06-s1');
-  if(e1){ var c1={A1:'原料番茄，kg',B1:'10000',A2:'浆中 DM，%',B2:'5',A3:'酱中 DM，%',B3:'25',A4:'工序',B4:'损失，%',C4:'投入，kg',D4:'损失，kg',E4:'产出，kg',A9:'废料和损失合计',A10:'番茄酱（DM 平衡），kg',A11:'蒸发的水，kg',A12:'平衡差，kg',A13:'番茄酱得率，%',A14:'消耗定额，kg/t'};
+  if(e1){ var c1={A1:'原料番茄，kg',B1:'10000',A2:'浆中 DM，%',B2:'5',A3:'酱中 DM，%',B3:'25',A4:'阶段',B4:'损失，%',C4:'投入，kg',D4:'损失，kg',E4:'产出，kg',A9:'废料和损失合计',A10:'番茄酱（DM 平衡），kg',A11:'蒸发的水，kg',A12:'平衡差，kg',A13:'番茄酱得率，%',A14:'消耗定额，kg/t'};
     ST.forEach(function(x,i){ c1['A'+(i+5)]=x[0]; c1['B'+(i+5)]=String(x[1]); });
     XL(e1,{title:'生产线平衡 · 番茄酱',cols:5,rows:14,cells:c1,edit:'C5:E8,D9,E10:E14',hd:['A4','B4','C4','D4','E4'],fill:8,win:'平衡闭合！现在在 Excel 中加上图表再做一遍。',
       check:function(S){ var R=[];
@@ -1038,7 +1038,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         return R; }}); }
 
   var e2=document.getElementById('l06-s2');
-  if(e2){ var c2={A1:'计划：番茄酱，kg',B1:'2000',A2:'浆中 DM，%',B2:'5',A3:'酱中 DM，%',B3:'25',A4:'工序',B4:'损失，%',C4:'系数 (1−p)',A10:'所需质量（打浆后），kg',A11:'所需原料番茄，kg',A12:'消耗定额，kg/t'};
+  if(e2){ var c2={A1:'计划：番茄酱，kg',B1:'2000',A2:'浆中 DM，%',B2:'5',A3:'酱中 DM，%',B3:'25',A4:'阶段',B4:'损失，%',C4:'系数 (1−p)',A10:'所需质量（打浆后），kg',A11:'所需原料番茄，kg',A12:'消耗定额，kg/t'};
     ST.forEach(function(x,i){ c2['A'+(i+5)]=x[0]; c2['B'+(i+5)]=String(x[1]); });
     XL(e2,{title:'计划 · 反推计算',cols:3,rows:12,cells:c2,edit:'C5:C8,B10:B12',hd:['A4','B4','C4'],fill:8,win:'已按计划算出原料！',
       check:function(S){ var R=[];
@@ -1078,7 +1078,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li>得率, % = 成品 / 原料 × 100；消耗定额, kg/t = 原料 / 成品 × 1000。</li>
     <li>Excel：PRODUCT — 反推计算，IF — 自动得出结论，Goal Seek — 目标参数。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"连续损失 3 % 和 6 %。10 000 kg 还剩多少 kg？","o":["9 118 kg","9 100 kg","9 400 kg","9 018 kg"],"a":0,"e":"10 000 × 0,97 × 0,94."},
    {"q":"浆质量 8 000 kg，DM 5 %；番茄酱 DM 25 %。蒸发的水？","o":["6 400 kg","1 600 kg","7 600 kg","4 000 kg"],"a":0,"e":"番茄酱 8 000 × 5/25 = 1 600；水 8 000 − 1 600 = 6 400。"},
    {"q":"得率 16 %。消耗定额？","o":["6 250 kg/t","160 kg/t","1 600 kg/t","625 kg/t"],"a":0,"e":"1000 / 0,16 = 6 250."},
@@ -1108,7 +1108,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   ["番茄酱（DM 28 %）","苹果泥","苹果汁（澄清）","浓缩葡萄汁","杏干（干燥 — 水分平衡）","腌黄瓜（罐装计算）","青豌豆罐头","果酱（糖和 DM 平衡）","炼乳（DM 平衡）","Tvorog（牛奶 → 凝乳干酪 + 乳清）","奶酪（牛奶 → 奶酪 + 乳清）","土豆片（去皮和油炸损失）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>工序链正确，平衡差 = 0</td><td>1</td></tr>
     <tr><td>组分（DM、脂肪、糖）平衡正确</td><td>1</td></tr>
     <tr><td>得率、消耗定额和反推计算（PRODUCT）</td><td>1</td></tr>
@@ -1123,10 +1123,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><b>平衡</b>投入 = 产品 + 废料 + 损失 + 水；差值单元格始终为 0。</div>
     <div><b>链</b>每个 % 都相对于本工序的投入；总计 — 系数之积。</div>
     <div><b>干物质</b>M₁x₁ = M₂x₂：番茄酱质量和蒸发的水。</div>
-    <div><b>指标</b>得率, % 与消耗定额, kg/t — 互为倒数关系。</div>
+    <div><b>指标</b>产出率（%）与消耗定额（kg/t）互为倒数关系。</div>
     <div><b>反推计算</b>由计划到原料：× DM 之比 / PRODUCT(系数)。</div>
     <div><b>审核</b>用 IF 自动与标准对照；Goal Seek — 目标参数。</div>
-    <div><b>公式</b>输入放在单元格里，计算放在公式里：模板适用于任何班次。</div>
+    <div><b>公式</b>数据填在单元格里，计算写在公式里：模板适用于任何班次。</div>
   </div>
 </section>
 <section class="final" id="natija">

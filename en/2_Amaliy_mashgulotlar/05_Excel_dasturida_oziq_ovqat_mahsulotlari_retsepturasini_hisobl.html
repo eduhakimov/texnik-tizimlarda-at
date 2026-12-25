@@ -642,8 +642,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>organize a recipe correctly as an Excel table: columns for raw material, norm, batch, share, price and cost</li><li>tell relative and absolute references apart (B2 and $B$10) and add $ with the F4 key</li><li>copy a formula down with the fill handle and check the result in the last row</li><li>do a recipe calculation with the SUM, ROUND, ROUNDUP, IF and AND functions</li><li>scale a recipe to any quantity using “baker’s percentage”</li><li>apply the mass balance formula in Excel when normalizing milk</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Calculating the recipe of food products in Excel</li></ol></div></div><div class="pyto"><p>Rule of practice: after writing a formula, <b>check one row by hand</b> (for example, 2 kg × 350 / 100 = 7 kg). If it matches, fill down and look at the <b>last row</b> formula: that is how you know the $ is in the right place.</p></div></section>
-<div class="hook"><b class="q">200 kg of flour yesterday, 350 kg today, 520 kg tomorrow. A calculator every time?</b><p>In a bakery the recipe is usually given <b>per 100 kg of flour</b>. The shift supervisor works with a different batch every day: the order grew, fewer sacks of flour arrived, a new customer asked for “sugar-free” bread… Recalculating 6–10 raw materials on a calculator every time costs both time and the risk of errors. In Excel the table is built correctly <b>once</b>: you type the new number in the batch cell — and all quantities, shares and the cost price are recalculated at once. Today we build exactly such a “live” recipe sheet.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>organize a recipe correctly as an Excel table: columns for raw material, norm, batch, share, price and cost</li><li>tell relative and absolute references apart (B2 and $B$10) and add $ with the F4 key</li><li>copy a formula down with the fill handle and check the result in the last row</li><li>do a recipe calculation with the SUM, ROUND, ROUNDUP, IF and AND functions</li><li>scale a recipe to any quantity using “baker’s percentage”</li><li>apply the mass balance formula in Excel when normalizing milk</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Calculating the recipe of food products in Excel</li></ol></div></div><div class="pyto"><p>Rule of practice: after writing a formula, <b>check one row by hand</b> (for example, 2 kg × 350 / 100 = 7 kg). If it matches, fill down and look at the <b>last row</b> formula: that is how you know the $ is in the right place.</p></div></section>
+<div class="hook"><b class="q">200 kg of flour yesterday, 350 kg today, 520 kg tomorrow. A calculator every time?</b><p>In a bakery a recipe is usually given <b>per 100 kg of flour</b>. The shift supervisor, however, works with a different batch every day: the order has grown, a sack of flour is short, a new customer has asked for “sugar-free” bread… Recalculating 6–10 ingredients on a calculator every time costs time and risks errors. In Excel the table is built correctly <b>once</b>: you type a new number into the batch cell and all quantities, shares and the cost price are recalculated at once. Today we will make exactly such a “live” recipe sheet.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -665,7 +665,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>Theory notes</h2>
   <p>All the mathematics of a recipe calculation rests on one proportion: <b>amount in the batch = norm × batch size / norm base</b>. For example, if 100 kg of flour takes 1.5 kg of salt, then 350 kg of flour needs 1.5 × 350 / 100 = 5.25 kg of salt. Excel’s job is to repeat this calculation automatically for every row.</p>
   <div class="table-wrap"><div class="cap">Table 5.1. Typical columns and formulas of a recipe sheet</div>
-  <table><thead><tr><th>Column</th><th>Content</th><th>Sample formula (row 2)</th><th>Reference type</th></tr></thead><tbody>
+  <table><thead><tr><th>Column</th><th>Contents</th><th>Sample formula (row 2)</th><th>Reference type</th></tr></thead><tbody>
     <tr><td>A</td><td>Raw material name</td><td>— (text)</td><td>—</td></tr>
     <tr><td>B</td><td>Norm (per 100 kg of flour, kg)</td><td>— (initial data)</td><td>—</td></tr>
     <tr><td>C</td><td>Amount for the batch</td><td><code>=B2*$B$10/100</code></td><td>B2 — relative, $B$10 — absolute</td></tr>
@@ -711,11 +711,11 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <h3>Preparing the sheet in real Excel (Windows, Microsoft 365 / Excel 2019+)</h3>
   <ol class="steps">
-    <li><div class="st-title">New workbook and saving</div><p><b>File → New → Blank workbook</b>. Right away <b>File → Save As → Browse</b>: folder <code>Amaliy_05</code>, name <code>Retseptura_Non_FamiliyaIsm.xlsx</code>. Then press <b>Ctrl+S</b> every 5–10 minutes.</p></li>
+    <li><div class="st-title">New workbook and saving</div><p><b>File → New → Blank workbook</b>. Right away, <b>File → Save As → Browse</b>: folder <code>Amaliy_05</code>, name <code>Retseptura_Non_FamiliyaIsm.xlsx</code>. After that, <b>Ctrl+S</b> every 5–10 minutes.</p></li>
     <li><div class="st-title">Headings</div><p>Type the column names in A1:F1. Select them and highlight with <b>Home → Font → Bold</b> (Ctrl+B), <b>Home → Alignment → Wrap Text</b> and <b>Fill Color</b>. Fit the column width by double-clicking the header border.</p></li>
     <li><div class="st-title">Initial data</div><p>Enter the raw materials and norms in A2:B7 and the prices in E2:E7. Type the mass of flour in the batch (350) in B10. Coloring the input data a different color (for example, light yellow) is a good habit: it is immediately clear which cell is “input” and which is a “formula”.</p></li>
     <li><div class="st-title">The first formula and F4</div><p>In C2 type <code>=B2*B10/100</code>, put the cursor on <code>B10</code> and press <b>F4</b> — it becomes <code>$B$10</code>. Enter. Result: 350.</p></li>
-    <li><div class="st-title">Filling down</div><p>Select C2 and <b>double-click</b> the fill handle (the square in the bottom-right corner), or select C2:C7 and press <b>Ctrl+D</b>. Click C7 and check that the formula is <code>=B7*$B$10/100</code>.</p></li>
+    <li><div class="st-title">Fill down</div><p>Select C2 and <b>double-click</b> the fill handle (the square in the bottom-right corner), or select C2:C7 and press <b>Ctrl+D</b>. Click C7 and check that the formula is <code>=B7*$B$10/100</code>.</p></li>
     <li><div class="st-title">Total, share, cost</div><p>C8: <b>Home → Editing → AutoSum</b> (Alt+=) → <code>=SUM(C2:C7)</code>. D2: <code>=ROUND(C2/$C$8*100;1)</code>, F2: <code>=C2*E2</code> — fill both down. F8 — AutoSum again.</p></li>
     <li><div class="st-title">Formatting and control</div><p>For column F use <b>Home → Number → Comma Style</b> (thousands separator). Look over all the formulas with <b>Formulas → Show Formulas</b> (Ctrl+`), then press it again to return to the normal view.</p></li>
   </ol>
@@ -1256,7 +1256,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     ]});
   /* 5-varaq: boss — normalizatsiya */
   XL(document.querySelector('#a05-s5 .a05-host'), {p:'a05x', key:'a05-s5', cols:3, rows:9, w:{A:250},
-    data:{A1:'Indicator',B1:'Value',C1:'Unit',
+    data:{A1:'Characteristic',B1:'Value',C1:'Unit',
       A2:'Raw milk mass (M₁)',B2:2000,C2:'kg', A3:'Raw milk fat content (Y₁)',B3:3.9,C3:'%', A4:'Skim milk fat content (Y₂)',B4:0.05,C4:'%',
       A5:'Required fat content (Y)',B5:2.5,C5:'%', A6:'Skim milk to add (M₂)',C6:'kg', A7:'Normalized milk',C7:'kg',
       A8:'Check: fat content',C8:'%', A9:'Status'},

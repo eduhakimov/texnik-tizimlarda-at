@@ -642,12 +642,12 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你将学会根据长度和字符集（熵）评估密码强度，并设计强密码或口令短语（passphrase）</li><li>你将学会设置密码管理器（KeePassXC 或 Bitwarden）和双重身份验证（2FA、TOTP）</li><li>你将学会在 Windows 中管理 BitLocker 加密、Microsoft Defender 扫描、防火墙和更新</li><li>你将学会为企业数据制定符合 3-2-1 规则的备份计划并测试恢复</li><li>你将学会识别钓鱼邮件和消息的特征并采取正确的行动</li><li>你将学会把计算机安全审计的结果整理成报告</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在食品技术中使用信息安全工具</li></ol></div></div><div class="pyto"><p>安全不是某个“神奇”的程序，而是多个层次：强密码 + 2FA（登录）、加密（防盗）、杀毒软件和更新（恶意软件）、备份（应对任何灾难）、警惕性（钓鱼）。一层被突破，下一层还能拦住。即使你在控制台里测试自己的密码，它也不会被发送到任何地方——但仍然不要输入你的真实密码。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>你将学会根据长度和字符集（熵）评估密码强度，并设计强密码或口令短语（passphrase）</li><li>你将学会设置密码管理器（KeePassXC 或 Bitwarden）和双重身份验证（2FA、TOTP）</li><li>你将学会在 Windows 中管理 BitLocker 加密、Microsoft Defender 扫描、防火墙和更新</li><li>你将学会为企业数据制定符合 3-2-1 规则的备份计划并测试恢复</li><li>你将学会识别钓鱼邮件和消息的特征并采取正确的行动</li><li>你将学会把计算机安全审计的结果整理成报告</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在食品技术中使用信息安全工具</li></ol></div></div><div class="pyto"><p>安全不是某个“神奇”的程序，而是多个层次：强密码 + 2FA（登录）、加密（防盗）、杀毒软件和更新（恶意软件）、备份（应对任何灾难）、警惕性（钓鱼）。一层被突破，下一层还能拦住。即使你在控制台里测试自己的密码，它也不会被发送到任何地方——但仍然不要输入你的真实密码。</p></div></section>
 <div class="hook"><b class="q">周五晚上，会计打开了一封“供应商发票”邮件……</b><p>打开附件后，似乎什么都没有发生。周一早上，服务器上所有的配方和实验室文件都被加密成了莫名其妙的扩展名，屏幕上出现“赎金”要求。备份副本是有的——但它放在连接到这台服务器的外置硬盘上，同样被加密了。这种情景（勒索型恶意软件——<b>ransomware</b>）在世界各地都有发生，食品企业也不例外。本可以阻止它：识别钓鱼邮件、杀毒软件和更新，最重要的是——<b>与网络断开的</b>备份副本。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="词汇表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Autentifikatsiya","d":"验证用户是否确为其声称的身份：密码（所知）、手机/密钥（所有）、指纹（本人）。"},
    {"t":"2FA / MFA","d":"双重（多重）身份验证：除密码之外的第二重因素——应用验证码（TOTP）、短信、硬件密钥。即使密码被盗，账号仍受保护。"},
@@ -655,13 +655,13 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"熵（用于密码）","d":"衡量密码猜测难度的指标，以比特计：≈ 长度 × log₂(字符集大小)。每增加 1 比特，猜测工作量翻倍（前提是密码是随机的）。"},
    {"t":"密码管理器","d":"用一个主密码把所有密码保存在加密数据库中并能生成强密码的程序：KeePassXC、Bitwarden 等。"},
    {"t":"BitLocker","d":"Windows 的磁盘加密工具（Pro、Enterprise、Education 版本）。即使笔记本电脑被盗，没有恢复密钥也无法读取数据。"},
-   {"t":"3-2-1 规则","d":"数据至少 3 份副本，至少存放在 2 种不同介质上，至少 1 份在异地（offsite）。扩展版 3-2-1-1-0：+1 份离线/不可更改的副本，0 次恢复错误。"},
+   {"t":"3-2-1 原则","d":"数据至少 3 份副本，至少存放在 2 种不同介质上，至少 1 份在异地（offsite）。扩展版 3-2-1-1-0：+1 份离线/不可更改的副本，0 次恢复错误。"},
    {"t":"网络钓鱼（phishing）","d":"冒用可信机构或熟人名义发送的欺骗性邮件/消息：诱使你输入密码、打开文件或转账。"}
   ]
   </script></div>
 </section>
 
-<section class="sec" data-toc="实验手册" data-sub="实验室">
+<section class="sec" data-toc="实验手册" data-sub="实验">
   <h2>实验课手册</h2>
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p>在食品企业的计算机工作岗位上配置并检查信息安全工具（密码策略、密码管理器、2FA、磁盘加密、杀毒软件、防火墙、备份），培养识别钓鱼攻击的能力。</p></div>
@@ -705,18 +705,18 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <p class="lead-p">四个部分：<b>A</b>——密码与管理器，<b>B</b>——2FA，<b>C</b>——Windows 防护与备份，<b>D</b>——钓鱼。每个部分都有真实操作步骤，以及在控制台中自动检查的任务。</p>
 
   <h3>A. 密码：强度测量器与密码管理器</h3>
-  <p>密码破解程序会先尝试最常见的密码、字典词汇及其简单变形（Sut2024!、Zavod123）。因此强密码必须<b>足够长</b>且<b>随机</b>。既好记又强的方法是由 4–5 个随机单词组成的<b>口令短语</b>：<code>qovun-tarozi-bulut-sakkiz-yashil</code>。</p>
+  <p>密码破解程序会先尝试最常见的密码、词典单词及其简单变形（Sut2024!、Zavod123）。因此强密码应当<b>长</b>而且<b>随机</b>。一种既好记又安全的办法是用4–5个随机单词组成的<b>密码短语</b>：<code>qovun-tarozi-bulut-sakkiz-yashil</code>。</p>
   <div class="card" id="l11-pw"></div>
 
   <ol class="steps">
-    <li><div class="st-title">安装 KeePassXC（从官方网站）</div><p>只从官方网站下载程序。运行 → <b>Database → New Database</b> → 名称 <code>L11_Familiya</code> → 加密设置保持默认 → 以口令短语作为<b>主密码</b>（在控制台中检查过的！）→ 保存文件（<code>.kdbx</code>）。</p></li>
+    <li><div class="st-title">安装 KeePassXC（从官方网站）</div><p>只从官方网站下载程序。启动后 → <b>Database → New Database</b> → 名称<code>L11_Familiya</code> → 加密设置保持默认 → <b>主密码</b>使用密码短语（先在面板上检验过！）→ 保存文件（<code>.kdbx</code>）。</p></li>
     <li><div class="st-title">添加条目与密码生成器</div><p><b>Entries → New Entry</b>：Title——“仓库程序（教学）”，Username，Password 字段旁边的生成器图标 → 长度 20，勾选所有字符类型 → <b>Apply</b>。至少添加 3 个教学条目。</p></li>
     <li><div class="st-title">自动锁定</div><p><b>Tools → Settings → Security</b>：“Lock databases after inactivity”——例如 300 秒。当你离开电脑时，数据库会自动锁定。</p></li>
     <li><div class="st-title">替代方案：Bitwarden</div><p>如果需要云端管理器（手机 + 电脑同步）：创建账号时由你自己输入主密码，然后启用 <b>Settings → Security → Two-step login</b>。如果忘记主密码，服务无法帮你找回——这就是加密的代价。</p></li>
   </ol>
 
   <h3>B. 双重身份验证：TOTP 如何工作？</h3>
-  <p>身份验证器应用和服务器知道同一个<b>秘密密钥</b>（通过二维码一次性共享）。每 30 秒，双方都根据当前时间和密钥，基于 HMAC-SHA1 计算出相同的 6 位验证码。验证码不通过网络获取——所以手机没有网络也能使用。下面的控制台演示的是真实的 TOTP 算法（使用教学密钥）。</p>
+  <p>身份验证器应用和服务器掌握同一个<b>密钥</b>（通过二维码一次性共享）。每隔30秒，双方各自根据当前时间和密钥，用HMAC-SHA1算出相同的6位验证码。验证码不是通过网络接收的——所以手机没有网络也能用。下面的面板演示真实的TOTP算法（使用教学密钥）。</p>
   <div class="card" id="l11-totp"></div>
   <ol class="steps">
     <li><div class="st-title">Google 账号中的 2FA</div><p><b>myaccount.google.com → Security（安全）→ 2-Step Verification</b> → 按提示操作 → 在 <b>Authenticator</b> 部分用应用扫描二维码 → 输入应用中的验证码。下载 <b>Backup codes</b> 并保存在安全的地方。</p></li>
@@ -731,7 +731,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <li><div class="st-title">快速扫描与完全扫描</div><p><b>Virus &amp; threat protection → Quick scan</b>。扫描 U 盘：在 File Explorer 中右键点击磁盘 → <b>Scan with Microsoft Defender</b>（在 Windows 11 中可能位于“Show more options”里）。深度扫描：<b>Scan options → Full scan</b> 或系统启动前的 <b>Microsoft Defender Antivirus (offline scan)</b>。</p></li>
         <li><div class="st-title">实时防护</div><p><b>Virus &amp; threat protection settings → Manage settings</b>：确保 <i>Real-time protection</i> 和 <i>Cloud-delivered protection</i> 已启用。</p></li>
         <li><div class="st-title">防范 Ransomware</div><p><b>Ransomware protection → Manage ransomware protection → Controlled folder access</b>——启用；把配方文件夹和日志文件夹添加到受保护文件夹中。如果可信程序被阻止——<i>Allow an app through Controlled folder access</i>。</p></li>
-        <li><div class="st-title">防火墙与更新</div><p><b>Firewall &amp; network protection</b>：Domain、Private、Public 网络的防火墙均已启用。<b>Settings → Windows Update → Check for updates</b>——安装待更新项。</p></li>
+        <li><div class="st-title">防火墙与更新</div><p><b>Firewall &amp; network protection</b>：Domain、Private、Public三类网络的防火墙均已开启。<b>Settings → Windows Update → Check for updates</b>——安装待处理的更新。</p></li>
       </ol>
     </div>
     <div class="tab" data-label="BitLocker">
@@ -746,7 +746,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       <ol class="steps">
         <li><div class="st-title">File History</div><p>插入外置硬盘 → <b>Control Panel → System and Security → File History</b> → <b>Turn on</b>。<i>Advanced settings</i>：备份频率（例如每小时）和保留期限。配方文件夹应在库中，或通过 <i>Add folder</i> 添加。</p></li>
         <li><div class="st-title">恢复测试</div><p>修改或删除测试文件 → File History → <b>Restore personal files</b> → 选择所需时间点 → 绿色的 <b>Restore</b> 按钮。重要的不是备份“存在”，而是经过验证能够<b>恢复</b>。</p></li>
-        <li><div class="st-title">离线副本</div><p>每周一次把重要文件夹复制到单独的磁盘，并把磁盘<b>断开</b>，存放在另一个房间。一直连接着的磁盘对 ransomware 来说和普通文件夹没有区别。</p></li>
+        <li><div class="st-title">离线副本</div><p>每周把重要文件夹复制到一块单独的硬盘上一次，然后把硬盘<b>拔下</b>，存放在另一个房间。对勒索软件来说，一直连着的硬盘和普通文件夹没有区别。</p></li>
         <li><div class="st-title">云备份</div><p>OneDrive 或 Google Drive for desktop——异地（offsite）副本。注意：同步不是备份——被删除或被加密的文件也会同步；版本历史和回收站在这种情况下有帮助。</p></li>
       </ol>
     </div>
@@ -850,7 +850,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><span class="e">:ik-tarozi:</span><b>HACCP 记录</b>如果控制记录丢失或被篡改，就很难证明产品的安全性。</div>
     <div><span class="e">:ik-pul:</span><b>金融诈骗</b>以伪造的“供应商收款信息”付款——是最常见的攻击之一。</div>
   </div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"（对于随机密码）密码熵大致如何计算？","o":["长度 × log₂(字符数)","长度 + 字符数","字符数 ÷ 长度","仅长度"],"a":0,"e":"例如，12 个小写字母：12 × log₂26 ≈ 56 bit。"},
    {"q":"TOTP 验证码是根据什么计算的？","o":["根据共享密钥和当前时间","根据手机号","Paroldan","从互联网下载"],"a":0,"e":"所以应用没有网络也能工作；手机时钟必须准确。"},
    {"q":"Controlled folder access 的作用是什么？","o":["防止不受信任的程序修改受保护文件夹中的文件","加密文件夹","把文件夹上传到云端","给文件夹设置密码"],"a":0,"e":"是防范 Ransomware 的附加防线。"},
@@ -893,7 +893,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    "食品检测中心：客户样品和检测报告。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>明确列出了需保护的数据和威胁</td><td>1</td></tr>
     <tr><td>角色、访问权限、密码和 2FA 规则有依据</td><td>1</td></tr>
     <tr><td>备份表符合 3-2-1，已计划恢复测试</td><td>2</td></tr>
@@ -909,8 +909,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><b>加密</b>BitLocker——保护被盗设备上的数据；密钥分开存放。</div>
     <div><b>Defender</b>实时防护、扫描、Controlled folder access、Firewall、Update。</div>
     <div><b>3-2-1-1-0</b>三份副本、两种介质、一份异地、一份离线、零恢复错误。</div>
-    <div><b>钓鱼</b>域名、链接、催促、附件——有疑问就通过第二渠道核实。</div>
-    <div><b>分层</b>没有任何一种工具能单独起效——防护是层层构建的。</div>
+    <div><b>网络钓鱼</b>看域名、链接、催促语气、附件——有疑问就通过第二种渠道核实。</div>
+    <div><b>分层防护</b>任何单一手段都不够——防护要一层一层地构建。</div>
   </div>
 </section>
 

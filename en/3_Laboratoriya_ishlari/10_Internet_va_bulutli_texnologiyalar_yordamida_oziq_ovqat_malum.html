@@ -642,7 +642,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>create a quality-data collection form in Google Forms with response validation (Response validation)</li><li>link form responses to a Google Sheets spreadsheet and process them with the AVERAGEIF, COUNTIF and QUERY functions</li><li>use IMPORTRANGE to pass data from one spreadsheet to another automatically (for example, to a manager’s dashboard)</li><li>grant access rights to files and folders (Viewer, Commenter, Editor, shared link) following the principle of least privilege</li><li>restore deleted or corrupted data with Version history</li><li>bring open data from the Internet into a spreadsheet with IMPORTDATA and file import</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Processing food data using Internet and cloud technologies</li></ol></div></div><div class="pyto"><p>Working in the cloud has two rules: <b>a single source of truth</b> (data is entered in one place, everything else refers to it) and <b>least privilege</b> (everyone gets the rights they need for their job, and no more). In the simulator I will check both.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>create a quality-data collection form in Google Forms with response validation (Response validation)</li><li>link form responses to a Google Sheets spreadsheet and process them with the AVERAGEIF, COUNTIF and QUERY functions</li><li>use IMPORTRANGE to pass data from one spreadsheet to another automatically (for example, to a manager’s dashboard)</li><li>grant access rights to files and folders (Viewer, Commenter, Editor, shared link) following the principle of least privilege</li><li>restore deleted or corrupted data with Version history</li><li>bring open data from the Internet into a spreadsheet with IMPORTDATA and file import</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Processing food data using Internet and cloud technologies</li></ol></div></div><div class="pyto"><p>Working in the cloud has two rules: <b>a single source of truth</b> (data is entered in one place, everything else refers to it) and <b>least privilege</b> (everyone gets the rights they need for their job, and no more). In the simulator I will check both.</p></div></section>
 <div class="hook"><b class="q">“Quality_log_LATEST_correct_v7 (2).xlsx” — sound familiar?</b><p>The lab technician emailed the file, the technologist edited it and sent it back, the shift supervisor wrote into an old copy, and the director opened a third one. A week later there were four different “latest” files and half of the pasteurizer data was gone. In the cloud, files do not circulate: <b>the data lives in one place</b>, everyone accesses it with their own rights, and every change is kept in the history.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -753,7 +753,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li><div class="st-title">A separate dashboard spreadsheet</div><p>In the <code>03_Panel</code> folder create a new Google Sheets file: <code>Rahbar paneli</code>. Why separate? So the director does not see the log itself and cannot break it by accident — they only need the summarized result.</p></li>
     <li><div class="st-title">IMPORTRANGE</div><p>A1: <code>=IMPORTRANGE("https://docs.google.com/spreadsheets/d/…/edit"; "Hisob!A1:C5")</code> — the first argument is the address of the <i>Quality log</i> (copy it from the browser address bar), the second is the sheet name and range in quotation marks. The cell shows <b>#REF!</b> → hover over it → <b>Allow access</b> (Разрешить доступ).</p></li>
     <li><div class="st-title">Chart</div><p>Select A1:B5 → <b>Insert → Chart</b> → in the Chart editor choose <i>Column chart</i>, then set the title and axis names (the rules from Lab 8!).</p></li>
-    <li><div class="st-title">Sharing</div><p>Top right, the <b>Share</b> button → add a person by email → choose the role (Viewer / Commenter / Editor) → <i>Notify people</i>. At the bottom, <b>General access</b>: <i>Restricted</i>. The gear icon (Settings): turn off “Editors can change permissions and share” and “Viewers and commenters can see the option to download, print, and copy” as the situation requires.</p></li>
+    <li><div class="st-title">Sharing</div><p>The <b>Share</b> button at the top right → add the person by email → choose the role (Viewer / Commenter / Editor) → <i>Notify people</i>. Below, <b>General access</b>: <i>Restricted</i>. The gear (Settings): untick “Editors can change permissions and share” and “Viewers and commenters can see the option to download, print, and copy” as the situation requires.</p></li>
   </ol>
 
   <h3>:ik-zavod: Cloud lab simulator</h3>
@@ -844,7 +844,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li>Version history: name, compare, restore.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">:ik-telefon:</span><b>Straight from the workshop</b>The lab technician enters data through a form on the phone — no copying errors from a paper log.</div>
+    <div><span class="e">:ik-telefon:</span><b>Straight from the workshop</b>The lab assistant enters data through a form on the phone, so there are no errors from recopying a paper log.</div>
     <div><span class="e">:ik-bulut:</span><b>Branches</b>The logs of several workshops or branches are gathered into one dashboard with IMPORTRANGE.</div>
     <div><span class="e">:ik-qalqon:</span><b>Audit trail</b>Who changed what, and when, is kept in the version history.</div>
   </div>
@@ -904,11 +904,11 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="takeaways">
     <div><b>Flow</b>Form → Log → Dashboard: data is entered once, the rest is automatic.</div>
     <div><b>Quality at entry</b>Response validation stops a wrong value from the start.</div>
-    <div><b>Formulas</b>AVERAGEIF, COUNTIF, QUERY — on a separate calculation sheet.</div>
+    <div><b>Formulas</b>AVERAGEIF, COUNTIF, QUERY on a separate calculation sheet.</div>
     <div><b>IMPORTRANGE</b>Links spreadsheets live; Allow access the first time.</div>
-    <div><b>Permissions</b>Least privilege: Viewer / Commenter / Editor, General access — Restricted.</div>
-    <div><b>History</b>Version history — a way back from mistakes, and an audit trail.</div>
-    <div><b>Internet</b>IMPORTDATA, IMPORTHTML, File → Import — open data in the spreadsheet.</div>
+    <div><b>Rights</b>Least privilege: Viewer / Commenter / Editor, General access: Restricted.</div>
+    <div><b>History</b>Version history: a way back from a mistake and an audit trail.</div>
+    <div><b>Internet</b>IMPORTDATA, IMPORTHTML, File → Import: open data in your spreadsheet.</div>
   </div>
 </section>
 

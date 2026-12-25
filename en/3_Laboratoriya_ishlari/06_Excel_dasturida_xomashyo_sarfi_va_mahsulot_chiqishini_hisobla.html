@@ -642,7 +642,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>build the material balance equation (input = finished product + waste + evaporated water + losses) and check the balance difference in Excel</li><li>calculate the chain of step-by-step losses (input → loss → output → input of the next stage) with formulas</li><li>determine the mass of the concentrated product (paste) and the water to be evaporated via the dry matter balance</li><li>calculate product yield (%), the share of losses and the raw-material consumption rate (kg/t)</li><li>use PRODUCT to back-calculate the required raw material from a plan, and IF in a shift audit</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Calculating raw material consumption and product yield in Excel</li></ol></div></div><div class="pyto"><p>Lab rule: at the end of every calculation put a <b>balance difference</b> cell: <code>=Kirish − (hamma chiqishlar)</code>. If it is not zero, a formula or a measurement is wrong somewhere. An experienced technologist looks at this cell first.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>build the material balance equation (input = finished product + waste + evaporated water + losses) and check the balance difference in Excel</li><li>calculate the chain of step-by-step losses (input → loss → output → input of the next stage) with formulas</li><li>determine the mass of the concentrated product (paste) and the water to be evaporated via the dry matter balance</li><li>calculate product yield (%), the share of losses and the raw-material consumption rate (kg/t)</li><li>use PRODUCT to back-calculate the required raw material from a plan, and IF in a shift audit</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Calculating raw material consumption and product yield in Excel</li></ol></div></div><div class="pyto"><p>Lab rule: at the end of every calculation put a <b>balance difference</b> cell: <code>=Kirish − (hamma chiqishlar)</code>. If it is not zero, a formula or a measurement is wrong somewhere. An experienced technologist looks at this cell first.</p></div></section>
 <div class="hook"><b class="q">10 000 kg of tomatoes came in, 1 787 kg of paste came out. Were the remaining 8 213 kg stolen?</b><p>A newly arrived accountant looked at the cannery report and got worried: “the yield is only 18 %!”. The technologist is calm: about 95 % of a tomato is water, and paste is obtained by evaporating it to thicken. The real loss is the waste from sorting, wiping (skins and seeds) and residues in packaging, and the rest is <b>evaporated water</b>. One tool is enough to prove these numbers — the <b>material balance</b>. Today we will build it in Excel and “account for” every kilogram.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -726,7 +726,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
 
   <h3>Stage 1. Balance panel</h3>
-  <p>Change the raw-material mass, the losses and the dry matter. The flow diagram shows where every kilogram goes, and the equation below checks that the balance is closed. <b>Experiment:</b> which parameter affects the yield most strongly — the wiping loss or the DM in the paste?</p>
+  <p>Change the raw material mass, the losses and the dry matter. The flow diagram shows where every kilogram goes, and the equation below checks that the balance closes. <b>Experiment:</b> which parameter affects the yield most strongly: the trimming loss or the DM in the curd?</p>
   <div class="card" id="l06-pult">
     <style>
       #l06-pult .l06-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 12px;border-radius:10px;background:#0b0f14;color:#e8edf3;font:600 .8rem var(--f-mono);border:1px solid rgba(245,158,11,.4);margin-bottom:10px}
@@ -1054,7 +1054,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         return R; }}); }
 
   var e3=document.getElementById('l06-s3');
-  if(e3){ var c3={A1:'Shift audit · tomato paste',A3:'Indicator',B3:'Mass, kg',C3:'DM, %',D3:'DM, kg',A4:'Tomatoes received',B4:'24000',C4:'5.2',A5:'Waste (sorting, skins, seeds)',B5:'2160',C5:'7',A6:'Finished paste',B6:'4100',C6:'26',A8:'Evaporated water and other losses, kg',A9:'DM loss, kg',A10:'DM loss, %',A11:'Permitted DM loss, %',D11:'1.5',A12:'Summary',A13:'Paste yield, %'};
+  if(e3){ var c3={A1:'Shift audit · tomato paste',A3:'Characteristic',B3:'Mass, kg',C3:'DM, %',D3:'DM, kg',A4:'Tomatoes received',B4:'24000',C4:'5.2',A5:'Waste (sorting, skins, seeds)',B5:'2160',C5:'7',A6:'Finished paste',B6:'4100',C6:'26',A8:'Evaporated water and other losses, kg',A9:'DM loss, kg',A10:'DM loss, %',A11:'Permitted DM loss, %',D11:'1.5',A12:'Summary',A13:'Paste yield, %'};
     XL(e3,{title:'Audit · evening shift',cols:4,rows:13,cells:c3,edit:'D4:D6,B8,D9:D10,D12:D13',hd:['A3','B3','C3','D3'],fill:6,win:'The audit is automated — the boss is defeated!',
       check:function(S){ var R=[];
         function run(B4,C4,B5,C5,B6,C6){ var d4=B4*C4/100, d5=B5*C5/100, d6=B6*C6/100, d9=d4-d5-d6, d10=d9/d4*100; return {q:S.near(S.v('D4'),d4,0.01)&&S.near(S.v('D5'),d5,0.01)&&S.near(S.v('D6'),d6,0.01), w:S.near(S.v('B8'),B4-B5-B6,0.01), l:S.near(S.v('D9'),d9,0.01)&&S.near(S.v('D10'),d10,0.006), x:S.s('D12').toLowerCase().replace(/['‘`ʼ]/g,'’').trim()===(d10<=1.5?'me’yorda':'tekshirish kerak'), y:S.near(S.v('D13'),B6/B4*100,0.006)}; }
@@ -1123,10 +1123,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><b>Balance</b>Input = product + waste + losses + water; the difference cell is always 0.</div>
     <div><b>Chain</b>Each % — relative to the input of its own stage; total — the product of the coefficients.</div>
     <div><b>Dry matter</b>M₁x₁ = M₂x₂: paste mass and evaporated water.</div>
-    <div><b>Indicators</b>Yield, % and consumption rate, kg/t — inverses of each other.</div>
+    <div><b>Indicators</b>Yield, %, and consumption rate, kg/t, are inverses of each other.</div>
     <div><b>Back-calculation</b>From plan to raw material: × DM ratio / PRODUCT(coefficients).</div>
     <div><b>Audit</b>Automatic comparison with the norm via IF; Goal Seek — target parameter.</div>
-    <div><b>Formulas</b>Inputs — in cells, calculation — in formulas: the template works for any shift.</div>
+    <div><b>Formulas</b>Inputs go in cells, calculations in formulas: the template works for any shift.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -671,7 +671,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>质量指标及其公式</h3>
   <div class="table-wrap"><div class="cap">表 5.1. 常见的质量指标</div>
   <table><thead><tr><th>指标</th><th>适用产品</th><th>计算方法（简化）</th><th>Excel 写法</th></tr></thead><tbody>
-    <tr><td>水分，%</td><td>面包、面粉、奶酪、水果干</td><td>(m₁ − m₂) ÷ m₁ × 100</td><td><code>=(B2-C2)/B2*100</code></td></tr>
+    <tr><td>湿度，%</td><td>面包、面粉、奶酪、水果干</td><td>(m₁ − m₂) ÷ m₁ × 100</td><td><code>=(B2-C2)/B2*100</code></td></tr>
     <tr><td>干物质，%</td><td>牛奶、果汁、酱</td><td>100 − 水分</td><td><code>=100-D2</code></td></tr>
     <tr><td>干物质中的脂肪，%</td><td>奶酪</td><td>脂肪 × 100 ÷ (100 − 水分)</td><td><code>=E2*100/(100-D2)</code></td></tr>
     <tr><td>乳酸度，°T</td><td>牛奶、酸奶、凝乳</td><td>常用方法：取 10 ml 牛奶滴定，消耗的 0.1 N NaOH（ml）× 10</td><td><code>=B2*10</code></td></tr>
@@ -778,7 +778,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   (function(){
     var w=document.getElementById('m05-sheet'); if(!w) return;
     var COLS='ABCDEFG'.split(''), NR=11;
-    var INIT={A1:'示例',B1:'m1，g',C1:'m2，g',D1:'水分，%',E1:'脂肪，%',F1:'干物质脂肪，%',G1:'小结',
+    var INIT={A1:'示例',B1:'m1，g',C1:'m2，g',D1:'湿度，%',E1:'脂肪，%',F1:'干物质脂肪，%',G1:'小结',
       A2:'P-1',B2:'5.012',C2:'2.836',E2:'26.5',A3:'P-2',B3:'4.987',C3:'2.901',E3:'27.2',A4:'P-3',B4:'5.034',C4:'2.713',E4:'25.1',
       A5:'P-4',B5:'5.006',C5:'2.882',E5:'27.0',A6:'P-5',B6:'4.995',C6:'2.765',E6:'25.9',A7:'P-6',B7:'5.021',C7:'2.958',E7:'27.8',
       A8:'中等',A9:'SD',A11:'限值，%',B11:'45'};

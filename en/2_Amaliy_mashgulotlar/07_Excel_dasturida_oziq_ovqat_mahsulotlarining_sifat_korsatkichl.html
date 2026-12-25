@@ -668,7 +668,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <svg viewBox="0 0 720 130" role="img" aria-label="Stages of quality analysis">
       <defs><marker id="a07-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker></defs>
       <g font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle">
-        <rect x="6" y="30" width="104" height="60" rx="10" fill="rgba(245,158,11,.10)" stroke="#F59E0B"/><text x="58" y="56" fill="currentColor">Measure</text><text x="58" y="74" fill="#F59E0B" font-size="10">laboratory</text>
+        <rect x="6" y="30" width="104" height="60" rx="10" fill="rgba(245,158,11,.10)" stroke="#F59E0B"/><text x="58" y="56" fill="currentColor">Measurement</text><text x="58" y="74" fill="#F59E0B" font-size="10">laboratory</text>
         <rect x="128" y="30" width="104" height="60" rx="10" fill="rgba(245,158,11,.10)" stroke="#F59E0B"/><text x="180" y="56" fill="currentColor">Table</text><text x="180" y="74" fill="#F59E0B" font-size="10">1 row = a batch</text>
         <rect x="250" y="30" width="104" height="60" rx="10" fill="rgba(34,197,94,.10)" stroke="#22C55E"/><text x="302" y="56" fill="currentColor">Statistics</text><text x="302" y="74" fill="#22C55E" font-size="10">AVERAGE, STDEV</text>
         <rect x="372" y="30" width="104" height="60" rx="10" fill="rgba(34,197,94,.10)" stroke="#22C55E"/><text x="424" y="56" fill="currentColor">Norm</text><text x="424" y="74" fill="#22C55E" font-size="10">IF + AND</text>
@@ -1007,7 +1007,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     {t:'Conditional formatting: cells with acidity above 21 and cells with “Brak” in column F are red.',ok:function(S){var a=sut.every(function(r,i){return (S.hl('C'+(i+2))==='cf-r')===(r[2]>21);}),b=sut.every(function(r,i){return (S.hl('F'+(i+2))==='cf-r')===(verdict(r)==='brak');});return a&&b;}}
   ]});
   /* ---------- 2) Non zavodi (boss) ---------- */
-  var N={A1:'Partiya',B1:'Moisture, %',C1:'Porosity, %',D1:'Mass, g',E1:'Nav',F1:'Deviation, %',D10:'Number of Brak:',D11:'Brak, %:'};
+  var N={A1:'Partiya',B1:'Humidity, %',C1:'Porosity, %',D1:'Mass, g',E1:'Nav',F1:'Deviation, %',D10:'Number of Brak:',D11:'Brak, %:'};
   var non=[['N-1',43.5,72,501],['N-2',45.0,68,497],['N-3',44.0,70,503],['N-4',47.2,66,495],['N-5',42.8,74,499],['N-6',45.9,64,498],['N-7',46.0,65,502],['N-8',44.5,71,488]];
   non.forEach(function(r,i){N['A'+(i+2)]=r[0];N['B'+(i+2)]=r[1];N['C'+(i+2)]=r[2];N['D'+(i+2)]=r[3];});
   function nav(r){return (r[1]<=44&&r[2]>=70)?'oliy':((r[1]<=46&&r[2]>=65)?'1-nav':'brak');}

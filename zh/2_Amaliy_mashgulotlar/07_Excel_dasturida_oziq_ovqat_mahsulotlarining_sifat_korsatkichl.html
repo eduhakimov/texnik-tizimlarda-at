@@ -1007,7 +1007,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     {t:'条件格式：酸度大于 21 的单元格和 F 列中为“Brak”的单元格标红。',ok:function(S){var a=sut.every(function(r,i){return (S.hl('C'+(i+2))==='cf-r')===(r[2]>21);}),b=sut.every(function(r,i){return (S.hl('F'+(i+2))==='cf-r')===(verdict(r)==='brak');});return a&&b;}}
   ]});
   /* ---------- 2) Non zavodi (boss) ---------- */
-  var N={A1:'Partiya',B1:'水分，%',C1:'孔隙度，%',D1:'质量，g',E1:'Nav',F1:'偏差，%',D10:'Brak 数：',D11:'不合格，%：'};
+  var N={A1:'Partiya',B1:'湿度，%',C1:'孔隙度，%',D1:'质量，g',E1:'Nav',F1:'偏差，%',D10:'Brak 数：',D11:'不合格，%：'};
   var non=[['N-1',43.5,72,501],['N-2',45.0,68,497],['N-3',44.0,70,503],['N-4',47.2,66,495],['N-5',42.8,74,499],['N-6',45.9,64,498],['N-7',46.0,65,502],['N-8',44.5,71,488]];
   non.forEach(function(r,i){N['A'+(i+2)]=r[0];N['B'+(i+2)]=r[1];N['C'+(i+2)]=r[2];N['D'+(i+2)]=r[3];});
   function nav(r){return (r[1]<=44&&r[2]>=70)?'oliy':((r[1]<=46&&r[2]>=65)?'1-nav':'brak');}

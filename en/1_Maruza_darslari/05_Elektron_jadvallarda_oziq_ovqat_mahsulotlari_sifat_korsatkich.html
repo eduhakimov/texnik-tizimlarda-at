@@ -671,7 +671,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>Quality indicators and their formulas</h3>
   <div class="table-wrap"><div class="cap">Table 5.1. Common quality indicators</div>
   <table><thead><tr><th>Characteristic</th><th>In which products</th><th>Calculation (simplified)</th><th>In Excel</th></tr></thead><tbody>
-    <tr><td>Moisture, %</td><td>Bread, flour, cheese, dried fruit</td><td>(m₁ − m₂) ÷ m₁ × 100</td><td><code>=(B2-C2)/B2*100</code></td></tr>
+    <tr><td>Humidity, %</td><td>Bread, flour, cheese, dried fruit</td><td>(m₁ − m₂) ÷ m₁ × 100</td><td><code>=(B2-C2)/B2*100</code></td></tr>
     <tr><td>Dry matter, %</td><td>Milk, juice, paste</td><td>100 − moisture</td><td><code>=100-D2</code></td></tr>
     <tr><td>Fat in dry matter, %</td><td>Cheese</td><td>fat × 100 ÷ (100 − moisture)</td><td><code>=E2*100/(100-D2)</code></td></tr>
     <tr><td>Milk acidity, °T</td><td>Milk, yogurt, cottage cheese</td><td>In the widely used method, 10 ml of milk is titrated: the 0.1 N NaOH used (ml) × 10</td><td><code>=B2*10</code></td></tr>
@@ -778,7 +778,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   (function(){
     var w=document.getElementById('m05-sheet'); if(!w) return;
     var COLS='ABCDEFG'.split(''), NR=11;
-    var INIT={A1:'Example',B1:'m1, g',C1:'m2, g',D1:'Moisture, %',E1:'Fat, %',F1:'Fat in d.m., %',G1:'Summary',
+    var INIT={A1:'Example',B1:'m1, g',C1:'m2, g',D1:'Humidity, %',E1:'Fat, %',F1:'Fat in d.m., %',G1:'Summary',
       A2:'P-1',B2:'5.012',C2:'2.836',E2:'26.5',A3:'P-2',B3:'4.987',C3:'2.901',E3:'27.2',A4:'P-3',B4:'5.034',C4:'2.713',E4:'25.1',
       A5:'P-4',B5:'5.006',C5:'2.882',E5:'27.0',A6:'P-5',B6:'4.995',C6:'2.765',E6:'25.9',A7:'P-6',B7:'5.021',C7:'2.958',E7:'27.8',
       A8:'Moderately often',A9:'SD',A11:'Limit, %',B11:'45'};

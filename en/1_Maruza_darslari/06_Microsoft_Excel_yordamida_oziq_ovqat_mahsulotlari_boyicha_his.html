@@ -802,7 +802,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     var DS=[
       {n:'Yogurt acidity',d:'Acidity of two batches of yogurt on storage days 1–13, °T (training data). The norm limit is 120 °T (conditional).',best:'line',k:'series',x:'Storage time, days',y:'Acidity, °T',lim:120,
        lab:[1,2,3,4,5,6,7,8,9,10,11,12,13],ser:[{n:'1-partiya',v:[80,83,86,89,92,95,98,101,104,107,110,113,116]},{n:'2-partiya',v:[82,86,90,94,98,102,106,110,115,119,123,127,131]}]},
-      {n:'Bread moisture',d:'Crumb moisture of 30 wheat loaves sampled in one shift, % (training data).',best:'hist',k:'raw',x:'Moisture, %',y:'Number of samples',
+      {n:'Bread moisture',d:'Crumb moisture of 30 wheat loaves sampled in one shift, % (training data).',best:'hist',k:'raw',x:'Humidity, %',y:'Number of samples',
        raw:[43.1,43.8,44.2,43.5,44.9,43.9,44.4,42.8,44.1,43.6,44.0,45.3,43.7,44.6,43.2,44.3,43.9,44.8,42.5,44.2,43.4,44.5,43.8,45.0,44.1,43.6,44.7,43.3,44.0,43.9]},
       {n:'Protein in cheeses',d:'Protein content in five kinds of cheese, % (each n = 5 measurements, mean ± SD; training data).',best:'col',k:'cat',x:'Cheese type',y:'Protein, %',
        lab:['A','B','C','D','E'],v:[22.5,25.1,18.3,27.4,20.6],sd:[0.8,1.0,0.6,1.2,0.9]},
@@ -930,7 +930,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div class="feature"><div class="ic">3</div><h4>How reliable is it?</h4><p>“Each point is one measurement; since there are no repeated measurements or SD, the reliability of the difference is limited.”</p></div>
     <div class="feature"><div class="ic">4</div><h4>What might be the cause?</h4><p>“Possible causes: a difference in starter activity or storage temperature. An additional experiment is needed to confirm this.”</p></div>
   </div>
-  <div class="callout warn"><span class="ct">Correlation ≠ cause</span><p>Between Brix and density R² ≈ 1 — here the relationship is physically understandable (dissolved sugar raises the density of the solution). But in many cases two indicators change together under the influence of a third factor. For example, in summer both ice cream sales and intestinal infections increase — one is not the cause of the other; the common factor of both is hot weather. Use the phrases “related” and “causes” carefully.</p></div>
+  <div class="callout warn"><span class="ct">Correlation ≠ causation</span><p>Between Brix and density R² ≈ 1 — here the relationship is physically understandable (dissolved sugar raises the density of the solution). But in many cases two indicators change together under the influence of a third factor. For example, in summer both ice cream sales and intestinal infections increase — one is not the cause of the other; the common factor of both is hot weather. Use the phrases “related” and “causes” carefully.</p></div>
 
   <div class="w-trials" data-title="Read the chart: predict"><script type="application/json">
   [{"t":"The day the norm is exceeded","task":"<p>In the builder choose “Yogurt acidity” + “Line”, with the norm line turned on.</p>","predict":{"q":"On which day does batch 2 exceed the 120 °T limit?","o":["Day 7","Day 11","Day 13","Never"],"a":1},"result":"Day 11 (123 °T). On day 10 it was still 119 °T — so the limit was crossed between days 10 and 11.","why":"The point on the chart where the line crosses the norm line is important when estimating the shelf life. The crossing between discrete measurements is approximate."},

@@ -810,7 +810,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script>
 
   <h3>测验：先预测，再检验</h3>
-  <div class="w-trials" data-title="先预测结果"><script type="application/json">
+  <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"复制相对引用时","task":"<p>F2 单元格中是 <code>=B2*C2/100</code>。这个单元格被复制到 F5（Ctrl+C → Ctrl+V）。</p>","predict":{"q":"F5 中会是什么公式？","o":["=B2*C2/100","=B5*C5/100","=E5*F5/100","#REF!"],"a":1},"result":"<code>=B5*C5/100</code>","why":"相对引用相对于复制到的位置移动：向下 3 行 — 行号也加 3。","more":"所以写一个公式再向下填充就够了。"},
    {"t":"没有绝对引用的重新换算","task":"<p>B10 中是 <code>=B8/B9*100</code>（kcal/100 g）。你把它复制到 C10，想得到每 100 g 的蛋白质（假设 C8 中是蛋白质合计）。</p>","predict":{"q":"C10 中会怎样？","o":["=C8/B9*100 — 正确","=C8/C9*100 — C9 为空，结果 #DIV/0!","=B8/B9*100 — 不变","#NAME?"],"a":1},"result":"<code>=C8/C9*100</code> → <b>#DIV/0!</b>","why":"B9 是相对引用，所以移到了 C9，而 C9 为空（0）— 出现被零除错误。","more":"解决办法：<code>=B8/$B$9*100</code>。输入公式时，在 B9 上按 <b>F4</b>。"},
    {"t":"文本形式的数字","task":"<p>从互联网复制来的成分表中，C3 单元格里的 <code>10.3</code> 靠左对齐（俄语版 Excel）。F3：<code>=B3*C3/100</code>。</p>","predict":{"q":"会怎样？","o":["计算正确","#VALUE! (ЗНАЧ!) xatosi","得 0","得 10,3"],"a":1},"result":"<b>#VALUE!</b>（#ЗНАЧ!）","why":"在俄语设置中小数符号是逗号。<code>10.3</code> 不被识别为数字，而被当作文本（所以靠左对齐）；文本不能相乘。","more":"<b>Home → Editing → Find &amp; Select → Replace</b>：把“.”替换为“,”，或用 <b>Data → Text to Columns</b> 指定小数分隔符。"},

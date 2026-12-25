@@ -729,7 +729,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="callout tip"><span class="ct">试一试</span><p>所有任务变绿之后，在 <b>B10</b> 输入 520。所有用量、合计和金额立刻更新，而任务依然是绿色——因为它们是<b>公式</b>，不是手工输入的数字。占比（D 列）则不变。为什么？因为占比不取决于批量——它是配方本身的属性。</p></div>
 
   <h3>试验：先预测，再在模拟器中验证</h3>
-  <div class="w-trials" data-title="先预测结果" data-desc="把公式写进工作表的空单元格（例如 H2）里检查。"><script type="application/json">
+  <div class="w-trials" data-title="预测结果" data-desc="把公式写进工作表的空单元格（例如 H2）里检查。"><script type="application/json">
   [{"t":"不带 $ 的复制","task":"<p>C2 中是 <code>=B2*B10/100</code>（不带 $）。我们把它复制到了 C3。</p>","predict":{"q":"C3 里会出现什么？","o":["0","210","35","#REF!"],"a":0},"result":"<code>0</code>","why":"C3 中的公式会是 <code>=B3*B11/100</code>。B11 是空的——按 0 计算，60 × 0 = 0。","more":"所以批量单元格必须是 <code>$B$10</code>。"},
    {"t":"运算顺序","task":"<p>输入：<code>=B2+B3/2</code>（B2 = 100，B3 = 60）</p>","predict":{"q":"结果？","o":["80","130","#VALUE!","160"],"a":1},"result":"<code>130</code>","why":"先除后加：100 + 60/2 = 130。","more":"求平均数要加括号：<code>=(B2+B3)/2</code> → 80，或 <code>=AVERAGE(B2:B3)</code>。"},
    {"t":"百分号","task":"<p>输入：<code>=B2*1.5%</code></p>","predict":{"q":"结果？","o":["150","1.5","0.015","#XATO"],"a":1},"result":"<code>1.5</code>","why":"1.5% = 0,015; 100 × 0,015 = 1,5.","more":"盐的标准用量写成“占面粉的 1.5%”，也用这个公式计算。"},

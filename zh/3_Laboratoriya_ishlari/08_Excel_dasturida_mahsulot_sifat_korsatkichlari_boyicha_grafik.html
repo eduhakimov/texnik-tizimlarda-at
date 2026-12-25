@@ -957,7 +957,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <script>
 (function(){
   var root=document.getElementById('l08-cb'); if(!root) return;
-  var TYPES=[['column','柱形图'],['bar','水平条形'],['line','折线'],['scatter','散点'],['pie','饼图']];
+  var TYPES=[['column','柱形图'],['bar','水平条形'],['line','折线'],['scatter','散点图'],['pie','饼图']];
   var D=[
     {n:'pH',task:'请展示 qatiq 发酵时 pH 是如何下降的，以及何时达到标准（4,6）。',x:[0,1,2,3,4,5,6],y:[6.5,6.3,5.9,5.4,4.9,4.6,4.5],xn:'时间, 小时',yn:'pH',norm:4.6,ok:['line','scatter'],kw:/ph|fermentat|qatiq/i,xu:/soat|vaqt|min/i,yu:/ph/i,need:{norm:true},why:'随时间的变化 — 折线图（或带标记的折线图）。'},
     {n:'Namlik',task:'比较 5 个面包批次的水分，并指出哪个批次超过了企业标准（43 %）。',x:['P-101','P-102','P-103','P-104','P-105'],y:[41.2,42.5,44.1,40.8,43.0],xn:'Partiya',yn:'水分, %',norm:43,ok:['column','bar'],kw:/naml|non|partiya/i,xu:/partiya/i,yu:/%|foiz/i,need:{norm:true},why:'比较类别（批次）— 柱形图，带标准线。'},

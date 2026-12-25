@@ -870,7 +870,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     function draw(){var h='';Q.forEach(function(q,i){h+='<div class="a08-q" data-i="'+i+'"><p><b>'+(i+1)+'.</b> '+q.s+'</p><div class="a08-opts">'+T.map(function(t){return '<button type="button" data-t="'+t+'" class="'+(ans[i]===t?'on':'')+'">'+t+'</button>';}).join('')+'</div><div class="a08-why"></div></div>';});w.querySelector('.a08-pk').innerHTML=h;w.querySelector('.a08-pres').textContent='';}
     w.querySelector('.a08-pk').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var q=b.closest('.a08-q'),i=+q.getAttribute('data-i');ans[i]=b.getAttribute('data-t');Array.prototype.forEach.call(q.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});q.className='a08-q';q.querySelector('.a08-why').textContent='';});
     w.querySelector('.a08-pchk').addEventListener('click',function(){var n=0;Array.prototype.forEach.call(w.querySelectorAll('.a08-q'),function(q){var i=+q.getAttribute('data-i'),ok=ans[i]===Q[i].a;if(ok)n++;q.className='a08-q '+(ans[i]?(ok?'ok':'no'):'');q.querySelector('.a08-why').innerHTML=ans[i]?(ok?':ik-ok: ':':ik-xato: Правильный ответ — '+Q[i].a+'. ')+Q[i].e:'Ответ не выбран.';});
-      w.querySelector('.a08-pres').innerHTML=(n===Q.length?':ik-kubok: ':'')+'Natija: '+n+' / '+Q.length;if(window.KG&&window.KG.setScore)window.KG.setScore('a08-pick',n,Q.length,'Выбор типа диаграммы');});
+      w.querySelector('.a08-pres').innerHTML=(n===Q.length?':ik-kubok: ':'')+'Natija: '+n+' / '+Q.length;if(window.KG&&window.KG.setScore)window.KG.setScore('a08-pick',n,Q.length,'Выбор вида диаграммы');});
     w.querySelector('.a08-prs').addEventListener('click',function(){ans={};draw();});
     draw();
   }

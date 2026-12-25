@@ -957,7 +957,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <script>
 (function(){
   var root=document.getElementById('l08-cb'); if(!root) return;
-  var TYPES=[['column','Column'],['bar','Horizontal bar'],['line','Line'],['scatter','Scatter'],['pie','Pie']];
+  var TYPES=[['column','Column'],['bar','Horizontal bar'],['line','Line'],['scatter','Dot'],['pie','Pie']];
   var D=[
     {n:'pH',task:'Show how the pH fell during qatiq fermentation and when it reached the norm (4,6).',x:[0,1,2,3,4,5,6],y:[6.5,6.3,5.9,5.4,4.9,4.6,4.5],xn:'Time, hours',yn:'pH',norm:4.6,ok:['line','scatter'],kw:/ph|fermentat|qatiq/i,xu:/soat|vaqt|min/i,yu:/ph/i,need:{norm:true},why:'Change over time — a line (or line with markers) chart.'},
     {n:'Namlik',task:'Compare the moisture of 5 bread batches and show which batch exceeds the company norm (43 %).',x:['P-101','P-102','P-103','P-104','P-105'],y:[41.2,42.5,44.1,40.8,43.0],xn:'Partiya',yn:'Moisture, %',norm:43,ok:['column','bar'],kw:/naml|non|partiya/i,xu:/partiya/i,yu:/%|foiz/i,need:{norm:true},why:'Comparing categories (batches) — a column chart with a norm line.'},

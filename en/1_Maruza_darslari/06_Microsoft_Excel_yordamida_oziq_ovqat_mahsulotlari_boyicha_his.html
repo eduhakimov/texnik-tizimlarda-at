@@ -751,7 +751,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>A table or a chart?</h3>
   <p><b>A table</b> is needed when exact numbers matter (a report, a certificate, a recipe). <b>A chart</b> shows the trend, comparison, distribution and relationship at a glance. In scientific work both are often given together: the main pattern in the figure, the exact values in the table or an appendix.</p>
 
-  <h3>Choosing a chart type</h3>
+  <h3>Choosing the chart type</h3>
   <div class="table-wrap"><div class="cap">Table 6.2. Question → chart type</div>
   <table><thead><tr><th>Which question needs an answer?</th><th>Chart</th><th>Food example</th></tr></thead><tbody>
     <tr><td>Comparing categories</td><td>Column chart (not a histogram!) or horizontal bar chart</td><td>Protein content in 5 kinds of cheese</td></tr>
@@ -809,7 +809,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {n:'Brix and density',d:'Dry matter (°Brix) and density, g/cm³ in apple juice samples (approximate values).',best:'scat',k:'xy',x:'Dry matter, °Brix',y:'Density, g/cm³',
        xs:[8,9,10,11,12,13,14,15,16,17,18],ys:[1.032,1.036,1.040,1.044,1.048,1.053,1.057,1.061,1.065,1.070,1.074]}
     ];
-    var TP=[['col','Column'],['line','Line'],['hist','Gistogramma'],['scat','Scatter'],['pie','Pie']];
+    var TP=[['col','Column'],['line','Line'],['hist','Gistogramma'],['scat','Dot'],['pie','Pie']];
     var WHY={
       line:{line:'Change over time is best seen on a line chart: the trend, the difference between batches and the day the norm is exceeded are clear at once.',col:'Columns also show growth, but 13 days × 2 batches is a lot of columns and the trend is harder to follow.',hist:'A histogram loses the time order: you cannot see how it was on which day.',scat:'Points are possible too, but for a time series a line chart is easier to read.',pie:'A pie chart does not show change over time at all — it is for shares.'},
       raw:{hist:'Correct! A histogram shows which intervals the moisture values gather in, and the spread.',col:'30 columns — each loaf separately. The distribution (which moisture is most common) is not visible.',line:'The order of samples is random — joining them with a line produces a meaningless “wobble”.',scat:'There is no second indicator here — no basis to look for a relationship.',pie:'A circle with 30 slices cannot be read, and moisture is not a “part of a whole”.'},

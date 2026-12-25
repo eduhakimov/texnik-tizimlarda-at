@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "ttat", "title": "在Excel中计算食品产品配方", "lead": "今天你要做车间工艺师最常重复的工作：<b>核算配方</b>。把按 100 kg 面粉给出的面包配方换算到任意批量，求出每种原料的占比和金额，把家庭食谱换成“面包师百分比”，对牛奶进行标准化。一切都在页面上的<b>Excel 模拟器</b>里完成，使用真实的公式，并有自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["把配方规范地组织成 Excel 表格：原料、标准用量、批量、占比、价格、金额各列", "区分相对引用和绝对引用（B2 与 $B$10），并用 F4 键加上 $", "用填充柄把公式向下复制，并在最后一行检查结果", "用 SUM、ROUND、ROUNDUP、IF 和 AND 函数完成配方核算", "按“面包师百分比”（baker’s percentage）把配方放大到任意数量", "在 Excel 中把质量平衡公式用于牛奶标准化"], "plan": ["在Excel中计算食品产品配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "ttat", "title": "在Excel中计算食品产品配方", "lead": "今天你要做车间工艺师最常重复的工作：<b>核算配方</b>。把按 100 kg 面粉给出的面包配方换算到任意批量，求出每种原料的占比和金额，把家庭食谱换成“面包师百分比”，对牛奶进行标准化。一切都在页面上的<b>Excel 模拟器</b>里完成，使用真实的公式，并有自动检查。", "duration": "2课时（80分钟）", "goals": ["把配方规范地组织成 Excel 表格：原料、标准用量、批量、占比、价格、金额各列", "区分相对引用和绝对引用（B2 与 $B$10），并用 F4 键加上 $", "用填充柄把公式向下复制，并在最后一行检查结果", "用 SUM、ROUND、ROUNDUP、IF 和 AND 函数完成配方核算", "按“面包师百分比”（baker’s percentage）把配方放大到任意数量", "在 Excel 中把质量平衡公式用于牛奶标准化"], "plan": ["在Excel中计算食品产品配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -700,7 +700,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <rect x="8" y="34" width="120" height="70" rx="10" fill="#1B2230" stroke="#F59E0B"/><text x="68" y="62" fill="#F59E0B" font-weight="700">标准用量</text><text x="68" y="82" fill="#B3BCC8">每 100 kg 面粉</text>
         <rect x="160" y="34" width="120" height="70" rx="10" fill="#1B2230" stroke="#22C55E"/><text x="220" y="62" fill="#22C55E" font-weight="700">× 批量</text><text x="220" y="82" fill="#B3BCC8">$B$10 / 100</text>
         <rect x="312" y="34" width="120" height="70" rx="10" fill="#1B2230" stroke="#60A5FA"/><text x="372" y="62" fill="#60A5FA" font-weight="700">合计、占比</text><text x="372" y="82" fill="#B3BCC8">SUM, ROUND</text>
-        <rect x="464" y="34" width="120" height="70" rx="10" fill="#1B2230" stroke="#FB7185"/><text x="524" y="62" fill="#FB7185" font-weight="700">金额</text><text x="524" y="82" fill="#B3BCC8">数量 × 单价</text>
+        <rect x="464" y="34" width="120" height="70" rx="10" fill="#1B2230" stroke="#FB7185"/><text x="524" y="62" fill="#FB7185" font-weight="700">值</text><text x="524" y="82" fill="#B3BCC8">数量 × 单价</text>
         <rect x="612" y="34" width="82" height="70" rx="10" fill="#1B2230" stroke="#EEF1F5"/><text x="653" y="62" fill="#EEF1F5" font-weight="700">成本</text><text x="653" y="82" fill="#B3BCC8">每 1 kg</text>
         <g stroke="#7A8594" stroke-width="2" marker-end="url(#a05-ar)"><line x1="130" y1="69" x2="156" y2="69"/><line x1="282" y1="69" x2="308" y2="69"/><line x1="434" y1="69" x2="460" y2="69"/><line x1="586" y1="69" x2="608" y2="69"/></g>
         <text x="350" y="134" fill="#7A8594" font-size="12">批量单元格一变——整条链自动重新计算</text>
@@ -733,7 +733,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [{"t":"不带 $ 的复制","task":"<p>C2 中是 <code>=B2*B10/100</code>（不带 $）。我们把它复制到了 C3。</p>","predict":{"q":"C3 里会出现什么？","o":["0","210","35","#REF!"],"a":0},"result":"<code>0</code>","why":"C3 中的公式会是 <code>=B3*B11/100</code>。B11 是空的——按 0 计算，60 × 0 = 0。","more":"所以批量单元格必须是 <code>$B$10</code>。"},
    {"t":"运算顺序","task":"<p>输入：<code>=B2+B3/2</code>（B2 = 100，B3 = 60）</p>","predict":{"q":"结果？","o":["80","130","#VALUE!","160"],"a":1},"result":"<code>130</code>","why":"先除后加：100 + 60/2 = 130。","more":"求平均数要加括号：<code>=(B2+B3)/2</code> → 80，或 <code>=AVERAGE(B2:B3)</code>。"},
    {"t":"百分号","task":"<p>输入：<code>=B2*1.5%</code></p>","predict":{"q":"结果？","o":["150","1.5","0.015","#XATO"],"a":1},"result":"<code>1.5</code>","why":"1.5% = 0,015; 100 × 0,015 = 1,5.","more":"盐的标准用量写成“占面粉的 1.5%”，也用这个公式计算。"},
-   {"t":"ROUND 与 ROUNDUP","task":"<p><code>=ROUND(5.25;0)</code> 和 <code>=ROUNDUP(5.01;0)</code></p>","predict":{"q":"结果分别是？","o":["5 和 5","5 和 6","6 和 6","5.3 和 5"],"a":1},"result":"<code>5</code> 和 <code>6</code>","why":"ROUND 按四舍五入处理：0.25 &lt; 0.5 → 5。ROUNDUP 则不论小数部分多小，都向上取整：5.01 → 6。","more":"ROUNDUP——用来计算袋、箱、容器的数量：需要 5.01 袋，就取 6 袋。"}]
+   {"t":"ROUND 与 ROUNDUP","task":"<p><code>=ROUND(5.25;0)</code> 和 <code>=ROUNDUP(5.01;0)</code></p>","predict":{"q":"结果是什么？","o":["5 和 5","5 和 6","6 和 6","5.3 和 5"],"a":1},"result":"<code>5</code> 和 <code>6</code>","why":"ROUND 按四舍五入处理：0.25 &lt; 0.5 → 5。ROUNDUP 则不论小数部分多小，都向上取整：5.01 → 6。","more":"ROUNDUP——用来计算袋、箱、容器的数量：需要 5.01 袋，就取 6 袋。"}]
   </script></div>
 </section>
 
@@ -836,7 +836,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"100 kg 面粉配 1.3 kg 盐。420 kg 面粉需要多少盐？","o":["5.46 kg","4.2 kg","1.3 kg","54.6 kg"],"a":0,"e":"1.3 × 420 / 100 = 5.46 kg。"},
    {"q":"面包师百分比中水是 65%，40 kg 面粉需要多少 kg 水？","o":["26 kg","65 kg","40.65 kg","2.6 kg"],"a":0,"e":"40 × 65 / 100 = 26 kg。"},
    {"q":"83 kg 糖以 25 公斤的袋装供应。哪个公式能正确算出袋数？","o":["<code>=ROUNDUP(83/25;0)</code> → 4","<code>=ROUND(83/25;0)</code> → 3","<code>=83/25</code> → 3,32","<code>=INT(83/25)</code> → 3"],"a":0,"e":"袋不能只买半袋，也不能不够——所以总是向上取整。"},
-   {"q":"光标在引用 <code>B10</code> 上。你按了两次 F4。会得到什么？","o":["<code>B$10</code>","<code>$B$10</code>","<code>$B10</code>","<code>B10</code>"],"a":0,"e":"顺序：B10 → $B$10 → B$10 → $B10 → B10。"}]
+   {"q":"光标位于引用 <code>B10</code> 上。你按了两次 F4，结果会是什么？","o":["<code>B$10</code>","<code>$B$10</code>","<code>$B10</code>","<code>B10</code>"],"a":0,"e":"顺序：B10 → $B$10 → B$10 → $B10 → B10。"}]
   </script></div>
 </section>
 
@@ -1229,7 +1229,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {t:'面包师百分比（C2:C7）', d:'', range:'C2:C7', need:/\$B\$2/i, needMsg:'面粉质量用绝对引用：$B$2', exp:function(g,r){ return g('B'+r)/g('B2')*100; }},
       {t:'车间批量（D2:D7）', d:'', range:'D2:D7', need:/\$B\$9/i, needMsg:'车间面粉单元格用绝对引用：$B$9', exp:function(g,r){ return g('B9')*(g('B'+r)/g('B2')*100)/100; }},
       {t:'车间面团合计（D8）', d:'', range:'D8', fn:/SUM\(/i, fnMsg:'请使用 SUM 函数', exp:function(g){ var s=0; for(var r=2;r<=7;r++) s+=g('B9')*g('B'+r)/g('B2'); return s; }},
-      {t:'盐量检查（E4）', d:'', range:'E4', fn:/IF\(/i, fnMsg:'请使用 IF 函数', exp:function(g){ var p=g('B4')/g('B2')*100; return (p>=1.5&&p<=2.2)?'Normal':'Tekshiring'; }}
+      {t:'盐量检查（E4）', d:'', range:'E4', fn:/IF\(/i, fnMsg:'请使用 IF 函数', exp:function(g){ var p=g('B4')/g('B2')*100; return (p>=1.5&&p<=2.2)?'Normal':'请检查'; }}
     ]});
   /* 3-varaq: keks buyurtmasi */
   XL(document.querySelector('#a05-s3 .a05-host'), {p:'a05x', key:'a05-s3', n0:4, cols:5, rows:11,
@@ -1256,7 +1256,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     ]});
   /* 5-varaq: boss — normalizatsiya */
   XL(document.querySelector('#a05-s5 .a05-host'), {p:'a05x', key:'a05-s5', cols:3, rows:9, w:{A:250},
-    data:{A1:'指标',B1:'金额',C1:'单位',
+    data:{A1:'指标',B1:'值',C1:'单位',
       A2:'生牛奶质量（M₁）',B2:2000,C2:'kg', A3:'生牛奶脂肪含量（Y₁）',B3:3.9,C3:'%', A4:'脱脂奶脂肪含量（Y₂）',B4:0.05,C4:'%',
       A5:'所需脂肪含量（Y）',B5:2.5,C5:'%', A6:'需加入的脱脂奶（M₂）',C6:'kg', A7:'标准化牛奶',C7:'kg',
       A8:'检查：脂肪含量',C8:'%', A9:'状态'},
@@ -1265,7 +1265,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {t:'脱脂奶用量（B6）', d:'', range:'B6', fn:/ROUND\(/i, fnMsg:'用 ROUND 保留 1 位小数', exp:function(g){ return R(g('B2')*(g('B3')-g('B5'))/(g('B5')-g('B4')),1); }, tol:0.051},
       {t:'标准化牛奶（B7）', d:'', range:'B7', exp:function(g){ return g('B2')+R(g('B2')*(g('B3')-g('B5'))/(g('B5')-g('B4')),1); }, tol:0.051},
       {t:'检查与状态（B8:B9）', d:'', range:'B8:B9', exp:function(g,r){ var m2=R(g('B2')*(g('B3')-g('B5'))/(g('B5')-g('B4')),1), y=R((g('B2')*g('B3')+m2*g('B4'))/(g('B2')+m2),2);
-          return r===8?y:(Math.abs(y-g('B5'))<=0.05?'Normal':'Qayta hisoblang'); }}
+          return r===8?y:(Math.abs(y-g('B5'))<=0.05?'Normal':'重新计算'); }}
     ]});
 })();
 </script>
@@ -1443,7 +1443,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1457,7 +1457,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1589,7 +1589,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

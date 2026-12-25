@@ -997,11 +997,11 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"The correct formula for calculating moisture by the drying method (B — before drying, C — after):","o":["=(B2-C2)/B2*100","=B2-C2/B2*100","=C2/B2*100","=(B2-C2)*100/C2"],"a":0,"e":"Lost mass ÷ initial mass × 100."},
    {"q":"How is the limit-value cell, which must not change when the formula is copied down, written?","o":["$B$11","B11","B$","#B11"],"a":0,"e":"Absolute reference."},
    {"q":"The function that calculates the sample standard deviation:","o":["STDEV.S","AVERAGE","SUM","ROUND"],"a":0,"e":"STDEV.S — sample."},
-   {"q":"=IF(D2>45,\"yuqori\",\"me’yorda\") — if D2 = 44.6, the result is:","o":["me’yorda","yuqori","TRUE","#VALUE!"],"a":0,"e":"The condition is false — the third argument is returned."},
+   {"q":"=IF(D2>45,\"yuqori\",\"me’yorda\") — if D2 = 44.6, the result is:","o":["normal","high","TRUE","#VALUE!"],"a":0,"e":"The condition is false — the third argument is returned."},
    {"q":"D2:D7 holds 6 samples, 2 of which are greater than 45. The result of =COUNTIF(D2:D7,\">45\") is:","o":["2","4","6","45"],"a":0,"e":"The number of cells that meet the condition."},
    {"q":"A cheese has 50 % moisture and 25 % fat. The fat in dry matter is:","o":["50 %","25 %","75 %","12,5 %"],"a":0,"e":"25 × 100 ÷ (100 − 50) = 50 %."},
    {"q":"The tool that automatically colors out-of-norm values red:","o":["Conditional formatting","Header/footer","Sorting","Contents"],"a":0,"e":"Conditional Formatting."},
-   {"q":"The error #NAME? appeared in a cell. The most likely reason:","o":["The function name was written incorrectly","Division by zero","The cell is too narrow","The number is too large"],"a":0,"e":"The spreadsheet did not recognize the function name."}]
+   {"q":"The error #NAME? appeared in a cell. The most likely reason:","o":["The function name was written incorrectly","Division by zero","The cell is too narrow","The number is very large"],"a":0,"e":"The spreadsheet did not recognize the function name."}]
   </script></div>
 </section>
 
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

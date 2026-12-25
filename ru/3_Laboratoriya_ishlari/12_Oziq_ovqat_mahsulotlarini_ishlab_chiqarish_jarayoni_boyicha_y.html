@@ -652,8 +652,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"Цифровой проект","d":"Набор взаимосвязанных электронных документов, таблиц, базы данных и презентации, служащих одной цели."},
    {"t":"Паспорт проекта","d":"Краткая информационная страница о проекте: название, продукт, цель, автор, составные части, сроки, ссылка."},
    {"t":"Этап (milestone)","d":"Контрольная точка проекта с чётким результатом и сроком. Например, «Расчёт рецептуры готов — неделя 2»."},
-   {"t":"Artefakt","d":"Каждый результат, созданный в ходе проекта: инструкция .docx, расчёт .xlsx, база .db, презентация .pptx."},
-   {"t":"Versiyalash","d":"Упорядоченная фиксация изменений файлов: v1, v2… в конце имени или история версий в облаке."},
+   {"t":"Артефакт","d":"Каждый результат, созданный в ходе проекта: инструкция .docx, расчёт .xlsx, база .db, презентация .pptx."},
+   {"t":"Версионирование","d":"Упорядоченная фиксация изменений файлов: v1, v2… в конце имени или история версий в облаке."},
    {"t":"Критерий оценивания (rubric)","d":"Заранее объявленная таблица критериев и баллов для оценки работы."},
    {"t":"Защита (defence)","d":"Устное представление проекта в отведённое время и ответы на вопросы комиссии."}
   ]
@@ -750,7 +750,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>Тренировочные случаи: сначала прогноз, потом проверка</h3>
   <div class="w-trials" data-title="Ситуации проекта"><script type="application/json">
   [{"t":"Связанная таблица","task":"<p>Таблица рецептуры вставлена в инструкцию Word через <b>Paste Link</b>. Затем в Excel количество сахара изменили с 200 г на 180 г.</p>","predict":{"q":"Что произойдёт в документе Word?","o":["Ничего — таблица является рисунком","После обновления связи (Update Link) отобразится 180 г","Word выдаст ошибку","Файл Excel удалится"],"a":1},"result":"После обновления связи таблица в Word тоже покажет <b>180 г</b>.","why":"Paste Link хранит ссылку на исходный файл. Обычная вставка (Paste) — копия, она устаревает.","more":"Внимание: если вы переместите файл Excel в другую папку, обновите связь через <b>File → Info → Edit Links to Files</b>."},
-   {"t":"Числа не совпадают","task":"<p>В презентации «430 ккал на 100 г», в Excel 428,9 ккал, в таблице на этикетке 429 ккал.</p>","predict":{"q":"О чём, скорее всего, спросит комиссия?","o":["Ни о чём","«Какое из них верно и как округлено?»","Только о цвете слайда","О размере файла"],"a":1},"result":"Вопрос о правиле округления и об источнике.","why":"Даже если три числа — три разных округления одного расчёта, без пояснения они вызывают путаницу.","more":"Одно правило: расчёт — в Excel с полной точностью; на этикетке и в презентации — одинаково округлённое значение (например, целые ккал) и примечание."},
+   {"t":"Числа не совпадают","task":"<p>В презентации «430 ккал на 100 г», в Excel 428,9 ккал, в таблице на этикетке 429 ккал.</p>","predict":{"q":"О чём, скорее всего, спросит комиссия?","o":["Ни о чём","«Какое из них верно и как округлено?»","Только о цвете слайда","Размер файла"],"a":1},"result":"Вопрос о правиле округления и об источнике.","why":"Даже если три числа — три разных округления одного расчёта, без пояснения они вызывают путаницу.","more":"Одно правило: расчёт — в Excel с полной точностью; на этикетке и в презентации — одинаково округлённое значение (например, целые ккал) и примечание."},
    {"t":"9 минут и 20 слайдов","task":"<p>Студент подготовил для 9-минутной защиты 20 слайдов, полных текста.</p>","predict":{"q":"Самый вероятный результат?","o":["Закончит вовремя","Времени не хватит, останется самая важная последняя часть (вывод)","Комиссия даст больше времени","Слайды прочитаются сами"],"a":1},"result":"Времени не хватит — самый важный вывод останется несказанным.","why":"На слайд ~27 секунд — слишком мало для объяснения.","more":"10–12 слайдов, на каждом одна мысль; отрабатывайте по этапам таймера."},
    {"t":"Ссылка и права","task":"<p>Папка проекта «Restricted», преподаватель не добавлен. Студент отправил ссылку.</p>","predict":{"q":"Что увидит преподаватель, открыв ссылку?","o":["Папку","Окно «Request access» (запрос доступа)","Пустую папку","Только первый файл"],"a":1},"result":"<b>Request access</b> — в доступе отказано.","why":"В режиме Restricted входить могут только добавленные поимённо.","more":"Перед сдачей проверьте ссылку в другом (или в режиме инкогнито) браузере либо добавьте преподавателя как Viewer."}]
   </script></div>
@@ -945,7 +945,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   var pb=document.getElementById('l12-pb');
   if(pb){
     pb.classList.add('l12-c');
-    var PR=['Qovoqli pechene','Qatiq 2,5 %','Olma sharbati','Tvorogli zapekanka','Bug‘doy noni','Mevali yogurt','Mol go‘shtidan kolbasa','Brinza pishlog‘i','O‘rik murabbosi','Makaron mahsulotlari','Mineral suv','Sutli guruch bo‘tqasi'];
+    var PR=['Тыквенное печенье','Qatiq 2,5 %','Яблочный сок','Творожная запеканка','Пшеничный хлеб','Фруктовый йогурт','Колбаса из говядины','Сыр брынза','Абрикосовое варенье','Макаронные изделия','Mineral suv','Молочная рисовая каша'];
     var MS=[['Паспорт и план утверждены',0],['Технологическая инструкция обновлена (Word)',3],['Рецептура, расход, выход, пищевая ценность (Excel)',6],['Диаграммы качества и контрольная карта',8],['База партий и запрос прослеживаемости',10],['Облачный журнал и таблица ролей',12],['План безопасности и резервного копирования',13],['Презентация и самооценка',15],['Пробная защита (с таймером)',17],['Сдача: ссылка (Viewer) + ZIP',18]];
     var today=new Date(), iso=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
     var st=S('pb',{fam:'',pr:0,d:iso,ms:[]});
@@ -962,7 +962,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       st.fam=F.fam.value.trim(); st.pr=+F.pr.value; st.d=F.d.value||iso; W('pb',st);
       var fam=lat(st.fam)||'Фамилия', prod=lat(PR[st.pr]), root='L12_'+fam+'_'+prod;
       var t='ПАСПОРТ ПРОЕКТА\n'+'Проект: «'+PR[st.pr]+'» — цифровой проект процесса производства\n'+'Автор:'+(st.fam||'—')+'\n'+'Дисциплина: Информационные технологии в технических системах, лабораторная работа 12\n'+'Начало:'+addD(st.d,0)+'   Сдача:'+addD(st.d,18)+'\n\n'+'Папка:'+root+'/\n'+
-        '  00_Pasport/'+root+'_pasport_v1.pdf\n  01_Yoriqnoma/'+root+'_yoriqnoma_v1.docx\n  02_Hisoblar/'+root+'_retseptura_v1.xlsx\n  03_Diagrammalar/'+root+'_sifat_v1.xlsx\n  04_Baza/'+root+'_partiyalar_v1.db, sorovlar.sql\n  05_Bulut/         havolalar.txt\n  06_Xavfsizlik/'+root+'_xavfsizlik_v1.docx\n  07_Taqdimot/'+root+'_taqdimot_v1.pptx';
+        '  00_Pasport/'+root+'_pasport_v1.pdf\n  01_Yoriqnoma/'+root+'_yoriqnoma_v1.docx\n  02_Hisoblar/      '+root+'_retseptura_v1.xlsx\n  03_Diagrammalar/  '+root+'_sifat_v1.xlsx\n  04_Baza/'+root+'_partiyalar_v1.db, sorovlar.sql\n  05_Bulut/         havolalar.txt\n  06_Xavfsizlik/    '+root+'_xavfsizlik_v1.docx\n  07_Taqdimot/'+root+'_taqdimot_v1.pptx';
       pb.querySelector('.l12-out').textContent=t;
       pb.querySelector('.l12-ms').innerHTML=MS.map(function(m,i){ return '<li data-i="'+i+'" class="'+(st.ms[i]?'on':'')+'"><span class="l12-box">'+(st.ms[i]?'✓':'')+'</span>'+(i+1)+'. '+m[0]+'<span class="d">'+addD(st.d,m[1])+'</span></li>'; }).join('');
       var k=st.ms.filter(Boolean).length; pb.querySelector('.l12-pr i').style.width=(k/MS.length*100)+'%';
@@ -1043,7 +1043,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       big.textContent=mmss(left); big.className='l12-big'+(left<0?' over':left<=10?' warn':'');
       tip.textContent=s[2];
       var plan=ST.slice(0,7).reduce(function(a,x){return a+x[1];},0);
-      sum.textContent='Этап'+(cur+1)+'/'+ST.length+' · '+s[0]+' · общее время'+mmss(total)+(cur<7?' (план речи'+mmss(plan)+')':'');
+      sum.textContent='Этап '+(cur+1)+'/'+ST.length+' · '+s[0]+' · общее время'+mmss(total)+(cur<7?' (план речи'+mmss(plan)+')':'');
       Array.prototype.forEach.call(tm.querySelectorAll('.l12-stg div'),function(d,i){ d.className=(i<cur?'done':i===cur?'cur':''); var b=d.querySelector('i'); b.style.width=(i===cur?Math.min(100,el/ST[i][1]*100):0)+'%'; });
     }
     function tick(){ el++; total++; draw(); if(ST[cur][1]-el===0 && navigator.vibrate){ try{ navigator.vibrate(200); }catch(e){} } }
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -650,10 +650,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Storyboard (сценарный план)","d":"План презентации на бумаге или в таблице: для каждого слайда заголовок, основная идея, визуальный элемент и время выступления."},
-   {"t":"Slide Master","d":"Общий шаблон для всех слайдов в PowerPoint: шрифты, цвета, логотип, номер страницы. View → Slide Master."},
+   {"t":"Образец слайдов (Slide Master)","d":"Общий шаблон для всех слайдов в PowerPoint: шрифты, цвета, логотип, номер страницы. View → Slide Master."},
    {"t":"Макет (layout)","d":"Расположение заполнителей (placeholder) на слайде: Title Slide, Title and Content, Two Content, Comparison и другие."},
    {"t":"SmartArt","d":"Готовые схемы в PowerPoint/Word: процесс, цикл, иерархия. Для технологической схемы — тип Process. Insert → SmartArt."},
-   {"t":"Speaker Notes","d":"Заметки докладчика: поле под слайдом, слушатели их не видят, в Presenter View видны только вам."},
+   {"t":"Заметки докладчика (Speaker Notes)","d":"Заметки докладчика: поле под слайдом, слушатели их не видят, в Presenter View видны только вам."},
    {"t":"Rehearse Timings","d":"Slide Show → Rehearse Timings: во время репетиции записывает время, затраченное на каждый слайд."},
    {"t":"Presenter View","d":"Режим докладчика: на вашем экране текущий и следующий слайд, заметки и таймер; на проекторе — только слайд."},
    {"t":"Критерии оценивания (рубрика)","d":"Таблица, заранее определяющая, по каким показателям и на каких уровнях оценивается презентация."}
@@ -891,7 +891,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {t:'Нет слайдов-ловушек (стена текста, сырая таблица, эффекты).',ok:function(){return B.length>0&&!B.some(function(k){return get(k).bad;});}}];
     w.querySelector('.a12-sbc').addEventListener('click',function(){var n=0,h='';R.forEach(function(r,i){var ok=r.ok();if(ok){n++;done[i]=1;}h+='<li class="'+(ok?'ok':'no')+'"><span class="a12-led'+(ok?' on':' r')+'"></span><span><b>'+(i+1)+'.</b> '+r.t+'</span></li>';});
       B.forEach(function(k){var p=get(k);if(p.bad)h+='<li class="no"><span class="a12-led r"></span><span>:ik-ogoh: «'+p.t+'»: '+p.bad+'</span></li>';});
-      w.querySelector('.a12-ms').innerHTML=h;w.querySelector('.a12-sbs').innerHTML=(n===R.length?':ik-kubok: Storyboard готов!':'')+'Правила:'+n+' / '+R.length;KS('a12-sb',n,R.length,'Конструктор storyboard');
+      w.querySelector('.a12-ms').innerHTML=h;w.querySelector('.a12-sbs').innerHTML=(n===R.length?':ik-kubok: Storyboard готов!':'')+'Правила: '+n+' / '+R.length;KS('a12-sb',n,R.length,'Конструктор storyboard');
       var tn=document.querySelector('#a12-tm .a12-n');if(tn&&B.length>=3&&!tmRun())tn.value=B.length;});
     w.querySelector('.a12-sbr').addEventListener('click',function(){B=[];w.querySelector('.a12-ms').innerHTML='';w.querySelector('.a12-sbs').textContent='';render();});
     render();
@@ -914,7 +914,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     function table(){var n=nSl(),tgt=lim()/n;q('.a12-laps').innerHTML=laps.length?'<table><thead><tr><th>Слайд</th><th>Время</th><th>Цель</th></tr></thead><tbody>'+laps.map(function(l,i){return '<tr><td>'+(i+1)+'</td><td class="'+(l>tgt*2?'lg':'')+'">'+mmss(l)+'</td><td>'+mmss(tgt)+'</td></tr>';}).join('')+'</tbody></table>':'';}
     function finish(){var e=elapsed();clearInterval(iv);run=false;paused=false;acc=e*1000;var L=lim(),n=nSl(),tgt=L/n,okT=Math.abs(e-L)<=L*0.1,okS=laps.every(function(l){return l<=tgt*2;});
       q('.a12-nx').disabled=true;q('.a12-ps').disabled=true;q('.a12-st').disabled=false;q('.a12-st').textContent='Начать';tick();table();
-      q('.a12-pace').innerHTML=(okT&&okS?':ik-kubok: Отличная репетиция!':':ik-ogoh: ')+'Всего'+mmss(e)+' (limit '+mmss(L)+', допуск ±'+mmss(L*0.1)+'). '+(okT?'Время соответствует.':(e<L?'Слишком быстро — раскройте содержание глубже или делайте паузы.':'Лимит превышен — сократите 1–2 слайда.'))+(okS?'':'Некоторые слайды длиннее цели в 2 раза (красные).');
+      q('.a12-pace').innerHTML=(okT&&okS?':ik-kubok: Отличная репетиция!':':ik-ogoh: ')+'Всего '+mmss(e)+' (limit '+mmss(L)+', допуск ±'+mmss(L*0.1)+'). '+(okT?'Время соответствует.':(e<L?'Слишком быстро — раскройте содержание глубже или делайте паузы.':'Лимит превышен — сократите 1–2 слайда.'))+(okS?'':'Некоторые слайды длиннее цели в 2 раза (красные).');
       if(okT&&okS){best[L]=1;}KS('a12-tm',Object.keys(best).length?1:0,1,'Репетиция защиты');}
     q('.a12-st').addEventListener('click',function(){acc=0;laps=[];lapStart=0;t0=now();run=true;paused=false;q('.a12-st').disabled=true;q('.a12-nx').disabled=false;q('.a12-ps').disabled=false;q('.a12-ps').textContent='Пауза';q('.a12-laps').innerHTML='';clearInterval(iv);iv=setInterval(tick,250);tick();});
     q('.a12-nx').addEventListener('click',function(){if(!run||paused)return;var e=elapsed();laps.push(e-lapStart);lapStart=e;table();if(laps.length>=nSl())finish();else tick();});
@@ -933,7 +933,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {n:'Речь и время',m:15,l:['Плавно, лицом к аудитории, в пределах лимита','Немного читает или отклоняется менее чем на ±10%','Читает со слайда, заметно выходит за лимит','Неподготовленная речь'],tip:'Потренируйтесь с таймером репетиции не менее 2 раз; сократите заметки до 3–4 ключевых слов.'},
       {n:'Ответы на вопросы',m:15,l:['Точно, с доказательствами, при незнании — честно','В основном верно, иногда путано','Расплывчато, уход от вопроса','Нет ответа'],tip:'Потренируйте стратегии из Boss level: слушай → уточни → короткий ответ → доказательство.'}];
     var K=[1,0.8,0.55,0.25],sel={};
-    function rnd(){r.querySelector('.a12-rbl').innerHTML=C.map(function(c,i){return '<div class="a12-cr"><b>'+(i+1)+'. '+c.n+' — '+c.m+' баллов</b><div class="a12-lv">'+c.l.map(function(t,j){return '<label class="'+(sel[i]===j?'on':'')+'"><input type="radio" name="a12-r'+i+'" value="'+j+'"'+(sel[i]===j?' checked':'')+'>'+['Отлично','Хорошо','Qoniqarli','Qoniqarsiz'][j]+': '+t+'</label>';}).join('')+'</div></div>';}).join('');res();}
+    function rnd(){r.querySelector('.a12-rbl').innerHTML=C.map(function(c,i){return '<div class="a12-cr"><b>'+(i+1)+'. '+c.n+' — '+c.m+' б.</b><div class="a12-lv">'+c.l.map(function(t,j){return '<label class="'+(sel[i]===j?'on':'')+'"><input type="radio" name="a12-r'+i+'" value="'+j+'"'+(sel[i]===j?' checked':'')+'>'+['Отлично','Хорошо','Qoniqarli','Qoniqarsiz'][j]+': '+t+'</label>';}).join('')+'</div></div>';}).join('');res();}
     function res(){var n=Object.keys(sel).length,tot=0,weak=[];C.forEach(function(c,i){if(sel[i]!==undefined){tot+=Math.round(c.m*K[sel[i]]);if(sel[i]>=2)weak.push(c);}});
       var g=tot>=86?5:(tot>=71?4:(tot>=55?3:2));
       r.querySelector('.a12-rbt').innerHTML=n<C.length?'Оценено критериев:'+n+' / '+C.length+'. Выберите все.':'<b>Итого:'+tot+' / 100 → оценка «'+g+'»</b> (86–100 — 5; 71–85 — 4; 55–70 — 3)'+(weak.length?'<br>:ik-maqsad: Сначала усильте это:<ul>'+weak.map(function(c){return '<li><b>'+c.n+'</b> — '+c.tip+'</li>';}).join('')+'</ul>':'<br>:ik-kubok: Слабых критериев нет — вы готовы к защите!');
@@ -1359,7 +1359,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

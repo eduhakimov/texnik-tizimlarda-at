@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "ttat", "title": "使用Microsoft Excel完成食品产品的计算", "lead": "工厂领导不会去读一百行的表格——他们只看一张选对了的图。而工艺员则要在一分钟内算出明天一批产品需要多少公斤面粉、水和盐。本课你将学习在 Excel 中计算配方和原料消耗，然后在图表构建器中练习用图表、折线图和直方图表达实验结果、比较各项指标，并对结果作出科学解释。", "duration": "2 个学时（80 分钟）", "goals": ["把配方换算到所需的批量，并在考虑损耗的前提下求出原料消耗", "用 Excel 公式完成产品得率、成本和能量值等工艺计算", "根据数据类型有依据地选择图表类型（柱状图、折线图、直方图、散点图、饼图）", "运用图表的必备要素（标题、坐标轴名称与单位、图例、误差线）", "解释趋势线和 R² 的含义，不把相关性与因果关系混为一谈", "依据图表以科学的方式解释结果：是什么、多少、相对于什么、有多可靠"], "plan": ["借助表格、图表、折线图和直方图表达实验结果，比较不同指标，并对所得结果作出科学解释"], "file": "06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "ttat", "title": "使用Microsoft Excel完成食品产品的计算", "lead": "工厂领导不会去读一百行的表格——他们只看一张选对了的图。而工艺员则要在一分钟内算出明天一批产品需要多少公斤面粉、水和盐。本课你将学习在 Excel 中计算配方和原料消耗，然后在图表构建器中练习用图表、折线图和直方图表达实验结果、比较各项指标，并对结果作出科学解释。", "duration": "2课时（80分钟）", "goals": ["把配方换算到所需的批量，并在考虑损耗的前提下求出原料消耗", "用 Excel 公式完成产品得率、成本和能量值等工艺计算", "根据数据类型有依据地选择图表类型（柱状图、折线图、直方图、散点图、饼图）", "运用图表的必备要素（标题、坐标轴名称与单位、图例、误差线）", "解释趋势线和 R² 的含义，不把相关性与因果关系混为一谈", "依据图表以科学的方式解释结果：是什么、多少、相对于什么、有多可靠"], "plan": ["借助表格、图表、折线图和直方图表达实验结果，比较不同指标，并对所得结果作出科学解释"], "file": "06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -650,16 +650,16 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <p class="lead-p">先自己回忆一下术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Retseptura","d":"制作产品所需原料的种类和数量清单；通常针对一定的质量给出（例如 100 kg 面粉或 1000 kg 产品）。"},
+   {"t":"配方","d":"制作产品所需原料的种类和数量清单；通常针对一定的质量给出（例如 100 kg 面粉或 1000 kg 产品）。"},
    {"t":"产品得率（yield）","d":"成品质量与所耗主要原料质量之比，以百分数表示。例如，100 kg 面粉做出 135 kg 面包——得率为 135 %。"},
    {"t":"损耗（废料）","d":"生产过程中原料会损失一部分：清理、蒸发、残留在容器中。配方计算中以百分数计入。"},
-   {"t":"Tannarx","d":"生产一个单位产品的费用总和；其中原料部分通过配方 × 价格计算。"},
+   {"t":"生产成本","d":"生产一个单位产品的费用总和；其中原料部分通过配方 × 价格计算。"},
    {"t":"图表（chart）","d":"数值数据的图形表示：柱状图、折线图、饼图、散点图等。"},
    {"t":"直方图（histogram）","d":"显示某一指标的数值在各区间内分布情况的图表：每个区间内有多少个样品。"},
    {"t":"散点图（scatter）","d":"显示两个数值指标之间的关系：每个点代表一个样品 (x; y)。"},
    {"t":"误差线（error bars）","d":"柱子或点上方的线段；通常表示 ± 标准差，反映结果的离散程度。"},
    {"t":"趋势线与 R²","d":"与数据拟合的线；R²（决定系数）取值 0 到 1——表示该线对数据的描述有多好。"},
-   {"t":"Korrelyatsiya","d":"两个指标共同变化的程度。相关性不等于因果关系的证明。"}
+   {"t":"相关系数","d":"两个指标共同变化的程度。相关性不等于因果关系的证明。"}
   ]
   </script></div>
 </section>
@@ -740,7 +740,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-quiz" data-title="算一算"><script type="application/json">
   [{"q":"配方中每 100 kg 面粉用 1,5 kg 盐。一批使用 640 kg 面粉。需要多少 kg 盐？","o":["9,6 kg","6,4 kg","96 kg","1,5 kg"],"a":0,"e":"1,5 × 640 ÷ 100 = 9,6 kg。"},
    {"q":"需要净量 50 kg 苹果，清理损耗为 20 %。应取多少苹果？","o":["62,5 kg","60 kg","70 kg","40 kg"],"a":0,"e":"50 ÷ (1 − 0,20) = 62,5 kg。注意：50 × 1,2 = 60 是错的，因为 20 % 的损耗是按取用的质量计算的。"},
-   {"q":"100 g 产品含蛋白质 3 g、脂肪 3,2 g、碳水化合物 4,7 g。近似能量值：","o":["≈ 60 kkal","≈ 109 kkal","≈ 11 kkal","≈ 40 kkal"],"a":0,"e":"3 × 4 + 3,2 × 9 + 4,7 × 4 = 12 + 28,8 + 18,8 = 59,6 kcal。"}]
+   {"q":"100 g 产品含蛋白质 3 g、脂肪 3,2 g、碳水化合物 4,7 g。近似能量值：","o":["≈ 60 千卡","≈ 109 千卡","≈ 11 千卡","≈ 40 千卡"],"a":0,"e":"3 × 4 + 3,2 × 9 + 4,7 × 4 = 12 + 28,8 + 18,8 = 59,6 kcal。"}]
   </script></div>
 </section>
 
@@ -969,7 +969,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <li>解释：是什么？多少，相对于什么？有多可靠？可能是什么原因？</li>
   </ol></div>
   <div class="w-match" data-title="数据与图表"><script type="application/json">
-  [["一个月内每日的产量","折线图"],["4 家供应商牛奶的平均脂肪含量","柱状图"],["100 个罐头净重的分布","Gistogramma"],["面粉水分与面包得率之间的关系","散点图"],["成本构成中各项费用所占的份额","饼图"]]
+  [["一个月内每日的产量","折线图"],["4 家供应商牛奶的平均脂肪含量","柱状图"],["100 个罐头净重的分布","直方图"],["面粉水分与面包得率之间的关系","散点图"],["成本构成中各项费用所占的份额","饼图"]]
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"在统计学中，直方图显示某一指标的数值在各区间内的分布。","a":true,"e":"X 轴为区间，Y 轴为频数。"},
@@ -985,13 +985,13 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [{"q":"配方按 100 kg 面粉给出。按基准配方 60 kg 水，450 kg 面粉需要多少水？","o":["270 kg","60 kg","450 kg","4,5 kg"],"a":0,"e":"60 × 450 ÷ 100 = 270 kg。"},
    {"q":"需要面包 1350 kg，得率 135 %。需要多少面粉？","o":["1000 kg","1822,5 kg","1350 kg","135 kg"],"a":0,"e":"1350 ÷ 135 × 100 = 1000 kg。"},
    {"q":"需要净量 80 kg 土豆，清理损耗为 20 %。毛重消耗：","o":["100 kg","96 kg","64 kg","120 kg"],"a":0,"e":"80 ÷ (1 − 0,2) = 100 kg。"},
-   {"q":"表示酸奶酸度随储存天数变化，最合适的图表是：","o":["折线图","饼图","Gistogramma","都不合适"],"a":0,"e":"随时间的变化——折线图。"},
-   {"q":"要显示 50 个面包质量的分布：","o":["Gistogramma","饼图","折线图","散点图"],"a":0,"e":"分布——直方图。"},
+   {"q":"表示酸奶酸度随储存天数变化，最合适的图表是：","o":["折线图","饼图","直方图","都不合适"],"a":0,"e":"随时间的变化——折线图。"},
+   {"q":"要显示 50 个面包质量的分布：","o":["直方图","饼图","折线图","散点图"],"a":0,"e":"分布——直方图。"},
    {"q":"要显示果汁中 Brix 与密度之间的关系：","o":["散点图加趋势线","饼图","柱状图","只用表格"],"a":0,"e":"两个数值变量——scatter。"},
-   {"q":"图表上的误差线通常表示什么？","o":["平均值 ± 标准差","数据的个数","Narxni","图表的标题"],"a":0,"e":"结果的离散程度。"},
+   {"q":"图表上的误差线通常表示什么？","o":["平均值 ± 标准差","数据的个数","价格","图表的标题"],"a":0,"e":"结果的离散程度。"},
    {"q":"趋势线的 R² = 0,95。正确的结论是：","o":["线性模型对数据的描述很好","已证明 X 是 Y 的原因","数据有误","图表类型错误"],"a":0,"e":"R² 是拟合程度的度量，不是因果关系的证明。"},
-   {"q":"图表坐标轴名称最正确的写法：","o":["酸度，°T","Kislotalik","Y 轴","数值"],"a":0,"e":"指标和单位一起写。"},
-   {"q":"100 g 产品含蛋白质 10 g、脂肪 5 g、碳水化合物 20 g。近似能量值：","o":["165 kkal","35 kkal","120 kkal","210 kkal"],"a":0,"e":"10 × 4 + 5 × 9 + 20 × 4 = 40 + 45 + 80 = 165 kcal。"}]
+   {"q":"图表坐标轴名称最正确的写法：","o":["酸度，°T","酸度","Y 轴","值"],"a":0,"e":"指标和单位一起写。"},
+   {"q":"100 g 产品含蛋白质 10 g、脂肪 5 g、碳水化合物 20 g。近似能量值：","o":["165 千卡","35 千卡","120 千卡","210 千卡"],"a":0,"e":"10 × 4 + 5 × 9 + 20 × 4 = 40 + 45 + 80 = 165 kcal。"}]
   </script></div>
 </section>
 
@@ -1218,7 +1218,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1232,7 +1232,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1364,7 +1364,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -727,7 +727,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <table><thead><tr><th>Часть</th><th>Правило</th><th>Почему?</th></tr></thead><tbody>
     <tr><td><code>2026-03-10</code></td><td>Дата в формате ISO 8601: год-месяц-день</td><td>При сортировке по алфавиту получается хронологический порядок (не как в формате 10.03.2026)</td></tr>
     <tr><td><code>Yogurt</code></td><td>Продукт или объект; если слов несколько — дефис: <code>Olma-sharbati</code></td><td>Легко искать по продукту</td></tr>
-    <tr><td><code>pH-jurnal</code></td><td>Тип документа — короткое слово, согласованное на предприятии</td><td>Документы одного типа называются одинаково</td></tr>
+    <tr><td><code>pH-журнал</code></td><td>Тип документа — короткое слово, согласованное на предприятии</td><td>Документы одного типа называются одинаково</td></tr>
     <tr><td><code>v01</code></td><td>Двузначная версия</td><td>v10 правильно сортируется после v09</td></tr>
     <tr><td>Разделитель</td><td>Между частями нижнее подчёркивание <code>_</code>, внутри части дефис <code>-</code>; <b>без пробелов</b></td><td>Пробелы создают проблемы в ссылках, командной строке и некоторых системах</td></tr>
     <tr><td>Символы</td><td>Латинские буквы и цифры; без символов <code>‘ ’</code>, кириллицы и <code>\ / : * ? " &lt; &gt; |</code></td><td>Последние 9 символов в Windows вообще запрещены; апостроф и кириллица ломаются в других системах</td></tr>
@@ -754,7 +754,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
 
   <h3>Этап 1. Симулятор Explorer: молочный цех</h3>
-  <p><b>Задание.</b> На диске <code>D:\</code> создайте папку <code>SutQatiq_2026</code>, а в ней четыре папки: <code>01_Texnologik</code>, <code>02_Sifat_nazorati</code>, <code>03_Xomashyo</code>, <code>04_Hisobotlar</code>. Затем выделите 4 файла в <code>Yuklamalar</code>, переименуйте их по правилу, ориентируясь на сведения о них (правая панель), и переместите в нужную папку. Внутри <code>SutQatiq_2026</code> не должно быть лишних папок.</p>
+  <p><b>Задание.</b> На диске <code>D:\</code> создайте папку <code>SutQatiq_2026</code>, а в ней четыре папки: <code>01_Texnologik</code>, <code>02_Sifat_nazorati</code>, <code>03_Xomashyo</code>, <code>04_Hisobotlar</code>. Затем выделите 4 файла в <code>Загрузках</code>, переименуйте их по правилу, ориентируясь на сведения о них (правая панель), и переместите в нужную папку. Внутри <code>SutQatiq_2026</code> не должно быть лишних папок.</p>
   <div class="card l02-ex" id="l02-ex1"></div>
 
   <h3>Этап 2. В настоящем Explorer</h3>
@@ -809,7 +809,7 @@ D:\&gt; ren "D:\Yuklamalar\ph jurnal.xlsx" 2026-03-10_Yogurt_pH-jurnal_v01.xlsx<
 
   <div class="w-quiz" data-title="2. Какое имя соответствует правилу?" data-desc="Шаблон: YYYY-MM-DD_Mahsulot_HujjatTuri_vNN.kengaytma"><script type="application/json">
   [{"q":"Какое имя файла полностью соответствует правилу?","o":["2026-03-05_Yogurt_Retseptura_v03.xlsx","05.03.2026_Yogurt_Retseptura_v3.xlsx","2026-03-05 Yogurt Retseptura v03.xlsx","Yogurt_Retseptura_OXIRGI.xlsx"],"a":0,"e":"Дата ISO, нижние подчёркивания, двузначная версия, нет пробелов."},
-   {"q":"Как записывается в имени продукт «яблочный сок» (Olma sharbati)?","o":["Olma-sharbati","Olma sharbati","Olma_sharbati","OlmaSharbati‘"],"a":0,"e":"Слова внутри части — через дефис, а между частями — нижнее подчёркивание."},
+   {"q":"Как записывается в имени продукт «яблочный сок» (Olma sharbati)?","o":["Olma-sharbati","Яблочный сок","Olma_sharbati","OlmaSharbati‘"],"a":0,"e":"Слова внутри части — через дефис, а между частями — нижнее подчёркивание."},
    {"q":"Какое имя Windows не принимает вообще?","o":["2026-03-10_Qatiq_Akt:1_v01.docx","2026-03-10_Qatiq_Akt-1_v01.docx","2026-03-10_Qatiq_Akt1_v01.docx","2026-03-10_Qatiq_Akt-01_v01.docx"],"a":0,"e":"«:» — запрещённый символ."},
    {"q":"Почему версия пишется «v03», а не «v3»?","o":["Чтобы сортировка не нарушилась, когда появится v10","Для красоты","Этого требует Windows","Уменьшается размер файла"],"a":0,"e":"При текстовой сортировке «v10» стоит раньше «v3»; с «v03» порядок верный."}]
   </script></div>
@@ -946,7 +946,7 @@ D:\&gt; ren "D:\Yuklamalar\ph jurnal.xlsx" 2026-03-10_Yogurt_pH-jurnal_v01.xlsx<
     w.innerHTML='<div class="l02-hd"><span>:ik-papka: Explorer</span><span class="l02-path"></span></div>'+
       '<div class="l02-tb"><button type="button" data-a="up">↑ Вверх</button><button type="button" data-a="open">Открыть</button><button type="button" data-a="new">+ Новая папка (Ctrl+Shift+N)</button><button type="button" data-a="ren">Переименовать (F2)</button><button type="button" data-a="cut">Вырезать (Ctrl+X)</button><button type="button" data-a="paste">Вставить (Ctrl+V)</button><button type="button" data-a="del">Удалить (Del)</button></div>'+
       '<div class="l02-nm"><input type="text" spellcheck="false" placeholder="Nom maydoni: yangi papka nomi yoki yangi fayl nomi" aria-label="Nom"></div>'+
-      '<div class="l02-g"><div class="l02-pn"><h5>НАВИГАЦИЯ</h5><div class="l02-tr"></div></div><div class="l02-pn"><h5>СОДЕРЖИМОЕ</h5><div class="l02-ls"></div></div><div class="l02-pn"><h5>ПОДРОБНОСТИ</h5><div class="l02-det">Выберите файл.</div></div></div>'+
+      '<div class="l02-g"><div class="l02-pn"><h5>НАВИГАЦИЯ</h5><div class="l02-tr"></div></div><div class="l02-pn"><h5>СОДЕРЖИМОЕ</h5><div class="l02-ls"></div></div><div class="l02-pn"><h5>СВЕДЕНИЯ</h5><div class="l02-det">Выберите файл.</div></div></div>'+
       '<div class="l02-msg">Чтобы открыть папку — дважды щёлкните или выберите и нажмите «Открыть».</div>'+
       '<div class="row" style="margin-top:10px"><button class="btn sm primary" type="button" data-a="chk">:ik-tekshir: Проверить</button><button class="btn sm" type="button" data-a="rs">:ik-takror: Исходное состояние</button></div><ul class="l02-res"></ul>';
     var inp=w.querySelector('.l02-nm input');
@@ -1004,7 +1004,7 @@ D:\&gt; ren "D:\Yuklamalar\ph jurnal.xlsx" 2026-03-10_Yogurt_pH-jurnal_v01.xlsx<
       line(!!base,'Основная папка D:\\'+cfg.base);
       if(base){ var have=[]; (function rec(id,pre){ kids(id).forEach(function(k){ if(k.type==='dir'){ have.push((pre+k.name).toLowerCase()); rec(k.id,pre+k.name+'/'); } }); })(base.id,'');
         var need=cfg.need.map(function(x){return x.toLowerCase();});
-        need.forEach(function(x,i){ line(have.indexOf(x)>=0,'Папка'+cfg.need[i].replace(/\//g,'\\')); });
+        need.forEach(function(x,i){ line(have.indexOf(x)>=0,'Папка '+cfg.need[i].replace(/\//g,'\\')); });
         var extra=have.filter(function(x){return need.indexOf(x)<0;});
         line(!extra.length,extra.length?'Лишние папки:'+esc(extra.join(', ')):'Лишних папок нет'); }
       cfg.files.forEach(function(f){ var n=N.filter(function(x){return x.f===f;})[0]; var pth=ppath(n.parent).toLowerCase(), wantP=('D:/'+f.dir).toLowerCase();
@@ -1024,8 +1024,8 @@ D:\&gt; ren "D:\Yuklamalar\ph jurnal.xlsx" 2026-03-10_Yogurt_pH-jurnal_v01.xlsx<
   if(e1) Ex(e1,{base:'SutQatiq_2026',start:'D:/Yuklamalar',dirs:['D:/Yuklamalar','D:/Rasmlar'],
     need:['01_Texnologik','02_Sifat_nazorati','03_Xomashyo','04_Hisobotlar'],
     files:[
-      {at:'D:/Yuklamalar',name:'yangi hujjat (3).docx',dir:'SutQatiq_2026/01_Texnologik',want:'2026-03-02_Qatiq_Yoriqnoma_v01.docx',info:'<b>Документ:</b> технологическая инструкция (в имени: <code>Yoriqnoma</code>)<br><b>Продукт:</b> катык (Qatiq)<br><b>Дата:</b> 02.03.2026<br><b>Версия:</b> 1'},
-      {at:'D:/Yuklamalar',name:'ph jurnal.xlsx',dir:'SutQatiq_2026/02_Sifat_nazorati',want:'2026-03-10_Yogurt_pH-jurnal_v01.xlsx',info:'<b>Документ:</b> журнал измерений pH (в имени: <code>pH-jurnal</code>)<br><b>Продукт:</b> йогурт (Yogurt)<br><b>Дата:</b> 10.03.2026<br><b>Версия:</b> 1'},
+      {at:'D:/Yuklamalar',name:'yangi hujjat (3).docx',dir:'SutQatiq_2026/01_Texnologik',want:'2026-03-02_Qatiq_Yoriqnoma_v01.docx',info:'<b>Документ:</b> технологическая инструкция (в имени: <code>Yoriqnoma</code>)<br><b>Продукт:</b> Катык<br><b>Дата:</b> 02.03.2026<br><b>Версия:</b> 1'},
+      {at:'D:/Yuklamalar',name:'ph jurnal.xlsx',dir:'SutQatiq_2026/02_Sifat_nazorati',want:'2026-03-10_Yogurt_pH-jurnal_v01.xlsx',info:'<b>Документ:</b> журнал измерений pH (в имени: <code>pH-jurnal</code>)<br><b>Продукт:</b> Йогурт<br><b>Дата:</b> 10.03.2026<br><b>Версия:</b> 1'},
       {at:'D:/Yuklamalar',name:'sut qabul 9 mart.xlsx',dir:'SutQatiq_2026/03_Xomashyo',want:'2026-03-09_Sut_Qabul-reestri_v01.xlsx',info:'<b>Документ:</b> реестр приёмки сырья (в имени: <code>Qabul-reestri</code>)<br><b>Сырьё:</b> молоко (Sut)<br><b>Дата:</b> 09.03.2026<br><b>Версия:</b> 1'},
       {at:'D:/Yuklamalar',name:'hisobot.docx',dir:'SutQatiq_2026/04_Hisobotlar',want:'2026-03-31_Sex_Oylik-hisobot_v02.docx',info:'<b>Документ:</b> месячный производственный отчёт (в имени: <code>Oylik-hisobot</code>)<br><b>Объект:</b> цех (Sex)<br><b>Дата:</b> 31.03.2026<br><b>Версия:</b> 2'}
     ]});
@@ -1038,7 +1038,7 @@ D:\&gt; ren "D:\Yuklamalar\ph jurnal.xlsx" 2026-03-10_Yogurt_pH-jurnal_v01.xlsx<
       {at:'D:/Yuklamalar',name:'Brix aprel.xlsx',dir:'Sharbat_2026/02_Sifat_nazorati/2026-04',want:'2026-04-30_Olma-sharbati_Brix-jurnal_v01.xlsx',info:'<b>Документ:</b> журнал сухих веществ (°Brix) (<code>Brix-jurnal</code>)<br><b>Продукт:</b> яблочный сок<br><b>Дата:</b> 30.04.2026 · <b>Версия:</b> 1'},
       {at:'D:/Yuklamalar',name:'brix may.xlsx',dir:'Sharbat_2026/02_Sifat_nazorati/2026-05',want:'2026-05-31_Olma-sharbati_Brix-jurnal_v01.xlsx',info:'<b>Документ:</b> журнал °Brix (<code>Brix-jurnal</code>)<br><b>Продукт:</b> яблочный сок<br><b>Дата:</b> 31.05.2026 · <b>Версия:</b> 1'},
       {at:'D:/Yuklamalar',name:'akt 15.pdf',dir:'Sharbat_2026/02_Sifat_nazorati/2026-05',want:'2026-05-15_Uzum-sharbati_Organoleptik-akt_v01.pdf',info:'<b>Документ:</b> акт органолептической оценки (<code>Organoleptik-akt</code>)<br><b>Продукт:</b> виноградный сок (<code>Uzum-sharbati</code>)<br><b>Дата:</b> 15.05.2026 · <b>Версия:</b> 1'},
-      {at:'D:/Yuklamalar',name:'IMG_5532.jpg',dir:'Sharbat_2026/02_Sifat_nazorati/2026-05',want:'2026-05-15_Uzum-sharbati_Namunafoto_v01.jpg',info:'<b>Документ:</b> фото образца (<code>Namunafoto</code>)<br><b>Продукт:</b> виноградный сок<br><b>Дата:</b> 15.05.2026 · <b>Версия:</b> 1'},
+      {at:'D:/Yuklamalar',name:'IMG_5532.jpg',dir:'Sharbat_2026/02_Sifat_nazorati/2026-05',want:'2026-05-15_Uzum-sharbati_Namunafoto_v01.jpg',info:'<b>Документ:</b> фотография образца (<code>Namunafoto</code>)<br><b>Продукт:</b> виноградный сок<br><b>Дата:</b> 15.05.2026 · <b>Версия:</b> 1'},
       {at:'D:/Yuklamalar',name:'olma qabul.xlsx',dir:'Sharbat_2026/03_Xomashyo',want:'2026-04-10_Olma_Qabul-reestri_v01.xlsx',info:'<b>Документ:</b> реестр приёмки сырья (<code>Qabul-reestri</code>)<br><b>Сырьё:</b> яблоки (Olma)<br><b>Дата:</b> 10.04.2026 · <b>Версия:</b> 1'},
       {at:'D:/Yuklamalar',name:'TY loyiha.docx',dir:'Sharbat_2026/01_Texnologik',want:'2026-04-01_Olma-sharbati_Yoriqnoma_v02.docx',info:'<b>Документ:</b> технологическая инструкция (<code>Yoriqnoma</code>)<br><b>Продукт:</b> яблочный сок<br><b>Дата:</b> 01.04.2026 · <b>Версия:</b> 2<br><b>Статус:</b> действующая'}
     ]});
@@ -1059,7 +1059,7 @@ D:\&gt; ren "D:\Yuklamalar\ph jurnal.xlsx" 2026-03-10_Yogurt_pH-jurnal_v01.xlsx<
    {"q":"Какой символ запрещён в имени файла в Windows?","o":["*","-","_","."],"a":0,"e":"Запрещены: \\ / : * ? \" < > |"},
    {"q":"Если перетащить файл мышью в другую папку в пределах одного диска (без клавиш):","o":["Переместится","Скопируется","Исчезнет","Создастся ярлык"],"a":0,"e":"В пределах одного диска — перемещение, на другой диск — копия."},
    {"q":"Утверждена новая версия v05 рецептуры. Что делать со старой v04?","o":["Переместить в папку 99_Arxiv","Удалить через Shift+Delete","Записать поверх v05","Перенести на рабочий стол"],"a":0,"e":"История сохраняется: важно, по какой версии выпущена какая партия."},
-   {"q":"Что означает «1» в правиле резервного копирования «3-2-1»?","o":["Минимум одна копия в другом месте (сервер, облако)","Достаточно одной флешки","Один раз в день","Одна папка"],"a":0,"e":"Чтобы данные сохранились даже при пожаре, краже и других происшествиях."}]
+   {"q":"Что означает «1» в правиле резервного копирования «3-2-1»?","o":["Минимум одна копия в другом месте (сервер, облако)","Достаточно одной флешки","Раз в день","Одна папка"],"a":0,"e":"Чтобы данные сохранились даже при пожаре, краже и других происшествиях."}]
   </script></div>
 </section>
 
@@ -1426,7 +1426,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

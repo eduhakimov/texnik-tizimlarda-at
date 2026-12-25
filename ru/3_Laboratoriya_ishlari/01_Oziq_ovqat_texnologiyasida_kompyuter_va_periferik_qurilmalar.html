@@ -839,7 +839,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {id:'lan',n:'Сетевой кабель (от коммутатора)',p:['RJ45'],why:'Сетевой кабель — RJ-45.'},
       {id:'pwr',n:'Кабель питания (от выхода UPS)',p:['PWR'],why:'Гнездо питания системного блока — от выхода UPS.'}
     ];
-    var PORTS={pc:[['USBA3-1','USBA','USB-A 3.2','синий',1],['USBA3-2','USBA','USB-A 3.2','синий',1],['USBA2-1','USBA','USB-A 2.0','',0],['USBA2-2','USBA','USB-A 2.0','',0],['USBC-1','USBC','USB-C','',0],['HDMI-1','HDMI','HDMI','',0],['DP-1','DP','DisplayPort','',0],['RJ45-1','RJ45','RJ-45','LAN',0],['AUD-1','AUD','Audio','yashil',0],['MIC-1','MIC','Mic','pushti',0],['PWR-1','PWR','Питание','220 V',0]],
+    var PORTS={pc:[['USBA3-1','USBA','USB-A 3.2','синий',1],['USBA3-2','USBA','USB-A 3.2','синий',1],['USBA2-1','USBA','USB-A 2.0','',0],['USBA2-2','USBA','USB-A 2.0','',0],['USBC-1','USBC','USB-C','',0],['HDMI-1','HDMI','HDMI','',0],['DP-1','DP','DisplayPort','',0],['RJ45-1','RJ45','RJ-45','LAN',0],['AUD-1','AUD','Аудио','yashil',0],['MIC-1','MIC','Mic','pushti',0],['PWR-1','PWR','Питание','220 V',0]],
       hub:[['H-1','USBA','Xab USB-A','1',0],['H-2','USBA','Xab USB-A','2',0],['H-3','USBA','Xab USB-A','3',0],['H-4','USBA','Xab USB-A','4',0]]};
     var st, sel=null, dmState;
     var devBox=w.querySelector('.l01-dev'), msg=w.querySelector('.l01-msg'), dm=w.querySelector('.l01-dm'), res=w.querySelector('.l01-res');
@@ -884,7 +884,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         '<b class="cat">▾ Ports (COM and LPT)</b><ul><li>USB Serial Device (COM4) — pH-метр</li>'+(dmState.drv?scaleLine:'')+'</ul>'+
         (dmState.drv?'':'<b class="cat">▾ Other devices</b><ul>'+scaleLine+'</ul>')+
         '<div class="row" style="margin-top:8px">'+(dmState.drv?'':'<button class="btn sm l01-drv" type="button">:ik-asbob: Update driver → с диска / сайта производителя</button>')+'</div>'+
-        (dmState.drv?'<p style="margin:8px 0 4px">Какой порт выбран в программе весов (в приложении журнала)? <select class="l01-com"><option value="">— выберите —</option><option>COM1</option><option>COM3</option><option>COM4</option><option>USB001</option></select></p>':'');
+        (dmState.drv?'<p style="margin:8px 0 4px">Какой порт выбирается в программе весов (приложении-журнале)? <select class="l01-com"><option value="">— выберите —</option><option>COM1</option><option>COM3</option><option>COM4</option><option>USB001</option></select></p>':'');
       dm.className='l01-dm on';
       var bd=dm.querySelector('.l01-drv'); if(bd) bd.addEventListener('click',function(){ dmState.drv=true; say(':ik-ok: Драйвер установлен: теперь весы отображаются в разделе «Ports (COM and LPT)» как <b>COM3</b>.','ok'); showDM(); draw(); });
       var sc=dm.querySelector('.l01-com'); if(sc){ sc.value=dmState.com; sc.addEventListener('change',function(){ dmState.com=sc.value; draw(); check(); }); }
@@ -953,7 +953,7 @@ C:\&gt; wmic printer get name     (в старых версиях Windows; в н
   <p class="lead-p">7 заданий от простого к сложному. Все проверяются автоматически на этой странице; добавьте скриншот результатов в отчёт.</p>
 
   <div class="w-match" data-title="1. Устройство → порт" data-desc="Сопоставьте каждое устройство с портом, к которому оно обычно подключается."><script type="application/json">
-  [["Монитор (современный)","HDMI или DisplayPort"],["Кабель сети предприятия","RJ-45"],["Выход RS-232 лабораторных весов","USB через адаптер USB-COM"],["Naushnik","Зелёное аудиогнездо"],["Микрофон","Розовое аудиогнездо"],["Питание системного блока","Выход UPS"]]
+  [["Монитор (современный)","HDMI или DisplayPort"],["Кабель сети предприятия","RJ-45"],["Выход RS-232 лабораторных весов","USB через адаптер USB-COM"],["Наушники","Зелёное аудиогнездо"],["Микрофон","Розовое аудиогнездо"],["Питание системного блока","Выход UPS"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Ввод или вывод?" data-desc="Определите направление потока данных каждого устройства."><script type="application/json">
@@ -973,7 +973,7 @@ C:\&gt; wmic printer get name     (в старых версиях Windows; в н
    {"q":"Чтобы изображение ноутбука на проекторе в точности повторялось на совещании:","o":["Win+P → Duplicate","Win+P → Extend","Win+D","Ctrl+P"],"a":0,"e":"Duplicate — одинаковое изображение на двух экранах."},
    {"q":"Путь добавления нового принтера (Windows 11):","o":["Settings → Bluetooth and devices → Printers and scanners → Add device","Control Panel → Clock and Region","Settings → Personalization","Explorer → View"],"a":0,"e":"Win+I открывает Settings."},
    {"q":"Сделать снимок части экрана:","o":["Win+Shift+S","Win+E","Alt+F4","Ctrl+Z"],"a":0,"e":"Snipping Tool (Ножницы) открывает режим выбора области."},
-   {"q":"Посмотреть объём оперативной памяти компьютера:","o":["Settings → System → About","Settings → Network","Explorer → Downloads","Control Panel → Fonts"],"a":0,"e":"В разделе «About» показаны процессор, RAM и версия Windows."}]
+   {"q":"Посмотреть объём оперативной памяти компьютера:","o":["Settings → System → About","Settings → Network","Explorer → Downloads","Панель управления → Шрифты"],"a":0,"e":"В разделе «About» показаны процессор, RAM и версия Windows."}]
   </script></div>
 
   <div class="w-tf" data-title="5. Правильно ли для цеха?" data-desc="Оцените утверждения об организации рабочего места."><script type="application/json">
@@ -1018,7 +1018,7 @@ C:\&gt; wmic printer get name     (в старых версиях Windows; в н
     function show(){ done=false; var q=ord[i]; w.querySelector('.l01-q').textContent=(i+1)+'/8 · '+q[0]; var box=w.querySelector('.l01-o'); box.innerHTML='';
       O.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o; b.addEventListener('click',function(){ if(done) return; done=true; if(o===q[1]){ b.className='ok'; sc++; } else { b.className='no'; box.querySelectorAll('button').forEach(function(x){ if(x.textContent===q[1]) x.className='ok'; }); } stat(); }); box.appendChild(b); });
       stat(); }
-    function stat(){ var s=w.querySelector('.l01-s'); s.innerHTML='Баллы:'+sc+' / '+(i+(done?1:0)); if(i===7&&done){ s.innerHTML='Yakun: '+sc+' / 8 '+(sc>=7?':ik-kubok: Задание выполнено!':':ik-takror: Нужно минимум 7 — попробуйте сначала.'); } }
+    function stat(){ var s=w.querySelector('.l01-s'); s.innerHTML='Баллы: '+sc+' / '+(i+(done?1:0)); if(i===7&&done){ s.innerHTML='Yakun: '+sc+' / 8 '+(sc>=7?':ik-kubok: Задание выполнено!':':ik-takror: Нужно минимум 7 — попробуйте сначала.'); } }
     w.querySelector('.l01-nx').addEventListener('click',function(){ if(!done) return; if(i<7){ i++; show(); } });
     w.querySelector('.l01-rr').addEventListener('click',start);
     start();
@@ -1112,7 +1112,7 @@ C:\&gt; wmic printer get name     (в старых версиях Windows; в н
   </ol></div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Что означает жёлтый восклицательный знак рядом с устройством в Device Manager?","o":["Нет драйвера или ошибка устройства","Устройство работает быстрее всего","Устройство подключено к сети","Устройство только что куплено"],"a":0,"e":"В окне Properties → General указана точная причина."},
-   {"q":"Лабораторные весы подключены через адаптер USB-COM. В каком разделе диспетчера они отображаются?","o":["Ports (COM and LPT)","Klaviaturalar","Monitors","Print queues"],"a":0,"e":"Адаптер создаёт виртуальный последовательный порт: COM3, COM4…"},
+   {"q":"Лабораторные весы подключены через адаптер USB-COM. В каком разделе диспетчера они отображаются?","o":["Ports (COM and LPT)","Клавиатуры","Monitors","Print queues"],"a":0,"e":"Адаптер создаёт виртуальный последовательный порт: COM3, COM4…"},
    {"q":"Числа штрихкода, отсканированные в Excel, отобразились как 4,78E+12. Причина?","o":["Формат столбца «Общий» — длинное число перешло в экспоненциальный вид","Сканер неисправен","Код неверный","Нет лицензии Excel"],"a":0,"e":"Заранее переведите столбец в формат «Текст»."},
    {"q":"Что делает режим Win+P → «Extend»?","o":["Делает второй экран продолжением рабочего стола","Одинаковое изображение на обоих экранах","Включает только второй экран","Выключает экран"],"a":0,"e":"Extend — работа с разными окнами на двух мониторах."},
    {"q":"Электричество отключилось, UPS перешёл в режим аккумулятора. Правильное действие?","o":["Сохранить работу и правильно выключить компьютер","Начать писать новый отчёт","Выдернуть UPS из розетки","Повысить яркость монитора"],"a":0,"e":"UPS даёт лишь короткое время, чтобы сохранить данные."}]
@@ -1482,7 +1482,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "ttat", "title": "食品技术中数据库的使用", "lead": "商店里买来的一杯酸奶背后，是一整条“数字足迹”：哪个牧场送来了多少牛奶、它的酸度、用了哪种发酵剂菌株、该批次的pH值以及实验室结论。所有这些都保存在<b>数据库</b>中。本课将学习企业数据库是怎样构建的、怎样用SQL查询向它提问，以及处理遗传、基因组和蛋白质组数据的世界性生物数据库。", "duration": "2 个学时（80 分钟）", "goals": ["说明电子表格与数据库的区别，以及表、记录、字段、主键和外键的概念", "读懂食品企业“供应商 → 原料 → 批次 → 分析”这种相互关联的表结构", "用 SELECT、WHERE、ORDER BY、JOIN、GROUP BY 和 UPDATE 查询从批次数据库中取得所需数据", "说出遗传、基因组和蛋白质组数据包含什么，以及它们保存在哪些数据库中（GenBank、UniProt、PDB、KEGG）", "读取 FASTA 格式的序列，并用程序计算 GC 含量和基序", "论证 FAIR 原则和元数据对有效利用生物数据的重要性"], "plan": ["保存、整理遗传、基因组、蛋白质组及其他生物数据，并有效利用这些数据的可能性"], "file": "07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "ttat", "title": "食品技术中数据库的使用", "lead": "商店里买来的一杯酸奶背后，是一整条“数字足迹”：哪个牧场送来了多少牛奶、它的酸度、用了哪种发酵剂菌株、该批次的pH值以及实验室结论。所有这些都保存在<b>数据库</b>中。本课将学习企业数据库是怎样构建的、怎样用SQL查询向它提问，以及处理遗传、基因组和蛋白质组数据的世界性生物数据库。", "duration": "2课时（80分钟）", "goals": ["说明电子表格与数据库的区别，以及表、记录、字段、主键和外键的概念", "读懂食品企业“供应商 → 原料 → 批次 → 分析”这种相互关联的表结构", "用 SELECT、WHERE、ORDER BY、JOIN、GROUP BY 和 UPDATE 查询从批次数据库中取得所需数据", "说出遗传、基因组和蛋白质组数据包含什么，以及它们保存在哪些数据库中（GenBank、UniProt、PDB、KEGG）", "读取 FASTA 格式的序列，并用程序计算 GC 含量和基序", "论证 FAIR 原则和元数据对有效利用生物数据的重要性"], "plan": ["保存、整理遗传、基因组、蛋白质组及其他生物数据，并有效利用这些数据的可能性"], "file": "07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -688,20 +688,20 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="10" y="40" width="150" height="120" rx="10" fill="#22C55E" fill-opacity=".10" stroke="#22C55E" stroke-width="2"/>
         <rect x="10" y="40" width="150" height="26" rx="10" fill="#22C55E" fill-opacity=".35"/>
-        <text x="85" y="58" text-anchor="middle" class="svg-text" font-weight="700">yetkazuvchi</text>
+        <text x="85" y="58" text-anchor="middle" class="svg-text" font-weight="700">供应商</text>
         <text x="20" y="86" class="svg-text">PK id</text><text x="20" y="106" class="svg-muted">名称</text><text x="20" y="126" class="svg-muted">tuman</text>
         <rect x="190" y="40" width="160" height="160" rx="10" fill="#60A5FA" fill-opacity=".10" stroke="#60A5FA" stroke-width="2"/>
         <rect x="190" y="40" width="160" height="26" rx="10" fill="#60A5FA" fill-opacity=".35"/>
-        <text x="270" y="58" text-anchor="middle" class="svg-text" font-weight="700">xomashyo</text>
-        <text x="200" y="86" class="svg-text">PK id</text><text x="200" y="106" fill="#F59E0B">FK yetkazuvchi_id</text><text x="200" y="126" class="svg-muted">sana, hajm_l</text><text x="200" y="146" class="svg-muted">yog, kislotalik</text>
+        <text x="270" y="58" text-anchor="middle" class="svg-text" font-weight="700">原料</text>
+        <text x="200" y="86" class="svg-text">PK id</text><text x="200" y="106" fill="#F59E0B">FK yetkazuvchi_id</text><text x="200" y="126" class="svg-muted">sana, hajm_l</text><text x="200" y="146" class="svg-muted">脂肪、酸度</text>
         <rect x="380" y="40" width="160" height="160" rx="10" fill="#F59E0B" fill-opacity=".10" stroke="#F59E0B" stroke-width="2"/>
         <rect x="380" y="40" width="160" height="26" rx="10" fill="#F59E0B" fill-opacity=".35"/>
-        <text x="460" y="58" text-anchor="middle" class="svg-text" font-weight="700">partiya</text>
-        <text x="390" y="86" class="svg-text">PK id</text><text x="390" y="106" class="svg-muted">商品</text><text x="390" y="126" fill="#F59E0B">FK xomashyo_id</text><text x="390" y="146" class="svg-muted">sana, miqdor_kg</text><text x="390" y="166" class="svg-muted">ph, holat</text>
+        <text x="460" y="58" text-anchor="middle" class="svg-text" font-weight="700">批次</text>
+        <text x="390" y="86" class="svg-text">PK id</text><text x="390" y="106" class="svg-muted">商品</text><text x="390" y="126" fill="#F59E0B">FK xomashyo_id</text><text x="390" y="146" class="svg-muted">sana, miqdor_kg</text><text x="390" y="166" class="svg-muted">pH、状态</text>
         <rect x="570" y="40" width="140" height="140" rx="10" fill="#FB7185" fill-opacity=".10" stroke="#FB7185" stroke-width="2"/>
         <rect x="570" y="40" width="140" height="26" rx="10" fill="#FB7185" fill-opacity=".35"/>
         <text x="640" y="58" text-anchor="middle" class="svg-text" font-weight="700">分析</text>
-        <text x="580" y="86" class="svg-text">PK id</text><text x="580" y="106" fill="#F59E0B">FK partiya_id</text><text x="580" y="126" class="svg-muted">korsatkich</text><text x="580" y="146" class="svg-muted">qiymat, natija</text>
+        <text x="580" y="86" class="svg-text">PK id</text><text x="580" y="106" fill="#F59E0B">FK partiya_id</text><text x="580" y="126" class="svg-muted">korsatkich</text><text x="580" y="146" class="svg-muted">数值、结果</text>
         <path d="M160 82 C175 82,180 102,190 102" fill="none" stroke="#F59E0B" stroke-width="2"/>
         <path d="M350 82 C365 82,370 122,380 122" fill="none" stroke="#F59E0B" stroke-width="2"/>
         <path d="M540 82 C555 82,560 102,570 102" fill="none" stroke="#F59E0B" stroke-width="2"/>
@@ -751,10 +751,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <script>
   (function(){
     var w=document.getElementById('m07-iz'); if(!w) return;
-    var Y=[{id:1,n:'Bo‘ston fermasi',t:'Bo‘ston'},{id:2,n:'Marhamat agro',t:'Marhamat'},{id:3,n:'Asaka sut',t:'Asaka'}];
+    var Y=[{id:1,n:'Bo‘ston 农场',t:'Bo‘ston'},{id:2,n:'Marhamat agro',t:'Marhamat'},{id:3,n:'Asaka sut',t:'Asaka'}];
     var X=[{id:11,y:1,s:'03-12',k:17.5},{id:12,y:2,s:'03-12',k:22.0},{id:13,y:3,s:'04-12',k:18.0},{id:14,y:1,s:'04-12',k:17.0}];
-    var P=[{id:'P-1001',m:'Qatiq',x:11,ph:4.5,h:'o‘tdi'},{id:'P-1002',m:'Kefir',x:11,ph:4.4,h:'o‘tdi'},{id:'P-1003',m:'Pishloq',x:12,ph:5.2,h:'karantin'},{id:'P-1004',m:'Qatiq',x:12,ph:4.1,h:'rad etildi'},{id:'P-1005',m:'Smetana',x:13,ph:4.6,h:'o‘tdi'},{id:'P-1006',m:'Qatiq',x:14,ph:4.5,h:'o‘tdi'}];
-    var D=[{p:'P-1001',d:'Korzinka, Andijon'},{p:'P-1002',d:'Makro, Asaka'},{p:'P-1003',d:'ombor (jo‘natilmagan)'},{p:'P-1004',d:'Havas, Andijon'},{p:'P-1004',d:'Mahalla do‘koni, Xo‘jaobod'},{p:'P-1005',d:'Korzinka, Andijon'},{p:'P-1006',d:'Makro, Asaka'}];
+    var P=[{id:'P-1001',m:'Qatiq',x:11,ph:4.5,h:'通过'},{id:'P-1002',m:'Kefir',x:11,ph:4.4,h:'通过'},{id:'P-1003',m:'Pishloq',x:12,ph:5.2,h:'karantin'},{id:'P-1004',m:'Qatiq',x:12,ph:4.1,h:'已拒绝'},{id:'P-1005',m:'Smetana',x:13,ph:4.6,h:'通过'},{id:'P-1006',m:'Qatiq',x:14,ph:4.5,h:'通过'}];
+    var D=[{p:'P-1001',d:'Korzinka，安集延'},{p:'P-1002',d:'Makro, Asaka'},{p:'P-1003',d:'仓库（未发货）'},{p:'P-1004',d:'Havas，安集延'},{p:'P-1004',d:'社区商店，Xo‘jaobod'},{p:'P-1005',d:'Korzinka，安集延'},{p:'P-1006',d:'Makro, Asaka'}];
     var mode='b', sel=w.querySelector('.m07-sel'), ch=w.querySelector('.m07-chain'), msg=w.querySelector('.m07-msg'), sq=w.querySelector('.m07-sql'), tb=w.querySelector('.m07-tbls');
     function f(a,k,v){return a.filter(function(r){return r[k]===v;});}
     function opts(){
@@ -773,7 +773,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       if(mode==='b'){
         var p=f(P,'id',sel.value)[0], x=f(X,'id',p.x)[0], y=f(Y,'id',x.y)[0];
         hp[p.id]=1;hx[x.id]=1;hy[y.id]=1; f(D,'p',p.id).forEach(function(d){hd[d.p+d.d]=1;});
-        ch.innerHTML=node('Ferma',y.n,y.t+' 区')+'<span class="m07-ar">→</span>'+node('原料验收','#'+x.id,'日期'+x.s+'，酸度 '+x.k+' °T',x.k>21)+'<span class="m07-ar">→</span>'+node('Partiya',p.id,p.m+'，pH '+p.ph,p.h!=='o‘tdi')+'<span class="m07-ar">→</span>'+node('Yuborilgan',f(D,'p',p.id).length+' 个地点',f(D,'p',p.id).map(function(d){return d.d;}).join('; '));
+        ch.innerHTML=node('Ferma',y.n,y.t+' 区')+'<span class="m07-ar">→</span>'+node('原料验收','#'+x.id,'日期'+x.s+'，酸度 '+x.k+' °T',x.k>21)+'<span class="m07-ar">→</span>'+node('Partiya',p.id,p.m+'，pH '+p.ph,p.h!=='通过')+'<span class="m07-ar">→</span>'+node('Yuborilgan',f(D,'p',p.id).length+' 个地点',f(D,'p',p.id).map(function(d){return d.d;}).join('; '));
         msg.innerHTML=(x.k>21?':ik-ogoh: 找到了疑似原因：原料酸度为 '+x.k+' °T——高于鲜奶通常的 16–21 °T 范围。':':ik-ok: 原料指标在正常范围内。 ')+'用这批牛奶生产的其他批次：<b>'+f(P,'x',x.id).map(function(q){return q.id;}).join(', ')+'</b> —— 这些批次也需要检查。';
         sq.textContent="SELECT y.nomi, x.id, x.kislotalik\nFROM partiya p\n  JOIN xomashyo x    ON p.xomashyo_id = x.id\n  JOIN yetkazuvchi y ON x.yetkazuvchi_id = y.id\nWHERE p.id = '"+p.id+"';";
       } else {
@@ -1048,8 +1048,8 @@ ORDER BY genom_mb;
    {"q":"批次表中的 <code>xomashyo_id</code> 列是哪种键？","o":["外键","主键","索引键","加密密钥"],"a":0,"e":"它指向原料表的主键。"},
    {"q":"哪条查询能列出 pH 低于 4,5 的批次？","o":["<code>SELECT * FROM partiya WHERE ph &lt; 4.5;</code>","<code>SELECT * FROM partiya WHERE ph &lt; 4,5;</code>","<code>SELECT ph &lt; 4.5 FROM partiya;</code>","<code>FIND partiya ph &lt; 4.5;</code>"],"a":0,"e":"条件写在 WHERE 中，小数用句点书写。"},
    {"q":"要计算每种产品的平均 pH，需要什么？","o":["GROUP BY mahsulot 和 AVG(ph)","ORDER BY ph","JOIN 分析","DELETE FROM partiya"],"a":0,"e":"分组和聚合函数。"},
-   {"q":"“向后一步、向前一步”原则涉及什么？","o":["溯源性（traceability）","Normallashtirish","加密","备份"],"a":0,"e":"从谁那里得来、供给了谁——溯源的基础。"},
-   {"q":"生物体完整的 DNA 序列叫什么？","o":["Genom","Proteom","Metabolom","Transkript"],"a":0,"e":"基因组——全部遗传物质。"},
+   {"q":"“向后一步、向前一步”原则涉及什么？","o":["溯源性（traceability）","归一化","加密","备份"],"a":0,"e":"从谁那里得来、供给了谁——溯源的基础。"},
+   {"q":"生物体完整的 DNA 序列叫什么？","o":["基因组","蛋白质组","Metabolom","转录稿"],"a":0,"e":"基因组——全部遗传物质。"},
    {"q":"蛋白质的序列和功能主要汇集在哪个数据库？","o":["UniProt","GenBank","KEGG","FoodData Central"],"a":0,"e":"UniProt——蛋白质数据库；PDB 则用于三维结构。"},
    {"q":"FASTA 文件的第一行以哪个符号开头？","o":["&gt;","#","@","*"],"a":0,"e":"“>”之后是标识符和描述。"},
    {"q":"序列 ATGC GGCC（8 个字母）的 GC 含量是多少？","o":["75 %","50 %","25 %","100 %"],"a":0,"e":"G 和 C：G、C、G、G、C、C = 6 个；6/8 = 75 %。"},
@@ -1284,7 +1284,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1298,7 +1298,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1430,7 +1430,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

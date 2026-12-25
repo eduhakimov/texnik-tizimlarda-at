@@ -649,7 +649,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Autentifikatsiya","d":"Verifying that a user is who they claim to be: a password (something you know), a phone or key (something you have), a fingerprint (something you are)."},
+   {"t":"Authentication","d":"Verifying that a user is who they claim to be: a password (something you know), a phone or key (something you have), a fingerprint (something you are)."},
    {"t":"2FA / MFA","d":"Two-step (multi-step) authentication: one more factor besides the password — an SMS code, a code from an authenticator app, or a hardware key. Even if the password is stolen, the account stays protected."},
    {"t":"Passphrase","d":"A long password built from several random words: “qovun-sovuq-yomg‘ir-tegirmon” (melon-cold-rain-mill). Easy to remember, hard to crack."},
    {"t":"Phishing","d":"A deceptive email/message sent in the name of a trusted organization or an acquaintance, to obtain a password, card data or a payment, or to get you to open a malicious file."},
@@ -750,7 +750,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>Trials: prediction first, then verification</h3>
   <div class="w-trials" data-title="What will happen?"><script type="application/json">
   [{"t":"Hidden extension","task":"<p>An email has the file <code>Faktura_mart.pdf.exe</code> attached. “Show file extensions” is turned off in Windows.</p>","predict":{"q":"What does the user see in Explorer?","o":["Faktura_mart.pdf — looks just like a PDF","Faktura_mart.pdf.exe","Only .exe","Nothing"],"a":0},"result":"<code>Faktura_mart.pdf</code> — the last extension is hidden","why":"When known extensions are hidden, only the final .exe is not shown, and the second “.pdf” stays as part of the name.","more":"Turn on File Explorer → View → Show → File name extensions (Windows 11) — the real extension will always be visible."},
-   {"t":"Sheet protection","task":"<p>In Excel, <b>Review → Protect Sheet</b> was turned on with a password. The file ended up on a flash drive in a stranger’s hands.</p>","predict":{"q":"Can they see the data?","o":["Yes — the file opens, only editing is restricted","No — the file does not open at all","Only the first row","Only the formulas"],"a":0},"result":"Yes, they can see it","why":"Protect Sheet is not encryption, only an editing restriction.","more":"For a confidential file: File → Info → Protect Workbook → Encrypt with Password."},
+   {"t":"Sheet protection","task":"<p>In Excel, <b>Review → Protect Sheet</b> was enabled with a password. The file on a flash drive fell into a stranger's hands.</p>","predict":{"q":"Can they see the data?","o":["Yes — the file opens, only editing is restricted","No — the file does not open at all","Only the first row","Only the formulas"],"a":0},"result":"Yes, they can see it","why":"Protect Sheet is not encryption, only an editing restriction.","more":"For a confidential file: File → Info → Protect Workbook → Encrypt with Password."},
    {"t":"Synced folder and ransomware","task":"<p>The recipe folder is synchronized with the cloud. The files on the computer were encrypted by ransomware.</p>","predict":{"q":"What happens to the copies in the cloud?","o":["They are replaced with the encrypted version too","The cloud stops the attack automatically","The files in the cloud are deleted","Nothing happens"],"a":0},"result":"The encrypted versions get synchronized","why":"Synchronization copies any change — including a harmful one.","more":"Many cloud services keep a file version history; but an offline (disconnected) backup is the most reliable way."},
    {"t":"A short but “complex” password","task":"<p>Two passwords: <code>N@n#7</code> (5 characters, 4 types) and <code>qovun-sovuq-tegirmon-bulut</code> (26 characters).</p>","predict":{"q":"Which is stronger?","o":["The long passphrase","N@n#7","The same","Both are weak"],"a":0},"result":"The passphrase is much stronger","why":"All variants of a 5-character password are checked very quickly on modern hardware. Length multiplies the number of variants with every added character.","more":"Even so, do not use popular phrases or song lines: the words should be random."}]
   </script></div>
@@ -759,7 +759,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <section class="sec" data-toc="Extra tasks" data-sub="Practice">
   <h2>Extra tasks</h2>
   <div class="w-match" data-title="6. Threat ↔ protection tool"><script type="application/json">
-  [["A password was stolen","2FA (two-step authentication)"],
+  [["A password has been stolen","2FA (two-step authentication)"],
    ["Ransomware encrypted the files","3-2-1 offline backup + Controlled folder access"],
    ["A laptop was left in a taxi","BitLocker / Device encryption"],
    ["A lab technician accidentally deleted a formula","Review → Protect Sheet"],
@@ -904,7 +904,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     var ans={},cur=0,checked=false;
     function list(){m.querySelector('.a10-list').innerHTML=MAIL.map(function(x,i){var lb=ans[i]===undefined?'':(ans[i]?'<span class="a10-lb f">PHISHING</span>':'<span class="a10-lb x">SAFE</span>');var st=checked&&ans[i]!==undefined?(ans[i]===x.ph?' ok':' no'):'';
       return '<div class="a10-it'+(i===cur?' cur':'')+st+'" data-i="'+i+'">'+lb+'<b>'+x.f+'</b><small>'+x.s+'</small></div>';}).join('');}
-    function read(){var x=MAIL[cur];m.querySelector('.a10-read').innerHTML='<div class="a10-mh">From: <b>'+x.f+'</b> &lt;'+x.a+'&gt;<br>Subject:'+x.s+'</div><div>'+x.b+'</div>'+(x.att?'<div class="a10-att">Attachment:'+x.att+'</div>':'')+
+    function read(){var x=MAIL[cur];m.querySelector('.a10-read').innerHTML='<div class="a10-mh">From: <b>'+x.f+'</b> &lt;'+x.a+'&gt;<br>Subject: '+x.s+'</div><div>'+x.b+'</div>'+(x.att?'<div class="a10-att">Attachment:'+x.att+'</div>':'')+
       '<div class="a10-bt"><button type="button" class="btn sm" data-a="1">Phishing</button><button type="button" class="btn sm" data-a="0">Safe</button></div>'+(checked?'<div class="a10-flags"><b>'+(x.ph?':ik-ogoh: Signs of phishing:':':ik-ok: Why it is safe:')+'</b><ul>'+x.fl.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul></div>':'');}
     m.querySelector('.a10-list').addEventListener('click',function(e){var it=e.target.closest('.a10-it');if(!it)return;cur=+it.getAttribute('data-i');list();read();});
     m.querySelector('.a10-read').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;ans[cur]=+b.getAttribute('data-a');if(cur<MAIL.length-1)cur++;list();read();});
@@ -1347,7 +1347,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

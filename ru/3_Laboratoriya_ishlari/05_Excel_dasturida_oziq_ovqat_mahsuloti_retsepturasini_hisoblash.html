@@ -804,7 +804,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <div class="w-quiz" data-title="7. Распознавание ошибок" data-desc="Что означают коды ошибок Excel?"><script type="application/json">
   [{"q":"#DIV/0! появилась в столбце долей. Наиболее вероятная причина:","o":["Ячейка итога пуста или ссылка сместилась на пустую ячейку","Шрифт слишком большой","Число отрицательное","Файл защищён"],"a":0,"e":"Делитель равен 0 — часто ссылка сместилась из-за забытого $."},
-   {"q":"#NAME? — =B5*Partya/100 formulasida:","o":["Имя написано неверно (не Partiya, а Partya)","Деление на ноль","Столбец слишком узкий","Текст слишком длинный"],"a":0,"e":"Excel не распознаёт имя или функцию."},
+   {"q":"#NAME? в формуле =B5*Partya/100:","o":["Имя написано неверно (не Partiya, а Partya)","Деление на ноль","Столбец слишком узкий","Текст слишком длинный"],"a":0,"e":"Excel не распознаёт имя или функцию."},
    {"q":"В ячейке отображается ######:","o":["Столбец слишком узок для результата — нужно расширить","Ошибка формулы","Вирус","Ячейка защищена"],"a":0,"e":"Дважды щёлкните границу столбца — AutoFit."},
    {"q":"#REF! — после копирования:","o":["Ссылка сместилась на несуществующую ячейку (например, на 0-ю строку) или источник удалён","Число слишком большое","Имени нет","Умножение на текст"],"a":0,"e":"Например, формулу =B1 из A1 нельзя перенести на строку выше."}]
   </script></div>
@@ -1388,7 +1388,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

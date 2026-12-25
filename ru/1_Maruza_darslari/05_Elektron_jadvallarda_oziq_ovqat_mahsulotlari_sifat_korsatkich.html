@@ -652,7 +652,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [
    {"t":"Ячейка (cell) и адрес","d":"Место пересечения буквы столбца и номера строки: B3 — столбец B, строка 3."},
    {"t":"Диапазон (range)","d":"Прямоугольная группа ячеек: D2:D7 — столбец D со 2-й по 7-ю строку."},
-   {"t":"Formula","d":"Вычислительное выражение, начинающееся со знака «=»: =(B2-C2)/B2*100."},
+   {"t":"Формула","d":"Вычислительное выражение, начинающееся со знака «=»: =(B2-C2)/B2*100."},
    {"t":"Функция","d":"Готовая команда вычисления: =AVERAGE(D2:D7), =IF(D2>45,\"yuqori\",\"me’yorda\")."},
    {"t":"Относительная ссылка","d":"Адрес без $ (B2). При копировании формулы адрес сдвигается: B2 → B3 → B4."},
    {"t":"Абсолютная ссылка","d":"Адрес, закреплённый знаком $ ($B$11). При копировании не меняется — для пороговых значений или коэффициентов."},
@@ -916,7 +916,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       var g5=D.every(function(d,i){ var v=cellVal('G'+(i+2)); v=String(v===null?'':v).toLowerCase().replace(/[’‘'`]/g,''); return d>lim?v==='yuqori':(v==='meyorda'); });
       L.push([g5,'Вывод G2:G7 (IF и $B$11)']); L.push([cfBox.checked,'Условное форматирование включено']);
       L.forEach(function(x){ if(x[0]) ok++; });
-      res.innerHTML=L.map(function(x){ return '<div>'+(x[0]?':ik-ok: ':':ik-yoq: ')+x[1]+'</div>'; }).join('')+'<div><b>Результат:'+ok+'/'+L.length+'</b>'+(ok===L.length?' — :ik-kubok: отлично! Теперь измените B11 на 43: вывод и цвета обновятся сами.':'')+'</div>';
+      res.innerHTML=L.map(function(x){ return '<div>'+(x[0]?':ik-ok: ':':ik-yoq: ')+x[1]+'</div>'; }).join('')+'<div><b>Результат: '+ok+'/'+L.length+'</b>'+(ok===L.length?' — :ik-kubok: отлично! Теперь измените B11 на 43: вывод и цвета обновятся сами.':'')+'</div>';
     });
     w.querySelector('.m05-sol').addEventListener('click',function(){
       Object.keys(SOL).forEach(function(k){ raw[k]=SOL[k]; });
@@ -997,7 +997,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"Правильная формула расчёта влажности методом высушивания (B — до высушивания, C — после):","o":["=(B2-C2)/B2*100","=B2-C2/B2*100","=C2/B2*100","=(B2-C2)*100/C2"],"a":0,"e":"Потерянная масса ÷ начальная масса × 100."},
    {"q":"Как записывается ячейка порогового значения, которая не должна меняться при копировании формулы вниз?","o":["$B$11","B11","B$","#B11"],"a":0,"e":"Абсолютная ссылка."},
    {"q":"Функция, вычисляющая выборочное стандартное отклонение:","o":["STDEV.S","AVERAGE","SUM","ROUND"],"a":0,"e":"STDEV.S — sample (выборка)."},
-   {"q":"=IF(D2>45,\"yuqori\",\"me’yorda\") — результат, если D2 = 44,6:","o":["me’yorda","yuqori","TRUE","#VALUE!"],"a":0,"e":"Условие ложно — возвращается третий аргумент."},
+   {"q":"=IF(D2>45,\"yuqori\",\"me’yorda\") — результат, если D2 = 44,6:","o":["в норме","высокий","TRUE","#VALUE!"],"a":0,"e":"Условие ложно — возвращается третий аргумент."},
    {"q":"В D2:D7 6 образцов, из них 2 больше 45. Результат =COUNTIF(D2:D7,\">45\"):","o":["2","4","6","45"],"a":0,"e":"Число ячеек, удовлетворяющих условию."},
    {"q":"Влажность сыра 50 %, жирность 25 %. Жир в сухом веществе:","o":["50 %","25 %","75 %","12,5 %"],"a":0,"e":"25 × 100 ÷ (100 − 50) = 50 %."},
    {"q":"Средство для автоматической окраски значений, вышедших за норму, в красный цвет:","o":["Условное форматирование","Колонтитул","Сортировка","Содержание"],"a":0,"e":"Conditional Formatting."},
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

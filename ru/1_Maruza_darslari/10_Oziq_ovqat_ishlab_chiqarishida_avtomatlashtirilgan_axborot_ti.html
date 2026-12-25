@@ -658,7 +658,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"SCADA","d":"Supervisory Control And Data Acquisition — система отображения процесса на экране оператора, сбора данных, оповещений и удалённого управления."},
    {"t":"MES","d":"Manufacturing Execution System — система исполнения производства: партии, рецепты, сменные задания, электронная запись партии и прослеживаемость."},
    {"t":"Обратная связь (feedback)","d":"Измерение результата, сравнение с заданием и коррекция управления по разнице. Основа автоматического регулирования."},
-   {"t":"PID-rostlagich","d":"Алгоритм, вычисляющий управляющий сигнал по текущему значению ошибки (P), накопленной сумме (I) и скорости изменения (D)."},
+   {"t":"ПИД-регулятор","d":"Алгоритм, вычисляющий управляющий сигнал по текущему значению ошибки (P), накопленной сумме (I) и скорости изменения (D)."},
    {"t":"Сигнал 4–20 мА","d":"Широко распространённый в промышленности аналоговый сигнал: 4 мА — начало шкалы, 20 мА — конец. Сигнал значительно ниже 4 мА означает обрыв провода."}
   ]
   </script></div>
@@ -768,7 +768,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         '<polyline fill="none" stroke="#F59E0B" stroke-width="2.5" points="'+pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ')+'"/>'+
         '<text x="36" y="'+(+Y(SP)+4)+'" text-anchor="end" font-size="11" class="svg-muted">43°</text><text x="36" y="'+(+Y(20)+4)+'" text-anchor="end" font-size="11" class="svg-muted">20°</text>'+
         '<text x="590" y="214" text-anchor="end" font-size="11" class="svg-muted">'+TEND+' мин</text><text x="44" y="14" font-size="11" fill="#F59E0B">— температура</text><text x="130" y="14" font-size="11" fill="#60A5FA">— мощность нагревателя, %</text>';
-      q('.m10-out').innerHTML='<div class="m10-o">Достижение ±0,5 °C<b>'+(tin===null?'yetmadi':tin.toFixed(0)+' мин')+'</b></div><div class="m10-o">Перерегулирование<b>'+Math.max(0,over).toFixed(1)+' °C</b></div><div class="m10-o">Средняя ошибка за последние 20 мин<b>'+err.toFixed(2)+' °C</b></div><div class="m10-o">Конечная температура<b>'+finalT.toFixed(1)+' °C</b></div>'+(m==='oo'?'<div class="m10-o">Включений-выключений нагревателя<b>'+sw+' раз</b></div>':'');
+      q('.m10-out').innerHTML='<div class="m10-o">Достижение ±0,5 °C<b>'+(tin===null?'yetmadi':tin.toFixed(0)+' мин')+'</b></div><div class="m10-o">Перерегулирование<b>'+Math.max(0,over).toFixed(1)+' °C</b></div><div class="m10-o">Средняя ошибка за последние 20 мин<b>'+err.toFixed(2)+' °C</b></div><div class="m10-o">Конечная температура<b>'+finalT.toFixed(1)+' °C</b></div>'+(m==='oo'?'<div class="m10-o">Включений-выключений нагревателя<b>'+sw+' раз(а)</b></div>':'');
       var tip;
       if(m==='oo') tip=':ik-info: При регулировании on/off температура постоянно колеблется около заданной; чем больше инерция нагревателя, тем сильнее колебания. Нагреватель тоже часто включается и выключается и быстро изнашивается.';
       else if(m==='p') tip=':ik-info: В регуляторе только P температура не доходит до 43 °C и останавливается — это <b>статическая ошибка</b>. Если увеличить Kp, ошибка уменьшится, но слишком большой Kp даёт колебания. Попробуйте режим PI.';
@@ -849,7 +849,7 @@ mv4 = float(input())
 # foiz = qiyalik / 59.16 * 100
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"0\n177","out":"Qiyalik: 59.0 mV/pH\nNazariy qiymatdan: 99.7 %\nElektrod yaroqli","nom":"yangi elektrod"},{"in":"-3\n165","out":"Qiyalik: 56.0 mV/pH\nNazariy qiymatdan: 94.7 %\nElektrodni tozalang yoki almashtiring","nom":"eskirgan elektrod"},{"in":"2\n172","out":"Qiyalik: 56.7 mV/pH\nNazariy qiymatdan: 95.8 %\nElektrod yaroqli","nom":"chegaraga yaqin"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0\n177","out":"Qiyalik: 59.0 mV/pH\nNazariy qiymatdan: 99.7 %\nElektrod yaroqli","nom":"новый электрод"},{"in":"-3\n165","out":"Qiyalik: 56.0 mV/pH\nNazariy qiymatdan: 94.7 %\nElektrodni tozalang yoki almashtiring","nom":"изношенный электрод"},{"in":"2\n172","out":"Qiyalik: 56.7 mV/pH\nNazariy qiymatdan: 95.8 %\nElektrod yaroqli","nom":"близко к границе"}]</script>
   <script type="text/plain" class="yechim">
 mv7 = float(input())
 mv4 = float(input())
@@ -986,14 +986,14 @@ else:
     }
     function mesRow(){
       if(S.pv<1){ log('Для завершения сначала должен быть выпущен продукт.'); return; }
-      var st=S.unsafe>0?'<b style="color:var(--bad)">ОПАСНО:'+Math.round(S.unsafe)+' л недообработано — партия бракуется</b>':(S.al?'<b style="color:var(--ok)">o‘tdi</b> (прошла; возвраты зафиксированы)':'<b style="color:var(--ok)">o‘tdi</b> (прошла)');
+      var st=S.unsafe>0?'<b style="color:var(--bad)">ОПАСНО:'+Math.round(S.unsafe)+' л недообработано — партия бракуется</b>':(S.al?'<b style="color:var(--ok)">пройдено</b> (зафиксированы возвраты)':'<b style="color:var(--ok)">пройдено</b>');
       if(!rows.length) q('.m10-tb').innerHTML='';
       var tr=document.createElement('tr'); tr.innerHTML='<td>PST-'+('00'+S.n).slice(-3)+'</td><td>'+Math.round(S.pv)+'</td><td>'+Math.round(S.rv)+'</td><td>'+(S.minT<99?S.minT.toFixed(1):'—')+'</td><td>'+S.al+'</td><td>'+st+'</td>'; q('.m10-tb').insertBefore(tr,q('.m10-tb').firstChild); rows.push(1);
       log('MES: партия PST-'+('00'+S.n).slice(-3)+' закрыта и сохранена в электронной записи.'+(S.unsafe>0?' Из-за обхода защиты партия забракована!':''),S.unsafe>0);
       S.n++; S.pv=0; S.rv=0; S.minT=99; S.al=0; S.unack=false; S.unsafe=0;
     }
     q('.m10-run').addEventListener('click',function(){ if(timer){clearInterval(timer);timer=null;this.textContent='▶ Продолжить';} else {timer=setInterval(tick,250);this.textContent='Пауза'; if(!S.t) log('Пульт включён. Автоматический режим: контроллер старается удерживать выдерживающую трубу при 73.0 °C.');} });
-    q('.m10-mode').addEventListener('click',function(){S.auto=!S.auto;S.I=S.HW-75.5-2*(73-S.T);this.textContent='Режим:'+(S.auto?'AVTO':'РУЧНОЙ');q('.m10-hw').disabled=S.auto;if(!S.auto)q('.m10-hw').value=S.HW.toFixed(1);log(S.auto?'Переход в автоматический режим.':'Ручной режим: температурой горячей воды управляет оператор.');});
+    q('.m10-mode').addEventListener('click',function(){S.auto=!S.auto;S.I=S.HW-75.5-2*(73-S.T);this.textContent='Режим: '+(S.auto?'AVTO':'РУЧНОЙ');q('.m10-hw').disabled=S.auto;if(!S.auto)q('.m10-hw').value=S.HW.toFixed(1);log(S.auto?'Переход в автоматический режим.':'Ручной режим: температурой горячей воды управляет оператор.');});
     q('.m10-f1').addEventListener('click',function(){S.f1=!S.f1;this.classList.toggle('on',S.f1);log(S.f1?'НЕИСПРАВНОСТЬ: система горячей воды не может выдать выше 75 °C.':'Система горячей воды восстановлена.',S.f1);});
     q('.m10-f2').addEventListener('click',function(){S.byp=!S.byp;this.classList.toggle('on',S.byp);log(S.byp?'ОПАСНОСТЬ: защита FDV обойдена! На реальном заводе это запрещено.':'Защита FDV снова включена.',S.byp);});
     q('.m10-ack').addEventListener('click',function(){ if(S.unack){S.unack=false;log('Оператор подтвердил аварийный сигнал.');draw();} });
@@ -1019,7 +1019,7 @@ else:
   </div>
 
   <div class="w-match" data-title="Уровень и его назначение"><script type="application/json">
-  [["Pt100 termorezistor","Измеряет температуру и превращает в сигнал"],["PLC","Считывает сигнал и по программе управляет клапаном"],["SCADA","Показывает оператору мнемосхему, тренды и аварийные сигналы"],["MES","Ведёт запись партии, рецептуры и документы HACCP"],["ERP","Планирует заказы, склад и финансы"],["Клапан возврата потока","Автоматически возвращает недообработанное молоко"]]
+  [["терморезистор Pt100","Измеряет температуру и превращает в сигнал"],["PLC","Считывает сигнал и по программе управляет клапаном"],["SCADA","Показывает оператору мнемосхему, тренды и аварийные сигналы"],["MES","Ведёт запись партии, рецептуры и документы HACCP"],["ERP","Планирует заказы, склад и финансы"],["Клапан возврата потока","Автоматически возвращает недообработанное молоко"]]
   </script></div>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 10.1"><script type="application/json">
@@ -1073,11 +1073,11 @@ else:
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 10"><script type="application/json">
-  [{"q":"Как называется устройство, преобразующее физическую величину в электрический сигнал?","o":["Datchik","Исполнительный механизм","ERP","Router"],"a":0,"e":"Датчик — «орган чувств» завода."},
+  [{"q":"Как называется устройство, преобразующее физическую величину в электрический сигнал?","o":["Датчик","Исполнительный механизм","ERP","Маршрутизатор"],"a":0,"e":"Датчик — «орган чувств» завода."},
    {"q":"Система, показывающая оператору мнемосхему, тренды и аварийные сигналы?","o":["SCADA","ERP","PLC","Pt100"],"a":0,"e":"Supervisory Control And Data Acquisition."},
-   {"q":"Система, управляющая электронной записью партии и рецептурами?","o":["MES","SCADA","Datchik","Firewall"],"a":0,"e":"Manufacturing Execution System."},
+   {"q":"Система, управляющая электронной записью партии и рецептурами?","o":["MES","SCADA","Датчик","Firewall"],"a":0,"e":"Manufacturing Execution System."},
    {"q":"При каком законе регулирования температура всё время колеблется около заданной?","o":["Двухпозиционный (on/off)","PI","PID","Ручного регулирования нет"],"a":0,"e":"Нагреватель либо полностью включён, либо выключен."},
-   {"q":"Как называется постоянное отклонение, остающееся при регуляторе только P?","o":["Статическая ошибка","Gisterezis","Kalibrlash","Integral"],"a":0,"e":"Её устраняет интегральная (I) составляющая."},
+   {"q":"Как называется постоянное отклонение, остающееся при регуляторе только P?","o":["Статическая ошибка","Гистерезис","Калибровка","Интегральный"],"a":0,"e":"Её устраняет интегральная (I) составляющая."},
    {"q":"Шкала 0…14 pH, сигнал 12 мА. Чему равен pH?","o":["7","12","6","3,5"],"a":0,"e":"(12 − 4)/16 = 0,5 → 0,5 × 14 = 7."},
    {"q":"Чему равно сопротивление термосопротивления Pt100 при 0 °C?","o":["100 Om","0 Om","1000 Om","10 Om"],"a":0,"e":"100 в названии — именно это."},
    {"q":"Типичный режим HTST-пастеризации молока?","o":["Не менее 72 °C, 15 с","43 °C, 4 часа","121 °C, 20 минут","−18 °C"],"a":0,"e":"43 °C — ферментация, 121 °C — стерилизация."},
@@ -1456,7 +1456,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

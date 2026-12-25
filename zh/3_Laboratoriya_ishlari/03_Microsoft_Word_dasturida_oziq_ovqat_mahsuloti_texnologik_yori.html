@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/03_Microsoft_Word_dasturida_oziq_ovqat_mahsuloti_texnologik_yori.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/03_Microsoft_Word_dasturida_oziq_ovqat_mahsuloti_texnologik_yori.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/03_Microsoft_Word_dasturida_oziq_ovqat_mahsuloti_texnologik_yori.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/03_Microsoft_Word_dasturida_oziq_ovqat_mahsuloti_texnologik_yori.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/03_Microsoft_Word_dasturida_oziq_ovqat_mahsuloti_texnologik_yori.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L03", "kind": "laboratoriya", "num": 3, "prog": "ttat", "title": "在Microsoft Word中编制食品产品的工艺指导书", "lead": "工艺规程是车间里每位操作员、化验员和工艺员都按同一标准阅读的“法规”。在实践课 3 中，你在苹果汁技术文件里接触了样式和目录的基础；这次实验课更进一步 — 在 Word 中从零开始制作<b>酸奶生产工艺规程</b>：基于样式的结构、多级编号、自动目录、页眉页脚、题注和 PDF 导出。你先在浏览器里用“样式检查器”和“隐藏符号猎手”练习，然后在 Word 中完成同样的工作。", "duration": "2 个学时（80 分钟）", "goals": ["设计工艺规程的章节结构（总则、原料、工艺过程、质量控制、储存、安全）", "按企业要求调整“Heading 1–3”和“Normal”样式，并通过样式设置文本格式", "创建并更新与标题绑定的多级编号（1、1.1、1.1.1）和自动目录", "在页眉中加入文件编号，设置“第 X 页 / 共 Y 页”页码，并为表格和图片自动添加题注", "在 ¶ 模式下发现并纠正隐藏的格式错误，并将文档导出为 PDF"], "plan": ["在Microsoft Word中编制食品产品的工艺指导书"], "file": "03_Microsoft_Word_dasturida_oziq_ovqat_mahsuloti_texnologik_yori.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L03", "kind": "laboratoriya", "num": 3, "prog": "ttat", "title": "在Microsoft Word中编制食品产品的工艺指导书", "lead": "工艺规程是车间里每位操作员、化验员和工艺员都按同一标准阅读的“法规”。在实践课 3 中，你在苹果汁技术文件里接触了样式和目录的基础；这次实验课更进一步 — 在 Word 中从零开始制作<b>酸奶生产工艺规程</b>：基于样式的结构、多级编号、自动目录、页眉页脚、题注和 PDF 导出。你先在浏览器里用“样式检查器”和“隐藏符号猎手”练习，然后在 Word 中完成同样的工作。", "duration": "2课时（80分钟）", "goals": ["设计工艺规程的章节结构（总则、原料、工艺过程、质量控制、储存、安全）", "按企业要求调整“Heading 1–3”和“Normal”样式，并通过样式设置文本格式", "创建并更新与标题绑定的多级编号（1、1.1、1.1.1）和自动目录", "在页眉中加入文件编号，设置“第 X 页 / 共 Y 页”页码，并为表格和图片自动添加题注", "在 ¶ 模式下发现并纠正隐藏的格式错误，并将文档导出为 PDF"], "plan": ["在Microsoft Word中编制食品产品的工艺指导书"], "file": "03_Microsoft_Word_dasturida_oziq_ovqat_mahsuloti_texnologik_yori.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -811,7 +811,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     var OK={'1':'这是正确的：段落末尾唯一的 ¶ 是正常状态。','2':'这不是错误：这是对条款的引用。更好的做法是使用 Cross-reference 域，但这不属于格式错误。','3':'标题末尾的 ¶ 是正常的。'};
     var found, miss;
     function reset(){ found={}; miss=0; w.querySelectorAll('.l03-c').forEach(function(c){ c.classList.remove('f','x'); }); upd(); w.querySelector('.l03-ex').textContent='请点击可疑之处。'; }
-    function upd(){ var n=Object.keys(found).length; w.querySelector('.l03-sc').innerHTML='找到：'+n+' / 7'+(n===7?' :ik-kubok:':''); w.querySelector('.l03-er').textContent='错误点击：'+miss; }
+    function upd(){ var n=Object.keys(found).length; w.querySelector('.l03-sc').innerHTML='找到： '+n+' / 7'+(n===7?' :ik-kubok:':''); w.querySelector('.l03-er').textContent='错误点击：'+miss; }
     w.querySelectorAll('.l03-c').forEach(function(c){ c.addEventListener('click',function(){
       var f=c.getAttribute('data-f'), ex=w.querySelector('.l03-ex');
       if(f){ if(!found[f]){ found[f]=1; c.classList.add('f'); } ex.innerHTML=':ik-ok: '+E[f]; }
@@ -853,7 +853,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 
   <div class="w-order" data-title="3. 酸奶工艺过程" data-desc="按工艺顺序排列第 3 章的小节（Heading 2）。"><script type="application/json">
-  ["原料乳的验收与质量检查","标准化（调整脂肪含量）","Gomogenlash","Pasterizatsiya","冷却至发酵温度并加入发酵剂","发酵","Sovutish","灌装与贴标"]
+  ["原料乳的验收与质量检查","标准化（调整脂肪含量）","均质","巴氏杀菌","冷却至发酵温度并加入发酵剂","发酵","制冷","灌装与贴标"]
   </script></div>
 
   <div class="w-quiz" data-title="4. 快捷键" data-desc="Word 中的快捷键。"><script type="application/json">
@@ -873,15 +873,15 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 
   <div class="w-quiz" data-title="6. 哪种样式？" data-desc="为规程元素选择合适的样式。"><script type="application/json">
-  [{"q":"“4. 理化与微生物检验”","o":["标题 1","标题 2","Normal","Taglavha"],"a":0,"e":"一级章节。"},
+  [{"q":"“4. 理化与微生物检验”","o":["标题 1","标题 2","Normal","题注"],"a":0,"e":"一级章节。"},
    {"q":"“3.4.1. 制备发酵剂”","o":["Heading 3","标题 1","列出进程","Title"],"a":0,"e":"第三级。"},
-   {"q":"“表 2. 牛奶质量指标”","o":["Taglavha","标题 2","Normal","Title"],"a":0,"e":"表格名称 — 通过 Insert Caption 添加，使用 Caption 样式。"},
-   {"q":"“酸奶生产工艺规程”（封面上）","o":["标题（Title）","标题 1","Taglavha","列出进程"],"a":0,"e":"封面名称不应进入目录 — 使用 Title 样式。"}]
+   {"q":"“表 2. 牛奶质量指标”","o":["题注","标题 2","Normal","Title"],"a":0,"e":"表格名称 — 通过 Insert Caption 添加，使用 Caption 样式。"},
+   {"q":"“酸奶生产工艺规程”（封面上）","o":["标题（Title）","标题 1","题注","列出进程"],"a":0,"e":"封面名称不应进入目录 — 使用 Title 样式。"}]
   </script></div>
 
   <div class="w-quiz" data-title="7. 找出错误" data-desc="在每种情况下选择最正确的修正方法。"><script type="application/json">
   [{"q":"目录里没有“5. 储存与运输”一章，而文档里有。原因是？","o":["这个标题用的是 Normal 样式，只是加了粗","目录太长","字体不对","页面是横向"],"a":0,"e":"应用 Heading 1 样式，然后按 F9。"},
-   {"q":"每一章都从页面中间开始。最正确的解决办法是：","o":["在 Heading 1 样式中启用“Page break before”","每章前按 10 次 Enter","放大字体","修改页边距"],"a":0,"e":"一个设置 — 所有章节都另起一页。"},
+   {"q":"每一章都从页面中间开始。最正确的解决办法是：","o":["在 Heading 1 样式中启用“Page break before”","每章前按 10 次 Enter","调大字号","修改页边距"],"a":0,"e":"一个设置 — 所有章节都另起一页。"},
    {"q":"附件（工艺流程图）很宽 — 需要横向页面，其余为纵向。怎么做？","o":["用 Layout → Breaks → Next Page 插入分节符，然后只对该节设置 Orientation → Landscape","把整个文档改成横向","把图片旋转 90°","缩小图片"],"a":0,"e":"分节符允许按节分别设置页面参数。"}]
   </script></div>
 </section>
@@ -1035,7 +1035,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习主题：<b>“在生物技术中使用电子实验记录本。在 Word 中编制生物技术实验报告”</b>（6 学时）。针对你所选的发酵类产品，在 Word 中创建一个<b>实验报告模板</b>（.dotx），并用它编写一份报告：封面、目录、“实验目的”“材料与方法”“结果”（带题注的测量数据表）、“小结”；页眉页脚中包含记录本编号和日期。附加：用 1 页纸写出电子实验记录本相比纸质记录本的优势。</p>
   <div class="w-variant" data-title="个人任务：产品"><script type="application/json">
-  ["恒温发酵法酸奶","罐式法凯菲尔","Qatiq（传统发酵乳制品）","Ayron","Ryajenka","Tvorog（凝乳干酪）","Smetana","嗜酸乳杆菌奶","双歧杆菌饮品","奶酪（软质）","格瓦斯（以面包为原料的发酵饮料）","酵母面团"]
+  ["恒温发酵法酸奶","罐式法凯菲尔","Qatiq（传统发酵乳制品）","咸酸奶饮料","Ryajenka","Tvorog（凝乳干酪）","Smetana","嗜酸乳杆菌奶","双歧杆菌饮品","奶酪（软质）","格瓦斯（以面包为原料的发酵饮料）","酵母面团"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1233,7 +1233,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1247,7 +1247,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1379,7 +1379,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

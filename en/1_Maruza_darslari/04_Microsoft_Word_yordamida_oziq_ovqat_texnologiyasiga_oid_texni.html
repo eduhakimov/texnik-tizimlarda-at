@@ -697,7 +697,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <table><thead><tr><th>Tool</th><th>Where (the ribbon)</th><th>What it gives</th></tr></thead><tbody>
     <tr><td>Styles: Heading 1, 2, 3; Normal</td><td>Home → Styles</td><td>Uniform formatting, the navigation pane, an automatic table of contents</td></tr>
     <tr><td>A multilevel list</td><td>Home → Paragraph</td><td>The numbering 1., 1.1., 1.1.1. updates automatically</td></tr>
-    <tr><td>Table</td><td>Insert → Table</td><td>A recipe, quality indicators, a control plan</td></tr>
+    <tr><td>Schedule</td><td>Insert → Table</td><td>A recipe, quality indicators, a control plan</td></tr>
     <tr><td>Caption</td><td>References → Insert Caption</td><td>“Table 4.1”, “Figure 2” are numbered automatically</td></tr>
     <tr><td>Contents</td><td>References → Table of Contents</td><td>Headings and page numbers with one button</td></tr>
     <tr><td>Header/footer and page number</td><td>Insert → Header / Page Number</td><td>The document number, version and page on every page</td></tr>
@@ -996,8 +996,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <div class="w-quiz" data-title="Quick check: storage and security"><script type="application/json">
   [{"q":"Documents are kept only on the technologist’s computer and on an external disk permanently connected to that computer. Which part of the 3-2-1 rule is broken?","o":["One copy must be in another place","There are too many copies","The media are too varied","None — the rule is met"],"a":0,"e":"Both copies are in one place; a fire or a virus destroys both. There are also 2 copies, not 3."},
-   {"q":"The original recipe leaked to a competitor. Which principle of security was broken?","o":["Confidentiality","Foydalanuvchanlik","Yaxlitlik","None"],"a":0,"e":"An unauthorized person saw it — confidentiality was broken."},
-   {"q":"The type of backup that copies all files changed since the last full copy:","o":["Differensial","Inkremental","Full","Sync"],"a":0,"e":"Differential — always relative to the last full copy."}]
+   {"q":"The original recipe leaked to a competitor. Which principle of security was broken?","o":["Confidentiality","Usability","Integrity","None"],"a":0,"e":"An unauthorized person saw it — confidentiality was broken."},
+   {"q":"The type of backup that copies all files changed since the last full copy:","o":["Differential","Incremental","Full","Sync"],"a":0,"e":"Differential — always relative to the last full copy."}]
   </script></div>
 
   <div class="hayot">
@@ -1046,13 +1046,13 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-quiz" data-title="Final test on Lecture 4"><script type="application/json">
   [{"q":"What must be done for the automatic table of contents in Word to work correctly?","o":["Give the headings the “Heading 1/2” styles","Make the headings bold by hand","Write the headings in capital letters","Put an empty line after every heading"],"a":0,"e":"The table of contents is collected from styles."},
    {"q":"The document that defines the production procedure, regimes and control points of a product:","o":["Technological instruction","Payroll sheet","Advertising brochure","Employment contract"],"a":0,"e":"The technological instruction is the main technological document."},
-   {"q":"What are details such as a document’s number, version, status and responsible person called?","o":["Metadata","Makroslar","Fonts","Headers and footers"],"a":0,"e":"Data about data."},
+   {"q":"What are details such as a document’s number, version, status and responsible person called?","o":["Metadata","Macros","Fonts","Headers and footers"],"a":0,"e":"Data about data."},
    {"q":"What does the “1” in the 3-2-1 rule mean?","o":["One copy in another place (outside the building or in the cloud)","One password","Once a day","One user"],"a":0,"e":"Protection against a regional disaster."},
-   {"q":"The type of backup that each time stores only the changes since the last copy of any kind:","o":["Inkremental","Differensial","Full","Archiving"],"a":0,"e":"Incremental — the fastest and most compact."},
-   {"q":"The pasteurization regime in the instruction was changed without permission. Which principle was broken?","o":["Yaxlitlik","Confidentiality","Foydalanuvchanlik","Ommaviylik"],"a":0,"e":"The correctness and wholeness of data — integrity."},
-   {"q":"The night shift could not open the instruction because the server was down. Which principle was broken?","o":["Foydalanuvchanlik","Confidentiality","Yaxlitlik","None"],"a":0,"e":"The data was not available when needed."},
+   {"q":"The type of backup that each time stores only the changes since the last copy of any kind:","o":["Incremental","Differential","Full","Archiving"],"a":0,"e":"Incremental — the fastest and most compact."},
+   {"q":"The pasteurization regime in the instruction was changed without permission. Which principle was broken?","o":["Integrity","Confidentiality","Usability","Generality"],"a":0,"e":"The correctness and wholeness of data — integrity."},
+   {"q":"The night shift could not open the instruction because the server was down. Which principle was broken?","o":["Usability","Confidentiality","Integrity","None"],"a":0,"e":"The data was not available when needed."},
    {"q":"The approach of giving rights not to individual people but to groups by position:","o":["Role-based access control (RBAC)","Encryption","Archiving","Sync"],"a":0,"e":"Role-Based Access Control."},
-   {"q":"The mode in Word that lets you accept or reject changes made by a colleague:","o":["Track Changes","Read Mode","Format Painter","Spelling check"],"a":0,"e":"It is on the Review tab."},
+   {"q":"The mode in Word that lets you accept or reject changes made by a colleague:","o":["Track Changes","Read Mode","Format Painter","Spell check"],"a":0,"e":"It is on the Review tab."},
    {"q":"Why must restoring from a backup be tested regularly?","o":["To make sure the copy really works","To clean the disk","To change the password","It is not necessary"],"a":0,"e":"An untested backup may fail when it is needed."}]
   </script></div>
 </section>
@@ -1426,7 +1426,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

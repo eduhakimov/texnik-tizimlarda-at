@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/01_Oziq_ovqat_texnologiyasida_kompyuter_va_periferik_qurilmalar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/01_Oziq_ovqat_texnologiyasida_kompyuter_va_periferik_qurilmalar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/01_Oziq_ovqat_texnologiyasida_kompyuter_va_periferik_qurilmalar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/01_Oziq_ovqat_texnologiyasida_kompyuter_va_periferik_qurilmalar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/01_Oziq_ovqat_texnologiyasida_kompyuter_va_periferik_qurilmalar.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L01", "kind": "laboratoriya", "num": 1, "prog": "ttat", "title": "在食品技术中使用计算机和外围设备", "lead": "第一次实验课——“组装工位”日。你要把显示器、条码扫描仪、标签打印机、实验室天平、pH计和网络摄像头连接到乳品车间质量控制实验室的电脑上，通过<b>Device Manager（设备管理器）</b>在Windows中检查它们的工作状况，并排除班次中出现的故障。先在浏览器中的模拟器里做，然后在真实电脑上做。", "duration": "2 个学时（80 分钟）", "goals": ["识别电脑背面板上的端口（USB-A、USB-C、HDMI、DisplayPort、RJ-45、音频、电源），并把每个外围设备接到正确的端口", "把外围设备分为输入、输出、输入输出、存储和网络设备，并说明它们在食品企业中的作用", "在Windows中安装新设备，通过Device Manager检查其状态，并找出驱动程序问题", "通过Windows设置管理第二台显示器或投影仪模式（Win+P）、打印机和扫描仪", "对班次中常见的故障（扫描仪、打印机、天平、网络）逐步进行诊断", "就已完成的工作编制设备档案和报告"], "plan": ["在食品技术中使用计算机和外围设备"], "file": "01_Oziq_ovqat_texnologiyasida_kompyuter_va_periferik_qurilmalar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L01", "kind": "laboratoriya", "num": 1, "prog": "ttat", "title": "在食品技术中使用计算机和外围设备", "lead": "第一次实验课——“组装工位”日。你要把显示器、条码扫描仪、标签打印机、实验室天平、pH计和网络摄像头连接到乳品车间质量控制实验室的电脑上，通过<b>Device Manager（设备管理器）</b>在Windows中检查它们的工作状况，并排除班次中出现的故障。先在浏览器中的模拟器里做，然后在真实电脑上做。", "duration": "2课时（80分钟）", "goals": ["识别电脑背面板上的端口（USB-A、USB-C、HDMI、DisplayPort、RJ-45、音频、电源），并把每个外围设备接到正确的端口", "把外围设备分为输入、输出、输入输出、存储和网络设备，并说明它们在食品企业中的作用", "在Windows中安装新设备，通过Device Manager检查其状态，并找出驱动程序问题", "通过Windows设置管理第二台显示器或投影仪模式（Win+P）、打印机和扫描仪", "对班次中常见的故障（扫描仪、打印机、天平、网络）逐步进行诊断", "就已完成的工作编制设备档案和报告"], "plan": ["在食品技术中使用计算机和外围设备"], "file": "01_Oziq_ovqat_texnologiyasida_kompyuter_va_periferik_qurilmalar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -839,7 +839,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {id:'lan',n:'网线（来自交换机）',p:['RJ45'],why:'网线——RJ-45。'},
       {id:'pwr',n:'电源线（来自UPS输出）',p:['PWR'],why:'主机的电源插口——接UPS输出。'}
     ];
-    var PORTS={pc:[['USBA3-1','USBA','USB-A 3.2','蓝色',1],['USBA3-2','USBA','USB-A 3.2','蓝色',1],['USBA2-1','USBA','USB-A 2.0','',0],['USBA2-2','USBA','USB-A 2.0','',0],['USBC-1','USBC','USB-C','',0],['HDMI-1','HDMI','HDMI','',0],['DP-1','DP','DisplayPort','',0],['RJ45-1','RJ45','RJ-45','LAN',0],['AUD-1','AUD','Audio','yashil',0],['MIC-1','MIC','Mic','pushti',0],['PWR-1','PWR','电源','220 V',0]],
+    var PORTS={pc:[['USBA3-1','USBA','USB-A 3.2','蓝色',1],['USBA3-2','USBA','USB-A 3.2','蓝色',1],['USBA2-1','USBA','USB-A 2.0','',0],['USBA2-2','USBA','USB-A 2.0','',0],['USBC-1','USBC','USB-C','',0],['HDMI-1','HDMI','HDMI','',0],['DP-1','DP','DisplayPort','',0],['RJ45-1','RJ45','RJ-45','LAN',0],['AUD-1','AUD','音频','yashil',0],['MIC-1','MIC','Mic','pushti',0],['PWR-1','PWR','电源','220 V',0]],
       hub:[['H-1','USBA','Xab USB-A','1',0],['H-2','USBA','Xab USB-A','2',0],['H-3','USBA','Xab USB-A','3',0],['H-4','USBA','Xab USB-A','4',0]]};
     var st, sel=null, dmState;
     var devBox=w.querySelector('.l01-dev'), msg=w.querySelector('.l01-msg'), dm=w.querySelector('.l01-dm'), res=w.querySelector('.l01-res');
@@ -884,7 +884,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         '<b class="cat">▾ Ports (COM & LPT)</b><ul><li>USB Serial Device (COM4) — pH计</li>'+(dmState.drv?scaleLine:'')+'</ul>'+
         (dmState.drv?'':'<b class="cat">▾ Other devices</b><ul>'+scaleLine+'</ul>')+
         '<div class="row" style="margin-top:8px">'+(dmState.drv?'':'<button class="btn sm l01-drv" type="button">:ik-asbob: Update driver → 从厂商光盘/网站安装</button>')+'</div>'+
-        (dmState.drv?'<p style="margin:8px 0 4px">在天平程序（日志应用）中选择哪个端口？ <select class="l01-com"><option value="">— 请选择 —</option><option>COM1</option><option>COM3</option><option>COM4</option><option>USB001</option></select></p>':'');
+        (dmState.drv?'<p style="margin:8px 0 4px">在称重程序（记录应用）中应选择哪个端口？<select class="l01-com"><option value="">— 请选择 —</option><option>COM1</option><option>COM3</option><option>COM4</option><option>USB001</option></select></p>':'');
       dm.className='l01-dm on';
       var bd=dm.querySelector('.l01-drv'); if(bd) bd.addEventListener('click',function(){ dmState.drv=true; say(':ik-ok: 驱动程序已安装：天平现在显示在“Ports (COM & LPT)”下，为<b>COM3</b>。','ok'); showDM(); draw(); });
       var sc=dm.querySelector('.l01-com'); if(sc){ sc.value=dmState.com; sc.addEventListener('change',function(){ dmState.com=sc.value; draw(); check(); }); }
@@ -953,7 +953,7 @@ C:\&gt; wmic printer get name     (eski Windows’larda; yangilarida: Get-Printe
   <p class="lead-p">7个任务，由易到难。全部在本页自动检查；请把结果截图加入报告。</p>
 
   <div class="w-match" data-title="1. 设备 → 端口" data-desc="把每个设备与其通常连接的端口配对。"><script type="application/json">
-  [["显示器（现代）","HDMI或DisplayPort"],["企业网线","RJ-45"],["实验室天平的RS-232输出","通过USB-COM适配器接USB"],["Naushnik","绿色音频插口"],["麦克风","粉色音频插口"],["主机电源","UPS输出"]]
+  [["显示器（现代）","HDMI或DisplayPort"],["企业网线","RJ-45"],["实验室天平的RS-232输出","通过USB-COM适配器接USB"],["耳机","绿色音频插口"],["麦克风","粉色音频插口"],["主机电源","UPS输出"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 输入还是输出？" data-desc="判断每个设备的数据流方向。"><script type="application/json">
@@ -1018,7 +1018,7 @@ C:\&gt; wmic printer get name     (eski Windows’larda; yangilarida: Get-Printe
     function show(){ done=false; var q=ord[i]; w.querySelector('.l01-q').textContent=(i+1)+'/8 · '+q[0]; var box=w.querySelector('.l01-o'); box.innerHTML='';
       O.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o; b.addEventListener('click',function(){ if(done) return; done=true; if(o===q[1]){ b.className='ok'; sc++; } else { b.className='no'; box.querySelectorAll('button').forEach(function(x){ if(x.textContent===q[1]) x.className='ok'; }); } stat(); }); box.appendChild(b); });
       stat(); }
-    function stat(){ var s=w.querySelector('.l01-s'); s.innerHTML='得分：'+sc+' / '+(i+(done?1:0)); if(i===7&&done){ s.innerHTML='Yakun: '+sc+' / 8 '+(sc>=7?':ik-kubok: 任务完成！':':ik-takror: 至少需要7分——请从头再试。'); } }
+    function stat(){ var s=w.querySelector('.l01-s'); s.innerHTML='得分： '+sc+' / '+(i+(done?1:0)); if(i===7&&done){ s.innerHTML='Yakun: '+sc+' / 8 '+(sc>=7?':ik-kubok: 任务完成！':':ik-takror: 至少需要7分——请从头再试。'); } }
     w.querySelector('.l01-nx').addEventListener('click',function(){ if(!done) return; if(i<7){ i++; show(); } });
     w.querySelector('.l01-rr').addEventListener('click',start);
     start();
@@ -1076,7 +1076,7 @@ C:\&gt; wmic printer get name     (eski Windows’larda; yangilarida: Get-Printe
     (function(){
       var w=document.getElementById('l01-boss'); if(!w) return;
       var S=[
-        {t:'07:05 · 收奶点：扫描仪“嘀”了一声，但收奶程序中的“批号”栏仍是空的。',o:[['用鼠标点击收奶程序中的“批号”栏，再扫描一次',0,'正确：焦点当时在别的栏里。扫描仪像键盘一样，只会写入活动栏。'],['重新安装扫描仪驱动',8,'多余：扫描仪“嘀”了——说明它在工作，问题出在焦点上。'],['重启电脑',5,'浪费了时间；问题出在焦点上。']]},
+        {t:'07:05 · 收奶点：扫描仪“嘀”了一声，但收奶程序中的“批号”栏仍是空的。',o:[['用鼠标点击收奶程序中的“批号”栏，再扫描一次',0,'正确：焦点当时在别的栏里。扫描仪像键盘一样，只会写入活动栏。'],['重新安装扫描仪驱动',8,'多余：扫描仪“嘀”了——说明它在工作，问题出在焦点上。'],['重新启动计算机',5,'浪费了时间；问题出在焦点上。']]},
         {t:'08:20 · 实验室：天平在测量，电子日志里没有数字。昨天适配器被换到了另一个USB端口。',o:[['在Device Manager中查看天平的COM编号，并与日志程序中的端口对应起来',0,'正确：在新端口上，Windows分配了另一个COM编号。'],['重新校准天平',6,'校准是为了测量精度；解决不了通信问题。'],['继续手工往日志里写',10,'只是权宜之计，错误风险增加，问题依旧。']]},
         {t:'09:40 · 包装：标签打出来是空白的。班次开始时更换了热转印色带。',o:[['检查色带的方向：有墨的一面应朝向标签',0,'正确：色带装反——最常见的原因。'],['把打印机接到另一台电脑上',7,'问题不在电脑，而在耗材。'],['把标签模板中的字体调大',5,'根本没有打印出来——不是字体的原因。']]},
         {t:'11:15 · 办公室：质量证书打不出来，队列里显示已发给“标签打印机”。',o:[['在设置中把办公打印机设为默认，再重新发送文档',0,'正确：默认打印机被自动更改了。'],['关闭标签打印机',4,'包装会停下来——不对。'],['把文档做成PDF，用U盘拷出来',6,'多余的绕路。']]},
@@ -1112,7 +1112,7 @@ C:\&gt; wmic printer get name     (eski Windows’larda; yangilarida: Get-Printe
   </ol></div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在Device Manager中，设备旁的黄色感叹号表示什么？","o":["缺少驱动程序，或设备有错误","设备运行最快","设备已连接到网络","设备是新买的"],"a":0,"e":"在Properties → General窗口中会写明具体原因。"},
-   {"q":"实验室天平通过USB-COM适配器连接。它会出现在管理器的哪个部分？","o":["Ports (COM & LPT)","Klaviaturalar","Monitors","Print queues"],"a":0,"e":"适配器创建虚拟串行端口：COM3、COM4……"},
+   {"q":"实验室天平通过USB-COM适配器连接。它会出现在管理器的哪个部分？","o":["Ports (COM & LPT)","键盘","Monitors","Print queues"],"a":0,"e":"适配器创建虚拟串行端口：COM3、COM4……"},
    {"q":"条码扫描得到的数字在Excel中显示为4,78E+12。原因是？","o":["该列格式为“常规”——长数字变成了科学计数法","扫描仪坏了","编码不对","没有Excel许可证"],"a":0,"e":"请预先把该列设为“文本”格式。"},
    {"q":"Win+P → “扩展”（Extend）模式的作用是？","o":["把第二个屏幕作为桌面的延伸","两个屏幕显示相同的画面","只打开第二个屏幕","关闭屏幕"],"a":0,"e":"Extend——在两台显示器上用不同的窗口工作。"},
    {"q":"断电了，UPS转入电池模式。正确的做法是？","o":["保存工作，并正确关闭电脑","开始撰写新报告","把UPS从插座上拔下","调高显示器亮度"],"a":0,"e":"UPS只是给你一点保存数据的时间。"}]
@@ -1336,7 +1336,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1350,7 +1350,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1482,7 +1482,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

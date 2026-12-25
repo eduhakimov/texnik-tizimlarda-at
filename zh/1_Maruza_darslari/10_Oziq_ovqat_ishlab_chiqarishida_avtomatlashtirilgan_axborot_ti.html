@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ttat", "title": "食品生产中的自动化信息系统", "lead": "如果牛奶巴氏杀菌器里的温度瞬间降到 72 °C 以下，生牛奶就可能流向消费者。这一瞬间人眼可能察觉不到，而自动化系统能察觉，并在不到一秒的时间内关闭阀门。本课你将在真实的控制台模拟器上学习，传感器、测控仪表、控制器、SCADA 和 MES 系统如何自动监控温度、压力、pH、湿度等参数。", "duration": "2 个学时（80 分钟）", "goals": ["以食品工厂为例解释自动化控制系统的层级（传感器、PLC、SCADA、MES、ERP）", "在模拟器中演示控制回路与反馈，以及双位（on/off）调节与 PID 调节的区别", "说明温度、压力、pH、湿度、液位和流量传感器的工作原理及应用位置", "把 4–20 mA 信号换算为物理量，并评估 pH 电极两点校准的结果", "说出巴氏杀菌、发酵、烘焙和储存的主要控制参数", "解释 SCADA 报警、流向转换阀和电子批记录（MES）如何满足 HACCP 要求"], "plan": ["食品生产过程的自动控制，传感器和测控设备的使用，温度、压力、pH、湿度及其他工艺参数的自动监控方法"], "file": "10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ttat", "title": "食品生产中的自动化信息系统", "lead": "如果牛奶巴氏杀菌器里的温度瞬间降到 72 °C 以下，生牛奶就可能流向消费者。这一瞬间人眼可能察觉不到，而自动化系统能察觉，并在不到一秒的时间内关闭阀门。本课你将在真实的控制台模拟器上学习，传感器、测控仪表、控制器、SCADA 和 MES 系统如何自动监控温度、压力、pH、湿度等参数。", "duration": "2课时（80分钟）", "goals": ["以食品工厂为例解释自动化控制系统的层级（传感器、PLC、SCADA、MES、ERP）", "在模拟器中演示控制回路与反馈，以及双位（on/off）调节与 PID 调节的区别", "说明温度、压力、pH、湿度、液位和流量传感器的工作原理及应用位置", "把 4–20 mA 信号换算为物理量，并评估 pH 电极两点校准的结果", "说出巴氏杀菌、发酵、烘焙和储存的主要控制参数", "解释 SCADA 报警、流向转换阀和电子批记录（MES）如何满足 HACCP 要求"], "plan": ["食品生产过程的自动控制，传感器和测控设备的使用，温度、压力、pH、湿度及其他工艺参数的自动监控方法"], "file": "10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -658,7 +658,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"SCADA","d":"Supervisory Control And Data Acquisition——在操作员屏幕上显示过程、采集数据、报警和远程控制的系统。"},
    {"t":"MES","d":"Manufacturing Execution System——生产执行系统：批次、配方、班次任务、电子批记录和溯源性。"},
    {"t":"反馈（feedback）","d":"测量结果并与设定值比较，根据差值修正控制。自动调节的基础。"},
-   {"t":"PID-rostlagich","d":"根据误差的当前值（P）、累计值（I）和变化速度（D）计算控制信号的算法。"},
+   {"t":"PID 控制器","d":"根据误差的当前值（P）、累计值（I）和变化速度（D）计算控制信号的算法。"},
    {"t":"4–20 mA 信号","d":"工业中常用的模拟信号：4 mA 为量程起点，20 mA 为终点。信号远低于 4 mA 表示导线断开。"}
   ]
   </script></div>
@@ -849,7 +849,7 @@ mv4 = float(input())
 # foiz = qiyalik / 59.16 * 100
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"0\n177","out":"Qiyalik: 59.0 mV/pH\nNazariy qiymatdan: 99.7 %\nElektrod yaroqli","nom":"yangi elektrod"},{"in":"-3\n165","out":"Qiyalik: 56.0 mV/pH\nNazariy qiymatdan: 94.7 %\nElektrodni tozalang yoki almashtiring","nom":"eskirgan elektrod"},{"in":"2\n172","out":"Qiyalik: 56.7 mV/pH\nNazariy qiymatdan: 95.8 %\nElektrod yaroqli","nom":"chegaraga yaqin"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0\n177","out":"Qiyalik: 59.0 mV/pH\nNazariy qiymatdan: 99.7 %\nElektrod yaroqli","nom":"新电极"},{"in":"-3\n165","out":"Qiyalik: 56.0 mV/pH\nNazariy qiymatdan: 94.7 %\nElektrodni tozalang yoki almashtiring","nom":"老化的电极"},{"in":"2\n172","out":"Qiyalik: 56.7 mV/pH\nNazariy qiymatdan: 95.8 %\nElektrod yaroqli","nom":"接近边界值"}]</script>
   <script type="text/plain" class="yechim">
 mv7 = float(input())
 mv4 = float(input())
@@ -972,7 +972,7 @@ else:
         '<path d="M240 100 h20 v-60 h100 v60 h20" fill="none" stroke="#F59E0B" stroke-width="5"/><text x="310" y="32" text-anchor="middle" class="svg-muted">保温管（15 s）</text>'+
         '<circle cx="380" cy="100" r="9" fill="'+(S.T>=72?'#22C55E':'#FB7185')+'"/><text x="380" y="126" text-anchor="middle" class="svg-text">TT '+S.T.toFixed(1)+'</text>'+
         '<rect x="410" y="85" width="44" height="30" rx="6" fill="none" stroke="'+(S.byp?'#FB7185':'#A78BFA')+'" stroke-width="2"/><text x="432" y="104" text-anchor="middle" class="svg-text">FDV</text>'+
-        '<path d="M454 100 h46" stroke="'+cF+'<rect x="500" y="70" width="70" height="60" rx="6" fill="#60A5FA" fill-opacity=".2" stroke="#60A5FA"/><text x="535" y="96" text-anchor="middle" class="svg-text">冷却</text><text x="535" y="112" text-anchor="middle" class="svg-muted">≈ 4 °C</text>'+
+        '<path d="M454 100 h46" stroke="'+cF+'" stroke-width="5"/><rect x="500" y="70" width="70" height="60" rx="6" fill="#60A5FA" fill-opacity=".2" stroke="#60A5FA"/><text x="535" y="96" text-anchor="middle" class="svg-text">冷却</text><text x="535" y="112" text-anchor="middle" class="svg-muted">≈ 4 °C</text>'+
         '<path d="M570 100 h40" stroke="'+cF+'<text x="618" y="104" class="svg-muted">储罐</text>'+
         '<path d="M432 115 v40 h-392 v-35" fill="none" stroke="'+cR+'" stroke-width="4" stroke-dasharray="7 5"/><text x="230" y="150" text-anchor="middle" fill="'+(S.started&&!f?'#FB7185':'#9CA3AF')+'">回流管线</text>'+
         '<path d="M70 100 h24 M126 100 h24 M230 100 h10" stroke="#F59E0B" stroke-width="5"/></g>';
@@ -986,7 +986,7 @@ else:
     }
     function mesRow(){
       if(S.pv<1){ log('要结束批次，必须先生产出产品。'); return; }
-      var st=S.unsafe>0?'<b style="color:var(--bad)">危险： '+Math.round(S.unsafe)+' l 未充分处理——该批次被拒收</b>':(S.al?'<b style="color:var(--ok)">合格</b>（已记录回流）':'<b style="color:var(--ok)">合格</b>');
+      var st=S.unsafe>0?'<b style="color:var(--bad)">危险： '+Math.round(S.unsafe)+' l 未充分处理——该批次被拒收</b>':(S.al?'<b style="color:var(--ok)">通过</b>（有退货记录）':'<b style="color:var(--ok)">通过</b>');
       if(!rows.length) q('.m10-tb').innerHTML='';
       var tr=document.createElement('tr'); tr.innerHTML='<td>PST-'+('00'+S.n).slice(-3)+'</td><td>'+Math.round(S.pv)+'</td><td>'+Math.round(S.rv)+'</td><td>'+(S.minT<99?S.minT.toFixed(1):'—')+'</td><td>'+S.al+'</td><td>'+st+'</td>'; q('.m10-tb').insertBefore(tr,q('.m10-tb').firstChild); rows.push(1);
       log('MES: PST-'+('00'+S.n).slice(-3)+' 批次已关闭，并保存到电子记录中。'+(S.unsafe>0?' 由于旁路，该批次被拒收！':''),S.unsafe>0);
@@ -1019,7 +1019,7 @@ else:
   </div>
 
   <div class="w-match" data-title="层级及其作用"><script type="application/json">
-  [["Pt100 termorezistor","测量温度并转换为信号"],["PLC","读取信号并按程序控制阀门"],["SCADA","向操作员显示流程画面、趋势和报警"],["MES","管理批记录、配方和 HACCP 文件"],["ERP","规划订单、仓库和财务"],["流向转换阀","自动把未充分处理的牛奶送回"]]
+  [["Pt100 热电阻","测量温度并转换为信号"],["PLC","读取信号并按程序控制阀门"],["SCADA","向操作员显示流程画面、趋势和报警"],["MES","管理批记录、配方和 HACCP 文件"],["ERP","规划订单、仓库和财务"],["流向转换阀","自动把未充分处理的牛奶送回"]]
   </script></div>
 
   <div class="w-tf" data-title="快速检查：主题 10.1"><script type="application/json">
@@ -1073,11 +1073,11 @@ else:
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 10 结业测试"><script type="application/json">
-  [{"q":"把物理量转换为电信号的设备叫什么？","o":["Datchik","执行机构","ERP","Router"],"a":0,"e":"传感器——工厂的“感觉器官”。"},
+  [{"q":"把物理量转换为电信号的设备叫什么？","o":["传感器","执行机构","ERP","路由器"],"a":0,"e":"传感器——工厂的“感觉器官”。"},
    {"q":"向操作员显示流程画面、趋势和报警的系统是？","o":["SCADA","ERP","PLC","Pt100"],"a":0,"e":"Supervisory Control And Data Acquisition."},
-   {"q":"管理电子批记录和配方的系统是？","o":["MES","SCADA","Datchik","Firewall"],"a":0,"e":"Manufacturing Execution System."},
+   {"q":"管理电子批记录和配方的系统是？","o":["MES","SCADA","传感器","防火墙"],"a":0,"e":"Manufacturing Execution System."},
    {"q":"在哪种调节规律下，温度总是围绕设定值摆动？","o":["双位（on/off）","PI","PID","没有手动调节"],"a":0,"e":"加热器只有全开或全关。"},
-   {"q":"仅 P 调节器中保留的恒定偏差叫什么？","o":["稳态误差","Gisterezis","Kalibrlash","Integral"],"a":0,"e":"它由积分（I）环节消除。"},
+   {"q":"仅 P 调节器中保留的恒定偏差叫什么？","o":["稳态误差","迟滞","校准","积分"],"a":0,"e":"它由积分（I）环节消除。"},
    {"q":"量程 0…14 pH，信号 12 mA。pH 是多少？","o":["7","12","6","3,5"],"a":0,"e":"(12 − 4)/16 = 0,5 → 0,5 × 14 = 7."},
    {"q":"Pt100 热电阻在 0 °C 时的电阻是多少？","o":["100 Om","0 Om","1000 Om","10 Om"],"a":0,"e":"名称中的 100 就是它。"},
    {"q":"牛奶 HTST 巴氏杀菌的典型工艺是？","o":["至少 72 °C，15 s","43 °C，4 小时","121 °C，20 分钟","−18 °C"],"a":0,"e":"43 °C——发酵，121 °C——杀菌。"},
@@ -1310,7 +1310,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1324,7 +1324,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1456,7 +1456,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L09", "kind": "laboratoriya", "num": 9, "prog": "ttat", "title": "建立食品产品的电子数据库", "lead": "商店里有人投诉了一盒 qatiq。工厂必须在几分钟内答复：这批产品用的是哪批牛奶、哪个牧场的、哪天生产的，同一批牛奶还做了哪些产品？在 Excel 表里查这些要花几个小时，而在结构合理的<b>电子数据库</b>中 — 只需一条 SQL 查询。在这次实验课中，你将设计乳品厂的小型数据库，创建表、录入数据，并用查询解决可追溯性问题。", "duration": "2 个学时（80 分钟）", "goals": ["把食品企业的数据（供应商、原料入库、产品、批次）拆分成相互关联的独立表", "正确选择主键（PRIMARY KEY）、外键（FOREIGN KEY）和数据类型", "用 CREATE TABLE、INSERT、UPDATE 命令创建表、录入和修改数据", "在 SELECT 查询中使用 WHERE、ORDER BY、JOIN、GROUP BY 和聚合函数", "在 Microsoft Access 或 DB Browser for SQLite 中创建表、关系和查询", "独立编写从批次追溯到原料（traceability）的查询"], "plan": ["建立食品产品的电子数据库"], "file": "09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L09", "kind": "laboratoriya", "num": 9, "prog": "ttat", "title": "建立食品产品的电子数据库", "lead": "商店里有人投诉了一盒 qatiq。工厂必须在几分钟内答复：这批产品用的是哪批牛奶、哪个牧场的、哪天生产的，同一批牛奶还做了哪些产品？在 Excel 表里查这些要花几个小时，而在结构合理的<b>电子数据库</b>中 — 只需一条 SQL 查询。在这次实验课中，你将设计乳品厂的小型数据库，创建表、录入数据，并用查询解决可追溯性问题。", "duration": "2课时（80分钟）", "goals": ["把食品企业的数据（供应商、原料入库、产品、批次）拆分成相互关联的独立表", "正确选择主键（PRIMARY KEY）、外键（FOREIGN KEY）和数据类型", "用 CREATE TABLE、INSERT、UPDATE 命令创建表、录入和修改数据", "在 SELECT 查询中使用 WHERE、ORDER BY、JOIN、GROUP BY 和聚合函数", "在 Microsoft Access 或 DB Browser for SQLite 中创建表、关系和查询", "独立编写从批次追溯到原料（traceability）的查询"], "plan": ["建立食品产品的电子数据库"], "file": "09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -656,7 +656,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"SQL","d":"Structured Query Language — 操作数据库的语言：CREATE（创建）、INSERT（插入）、SELECT（查询）、UPDATE（修改）、DELETE（删除）。"},
    {"t":"JOIN","d":"按键把两张或更多表连接起来查询：把产品名称“接”到批次上。"},
    {"t":"GROUP BY 与聚合","d":"把记录分组，对每组计算 SUM、AVG、COUNT、MIN、MAX：例如每种产品的总量。"},
-   {"t":"可追溯性（traceability）","d":"从批次向后追溯到原料和供应商，向前追溯到买家的能力。食品安全体系的基本要求。"}
+   {"t":"可追踪性（traceability）","d":"从批次向后追溯到原料和供应商，向前追溯到买家的能力。食品安全体系的基本要求。"}
   ]
   </script></div>
 </section>
@@ -698,14 +698,14 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <svg viewBox="0 0 700 250" role="img" aria-label="SutBaza 的 ER 图">
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="10" y="20" width="150" height="100" rx="10" fill="rgba(96,165,250,.12)" stroke="#60A5FA" stroke-width="2"/>
-        <text x="85" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">yetkazuvchi</text>
+        <text x="85" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">供应商</text>
         <text x="20" y="62" fill="#F59E0B">id  PK</text><text x="20" y="80" fill="#B3BCC8">名称</text><text x="20" y="98" fill="#B3BCC8">tuman</text>
         <rect x="200" y="20" width="170" height="140" rx="10" fill="rgba(34,197,94,.12)" stroke="#22C55E" stroke-width="2"/>
         <text x="285" y="40" text-anchor="middle" fill="#22C55E" font-weight="700">入库（原料奶）</text>
-        <text x="210" y="62" fill="#F59E0B">id  PK</text><text x="210" y="80" fill="#FB7185">yetkazuvchi_id  FK</text><text x="210" y="98" fill="#B3BCC8">sana, massa_kg</text><text x="210" y="116" fill="#B3BCC8">yog</text><text x="210" y="134" fill="#B3BCC8">kislotalik</text>
+        <text x="210" y="62" fill="#F59E0B">id  PK</text><text x="210" y="80" fill="#FB7185">yetkazuvchi_id  FK</text><text x="210" y="98" fill="#B3BCC8">sana, massa_kg</text><text x="210" y="116" fill="#B3BCC8">yog</text><text x="210" y="134" fill="#B3BCC8">酸度</text>
         <rect x="410" y="20" width="160" height="160" rx="10" fill="rgba(245,158,11,.12)" stroke="#F59E0B" stroke-width="2"/>
-        <text x="490" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">partiya</text>
-        <text x="420" y="62" fill="#F59E0B">id  PK</text><text x="420" y="80" fill="#FB7185">mahsulot_id  FK</text><text x="420" y="98" fill="#FB7185">kirim_id  FK</text><text x="420" y="116" fill="#B3BCC8">sana, miqdor</text><text x="420" y="134" fill="#B3BCC8">ph</text><text x="420" y="152" fill="#B3BCC8">状态</text>
+        <text x="490" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">批次</text>
+        <text x="420" y="62" fill="#F59E0B">id  PK</text><text x="420" y="80" fill="#FB7185">mahsulot_id  FK</text><text x="420" y="98" fill="#FB7185">kirim_id  FK</text><text x="420" y="116" fill="#B3BCC8">日期、数量</text><text x="420" y="134" fill="#B3BCC8">ph</text><text x="420" y="152" fill="#B3BCC8">状态</text>
         <rect x="410" y="195" width="280" height="50" rx="10" fill="rgba(167,139,250,.12)" stroke="#A78BFA" stroke-width="2"/>
         <text x="550" y="214" text-anchor="middle" fill="#A78BFA" font-weight="700">商品</text>
         <text x="420" y="234" fill="#B3BCC8"><tspan fill="#F59E0B">id PK</tspan>, nomi, turi, yog, saqlash_kun, narx</text>
@@ -725,7 +725,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <tr><td>自动编号</td><td>AutoNumber</td><td>INTEGER PRIMARY KEY</td><td>id</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Excel 列 → 在数据库中的位置" data-desc="把一张大 Excel 表中的各列与它们应当存放的表配对。"><script type="application/json">
-  [["牧场名称和地区","yetkazuvchi"],["收奶质量和酸度","kirim"],["产品名称、保质期、价格","mahsulot"],["成品批次的 pH 和状态","partiya"],["批次用的是哪批牛奶","partiya.kirim_id（外键）"],["牛奶是哪个牧场送来的","kirim.yetkazuvchi_id（外键）"]]
+  [["牧场名称和地区","供应商"],["收奶质量和酸度","kirim"],["产品名称、保质期、价格","产品"],["成品批次的 pH 和状态","批次"],["批次用的是哪批牛奶","partiya.kirim_id（外键）"],["牛奶是哪个牧场送来的","kirim.yetkazuvchi_id（外键）"]]
   </script></div>
 </section>
 
@@ -773,10 +773,10 @@ INSERT INTO partiya VALUES (1,1,101,'2026-11-03',900,6.7,'muvofiq'),(2,2,102,'20
 
   <h3>测验：先预测，再检验</h3>
   <div class="w-trials" data-title="查询会返回什么？"><script type="application/json">
-  [{"t":"WHERE 与文本","task":"<pre class=\"code\">SELECT nomi FROM mahsulot WHERE turi = 'Qatiq';</pre>","predict":{"q":"会返回多少行？","o":["1","0","2","错误"],"a":1},"result":"<b>0 行</b>","why":"数据库中 <code>turi</code> 的值是小写的：<code>'qatiq'</code>。在 SQLite 中，<code>=</code> 比较默认区分大小写。","more":"<code>WHERE lower(turi) = 'qatiq'</code>，或者规定数据统一的书写规则。"},
+  [{"t":"WHERE 与文本","task":"<pre class=\"code\">SELECT nomi FROM mahsulot WHERE turi = 'Qatiq';</pre>","predict":{"q":"会返回多少行？","o":["1","0","2","错误"],"a":1},"result":"<b>0 行</b>","why":"数据库中 <code>turi</code> 的值是小写的：<code>'qatiq'</code>。SQLite 中的 <code>=</code> 比较默认区分大小写。","more":"<code>WHERE lower(turi) = 'qatiq'</code>，或者规定数据统一的书写规则。"},
    {"t":"没有 JOIN 的两张表","task":"<pre class=\"code\">SELECT * FROM partiya, mahsulot;</pre><p>partiya — 8 行，mahsulot — 6 行。</p>","predict":{"q":"会出多少行？","o":["8","14","48","6"],"a":2},"result":"<b>48 行</b> — 每个批次与每种产品都配对。","why":"没有条件的两张表 — 笛卡尔积（8 × 6）。","more":"需要连接条件：<code>JOIN mahsulot m ON m.id = p.mahsulot_id</code>。"},
    {"t":"外键被破坏","task":"<pre class=\"code\">PRAGMA foreign_keys = ON;\nINSERT INTO partiya VALUES (9, 2, 999, '2026-11-06', 300, 4.5, 'muvofiq');</pre>","predict":{"q":"会发生什么？","o":["行被添加","出现 FOREIGN KEY constraint failed 错误","自动创建 999 号入库","行以 0 添加"],"a":1},"result":"<b>FOREIGN KEY constraint failed</b>","why":"没有编号为 999 的入库 — 不能为不存在的牛奶登记批次。这就是数据完整性。","more":"在 Access 中，同样的保护通过“Enforce Referential Integrity”选项开启。"},
-   {"t":"GROUP BY 与 COUNT","task":"<pre class=\"code\">SELECT holat, COUNT(*) FROM partiya GROUP BY holat;</pre>","predict":{"q":"结果？","o":["brak 2, muvofiq 6","8","brak 1, muvofiq 7","muvofiq 8"],"a":0},"result":"<code>brak | 2</code>, <code>muvofiq | 6</code>","why":"GROUP BY 把状态相同的行归为一组，COUNT(*) 统计每组中的行数。","more":"次品占比：2 / 8 = 25 %。这个也可以用 SQL 计算：<code>AVG(holat = 'brak') * 100</code>。"}]
+   {"t":"GROUP BY 与 COUNT","task":"<pre class=\"code\">SELECT holat, COUNT(*) FROM partiya GROUP BY holat;</pre>","predict":{"q":"结果？","o":["不合格 2，合格 6","8","不合格 1，合格 7","合格 8"],"a":0},"result":"<code>brak | 2</code>, <code>muvofiq | 6</code>","why":"GROUP BY 把状态相同的行归为一组，COUNT(*) 统计每组中的行数。","more":"次品占比：2 / 8 = 25 %。这个也可以用 SQL 计算：<code>AVG(holat = 'brak') * 100</code>。"}]
   </script></div>
 </section>
 
@@ -1053,7 +1053,7 @@ ORDER BY p.id;
     <div><span class="e">:ik-savat:</span><b>零售</b>网店的商品卡片也来自数据库：名称、成分、价格、库存。</div>
   </div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"partiya 表中的 kirim_id 字段是什么键？","o":["外键（FOREIGN KEY）","主键","索引","Agregat"],"a":0,"e":"它指向 kirim 表的主键。"},
+  [{"q":"partiya 表中的 kirim_id 字段是什么键？","o":["外键（FOREIGN KEY）","主键","索引","聚合函数"],"a":0,"e":"它指向 kirim 表的主键。"},
    {"q":"保质期等于或少于 7 天的产品条件是？","o":["WHERE saqlash_kun <= 7","WHERE saqlash_kun < 7","WHERE saqlash_kun = 7","HAVING saqlash_kun <= 7"],"a":0,"e":"“等于或小于”— <=。"},
    {"q":"哪个查询能给出每种产品类型的批次数？","o":["SELECT m.turi, COUNT(*) FROM partiya p JOIN mahsulot m ON m.id = p.mahsulot_id GROUP BY m.turi;","SELECT turi, COUNT(*) FROM mahsulot;","SELECT COUNT(turi) FROM partiya;","SELECT * FROM partiya GROUP BY id;"],"a":0,"e":"要把批次与产品连接起来，再按类型分组。"},
    {"q":"在 Access 中在哪里建立表之间的关系？","o":["Database Tools → Relationships","Create → Form","Home → Filter","External Data → Excel"],"a":0,"e":"在 Schema 窗口中拖动字段，勾选 Enforce Referential Integrity。"},
@@ -1136,7 +1136,7 @@ ORDER BY p.id;
 <script>
 (function(){
   var root=document.getElementById('l09-map'); if(!root) return;
-  var Y=[[1,'Bo‘ston FX','Asaka'],[2,'Yashil vodiy FX','Marhamat'],[3,'Oltin sut MChJ','Andijon'],[4,'Navro‘z agro','Xo‘jaobod']];
+  var Y=[[1,'Bo‘ston FX','Asaka'],[2,'Yashil vodiy FX','Marhamat'],[3,'Oltin sut 有限责任公司','安集延'],[4,'Navro‘z agro','Xo‘jaobod']];
   var K=[[101,1,'11-02',1200,17.5],[102,2,'11-02',800,18.0],[103,3,'11-03',1500,17.0],[104,1,'11-03',1100,19.5],[105,4,'11-04',600,21.5],[106,2,'11-04',900,17.8]];
   var P=[[1,1,101,900,'muvofiq'],[2,2,102,600,'muvofiq'],[3,3,103,1000,'muvofiq'],[4,4,104,150,'muvofiq'],[5,2,105,450,'brak'],[6,6,106,700,'muvofiq'],[7,1,103,400,'muvofiq'],[8,5,104,120,'brak']];
   var M=[[1,'Sut 3,2%'],[2,'Qatiq 2,5%'],[3,'Yogurt qulupnayli'],[4,'Tvorog 9%'],[5,'Smetana 20%'],[6,'Kefir 1%']];
@@ -1338,7 +1338,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1352,7 +1352,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1484,7 +1484,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -688,20 +688,20 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="10" y="40" width="150" height="120" rx="10" fill="#22C55E" fill-opacity=".10" stroke="#22C55E" stroke-width="2"/>
         <rect x="10" y="40" width="150" height="26" rx="10" fill="#22C55E" fill-opacity=".35"/>
-        <text x="85" y="58" text-anchor="middle" class="svg-text" font-weight="700">yetkazuvchi</text>
+        <text x="85" y="58" text-anchor="middle" class="svg-text" font-weight="700">supplier</text>
         <text x="20" y="86" class="svg-text">PK id</text><text x="20" y="106" class="svg-muted">name</text><text x="20" y="126" class="svg-muted">tuman</text>
         <rect x="190" y="40" width="160" height="160" rx="10" fill="#60A5FA" fill-opacity=".10" stroke="#60A5FA" stroke-width="2"/>
         <rect x="190" y="40" width="160" height="26" rx="10" fill="#60A5FA" fill-opacity=".35"/>
-        <text x="270" y="58" text-anchor="middle" class="svg-text" font-weight="700">xomashyo</text>
-        <text x="200" y="86" class="svg-text">PK id</text><text x="200" y="106" fill="#F59E0B">FK yetkazuvchi_id</text><text x="200" y="126" class="svg-muted">sana, hajm_l</text><text x="200" y="146" class="svg-muted">yog, kislotalik</text>
+        <text x="270" y="58" text-anchor="middle" class="svg-text" font-weight="700">raw material</text>
+        <text x="200" y="86" class="svg-text">PK id</text><text x="200" y="106" fill="#F59E0B">FK yetkazuvchi_id</text><text x="200" y="126" class="svg-muted">sana, hajm_l</text><text x="200" y="146" class="svg-muted">fat, acidity</text>
         <rect x="380" y="40" width="160" height="160" rx="10" fill="#F59E0B" fill-opacity=".10" stroke="#F59E0B" stroke-width="2"/>
         <rect x="380" y="40" width="160" height="26" rx="10" fill="#F59E0B" fill-opacity=".35"/>
-        <text x="460" y="58" text-anchor="middle" class="svg-text" font-weight="700">partiya</text>
-        <text x="390" y="86" class="svg-text">PK id</text><text x="390" y="106" class="svg-muted">product</text><text x="390" y="126" fill="#F59E0B">FK xomashyo_id</text><text x="390" y="146" class="svg-muted">sana, miqdor_kg</text><text x="390" y="166" class="svg-muted">ph, holat</text>
+        <text x="460" y="58" text-anchor="middle" class="svg-text" font-weight="700">batch</text>
+        <text x="390" y="86" class="svg-text">PK id</text><text x="390" y="106" class="svg-muted">product</text><text x="390" y="126" fill="#F59E0B">FK xomashyo_id</text><text x="390" y="146" class="svg-muted">sana, miqdor_kg</text><text x="390" y="166" class="svg-muted">pH, status</text>
         <rect x="570" y="40" width="140" height="140" rx="10" fill="#FB7185" fill-opacity=".10" stroke="#FB7185" stroke-width="2"/>
         <rect x="570" y="40" width="140" height="26" rx="10" fill="#FB7185" fill-opacity=".35"/>
         <text x="640" y="58" text-anchor="middle" class="svg-text" font-weight="700">analysis</text>
-        <text x="580" y="86" class="svg-text">PK id</text><text x="580" y="106" fill="#F59E0B">FK partiya_id</text><text x="580" y="126" class="svg-muted">korsatkich</text><text x="580" y="146" class="svg-muted">qiymat, natija</text>
+        <text x="580" y="86" class="svg-text">PK id</text><text x="580" y="106" fill="#F59E0B">FK partiya_id</text><text x="580" y="126" class="svg-muted">korsatkich</text><text x="580" y="146" class="svg-muted">value, result</text>
         <path d="M160 82 C175 82,180 102,190 102" fill="none" stroke="#F59E0B" stroke-width="2"/>
         <path d="M350 82 C365 82,370 122,380 122" fill="none" stroke="#F59E0B" stroke-width="2"/>
         <path d="M540 82 C555 82,560 102,570 102" fill="none" stroke="#F59E0B" stroke-width="2"/>
@@ -751,10 +751,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <script>
   (function(){
     var w=document.getElementById('m07-iz'); if(!w) return;
-    var Y=[{id:1,n:'Bo‘ston fermasi',t:'Bo‘ston'},{id:2,n:'Marhamat agro',t:'Marhamat'},{id:3,n:'Asaka sut',t:'Asaka'}];
+    var Y=[{id:1,n:'Bo‘ston farm',t:'Bo‘ston'},{id:2,n:'Marhamat agro',t:'Marhamat'},{id:3,n:'Asaka sut',t:'Asaka'}];
     var X=[{id:11,y:1,s:'03-12',k:17.5},{id:12,y:2,s:'03-12',k:22.0},{id:13,y:3,s:'04-12',k:18.0},{id:14,y:1,s:'04-12',k:17.0}];
-    var P=[{id:'P-1001',m:'Qatiq',x:11,ph:4.5,h:'o‘tdi'},{id:'P-1002',m:'Kefir',x:11,ph:4.4,h:'o‘tdi'},{id:'P-1003',m:'Pishloq',x:12,ph:5.2,h:'karantin'},{id:'P-1004',m:'Qatiq',x:12,ph:4.1,h:'rad etildi'},{id:'P-1005',m:'Smetana',x:13,ph:4.6,h:'o‘tdi'},{id:'P-1006',m:'Qatiq',x:14,ph:4.5,h:'o‘tdi'}];
-    var D=[{p:'P-1001',d:'Korzinka, Andijon'},{p:'P-1002',d:'Makro, Asaka'},{p:'P-1003',d:'ombor (jo‘natilmagan)'},{p:'P-1004',d:'Havas, Andijon'},{p:'P-1004',d:'Mahalla do‘koni, Xo‘jaobod'},{p:'P-1005',d:'Korzinka, Andijon'},{p:'P-1006',d:'Makro, Asaka'}];
+    var P=[{id:'P-1001',m:'Qatiq',x:11,ph:4.5,h:'passed'},{id:'P-1002',m:'Kefir',x:11,ph:4.4,h:'passed'},{id:'P-1003',m:'Pishloq',x:12,ph:5.2,h:'karantin'},{id:'P-1004',m:'Qatiq',x:12,ph:4.1,h:'rejected'},{id:'P-1005',m:'Smetana',x:13,ph:4.6,h:'passed'},{id:'P-1006',m:'Qatiq',x:14,ph:4.5,h:'passed'}];
+    var D=[{p:'P-1001',d:'Korzinka, Andijan'},{p:'P-1002',d:'Makro, Asaka'},{p:'P-1003',d:'warehouse (not shipped)'},{p:'P-1004',d:'Havas, Andijan'},{p:'P-1004',d:'Neighbourhood shop, Xo‘jaobod'},{p:'P-1005',d:'Korzinka, Andijan'},{p:'P-1006',d:'Makro, Asaka'}];
     var mode='b', sel=w.querySelector('.m07-sel'), ch=w.querySelector('.m07-chain'), msg=w.querySelector('.m07-msg'), sq=w.querySelector('.m07-sql'), tb=w.querySelector('.m07-tbls');
     function f(a,k,v){return a.filter(function(r){return r[k]===v;});}
     function opts(){
@@ -773,7 +773,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       if(mode==='b'){
         var p=f(P,'id',sel.value)[0], x=f(X,'id',p.x)[0], y=f(Y,'id',x.y)[0];
         hp[p.id]=1;hx[x.id]=1;hy[y.id]=1; f(D,'p',p.id).forEach(function(d){hd[d.p+d.d]=1;});
-        ch.innerHTML=node('Ferma',y.n,y.t+' district')+'<span class="m07-ar">→</span>'+node('Raw material receipt','#'+x.id,'date '+x.s+', acidity '+x.k+' °T',x.k>21)+'<span class="m07-ar">→</span>'+node('Partiya',p.id,p.m+', pH '+p.ph,p.h!=='o‘tdi')+'<span class="m07-ar">→</span>'+node('Yuborilgan',f(D,'p',p.id).length+' locations',f(D,'p',p.id).map(function(d){return d.d;}).join('; '));
+        ch.innerHTML=node('Ferma',y.n,y.t+' district')+'<span class="m07-ar">→</span>'+node('Raw material receipt','#'+x.id,'date '+x.s+', acidity '+x.k+' °T',x.k>21)+'<span class="m07-ar">→</span>'+node('Partiya',p.id,p.m+', pH '+p.ph,p.h!=='passed')+'<span class="m07-ar">→</span>'+node('Yuborilgan',f(D,'p',p.id).length+' locations',f(D,'p',p.id).map(function(d){return d.d;}).join('; '));
         msg.innerHTML=(x.k>21?':ik-ogoh: A likely cause found: the acidity of the raw material is '+x.k+' °T — above the usual 16–21 °T range for fresh milk. ':':ik-ok: The raw material indicators are in the usual range. ')+'Other batches from this milk: <b>'+f(P,'x',x.id).map(function(q){return q.id;}).join(', ')+'</b> — these should be checked too.';
         sq.textContent="SELECT y.nomi, x.id, x.kislotalik\nFROM partiya p\n  JOIN xomashyo x    ON p.xomashyo_id = x.id\n  JOIN yetkazuvchi y ON x.yetkazuvchi_id = y.id\nWHERE p.id = '"+p.id+"';";
       } else {
@@ -1048,8 +1048,8 @@ ORDER BY genom_mb;
    {"q":"What kind of key is the <code>xomashyo_id</code> column in the batch table?","o":["Foreign key","Primary key","Index key","Encryption key"],"a":0,"e":"It points to the primary key of the raw material table."},
    {"q":"Which query lists the batches with pH below 4.5?","o":["<code>SELECT * FROM partiya WHERE ph &lt; 4.5;</code>","<code>SELECT * FROM partiya WHERE ph &lt; 4,5;</code>","<code>SELECT ph &lt; 4.5 FROM partiya;</code>","<code>FIND partiya ph &lt; 4.5;</code>"],"a":0,"e":"The condition goes in WHERE, and the decimal is written with a dot."},
    {"q":"What is needed to calculate the average pH for each product?","o":["GROUP BY mahsulot and AVG(ph)","ORDER BY ph","JOIN analysis","DELETE FROM partiya"],"a":0,"e":"Grouping and an aggregate function."},
-   {"q":"What does the principle “one step back, one step forward” relate to?","o":["Traceability","Normallashtirish","Encryption","Backup"],"a":0,"e":"Who it was received from and who it was given to — the basis of traceability."},
-   {"q":"What is the complete DNA sequence of an organism called?","o":["Genom","Proteom","Metabolom","Transkript"],"a":0,"e":"The genome — all the hereditary material."},
+   {"q":"What does the principle “one step back, one step forward” relate to?","o":["Traceability","Normalization","Encryption","Backup"],"a":0,"e":"Who it was received from and who it was given to — the basis of traceability."},
+   {"q":"What is the complete DNA sequence of an organism called?","o":["Genome","Proteome","Metabolom","Transcript"],"a":0,"e":"The genome — all the hereditary material."},
    {"q":"In which database are the sequences and functions of proteins mainly collected?","o":["UniProt","GenBank","KEGG","FoodData Central"],"a":0,"e":"UniProt is the protein database; PDB is for 3D structures."},
    {"q":"Which character does the first line of a FASTA file begin with?","o":["&gt;","#","@","*"],"a":0,"e":"After “>” come the identifier and description."},
    {"q":"For the sequence ATGC GGCC (8 letters), what is the GC content?","o":["75 %","50 %","25 %","100 %"],"a":0,"e":"G and C letters: G,C,G,G,C,C = 6; 6/8 = 75 %."},
@@ -1430,7 +1430,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

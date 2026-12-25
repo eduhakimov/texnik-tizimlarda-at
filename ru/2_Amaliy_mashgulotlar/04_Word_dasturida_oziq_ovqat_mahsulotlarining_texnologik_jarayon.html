@@ -705,7 +705,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <svg viewBox="0 0 700 120" role="img" aria-label="Технологическая схема производства йогурта (образец SmartArt)">
       <defs><marker id="a04-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker></defs>
       <g font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle" fill="#EEF1F5">
-        <rect x="4" y="34" width="76" height="46" rx="8" fill="#15803D"/><text x="42" y="61">Приёмка</text>
+        <rect x="4" y="34" width="76" height="46" rx="8" fill="#15803D"/><text x="42" y="61">Приёмочное</text>
         <rect x="92" y="34" width="76" height="46" rx="8" fill="#15803D"/><text x="130" y="55">Нормали-</text><text x="130" y="69">зация</text>
         <rect x="180" y="34" width="76" height="46" rx="8" fill="#15803D"/><text x="218" y="55">Гомоге-</text><text x="218" y="69">низация</text>
         <rect x="268" y="34" width="76" height="46" rx="8" fill="#B45309"/><text x="306" y="55">Пастери-</text><text x="306" y="69">зация</text>
@@ -1366,7 +1366,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

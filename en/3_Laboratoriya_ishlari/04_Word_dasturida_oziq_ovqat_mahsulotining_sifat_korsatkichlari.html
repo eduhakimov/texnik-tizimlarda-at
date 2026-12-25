@@ -858,7 +858,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 
   <div class="w-quiz" data-title="5. Comparing with the norm" data-desc="The teaching norms are as in Table 4.1."><script type="application/json">
-  [{"q":"The average dry matter is 9,8 °Brix, the norm is “at least 10,0”. Conclusion?","o":["Non-compliant","Mos","Conditionally compliant","Cannot be determined"],"a":0,"e":"9,8 &lt; 10,0."},
+  [{"q":"The average dry matter is 9,8 °Brix, the norm is “at least 10,0”. Conclusion?","o":["Non-compliant","Suitable","Conditionally compliant","Cannot be determined"],"a":0,"e":"9,8 &lt; 10,0."},
    {"q":"pH = 4,0, the norm is 3,2–4,0. Conclusion?","o":["Compliant — the boundary value falls within the range","Non-compliant","No need to re-measure, it is rejected","pH is not a quality indicator"],"a":0,"e":"The range “3,2–4,0” includes both boundaries."},
    {"q":"Acidity in 3 measurements: 4,6; 4,8; 5,0. Average?","o":["4,8","4,6","14,4","5,0"],"a":0,"e":"(4,6 + 4,8 + 5,0) / 3 = 4,8."},
    {"q":"In the organoleptic evaluation, “foreign smell detected”. The physico-chemical indicators comply. Overall conclusion?","o":["The sample does not meet the requirement — all indicators must comply","Compliant — the numbers matter more","Compliant, with a note","The smell can be ignored"],"a":0,"e":"If even one indicator does not comply, the sample does not meet the requirement."}]
@@ -875,7 +875,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-quiz" data-title="7. Word table formulas" data-desc="Choose the correct formula."><script type="application/json">
   [{"q":"In cell E4, the average of the measurements B4, C4, D4 in the same row:","o":["=AVERAGE(B4:D4)","=AVERAGE(ABOVE)","=SUM(B1:B4)","=AVERAGE(E1:E3)"],"a":0,"e":"Or =AVERAGE(LEFT)."},
    {"q":"In the cell at the end of a column, the sum of all numbers in the column:","o":["=SUM(ABOVE)","=SUM(LEFT)","=SUM(BELOW)","=TOTAL()"],"a":0,"e":"ABOVE — the cells above."},
-   {"q":"Show the formula result with 2 decimal places:","o":["In the Formula dialog, Number format: 0.00","Round the result by hand","Reduce the font size","Press F9 twice"],"a":0,"e":"The Number format field in the Formula dialog."},
+   {"q":"Show the formula result with 2 decimal places:","o":["In the Formula dialog, Number format: 0.00","Round the result by hand","Reducing the font size","Press F9 twice"],"a":0,"e":"The Number format field in the Formula dialog."},
    {"q":"The source value changed. To update the formula:","o":["Select the cell and press F9","Ctrl+Z","Ctrl+S","You must close and reopen the document"],"a":0,"e":"F9 — updates the field."}]
   </script></div>
 </section>
@@ -959,7 +959,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       cfg.m.forEach(function(m){ line(have.indexOf(m[0])>=0,m[1]); });
       var extra=have.filter(function(h){ return !cfg.m.some(function(m){return m[0]===h;}); });
       line(!extra.length,extra.length?'Extra or wrong merges: '+extra.length+' ta':'No extra merges');
-      line(rep===cfg.hr,'Header rows repeat (1–'+cfg.hr+' rows)'+(rep&&rep!==cfg.hr?' — now 1–'+rep:''));
+      line(rep===cfg.hr,'Header rows repeat (1–'+cfg.hr+'row)'+(rep&&rep!==cfg.hr?' — now 1–'+rep:''));
       line(brd==='all','All borders');
       var cen=true; for(var r=0;r<cfg.hr;r++) for(var c=0;c<C;c++){ var x=G[r][c]; if(!x.h&&!x.c) cen=false; } line(cen,'Header cells centered');
       var li=document.createElement('li'); li.style.fontWeight='700'; li.style.marginTop='6px'; li.innerHTML=ok+' / '+tot+(ok===tot?' — :ik-kubok: the table is ready! Now repeat it in Word.':''); ul.appendChild(li); }
@@ -1015,7 +1015,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"The header has 2 rows. To make both appear on every page:","o":["Select both rows and press Repeat Header Rows","Select only row 1","Copy it to every page","Type it in the header/footer"],"a":0,"e":"The repeated rows are the selected ones."},
    {"q":"To turn a Tab-separated list of measurements into a table:","o":["Insert → Table → Convert Text to Table","Paste as Picture","Layout → Merge","Table Design → Borders"],"a":0,"e":"“Separate text at: Tabs”."},
    {"q":"After a value changes in a Word table, to update the formula result:","o":["F9","Enter","Ctrl+Enter","Tab"],"a":0,"e":"Fields are updated with F9."},
-   {"q":"The norm is “3,2–4,0”, the average pH is 4,10. Conclusion:","o":["Non-compliant","Mos","Boundary value — compliant","Cannot be determined"],"a":0,"e":"4,10 &gt; 4,0."}]
+   {"q":"The norm is “3,2–4,0”, the average pH is 4,10. Conclusion:","o":["Non-compliant","Suitable","Boundary value — compliant","Cannot be determined"],"a":0,"e":"4,10 &gt; 4,0."}]
   </script></div>
 </section>
 
@@ -1381,7 +1381,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

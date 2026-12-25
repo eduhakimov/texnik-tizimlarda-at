@@ -853,7 +853,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 
   <div class="w-order" data-title="3. Yogurt technological process" data-desc="Arrange the subsections (Heading 2) of section 3 in technological order."><script type="application/json">
-  ["Receiving the milk and checking its quality","Standardization (adjusting the fat content)","Gomogenlash","Pasterizatsiya","Cooling to souring temperature and adding the starter culture","Souring (fermentation)","Sovutish","Packaging and labeling"]
+  ["Receiving the milk and checking its quality","Standardization (adjusting the fat content)","Homogenisation","Pasteurisation","Cooling to souring temperature and adding the starter culture","Souring (fermentation)","Cooling","Packaging and labeling"]
   </script></div>
 
   <div class="w-quiz" data-title="4. Keyboard shortcuts" data-desc="Shortcuts in Word."><script type="application/json">
@@ -873,15 +873,15 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 
   <div class="w-quiz" data-title="6. Which style?" data-desc="Choose the style that matches the instruction element."><script type="application/json">
-  [{"q":"“4. Technochemical and microbiological control”","o":["Heading 1","Heading 2","Normal","Taglavha"],"a":0,"e":"A first-level section."},
+  [{"q":"“4. Technochemical and microbiological control”","o":["Heading 1","Heading 2","Normal","Caption"],"a":0,"e":"A first-level section."},
    {"q":"“3.4.1. Preparing the starter culture”","o":["Heading 3","Heading 1","Listing","Title"],"a":0,"e":"Third level."},
-   {"q":"“Table 2. Milk quality indicators”","o":["Taglavha","Heading 2","Normal","Title"],"a":0,"e":"A table caption — via Insert Caption, in the Caption style."},
-   {"q":"“YOGURT PRODUCTION TECHNOLOGICAL INSTRUCTION” (on the title page)","o":["Title","Heading 1","Taglavha","Listing"],"a":0,"e":"The title of the title page must not enter the table of contents — Title style."}]
+   {"q":"“Table 2. Milk quality indicators”","o":["Caption","Heading 2","Normal","Title"],"a":0,"e":"A table caption — via Insert Caption, in the Caption style."},
+   {"q":"“YOGURT PRODUCTION TECHNOLOGICAL INSTRUCTION” (on the title page)","o":["Title","Heading 1","Caption","Listing"],"a":0,"e":"The title of the title page must not enter the table of contents — Title style."}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Find the error" data-desc="In each situation choose the best fix."><script type="application/json">
   [{"q":"The table of contents lacks the section “5. Storage and transportation”, but the document has it. Why?","o":["This heading is in the Normal style, just made bold","The table of contents is too long","The font is wrong","The page is in landscape orientation"],"a":0,"e":"Apply the Heading 1 style and press F9."},
-   {"q":"Every section starts in the middle of a page. The best fix:","o":["Turn on “Page break before” in the Heading 1 style","Press Enter 10 times before each section","Increase the font size","Change the margin"],"a":0,"e":"One setting — all sections start on a new page."},
+   {"q":"Every section starts in the middle of a page. The best fix:","o":["Turn on “Page break before” in the Heading 1 style","Press Enter 10 times before each section","Make the font bigger","Change the margin"],"a":0,"e":"One setting — all sections start on a new page."},
    {"q":"The appendix (process flow diagram) is wide — it needs a landscape page, while the rest is portrait. What do you do?","o":["A section break with Layout → Breaks → Next Page, then Orientation → Landscape only for that section","Switch the whole document to landscape","Rotate the picture by 90°","Shrink the picture"],"a":0,"e":"A section break lets you set page parameters section by section."}]
   </script></div>
 </section>
@@ -1035,7 +1035,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>Independent work</h2>
   <p>The independent study topic in the course program: <b>“Using electronic laboratory journals in biotechnology. Preparing a biotechnology laboratory report in Word”</b> (6 hours). For the fermentation-based product of your variant, create a <b>laboratory report template</b> (.dotx) in Word and prepare one report from it: title page, table of contents, “Objective”, “Materials and methods”, “Results” (a table of measurements with a caption), “Summary”; the journal number and date in the header/footer. Additionally: write on 1 page how an electronic laboratory journal is better than a paper one.</p>
   <div class="w-variant" data-title="Individual task: product"><script type="application/json">
-  ["Yogurt by the set (thermostat) method","Kefir by the tank method","Qatiq (a national fermented milk product)","Ayron","Ryajenka","Tvorog (curd cheese)","Smetana","Acidophilus milk","Bifidobacteria drink","Cheese (soft type)","Kvass (a bread-based fermented drink)","Yeast bread dough"]
+  ["Yogurt by the set (thermostat) method","Kefir by the tank method","Qatiq (a national fermented milk product)","Ayran","Ryajenka","Tvorog (curd cheese)","Smetana","Acidophilus milk","Bifidobacteria drink","Cheese (soft type)","Kvass (a bread-based fermented drink)","Yeast bread dough"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1379,7 +1379,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

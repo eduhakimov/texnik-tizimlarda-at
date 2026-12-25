@@ -652,8 +652,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"Digital project","d":"A set of interlinked electronic documents, spreadsheets, a database and a presentation that serve a single goal."},
    {"t":"Project passport","d":"A short information page about the project: name, product, goal, author, components, deadlines, link."},
    {"t":"Milestone","d":"A checkpoint in the project with a clear result and a deadline. For example, “Recipe calculation ready — week 2”."},
-   {"t":"Artefakt","d":"Every result created during the project: a .docx guide, an .xlsx calculation, a .db database, a .pptx presentation."},
-   {"t":"Versiyalash","d":"Keeping an orderly record of file changes: v1, v2… at the end of the name, or the version history in the cloud."},
+   {"t":"Artefact","d":"Every result created during the project: a .docx guide, an .xlsx calculation, a .db database, a .pptx presentation."},
+   {"t":"Versioning","d":"Keeping an orderly record of file changes: v1, v2… at the end of the name, or the version history in the cloud."},
    {"t":"Grading criteria (rubric)","d":"A table of criteria and points announced in advance for assessing the work."},
    {"t":"Defence","d":"Presenting the project orally in the set time and answering the committee’s questions."}
   ]
@@ -750,7 +750,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Project situations"><script type="application/json">
   [{"t":"A linked table","task":"<p>The recipe table was pasted into the Word guide with <b>Paste Link</b>. Then in Excel the sugar amount was changed from 200 g to 180 g.</p>","predict":{"q":"What happens in the Word document?","o":["Nothing — the table is a picture","When the link is updated (Update Link), 180 g appears","Word gives an error","The Excel file is deleted"],"a":1},"result":"When the link is updated, the table in Word shows <b>180 g</b> too.","why":"Paste Link keeps a link to the source file. An ordinary Paste is a copy — it goes out of date.","more":"Note: if you move the Excel file to another folder, update the link with <b>File → Info → Edit Links to Files</b>."},
-   {"t":"The numbers do not match","task":"<p>The presentation says “430 kcal per 100 g”, Excel says 428,9 kcal, the label table says 429 kcal.</p>","predict":{"q":"What is the committee most likely to ask?","o":["Nothing","“Which one is right, and how was it rounded?”","Only the colour of the slide","The file size"],"a":1},"result":"A question about the rounding rule and the source.","why":"Even if three different numbers are three roundings of the same calculation, without an explanation they cause confusion.","more":"One rule: the calculation is in Excel at full precision; on the label and in the presentation — the same rounded value (for example, whole kcal) with a note."},
+   {"t":"The numbers do not match","task":"<p>The presentation says “430 kcal per 100 g”, Excel says 428,9 kcal, the label table says 429 kcal.</p>","predict":{"q":"What is the committee most likely to ask?","o":["Nothing","“Which one is right, and how was it rounded?”","Only the colour of the slide","File size"],"a":1},"result":"A question about the rounding rule and the source.","why":"Even if three different numbers are three roundings of the same calculation, without an explanation they cause confusion.","more":"One rule: the calculation is in Excel at full precision; on the label and in the presentation — the same rounded value (for example, whole kcal) with a note."},
    {"t":"9 minutes and 20 slides","task":"<p>A student prepared 20 text-heavy slides for a 9-minute defence.</p>","predict":{"q":"The most likely outcome?","o":["Finishes on time","Time runs out, and the last important part (the conclusion) is left out","The committee gives more time","The slides read themselves"],"a":1},"result":"Time runs out — the most important conclusion goes unsaid.","why":"About 27 seconds per slide — far too little to explain.","more":"10–12 slides, one idea each; rehearse with the timer’s stages."},
    {"t":"Link and permissions","task":"<p>The project folder is “Restricted”, and the teacher was not added. The student sent the link.</p>","predict":{"q":"What does the teacher see when opening the link?","o":["The folder","The “Request access” window","An empty folder","Only the first file"],"a":1},"result":"<b>Request access</b> — access is denied.","why":"In Restricted mode only people added by name can enter.","more":"Before submitting, check the link in another (or incognito) browser, or add the teacher as a Viewer."}]
   </script></div>
@@ -945,7 +945,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   var pb=document.getElementById('l12-pb');
   if(pb){
     pb.classList.add('l12-c');
-    var PR=['Qovoqli pechene','Qatiq 2,5 %','Olma sharbati','Tvorogli zapekanka','Bug‘doy noni','Mevali yogurt','Mol go‘shtidan kolbasa','Brinza pishlog‘i','O‘rik murabbosi','Makaron mahsulotlari','Mineral suv','Sutli guruch bo‘tqasi'];
+    var PR=['Pumpkin cookies','Qatiq 2,5 %','Apple juice','Cottage cheese casserole','Wheat bread','Fruit yogurt','Beef sausage','Brynza cheese','Apricot jam','Pasta products','Mineral suv','Rice pudding with milk'];
     var MS=[['Passport and plan approved',0],['Technology guide updated (Word)',3],['Recipe, consumption, yield, nutritional value (Excel)',6],['Quality charts and the control chart',8],['Batch database and the traceability query',10],['Cloud log and the roles table',12],['Security and backup plan',13],['Presentation and self-assessment',15],['Trial defence (with the timer)',17],['Submission: link (Viewer) + ZIP',18]];
     var today=new Date(), iso=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
     var st=S('pb',{fam:'',pr:0,d:iso,ms:[]});
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

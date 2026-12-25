@@ -654,7 +654,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"LAN and WAN","d":"LAN (Local Area Network) — a local network inside one building or plant. WAN (Wide Area Network) — a global network linking cities and countries; the biggest one is the Internet."},
    {"t":"IP address","d":"The digital address of every device on a network, for example 192.168.1.25 (IPv4). The newer IPv6 addresses are much longer."},
    {"t":"Router and switch","d":"A switch connects devices inside a LAN; a router connects different networks, for example the plant LAN with the Internet."},
-   {"t":"Protokol","d":"The rules by which devices “talk” to each other: HTTP/HTTPS (web), SMTP (mail), DNS (turning a name into an IP), MQTT (IoT messages)."},
+   {"t":"Protocol","d":"The rules by which devices “talk” to each other: HTTP/HTTPS (web), SMTP (mail), DNS (turning a name into an IP), MQTT (IoT messages)."},
    {"t":"IoT (Internet of Things)","d":"The Internet of Things: sensors and devices sending data over a network without human involvement. For example, a temperature sensor in a refrigerator."},
    {"t":"Cloud service","d":"Remote servers rented over the Internet for storing and processing data: Google Drive, OneDrive, IoT platforms."},
    {"t":"VPN","d":"Virtual Private Network — an encrypted “tunnel” over the Internet. It lets a remote employee connect securely to the enterprise network."},
@@ -785,7 +785,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       q('.m08-kc').textContent=st.sent; q('.m08-kb').textContent=st.buf.length;
       var pr=st.t/TRIP*100; q('.m08-road i').style.width=pr+'%'; q('.m08-road b').style.left=Math.max(4,Math.min(96,pr))+'%';
     }
-    q('.m08-run').addEventListener('click',function(){ if(timer){clearInterval(timer);timer=null;this.textContent='▶ Resume';} else { if(st.t>=TRIP) reset(); timer=setInterval(function(){for(var i=0;i<sp;i++) step();},250); this.textContent='Pause'; if(st.t===0) log('The truck set off. The sensor measures every minute and sends to the cloud every 5 minutes.'); } });
+    q('.m08-run').addEventListener('click',function(){ if(timer){clearInterval(timer);timer=null;this.textContent='▶ Continue';} else { if(st.t>=TRIP) reset(); timer=setInterval(function(){for(var i=0;i<sp;i++) step();},250); this.textContent='Pause'; if(st.t===0) log('The truck set off. The sensor measures every minute and sends to the cloud every 5 minutes.'); } });
     q('.m08-door').addEventListener('click',function(){st.door=!st.door;this.classList.toggle('on',st.door);this.textContent=st.door?'Close the door':'Open the door';log(st.door?'The cargo door was opened.':'The cargo door was closed.');});
     q('.m08-comp').addEventListener('click',function(){st.fail=!st.fail;this.classList.toggle('on',st.fail);this.textContent=st.fail?'Repair the refrigeration unit':'Refrigeration fault';log(st.fail?'The refrigeration compressor stopped!':'The refrigeration unit started again.',st.fail);});
     q('.m08-net').addEventListener('click',function(){st.net=!st.net;this.classList.toggle('on',!st.net);this.textContent=st.net?'Cut the connection':'Restore the connection';log(st.net?'The mobile connection was restored.':'No mobile connection: the measurements are being kept in the recorder’s memory.');});
@@ -796,7 +796,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script>
   <div class="w-trials" data-title="Try it in the simulator"><script type="application/json">
   [{"t":"Dead zone","task":"<p>Start the trip, press “Cut the connection” after 30–40 minutes, wait 30 minutes and restore the connection.</p>","predict":{"q":"What happens to the measurements taken while there is no connection?","o":["They are lost, a gap remains on the chart","They are kept in the recorder’s memory and sent to the cloud when the connection is restored","The sensor stops measuring","The cloud guesses the measurements itself"],"a":1},"result":"The “Waiting in memory” count grows, drops to zero when the connection is restored, and the gap in the blue line is filled.","why":"This is the <b>store-and-forward</b> (“store, then transmit”) principle. A good IoT recorder does not lose data even if the connection is cut."},
-   {"t":"Open door","task":"<p>On the road leave the door open for 5–10 simulation minutes, then close it.</p>","predict":{"q":"How does the temperature change?","o":["Not noticeable","It rises quickly, and after the door is closed the refrigeration unit lowers it slowly","It jumps to 30 °C at once and stays there","It falls"],"a":1},"result":"The temperature goes above the norm in a few minutes and returns gradually after the door is closed.","why":"An open door lets in warm air. That is why unloading is done quickly and with a special “heat curtain”."},
+   {"t":"Open door","task":"<p>On the road leave the door open for 5–10 simulation minutes, then close it.</p>","predict":{"q":"How does the temperature change?","o":["Not noticeable","It rises quickly, and after the door is closed the refrigeration unit lowers it slowly","It jumps to 30 °C at once and stays there","It will fall"],"a":1},"result":"The temperature goes above the norm in a few minutes and returns gradually after the door is closed.","why":"An open door lets in warm air. That is why unloading is done quickly and with a special “heat curtain”."},
    {"t":"A fault while there is no connection","task":"<p>Cut the connection, then switch on the refrigeration fault.</p>","predict":{"q":"When does the technologist receive a message?","o":["Immediately","Only when the connection is restored","Never","Only when the truck reaches its destination"],"a":1},"result":"The alarm in the cab sounds, but the message to the technologist goes out when the connection is restored.","why":"That is why for critical cargo there must be both a <b>local alarm</b> (a signal to the driver) and a remote message — you cannot rely on a single channel."}]
   </script></div>
 
@@ -856,20 +856,20 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   (function(){
     var w=document.getElementById('m08-qd'); if(!w) return;
     var C=[
-      {i:1,t:'Pasteurization regimes for milk: high temperature, short time (HTST)',s:'fao.org',f:'pdf',y:2019,k:'sut pasterizatsiya harorat'},
+      {i:1,t:'Pasteurization regimes for milk: high temperature, short time (HTST)',s:'fao.org',f:'pdf',y:2019,k:'milk pasteurization temperature'},
       {i:2,t:'Milk pasteurization and shelf life: a review',s:'sciencedirect.com',f:'html',y:2021,k:'milk pasteurization sut pasterizatsiya review'},
-      {i:3,t:'Pasteurizer for sale — at a cheap price!',s:'bozor-shop.uz',f:'html',y:2024,k:'pasterizator sotiladi narx shop sut pasterizatsiya'},
-      {i:4,t:'Cold chain management for dairy products',s:'fao.org',f:'pdf',y:2020,k:'cold chain sovuq zanjir dairy sut harorat'},
-      {i:5,t:'Cold chain: rules for transporting meat products',s:'fao.org',f:'html',y:2017,k:'sovuq zanjir go‘sht tashish harorat'},
+      {i:3,t:'Pasteurizer for sale — at a cheap price!',s:'bozor-shop.uz',f:'html',y:2024,k:'pasteurizer for sale price shop milk pasteurization'},
+      {i:4,t:'Cold chain management for dairy products',s:'fao.org',f:'pdf',y:2020,k:'cold chain dairy milk temperature'},
+      {i:5,t:'Cold chain: rules for transporting meat products',s:'fao.org',f:'html',y:2017,k:'cold chain meat transport temperature'},
       {i:6,t:'Probiotic lactic acid bacteria in fermented milk',s:'pubmed.ncbi.nlm.nih.gov',f:'html',y:2022,k:'probiotik probiotic zakvaska lactic sut'},
-      {i:7,t:'A practical guide to choosing a starter culture',s:'ziyonet.uz',f:'pdf',y:2016,k:'zakvaska qatiq sut amaliy'},
-      {i:8,t:'The best probiotic capsules — discount!',s:'vitamin-shop.uz',f:'html',y:2025,k:'probiotik kapsula chegirma shop'},
-      {i:9,t:'Food safety: HACCP principles and application',s:'who.int',f:'html',y:2023,k:'haccp oziq-ovqat xavfsizligi food safety'},
-      {i:10,t:'Formation of acrylamide in bread products',s:'sciencedirect.com',f:'pdf',y:2020,k:'non akrilamid pishirish harorat'},
-      {i:11,t:'IoT sensors for temperature monitoring in the cold chain',s:'sciencedirect.com',f:'html',y:2023,k:'iot sensor sovuq zanjir cold chain harorat monitoring'},
+      {i:7,t:'A practical guide to choosing a starter culture',s:'ziyonet.uz',f:'pdf',y:2016,k:'starter culture yogurt milk practice'},
+      {i:8,t:'The best probiotic capsules — discount!',s:'vitamin-shop.uz',f:'html',y:2025,k:'probiotic capsule discount shop'},
+      {i:9,t:'Food safety: HACCP principles and application',s:'who.int',f:'html',y:2023,k:'haccp food safety'},
+      {i:10,t:'Formation of acrylamide in bread products',s:'sciencedirect.com',f:'pdf',y:2020,k:'bread acrylamide baking temperature'},
+      {i:11,t:'IoT sensors for temperature monitoring in the cold chain',s:'sciencedirect.com',f:'html',y:2023,k:'iot sensor cold chain temperature monitoring'},
       {i:12,t:'Pasteurization of fruit juices',s:'fao.org',f:'html',y:2015,k:'sharbat pasterizatsiya pasteurization juice'},
       {i:13,t:'Dairy industry blog: 5 myths about pasteurization',s:'milkblog.uz',f:'html',y:2024,k:'sut pasterizatsiya blog afsona'},
-      {i:14,t:'Codex Alimentarius: milk and milk products',s:'fao.org',f:'pdf',y:2011,k:'codex sut milk standart'}
+      {i:14,t:'Codex Alimentarius: milk and milk products',s:'fao.org',f:'pdf',y:2011,k:'codex milk standard'}
     ];
     var M=[{n:'1-topshiriq',d:'Only <b>PDF</b> documents on milk pasteurization (hint: the catalog keywords are in Uzbek — sut pasterizatsiya)',e:[1],h:'sut pasterizatsiya filetype:pdf'},
            {n:'2-topshiriq',d:'About <b>probiotics or starter cultures (probiotik, zakvaska)</b>, but without <b>shop</b> sites',e:[6,7],h:'probiotik OR zakvaska -shop'},
@@ -991,14 +991,14 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 8"><script type="application/json">
   [{"q":"What is the network inside a building that links the computers and the server of a plant laboratory called?","o":["LAN","WAN","PAN","Internet"],"a":0,"e":"A local network — Local Area Network."},
-   {"q":"Which device connects the plant network to the Internet?","o":["Router","Monitor","pH-metr","Printer"],"a":0,"e":"A router directs packets between different networks."},
+   {"q":"Which device connects the plant network to the Internet?","o":["Router","Monitor","pH meter","Printer"],"a":0,"e":"A router directs packets between different networks."},
    {"q":"Which protocol is widely used for the lightweight messages of IoT sensors?","o":["MQTT","SMTP","FTP","POP3"],"a":0,"e":"MQTT — a lightweight protocol with a publish/subscribe model."},
    {"q":"What is the usual storage range for chilled dairy products?","o":["+2…+6 °C","−18…−25 °C","+15…+20 °C","+30…+40 °C"],"a":0,"e":"The exact limit is set by the product standard, but it is usually this range."},
    {"q":"What is it called when an IoT recorder keeps measurements in memory during a connection loss and sends them later?","o":["Store-and-forward","Phishing","Backup","Streaming"],"a":0,"e":"“Store, then transmit.”"},
    {"q":"Which query finds only the PDF documents on the FAO site?","o":["<code>pasterizatsiya site:fao.org filetype:pdf</code>","<code>pasterizatsiya fao pdf</code>","<code>\"site fao\" pdf</code>","<code>pasterizatsiya -fao.org</code>"],"a":0,"e":"The site: and filetype: operators together."},
    {"q":"In the query <code>pasterizatsiya -sotiladi</code> what does the minus do?","o":["It excludes the results that contain the word “sotiladi”","It keeps only the results with the word “sotiladi”","It subtracts words","It causes an error"],"a":0,"e":"The minus is the exclusion operator."},
    {"q":"Which database is the most suitable for searching abstracts on biomedicine and probiotics?","o":["PubMed","lex.uz","Instagram","FAOSTAT"],"a":0,"e":"PubMed — a database for life sciences and medicine."},
-   {"q":"What is the permanent digital identifier of a scientific article?","o":["DOI","IP address","URL qisqartmasi","ISBN"],"a":0,"e":"DOI — Digital Object Identifier; ISBN is for books."},
+   {"q":"What is the permanent digital identifier of a scientific article?","o":["DOI","IP address","URL shortening","ISBN"],"a":0,"e":"DOI — Digital Object Identifier; ISBN is for books."},
    {"q":"What is used for the chief technologist to connect securely from home to the enterprise database?","o":["VPN","Open Wi-Fi","Bluetooth","USB flash drive"],"a":0,"e":"A VPN creates an encrypted tunnel."}]
   </script></div>
 </section>
@@ -1372,7 +1372,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

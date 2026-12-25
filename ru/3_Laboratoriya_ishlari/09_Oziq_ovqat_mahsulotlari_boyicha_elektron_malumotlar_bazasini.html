@@ -698,14 +698,14 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <svg viewBox="0 0 700 250" role="img" aria-label="ER-схема SutBaza">
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="10" y="20" width="150" height="100" rx="10" fill="rgba(96,165,250,.12)" stroke="#60A5FA" stroke-width="2"/>
-        <text x="85" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">yetkazuvchi</text>
+        <text x="85" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">поставщик</text>
         <text x="20" y="62" fill="#F59E0B">id  PK</text><text x="20" y="80" fill="#B3BCC8">имя</text><text x="20" y="98" fill="#B3BCC8">tuman</text>
         <rect x="200" y="20" width="170" height="140" rx="10" fill="rgba(34,197,94,.12)" stroke="#22C55E" stroke-width="2"/>
         <text x="285" y="40" text-anchor="middle" fill="#22C55E" font-weight="700">kirim (сырое молоко)</text>
-        <text x="210" y="62" fill="#F59E0B">id  PK</text><text x="210" y="80" fill="#FB7185">yetkazuvchi_id  FK</text><text x="210" y="98" fill="#B3BCC8">sana, massa_kg</text><text x="210" y="116" fill="#B3BCC8">yog</text><text x="210" y="134" fill="#B3BCC8">kislotalik</text>
+        <text x="210" y="62" fill="#F59E0B">id  PK</text><text x="210" y="80" fill="#FB7185">yetkazuvchi_id  FK</text><text x="210" y="98" fill="#B3BCC8">sana, massa_kg</text><text x="210" y="116" fill="#B3BCC8">yog</text><text x="210" y="134" fill="#B3BCC8">кислотность</text>
         <rect x="410" y="20" width="160" height="160" rx="10" fill="rgba(245,158,11,.12)" stroke="#F59E0B" stroke-width="2"/>
-        <text x="490" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">partiya</text>
-        <text x="420" y="62" fill="#F59E0B">id  PK</text><text x="420" y="80" fill="#FB7185">mahsulot_id  FK</text><text x="420" y="98" fill="#FB7185">kirim_id  FK</text><text x="420" y="116" fill="#B3BCC8">sana, miqdor</text><text x="420" y="134" fill="#B3BCC8">ph</text><text x="420" y="152" fill="#B3BCC8">статус</text>
+        <text x="490" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">партия</text>
+        <text x="420" y="62" fill="#F59E0B">id  PK</text><text x="420" y="80" fill="#FB7185">mahsulot_id  FK</text><text x="420" y="98" fill="#FB7185">kirim_id  FK</text><text x="420" y="116" fill="#B3BCC8">дата, количество</text><text x="420" y="134" fill="#B3BCC8">ph</text><text x="420" y="152" fill="#B3BCC8">статус</text>
         <rect x="410" y="195" width="280" height="50" rx="10" fill="rgba(167,139,250,.12)" stroke="#A78BFA" stroke-width="2"/>
         <text x="550" y="214" text-anchor="middle" fill="#A78BFA" font-weight="700">товар</text>
         <text x="420" y="234" fill="#B3BCC8"><tspan fill="#F59E0B">id PK</tspan>, nomi, turi, yog, saqlash_kun, narx</text>
@@ -725,7 +725,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <tr><td>Автономер</td><td>AutoNumber</td><td>INTEGER PRIMARY KEY</td><td>id</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Столбец Excel → его место в базе" data-desc="Сопоставьте столбцы одного большого листа Excel с таблицей, где они должны храниться."><script type="application/json">
-  [["Название и район фермы","yetkazuvchi"],["Масса и кислотность принятого молока","kirim"],["Название продукта, срок годности, цена","mahsulot"],["pH и состояние готовой партии","partiya"],["Из какого молока сделана партия","partiya.kirim_id (внешний ключ)"],["Какая ферма привезла молоко","kirim.yetkazuvchi_id (внешний ключ)"]]
+  [["Название и район фермы","поставщик"],["Масса и кислотность принятого молока","kirim"],["Название продукта, срок годности, цена","продукт"],["pH и состояние готовой партии","партия"],["Из какого молока сделана партия","partiya.kirim_id (внешний ключ)"],["Какая ферма привезла молоко","kirim.yetkazuvchi_id (внешний ключ)"]]
   </script></div>
 </section>
 
@@ -773,10 +773,10 @@ INSERT INTO partiya VALUES (1,1,101,'2026-11-03',900,6.7,'muvofiq'),(2,2,102,'20
 
   <h3>Пробные задания: сначала прогноз, потом проверка</h3>
   <div class="w-trials" data-title="Что вернёт запрос?"><script type="application/json">
-  [{"t":"WHERE и текст","task":"<pre class=\"code\">SELECT nomi FROM mahsulot WHERE turi = 'Qatiq';</pre>","predict":{"q":"Сколько строк вернётся?","o":["1","0","2","Ошибка"],"a":1},"result":"<b>0 строк</b>","why":"В базе значение <code>turi</code> записано строчными: <code>'qatiq'</code>. В SQLite сравнение <code>=</code> по умолчанию чувствительно к регистру.","more":"<code>WHERE lower(turi) = 'qatiq'</code> или установите правило единообразной записи данных."},
+  [{"t":"WHERE и текст","task":"<pre class=\"code\">SELECT nomi FROM mahsulot WHERE turi = 'Qatiq';</pre>","predict":{"q":"Сколько строк вернётся?","o":["1","0","2","Ошибка"],"a":1},"result":"<b>0 строк</b>","why":"В базе значение <code>turi</code> записано строчными буквами: <code>'qatiq'</code>. В SQLite сравнение <code>=</code> по умолчанию чувствительно к регистру.","more":"<code>WHERE lower(turi) = 'qatiq'</code> или установите правило единообразной записи данных."},
    {"t":"Две таблицы без JOIN","task":"<pre class=\"code\">SELECT * FROM partiya, mahsulot;</pre><p>partiya — 8 строк, mahsulot — 6 строк.</p>","predict":{"q":"Сколько строк получится?","o":["8","14","48","6"],"a":2},"result":"<b>48 строк</b> — каждая партия сочетается с каждым продуктом.","why":"Две таблицы без условия — декартово произведение (8 × 6).","more":"Нужно связующее условие: <code>JOIN mahsulot m ON m.id = p.mahsulot_id</code>."},
    {"t":"Нарушение внешнего ключа","task":"<pre class=\"code\">PRAGMA foreign_keys = ON;\nINSERT INTO partiya VALUES (9, 2, 999, '2026-11-06', 300, 4.5, 'muvofiq');</pre>","predict":{"q":"Что произойдёт?","o":["Строка добавится","Ошибка FOREIGN KEY constraint failed","Приход 999 создастся автоматически","Строка добавится с 0"],"a":1},"result":"<b>FOREIGN KEY constraint failed</b>","why":"Прихода с номером 999 нет — партию из несуществующего молока записать нельзя. Это целостность данных.","more":"В Access эта же защита включается флажком «Enforce Referential Integrity»."},
-   {"t":"GROUP BY и COUNT","task":"<pre class=\"code\">SELECT holat, COUNT(*) FROM partiya GROUP BY holat;</pre>","predict":{"q":"Результат?","o":["brak 2, muvofiq 6","8","brak 1, muvofiq 7","muvofiq 8"],"a":0},"result":"<code>brak | 2</code>, <code>muvofiq | 6</code>","why":"GROUP BY собирает строки с одинаковым состоянием в одну группу, COUNT(*) считает строки в каждой группе.","more":"Доля брака: 2 / 8 = 25 %. Это тоже можно посчитать SQL: <code>AVG(holat = 'brak') * 100</code>."}]
+   {"t":"GROUP BY и COUNT","task":"<pre class=\"code\">SELECT holat, COUNT(*) FROM partiya GROUP BY holat;</pre>","predict":{"q":"Результат?","o":["брак 2, годных 6","8","брак 1, годных 7","соответствует 8"],"a":0},"result":"<code>brak | 2</code>, <code>muvofiq | 6</code>","why":"GROUP BY собирает строки с одинаковым состоянием в одну группу, COUNT(*) считает строки в каждой группе.","more":"Доля брака: 2 / 8 = 25 %. Это тоже можно посчитать SQL: <code>AVG(holat = 'brak') * 100</code>."}]
   </script></div>
 </section>
 
@@ -1053,7 +1053,7 @@ ORDER BY p.id;
     <div><span class="e">:ik-savat:</span><b>Торговля</b>Карточки товаров в интернет-магазинах тоже берутся из базы данных: название, состав, цена, остаток.</div>
   </div>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какой ключ — поле kirim_id в таблице partiya?","o":["Внешний ключ (FOREIGN KEY)","Первичный ключ","Индекс","Agregat"],"a":0,"e":"Оно ссылается на первичный ключ таблицы kirim."},
+  [{"q":"Какой ключ — поле kirim_id в таблице partiya?","o":["Внешний ключ (FOREIGN KEY)","Первичный ключ","Индекс","Агрегат"],"a":0,"e":"Оно ссылается на первичный ключ таблицы kirim."},
    {"q":"Условие для продуктов со сроком хранения 7 дней или меньше?","o":["WHERE saqlash_kun <= 7","WHERE saqlash_kun < 7","WHERE saqlash_kun = 7","HAVING saqlash_kun <= 7"],"a":0,"e":"«Равно или меньше» — <=."},
    {"q":"Какой запрос даёт число партий по каждому типу продукта?","o":["SELECT m.turi, COUNT(*) FROM partiya p JOIN mahsulot m ON m.id = p.mahsulot_id GROUP BY m.turi;","SELECT turi, COUNT(*) FROM mahsulot;","SELECT COUNT(turi) FROM partiya;","SELECT * FROM partiya GROUP BY id;"],"a":0,"e":"Партии нужно соединить с продуктом и сгруппировать по типу."},
    {"q":"Где в Access устанавливается связь между таблицами?","o":["Database Tools → Relationships","Create → Form","Home → Filter","External Data → Excel"],"a":0,"e":"В окне схемы перетащите поле и отметьте Enforce Referential Integrity."},
@@ -1136,7 +1136,7 @@ ORDER BY p.id;
 <script>
 (function(){
   var root=document.getElementById('l09-map'); if(!root) return;
-  var Y=[[1,'Bo‘ston FX','Asaka'],[2,'Yashil vodiy FX','Marhamat'],[3,'Oltin sut MChJ','Andijon'],[4,'Navro‘z agro','Xo‘jaobod']];
+  var Y=[[1,'Bo‘ston FX','Asaka'],[2,'Yashil vodiy FX','Marhamat'],[3,'ООО «Oltin sut»','Андижан'],[4,'Navro‘z agro','Xo‘jaobod']];
   var K=[[101,1,'11-02',1200,17.5],[102,2,'11-02',800,18.0],[103,3,'11-03',1500,17.0],[104,1,'11-03',1100,19.5],[105,4,'11-04',600,21.5],[106,2,'11-04',900,17.8]];
   var P=[[1,1,101,900,'muvofiq'],[2,2,102,600,'muvofiq'],[3,3,103,1000,'muvofiq'],[4,4,104,150,'muvofiq'],[5,2,105,450,'brak'],[6,6,106,700,'muvofiq'],[7,1,103,400,'muvofiq'],[8,5,104,120,'brak']];
   var M=[[1,'Sut 3,2%'],[2,'Qatiq 2,5%'],[3,'Yogurt qulupnayli'],[4,'Tvorog 9%'],[5,'Smetana 20%'],[6,'Kefir 1%']];
@@ -1484,7 +1484,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

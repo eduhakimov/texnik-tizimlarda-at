@@ -858,7 +858,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script></div>
 
   <div class="w-quiz" data-title="5. Сравнение с нормой" data-desc="Учебные нормы — как в таблице 4.1."><script type="application/json">
-  [{"q":"Среднее содержание сухих веществ 9,8 °Brix, норма «не менее 10,0». Вывод?","o":["Не соответствует","Mos","Условно соответствует","Определить нельзя"],"a":0,"e":"9,8 &lt; 10,0."},
+  [{"q":"Среднее содержание сухих веществ 9,8 °Brix, норма «не менее 10,0». Вывод?","o":["Не соответствует","Подходит","Условно соответствует","Определить нельзя"],"a":0,"e":"9,8 &lt; 10,0."},
    {"q":"pH = 4,0, норма 3,2–4,0. Вывод?","o":["Соответствует — граничное значение входит в диапазон","Не соответствует","Повторное измерение не нужно, образец бракуется","pH не является показателем качества"],"a":0,"e":"Диапазон «3,2–4,0» включает обе границы."},
    {"q":"Кислотность в 3 измерениях: 4,6; 4,8; 5,0. Среднее?","o":["4,8","4,6","14,4","5,0"],"a":0,"e":"(4,6 + 4,8 + 5,0) / 3 = 4,8."},
    {"q":"При органолептической оценке «ощущается посторонний запах». Физико-химические показатели соответствуют. Общий вывод?","o":["Образец не соответствует требованиям — должны соответствовать все показатели","Соответствует — цифры важнее","Соответствует, с примечанием","Запах можно не учитывать"],"a":0,"e":"Если хотя бы один показатель не соответствует, образец не отвечает требованиям."}]
@@ -959,7 +959,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       cfg.m.forEach(function(m){ line(have.indexOf(m[0])>=0,m[1]); });
       var extra=have.filter(function(h){ return !cfg.m.some(function(m){return m[0]===h;}); });
       line(!extra.length,extra.length?'Лишних или неверных объединений: '+extra.length+' ta':'Лишних объединений нет');
-      line(rep===cfg.hr,'Строки заголовка повторяются (1–'+cfg.hr+' строк)'+(rep&&rep!==cfg.hr?' — сейчас 1–'+rep:''));
+      line(rep===cfg.hr,'Строки заголовка повторяются (1–'+cfg.hr+'-я строка)'+(rep&&rep!==cfg.hr?' — сейчас 1–'+rep:''));
       line(brd==='all','Все границы');
       var cen=true; for(var r=0;r<cfg.hr;r++) for(var c=0;c<C;c++){ var x=G[r][c]; if(!x.h&&!x.c) cen=false; } line(cen,'Ячейки заголовка по центру');
       var li=document.createElement('li'); li.style.fontWeight='700'; li.style.marginTop='6px'; li.innerHTML=ok+' / '+tot+(ok===tot?' — :ik-kubok: Таблица готова! Теперь повторите в Word.':''); ul.appendChild(li); }
@@ -1015,7 +1015,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"Заголовок состоит из 2 строк. Чтобы на каждой странице выводились обе:","o":["Выделить обе строки и Repeat Header Rows","Выделить только 1-ю строку","Копировать на каждую страницу","Написать в колонтитуле"],"a":0,"e":"Повторяются выделенные строки."},
    {"q":"Превратить список измерений, разделённых Tab, в таблицу:","o":["Insert → Table → Convert Text to Table","Paste as Picture","Layout → Merge","Table Design → Borders"],"a":0,"e":"«Separate text at: Tabs»."},
    {"q":"Обновить результат формулы после изменения значения в таблице Word:","o":["F9","Enter","Ctrl+Enter","Tab"],"a":0,"e":"Поля обновляются по F9."},
-   {"q":"Норма «3,2–4,0», среднее pH 4,10. Вывод:","o":["Не соответствует","Mos","Граничное значение — соответствует","Определить нельзя"],"a":0,"e":"4,10 &gt; 4,0."}]
+   {"q":"Норма «3,2–4,0», среднее pH 4,10. Вывод:","o":["Не соответствует","Подходит","Граничное значение — соответствует","Определить нельзя"],"a":0,"e":"4,10 &gt; 4,0."}]
   </script></div>
 </section>
 
@@ -1381,7 +1381,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

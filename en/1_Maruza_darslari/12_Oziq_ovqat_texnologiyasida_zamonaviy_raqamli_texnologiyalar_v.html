@@ -659,7 +659,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"Digital twin","d":"A virtual model of a real object or process that exchanges data with it: for monitoring the state, predicting and “what if…” experiments."},
    {"t":"Blockchain","d":"A distributed ledger whose blocks are linked into a chain through hashes and whose copy is kept by many participants. It is very hard to change an entry without being noticed."},
    {"t":"Computer vision","d":"Recognizing and measuring objects from camera images: sorting fruit, checking a package label, detecting a foreign object."},
-   {"t":"Sanoat 4.0","d":"The “fourth industrial revolution” concept that combines IoT, the cloud, big data, AI, robots and digital twins in production."}
+   {"t":"Industry 4.0","d":"The “fourth industrial revolution” concept that combines IoT, the cloud, big data, AI, robots and digital twins in production."}
   ]
   </script></div>
 </section>
@@ -1036,7 +1036,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"An uncalibrated instrument reads 0.2 pH too high every time. What state is this?","o":["Repeatable but inaccurate (a systematic error)","Accurate and repeatable","A random error","No error"],"a":0,"e":"The same shift every time — a systematic error."},
    {"q":"What does “Contemporaneous” in ALCOA+ require?","o":["The result is recorded at the time of measurement","The result is written nicely","The result is deleted","The result is written later"],"a":0,"e":"Recording at the right time."},
    {"q":"What is the log that stores who changed a result, when and why?","o":["An audit trail","Backup copy","Cache","Antivirus"],"a":0,"e":"Audit trail."},
-   {"q":"Which technology compares data from a sensor in a real oven with its model to detect a drift?","o":["Digital twin","Blokcheyn","FASTA","Phishing"],"a":0,"e":"Digital twin."},
+   {"q":"Which technology compares data from a sensor in a real oven with its model to detect a drift?","o":["Digital twin","Blockchain","FASTA","Phishing"],"a":0,"e":"Digital twin."},
    {"q":"What happens if the data in one block of a blockchain is changed?","o":["Its hash changes and the link with the following blocks breaks","Nothing","All the blocks are deleted","The data is corrected automatically"],"a":0,"e":"Each block stores the previous hash."},
    {"q":"What does a blockchain not guarantee?","o":["The correctness of the data entered at the start","That a record cannot be changed unnoticed","That copies are held by many participants","The sequence of the blocks"],"a":0,"e":"Wrongly entered data is stored too."},
    {"q":"On a sorting line unfit fruit is getting into the top grade. What should be done?","o":["Bring the camera thresholds closer to the standard (make them stricter)","Speed up the conveyor","Turn off the camera","Loosen the thresholds even more"],"a":0,"e":"Many FN — the thresholds are too soft."},
@@ -1414,7 +1414,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

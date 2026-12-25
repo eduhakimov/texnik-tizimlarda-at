@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "ttat", "title": "人工智能和机器学习在生物技术中的应用", "lead": "酸奶发酵何时结束、肉是新鲜还是正在变质、哪种发酵剂菌株属于“相似”的一类——有经验的工艺员要花多年才能学会。而<b>机器学习</b>则构建能从数据中“学会”这些经验的模型。本课你将在 Python 里用小例子运行数据准备、特征提取、分类、回归和聚类算法，评估模型结果，并看到优化生物技术过程的可能性。", "duration": "2 个学时（80 分钟）", "goals": ["区分人工智能、机器学习和深度学习的概念，并举出它们在生物技术和食品领域的应用实例", "完成数据准备的各个步骤（缺失值、单位、错误测量值、归一化），并解释特征提取的思想", "在 scikit-learn 中用回归构建预测发酵时间的模型", "在模拟器中演示分类（决策树、k 近邻）和聚类（k 均值）算法的思想", "用混淆矩阵、准确率、召回率（recall）、MAE 和 R² 指标评估模型，并从食品安全的角度作出解释", "借助模型优化生物技术过程，并论证其局限性（过拟合、数据质量）"], "plan": ["应用数据准备、特征提取、分类、回归和聚类算法，评估模型结果，以及优化生物技术过程的可能性"], "file": "11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "ttat", "title": "人工智能和机器学习在生物技术中的应用", "lead": "酸奶发酵何时结束、肉是新鲜还是正在变质、哪种发酵剂菌株属于“相似”的一类——有经验的工艺员要花多年才能学会。而<b>机器学习</b>则构建能从数据中“学会”这些经验的模型。本课你将在 Python 里用小例子运行数据准备、特征提取、分类、回归和聚类算法，评估模型结果，并看到优化生物技术过程的可能性。", "duration": "2课时（80分钟）", "goals": ["区分人工智能、机器学习和深度学习的概念，并举出它们在生物技术和食品领域的应用实例", "完成数据准备的各个步骤（缺失值、单位、错误测量值、归一化），并解释特征提取的思想", "在 scikit-learn 中用回归构建预测发酵时间的模型", "在模拟器中演示分类（决策树、k 近邻）和聚类（k 均值）算法的思想", "用混淆矩阵、准确率、召回率（recall）、MAE 和 R² 指标评估模型，并从食品安全的角度作出解释", "借助模型优化生物技术过程，并论证其局限性（过拟合、数据质量）"], "plan": ["应用数据准备、特征提取、分类、回归和聚类算法，评估模型结果，以及优化生物技术过程的可能性"], "file": "11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -654,9 +654,9 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"机器学习（machine learning）","d":"AI 的分支：程序的规则不是人写的，而是模型自己从示例（数据）中“学会”的。"},
    {"t":"特征（feature）","d":"输入模型的可测量属性：温度、发酵剂用量、酸度、颜色、气体传感器读数。"},
    {"t":"目标（target, label）","d":"模型需要预测的值：发酵时间（数值）或“接收 / 拒收”（类别）。"},
-   {"t":"Klassifikatsiya","d":"把对象划归到预先已知的若干类别之一：牛奶“接收”或“拒收”，肉“新鲜”或“变质”。"},
-   {"t":"Regressiya","d":"预测连续的数值：发酵时间、产品得率、保质期。"},
-   {"t":"Klasterlash","d":"把类别事先未知的对象按相似性分成若干组（无监督学习）。"},
+   {"t":"分类","d":"把对象划归到预先已知的若干类别之一：牛奶“接收”或“拒收”，肉“新鲜”或“变质”。"},
+   {"t":"回归","d":"预测连续的数值：发酵时间、产品得率、保质期。"},
+   {"t":"聚类","d":"把类别事先未知的对象按相似性分成若干组（无监督学习）。"},
    {"t":"训练集和测试集","d":"数据分成两部分：模型在第一部分上学习，在第二部分——此前没见过的示例——上检验。"},
    {"t":"过拟合（overfitting）","d":"模型把训练样本“死记硬背”，在新数据上表现很差。在数据少且有噪声时很常见。"},
    {"t":"混淆矩阵（confusion matrix）","d":"按类别展示分类器正确和错误回答的表格：TP、FP、FN、TN。"}
@@ -956,7 +956,7 @@ for k in range(km.n_clusters):
   <div class="callout warn"><span class="ct">AI 的局限</span><p>1) 模型不可能比数据更好：有偏差或数据太少——模型就是错的。2) 在学过的范围之外（外推）会出错。3) “黑箱”模型难以解释，而在食品安全中，决策必须能够说明理由。4) 最终的责任在专业人员。</p></div>
 
   <div class="w-match" data-title="任务与算法类型"><script type="application/json">
-  [["预测批次多少小时做好","Regressiya"],["把肉分为“新鲜 / 变质”","Klassifikatsiya"],["按相似性对未知菌株分组","Klasterlash"],["衡量分类器找出了多少真正变质的产品","召回率（recall）"],["衡量回归平均偏差多少小时","MAE"],["模型死记训练数据，在新数据上表现差","过拟合"]]
+  [["预测批次多少小时做好","回归"],["把肉分为“新鲜 / 变质”","分类"],["按相似性对未知菌株分组","聚类"],["衡量分类器找出了多少真正变质的产品","召回率（recall）"],["衡量回归平均偏差多少小时","MAE"],["模型死记训练数据，在新数据上表现差","过拟合"]]
   </script></div>
 
   <div class="w-tf" data-title="快速检查：主题 11.1"><script type="application/json">
@@ -1008,14 +1008,14 @@ for k in range(km.n_clusters):
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 11 结业测试"><script type="application/json">
   [{"q":"AI 中不由人编写程序规则、而是从数据中学习的分支叫什么？","o":["机器学习","数据库","SCADA","加密"],"a":0,"e":"Machine learning."},
-   {"q":"把牛奶分为“接收 / 拒收”属于哪种任务类型？","o":["Klassifikatsiya","Regressiya","Klasterlash","Normallashtirish"],"a":0,"e":"结果是预先已知的类别之一。"},
+   {"q":"把牛奶分为“接收 / 拒收”属于哪种任务类型？","o":["分类","回归","聚类","归一化"],"a":0,"e":"结果是预先已知的类别之一。"},
    {"q":"把类别未知的菌株按相似性分组，用哪种方法？","o":["聚类（例如 k 均值）","线性回归","决策树","混淆矩阵"],"a":0,"e":"无监督学习。"},
    {"q":"实验室日志里写着 pH = 45。数据准备时应怎么处理？","o":["标记为超出物理界限，检查或剔除","原样交给模型","乘以 45","删除所有 pH"],"a":0,"e":"pH 在 0–14 范围内。"},
-   {"q":"模型应在哪个数据集上评估？","o":["训练时没用到的测试集","训练集","哪里都不评估","只在新生产的产品上，不预先评估"],"a":0,"e":"此前没见过的数据——诚实的评价。"},
+   {"q":"模型应在哪个数据集上评估？","o":["训练时没用到的测试集","训练集","任何地方都不","只在新生产的产品上，不预先评估"],"a":0,"e":"此前没见过的数据——诚实的评价。"},
    {"q":"“真正变质的批次中找出了多少”——这是哪个指标？","o":["召回率（recall）","精确率（precision）","R²","MAE"],"a":0,"e":"TP / (TP + FN)。"},
    {"q":"在食品安全中，哪种错误最危险？","o":["FN——变质产品被当成“新鲜”放行","FP——好批次被重新检验","TN","TP"],"a":0,"e":"FN——危险产品流向消费者。"},
    {"q":"显示回归模型平均偏差多少个单位的指标是？","o":["MAE","Recall","Precision","k"],"a":0,"e":"Mean Absolute Error."},
-   {"q":"模型死记训练样本，在新数据上表现差，这叫什么？","o":["过拟合（overfitting）","Normallashtirish","Klasterlash","特征提取"],"a":0,"e":"在数据少且有噪声时很常见。"},
+   {"q":"模型死记训练样本，在新数据上表现差，这叫什么？","o":["过拟合（overfitting）","归一化","聚类","特征提取"],"a":0,"e":"在数据少且有噪声时很常见。"},
    {"q":"把在 37–45 °C 下训练的发酵模型用于 60 °C，为什么危险？","o":["这是外推：模型不了解这个范围，实际过程中细菌可能死亡","模型在 60 °C 时更准确","因为 60 是偶数","不危险"],"a":0,"e":"模型只在学过的范围内可靠。"}]
   </script></div>
 </section>
@@ -1244,7 +1244,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1258,7 +1258,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1390,7 +1390,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

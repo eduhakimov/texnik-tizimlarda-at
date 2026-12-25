@@ -804,9 +804,9 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <div class="w-quiz" data-title="7. Recognizing errors" data-desc="What do Excel error codes mean?"><script type="application/json">
   [{"q":"#DIV/0! appeared in the share column. Most likely cause:","o":["The total cell is empty, or the reference has shifted to an empty cell","The font is too large","The number is negative","The file is protected"],"a":0,"e":"The divisor is 0 — often a reference that shifted when $ was forgotten."},
-   {"q":"#NAME? — =B5*Partya/100 formulasida:","o":["The name is misspelled (Partya instead of Partiya)","Division by zero","The column is too narrow","The text is too long"],"a":0,"e":"A name or function that Excel does not recognize."},
+   {"q":"#NAME? in the formula =B5*Partya/100:","o":["The name is misspelled (Partya instead of Partiya)","Division by zero","The column is too narrow","The text is too long"],"a":0,"e":"A name or function that Excel does not recognize."},
    {"q":"A cell shows ######:","o":["The column is too narrow to show the result — widen it","The formula is wrong","Virus","The cell is protected"],"a":0,"e":"Double-click the column border — AutoFit."},
-   {"q":"#REF! — after copying:","o":["The reference shifted to a cell that does not exist (for example, row 0) or the source was deleted","The number is too large","The name is missing","Multiplying by text"],"a":0,"e":"For example, the =B1 formula in A1 cannot be moved up one row."}]
+   {"q":"#REF! — after copying:","o":["The reference shifted to a cell that does not exist (for example, row 0) or the source was deleted","The number is very large","The name is missing","Multiplying by text"],"a":0,"e":"For example, the =B1 formula in A1 cannot be moved up one row."}]
   </script></div>
 </section>
 
@@ -1388,7 +1388,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

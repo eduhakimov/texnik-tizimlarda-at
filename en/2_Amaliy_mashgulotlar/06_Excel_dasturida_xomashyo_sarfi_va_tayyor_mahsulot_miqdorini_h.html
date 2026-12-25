@@ -1257,13 +1257,13 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   /* 2-varaq: kefir rejasi */
   XL(document.querySelector('#a06-s2 .a06-host'), {p:'a06x', key:'a06-s2', cols:4, rows:13, w:{A:200},
     data:{A1:'Day',B1:'Plan, t',C1:'Raw milk, kg',D1:'Sisternalar',
-      A2:'Dushanba',B2:12, A3:'Seshanba',B3:14.5, A4:'Chorshanba',B4:11, A5:'Payshanba',B5:16, A6:'Juma',B6:18.5, A7:'Shanba',B7:9, A8:'Total',
+      A2:'Monday',B2:12, A3:'Seshanba',B3:14.5, A4:'Chorshanba',B4:11, A5:'Payshanba',B5:16, A6:'Juma',B6:18.5, A7:'Shanba',B7:9, A8:'Total',
       A10:'Consumption norm, kg/t',B10:1015, A11:'Tanker capacity, kg',B11:6000, A12:'Average daily plan, t', A13:'Largest daily demand, kg'},
     free:['B10','B11'], hl:['C2','C3','C4','C5','C6','C7','D2','D3','D4','D5','D6','D7','B8','C8','B12','B13'],
     tasks:[
       {t:'Raw milk demand (C2:C7)', d:'', range:'C2:C7', need:/\$B\$10/i, needMsg:'the norm cell is absolute: $B$10', exp:function(g,r){ return g('B'+r)*g('B10'); }},
       {t:'Number of tankers (D2:D7)', d:'', range:'D2:D7', fn:/ROUNDUP\(/i, fnMsg:'round up with ROUNDUP', need:/\$B\$11/i, needMsg:'the tanker capacity is absolute: $B$11', exp:function(g,r){ return RU(g('B'+r)*g('B10')/g('B11'),0); }},
-      {t:'Weekly total (B8:C8)', d:'', range:'B8:C8', fn:/SUM\(/i, fnMsg:'use the SUM function', exp:function(g,r,a){ var s=0; for(var k=2;k<=7;k++) s+=g('B'+k)*(a.charAt(0)==='C'?g('B10'):1); return s; }},
+      {t:'Weekly total (B8:C8)', d:'', range:'B8:C8', fn:/SUM\(/i, fnMsg:'Use the SUM function', exp:function(g,r,a){ var s=0; for(var k=2;k<=7;k++) s+=g('B'+k)*(a.charAt(0)==='C'?g('B10'):1); return s; }},
       {t:'Average and largest (B12:B13)', d:'', range:'B12:B13', exp:function(g,r){ var s=0,mx=0; for(var k=2;k<=7;k++){ s+=g('B'+k); mx=Math.max(mx,g('B'+k)*g('B10')); } return r===12?R(s/6,2):mx; }}
     ]});
   /* 3-varaq: smena hisobotlari */
@@ -1275,8 +1275,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     tasks:[
       {t:'Consumption by norm (C2:C7)', d:'', range:'C2:C7', need:/\$B\$9/i, needMsg:'the norm cell is absolute: $B$9', exp:function(g,r){ return g('B'+r)*g('B9')/1000; }},
       {t:'Deviation, % (E2:E7)', d:'', range:'E2:E7', fn:/ROUND\(/i, fnMsg:'With ROUND to 2 decimal places', exp:function(g,r){ var n=g('B'+r)*g('B9')/1000; return R((g('D'+r)-n)/n*100,2); }},
-      {t:'Status (F2:F7)', d:'', range:'F2:F7', fn:/IF\(/i, fnMsg:'use the IF function', need:/\$B\$10/i, needMsg:'the permitted cell is absolute: $B$10', exp:function(g,r){ var n=g('B'+r)*g('B9')/1000, e=R((g('D'+r)-n)/n*100,2); return e>g('B10')?'Ortiqcha sarf':'Normal'; }},
-      {t:'Number of excess-consumption shifts (B12)', d:'', range:'B12', fn:/COUNTIF\(/i, fnMsg:'use the COUNTIF function', exp:function(g){ var k=0; for(var r=2;r<=7;r++){ var n=g('B'+r)*g('B9')/1000, e=R((g('D'+r)-n)/n*100,2); if(e>g('B10')) k++; } return k; }}
+      {t:'Status (F2:F7)', d:'', range:'F2:F7', fn:/IF\(/i, fnMsg:'Use the IF function', need:/\$B\$10/i, needMsg:'the permitted cell is absolute: $B$10', exp:function(g,r){ var n=g('B'+r)*g('B9')/1000, e=R((g('D'+r)-n)/n*100,2); return e>g('B10')?'Overconsumption':'Normal'; }},
+      {t:'Number of excess-consumption shifts (B12)', d:'', range:'B12', fn:/COUNTIF\(/i, fnMsg:'Use the COUNTIF function', exp:function(g){ var k=0; for(var r=2;r<=7;r++){ var n=g('B'+r)*g('B9')/1000, e=R((g('D'+r)-n)/n*100,2); if(e>g('B10')) k++; } return k; }}
     ]});
   /* 4-varaq: bug hunt */
   XL(document.querySelector('#a06-s4 .a06-host'), {p:'a06x', key:'a06-s4', cols:4, rows:7, w:{A:170},
@@ -1618,7 +1618,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

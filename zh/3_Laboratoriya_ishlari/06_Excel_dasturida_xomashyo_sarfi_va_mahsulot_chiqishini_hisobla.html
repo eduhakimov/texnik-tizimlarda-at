@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L06", "kind": "laboratoriya", "num": 6, "prog": "ttat", "title": "在Excel中计算原料消耗和产品得率", "lead": "10 吨番茄能出多少番茄酱，剩下的 8 吨“去了哪里”？今天以罐头车间为例，你将编制<b>物料平衡</b>：逐工序的损失、通过<b>干物质平衡</b>求出蒸发的水量和番茄酱质量、产品得率（%）以及原料消耗定额。先在“平衡面板”中做试验，然后在 Excel 练习器中用公式计算，并用 IF 函数把班次审核自动化。", "duration": "2 个学时（80 分钟）", "goals": ["编制物料平衡方程（投入 = 成品 + 废料 + 蒸发的水 + 损失），并在 Excel 中检查平衡差", "用公式计算逐工序损失链（投入 → 损失 → 产出 → 下一工序投入）", "通过干物质平衡求出浓缩产品（番茄酱）的质量和蒸发的水量", "计算产品得率（%）、损失占比和原料消耗定额（kg/t）", "在由计划反推所需原料时使用 PRODUCT，在班次审核中使用 IF 函数"], "plan": ["在Excel中计算原料消耗和产品得率"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L06", "kind": "laboratoriya", "num": 6, "prog": "ttat", "title": "在Excel中计算原料消耗和产品得率", "lead": "10 吨番茄能出多少番茄酱，剩下的 8 吨“去了哪里”？今天以罐头车间为例，你将编制<b>物料平衡</b>：逐工序的损失、通过<b>干物质平衡</b>求出蒸发的水量和番茄酱质量、产品得率（%）以及原料消耗定额。先在“平衡面板”中做试验，然后在 Excel 练习器中用公式计算，并用 IF 函数把班次审核自动化。", "duration": "2课时（80分钟）", "goals": ["编制物料平衡方程（投入 = 成品 + 废料 + 蒸发的水 + 损失），并在 Excel 中检查平衡差", "用公式计算逐工序损失链（投入 → 损失 → 产出 → 下一工序投入）", "通过干物质平衡求出浓缩产品（番茄酱）的质量和蒸发的水量", "计算产品得率（%）、损失占比和原料消耗定额（kg/t）", "在由计划反推所需原料时使用 PRODUCT，在班次审核中使用 IF 函数"], "plan": ["在Excel中计算原料消耗和产品得率"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -822,7 +822,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>测验：先预测，再检验</h3>
   <div class="w-trials" data-title="对平衡的预测"><script type="application/json">
   [{"t":"链式损失","task":"<p>10 000 kg 番茄；挑选 3 %，打浆 6 %（没有其他损失）。</p>","predict":{"q":"打浆之后还剩多少 kg？","o":["9 118 kg","9 100 kg","9 400 kg","9 700 kg"],"a":0},"result":"10 000 × 0,97 × 0,94 = <b>9 118 kg</b>","why":"第二次损失是相对于 9 700 kg 计算的：9 700 × 6 % = 582 kg。","more":"把百分比相加（9 %）来计算会产生 18 kg 的误差 — 一个班次里很小，一个季度就是几吨。"},
-   {"t":"QM balansi","task":"<p>浆的质量 9 000 kg，DM 5 %。番茄酱浓缩到 DM 30 %。</p>","predict":{"q":"番茄酱的质量？","o":["1 500 kg","1 800 kg","2 700 kg","450 kg"],"a":0},"result":"9 000 × 5 / 30 = <b>1 500 kg</b>","why":"干物质 450 kg 不变：450 / 0,30 = 1 500。","more":"蒸发的水：9 000 − 1 500 = 7 500 kg。"},
+   {"t":"干物质平衡","task":"<p>浆的质量 9 000 kg，DM 5 %。番茄酱浓缩到 DM 30 %。</p>","predict":{"q":"番茄酱的质量？","o":["1 500 kg","1 800 kg","2 700 kg","450 kg"],"a":0},"result":"9 000 × 5 / 30 = <b>1 500 kg</b>","why":"干物质 450 kg 不变：450 / 0,30 = 1 500。","more":"蒸发的水：9 000 − 1 500 = 7 500 kg。"},
    {"t":"被遗忘的 $","task":"<p>C5：<code>=B1</code>，C6：<code>=E5</code>。有人把 C5 也向下复制，覆盖到了 C6。</p>","predict":{"q":"C6 中会怎样？","o":["=B2 — 浆中的 DM（5）成了投入","=B1 — 正确","=E5 — 不变","#REF!"],"a":0},"result":"<code>=B2</code> → 投入变成 5 kg — 整条链都乱了。","why":"相对引用向下移动了。","more":"C5 中用 <code>=$B$1</code> 或名称；而 C6:C8 中相对的 <code>=E5</code> 是正确的 — 两种公式，两种引用。"},
    {"t":"消耗定额","task":"<p>一个班次中，24 000 kg 番茄得到 4 200 kg 番茄酱。</p>","predict":{"q":"消耗定额（kg/t）？","o":["≈ 5 714 kg/t","≈ 175 kg/t","4 200 kg/t","≈ 17,5 kg/t"],"a":0},"result":"24 000 / 4 200 × 1 000 ≈ <b>5 714 kg/t</b>","why":"每吨番茄酱消耗了这么多番茄。","more":"而得率是 4 200 / 24 000 × 100 = 17,5 %。消耗定额和得率互为倒数关系：1000 / 0,175。"}]
   </script></div>
@@ -862,14 +862,14 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [{"q":"6 000 kg 浆（DM 4,8 %）浓缩到 24 %。番茄酱质量？","o":["1 200 kg","1 440 kg","2 880 kg","1 250 kg"],"a":0,"e":"6 000 × 4,8 / 24 = 1 200."},
    {"q":"要得到 1 000 kg 番茄酱（DM 30 %），需要多少 DM 为 5 % 的浆？","o":["6 000 kg","5 000 kg","1 500 kg","3 000 kg"],"a":0,"e":"1 000 × 30 / 5 = 6 000."},
    {"q":"上面这种情况下蒸发的水是多少？","o":["5 000 kg","6 000 kg","1 000 kg","4 000 kg"],"a":0,"e":"6 000 − 1 000 = 5 000."},
-   {"q":"DM 平衡对哪个过程最重要？","o":["蒸发（浓缩）和干燥","清洗","挑选","Tortish"],"a":0,"e":"这些过程中主要是水跑掉，干物质保留。"}]
+   {"q":"DM 平衡对哪个过程最重要？","o":["蒸发（浓缩）和干燥","清洗","挑选","称量"],"a":0,"e":"这些过程中主要是水跑掉，干物质保留。"}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Excel 工具" data-desc="需要哪个工具或函数？"><script type="application/json">
   [{"q":"把几个单元格中的系数相乘：","o":["=PRODUCT(C5:C8)","=SUM(C5:C8)","=C5:C8*","=MULTIPLY(C5:C8)"],"a":0,"e":"PRODUCT — 乘积。"},
-   {"q":"“如果 DM 损失不超过 1,5 % — Me’yorda（正常），否则 — Tekshirish kerak（需检查）”：","o":["=IF(D10<=D11;\"Me’yorda\";\"Tekshirish kerak\")","=SUM(D10;D11)","=ROUND(D10;1)","=IF(D10;D11)"],"a":0,"e":"IF(条件; 为真时; 为假时)。"},
+   {"q":"“如果 DM 损失不超过 1,5 % — Me’yorda（正常），否则 — Tekshirish kerak（需检查）”：","o":["=IF(D10<=D11;\"Me’yorda\";\"检查 kerak\")","=SUM(D10;D11)","=ROUND(D10;1)","=IF(D10;D11)"],"a":0,"e":"IF(条件; 为真时; 为假时)。"},
    {"q":"求得率为 18 % 时所需的番茄酱 DM：","o":["Data → What-If Analysis → Goal Seek","Data → Sort","Insert → Chart","Review → Protect Sheet"],"a":0,"e":"Goal Seek 会调整输入值，使其达到目标结果。"},
-   {"q":"以占比的形式显示质量分布（废料、水、番茄酱），合适的图表：","o":["饼图（Pie）或 100% 堆积柱形图","折线图（Line）","散点图（Scatter）","Gistogramma"],"a":0,"e":"整体的各部分 — Pie / 100% Stacked。"}]
+   {"q":"以占比的形式显示质量分布（废料、水、番茄酱），合适的图表：","o":["饼图（Pie）或 100% 堆积柱形图","折线图（Line）","散点图（Scatter）","直方图"],"a":0,"e":"整体的各部分 — Pie / 100% Stacked。"}]
   </script></div>
 </section>
 
@@ -987,7 +987,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         tbl.appendChild(tr); }
       w.querySelector('[data-a="sf"]').className=showF?'on':''; }
     function pick(ref){ act=ref; w.querySelector('.x-ad').textContent=ref; inp.value=cells[ref]===undefined?'':cells[ref]; render(); if(EDIT.indexOf(ref)<0) say('这个单元格是给定数据（受保护）。请填写黄色单元格。',''); else say('在公式栏中输入并按 Enter。',''); }
-    function commit(){ if(!act){ say('请先选择单元格。','bad'); return; } if(EDIT.indexOf(act)<0){ say(':ik-qulf: 这个单元格受保护。','bad'); return; }
+    function commit(){ if(!act){ say('请先选择一个单元格。','bad'); return; } if(EDIT.indexOf(act)<0){ say(':ik-qulf: 这个单元格受保护。','bad'); return; }
       var v=inp.value.trim(); if(v.charAt(0)==='=') v='='+up(v.slice(1)).replace(/\s+(?=(?:[^"]*"[^"]*")*[^"]*$)/g,'');
       cells[act]=v; render(); var r=val(act); if(isErr(r)) say(':ik-ogoh: '+act+' = '+r.e+' — 请检查公式。','bad'); else say(':ik-ok: '+act+' = '+fmt(r),'ok'); }
     function fill(){ if(!act){ say('请先选择源单元格。','bad'); return; } var src=cells[act]; if(!src||String(src).charAt(0)!=='='){ say('源单元格中没有公式。','bad'); return; }
@@ -1057,7 +1057,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   if(e3){ var c3={A1:'班次审核 · 番茄酱',A3:'指标',B3:'质量，kg',C3:'DM，%',D3:'DM，kg',A4:'进厂番茄',B4:'24000',C4:'5.2',A5:'废料（挑选、果皮、种子）',B5:'2160',C5:'7',A6:'成品番茄酱',B6:'4100',C6:'26',A8:'蒸发的水和其他损失，kg',A9:'DM 损失，kg',A10:'DM 损失，%',A11:'允许的 DM 损失，%',D11:'1.5',A12:'小结',A13:'番茄酱得率，%'};
     XL(e3,{title:'审核 · 晚班',cols:4,rows:13,cells:c3,edit:'D4:D6,B8,D9:D10,D12:D13',hd:['A3','B3','C3','D3'],fill:6,win:'审核已自动化 — Boss 被击败！',
       check:function(S){ var R=[];
-        function run(B4,C4,B5,C5,B6,C6){ var d4=B4*C4/100, d5=B5*C5/100, d6=B6*C6/100, d9=d4-d5-d6, d10=d9/d4*100; return {q:S.near(S.v('D4'),d4,0.01)&&S.near(S.v('D5'),d5,0.01)&&S.near(S.v('D6'),d6,0.01), w:S.near(S.v('B8'),B4-B5-B6,0.01), l:S.near(S.v('D9'),d9,0.01)&&S.near(S.v('D10'),d10,0.006), x:S.s('D12').toLowerCase().replace(/['‘`ʼ]/g,'’').trim()===(d10<=1.5?'me’yorda':'tekshirish kerak'), y:S.near(S.v('D13'),B6/B4*100,0.006)}; }
+        function run(B4,C4,B5,C5,B6,C6){ var d4=B4*C4/100, d5=B5*C5/100, d6=B6*C6/100, d9=d4-d5-d6, d10=d9/d4*100; return {q:S.near(S.v('D4'),d4,0.01)&&S.near(S.v('D5'),d5,0.01)&&S.near(S.v('D6'),d6,0.01), w:S.near(S.v('B8'),B4-B5-B6,0.01), l:S.near(S.v('D9'),d9,0.01)&&S.near(S.v('D10'),d10,0.006), x:S.s('D12').toLowerCase().replace(/['‘`ʼ]/g,'’').trim()===(d10<=1.5?'正常':'需要核查'), y:S.near(S.v('D13'),B6/B4*100,0.006)}; }
         var g=run(24000,5.2,2160,7,4100,26);
         R.push([g.q,'D4:D6 — 干物质，kg（质量 × DM / 100）']);
         R.push([g.w,'B8 — 蒸发的水和其他损失']);
@@ -1303,7 +1303,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1317,7 +1317,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1449,7 +1449,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

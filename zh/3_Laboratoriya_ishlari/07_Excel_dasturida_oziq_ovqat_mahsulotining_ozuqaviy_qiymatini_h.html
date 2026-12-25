@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L07", "kind": "laboratoriya", "num": 7, "prog": "ttat", "title": "在Excel中计算食品产品的营养价值", "lead": "每个包装上的“每 100 g 产品中：蛋白质……g，脂肪……g，碳水化合物……g，能量……kcal”是谁、怎么算出来的？在这次实验课中，你将以工艺员的身份，从配方出发，用 Excel 公式计算<b>营养价值</b>：4/9/4 系数、SUMPRODUCT（СУММПРОИЗВ）、每 100 g 和每份的数值、取整。一切都在浏览器里的迷你 Excel 练习器中练习，并有自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["根据产品中蛋白质、脂肪和碳水化合物的含量，用 4/9/4 kcal/g（17/37/17 kJ/g）系数计算能量值", "考虑配方中每种原料的占比，用 SUM 和 SUMPRODUCT 函数求出整批产品营养成分的总量", "考虑烘烤或煮制时的质量损失，求出成品每 100 g 和每份的营养价值", "正确使用相对与绝对引用（$B$9）、ROUND（ОКРУГЛ）和数据验证（Data Validation）工具", "根据计算结果准备产品标签（etiketka）上的营养成分表", "按规定格式撰写实验课报告"], "plan": ["在Excel中计算食品产品的营养价值"], "file": "07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L07", "kind": "laboratoriya", "num": 7, "prog": "ttat", "title": "在Excel中计算食品产品的营养价值", "lead": "每个包装上的“每 100 g 产品中：蛋白质……g，脂肪……g，碳水化合物……g，能量……kcal”是谁、怎么算出来的？在这次实验课中，你将以工艺员的身份，从配方出发，用 Excel 公式计算<b>营养价值</b>：4/9/4 系数、SUMPRODUCT（СУММПРОИЗВ）、每 100 g 和每份的数值、取整。一切都在浏览器里的迷你 Excel 练习器中练习，并有自动检查。", "duration": "2课时（80分钟）", "goals": ["根据产品中蛋白质、脂肪和碳水化合物的含量，用 4/9/4 kcal/g（17/37/17 kJ/g）系数计算能量值", "考虑配方中每种原料的占比，用 SUM 和 SUMPRODUCT 函数求出整批产品营养成分的总量", "考虑烘烤或煮制时的质量损失，求出成品每 100 g 和每份的营养价值", "正确使用相对与绝对引用（$B$9）、ROUND（ОКРУГЛ）和数据验证（Data Validation）工具", "根据计算结果准备产品标签（etiketka）上的营养成分表", "按规定格式撰写实验课报告"], "plan": ["在Excel中计算食品产品的营养价值"], "file": "07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -653,7 +653,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"营养价值（nutritional value）","d":"产品中蛋白质、脂肪、碳水化合物、维生素和矿物质的含量以及能量值。标签上通常按每 100 g（100 ml）产品给出。"},
    {"t":"能量值（热量）","d":"产品在体内消化时释放的能量：kcal 或 kJ。1 kcal = 4,184 kJ。"},
    {"t":"Atwater 系数","d":"通用的能量系数：蛋白质 — 4 kcal/g，脂肪 — 9 kcal/g，碳水化合物 — 4 kcal/g（17、37、17 kJ/g）。以美国学者 W. Atwater 命名。"},
-   {"t":"Retseptura","d":"制作产品所需的原料种类及其质量（或比例）清单。是营养价值计算的原始数据。"},
+   {"t":"配方","d":"制作产品所需的原料种类及其质量（或比例）清单。是营养价值计算的原始数据。"},
    {"t":"成品得率（vyxod）","d":"热处理后的质量。烘烤、煮制时水分流失 — 换算到 100 g 时要除以这个质量。"},
    {"t":"SUMPRODUCT（СУММПРОИЗВ）","d":"把两个（或更多）区域的对应元素相乘后求和：正适合计算“质量 × 含量”之和。"},
    {"t":"绝对引用（$B$9）","d":"复制公式时不会改变的单元格地址。用 F4 键设置。例如成品质量所在的单元格。"},
@@ -813,8 +813,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-trials" data-title="预测结果"><script type="application/json">
   [{"t":"复制相对引用时","task":"<p>F2 单元格中是 <code>=B2*C2/100</code>。这个单元格被复制到 F5（Ctrl+C → Ctrl+V）。</p>","predict":{"q":"F5 中会是什么公式？","o":["=B2*C2/100","=B5*C5/100","=E5*F5/100","#REF!"],"a":1},"result":"<code>=B5*C5/100</code>","why":"相对引用相对于复制到的位置移动：向下 3 行 — 行号也加 3。","more":"所以写一个公式再向下填充就够了。"},
    {"t":"没有绝对引用的重新换算","task":"<p>B10 中是 <code>=B8/B9*100</code>（kcal/100 g）。你把它复制到 C10，想得到每 100 g 的蛋白质（假设 C8 中是蛋白质合计）。</p>","predict":{"q":"C10 中会怎样？","o":["=C8/B9*100 — 正确","=C8/C9*100 — C9 为空，结果 #DIV/0!","=B8/B9*100 — 不变","#NAME?"],"a":1},"result":"<code>=C8/C9*100</code> → <b>#DIV/0!</b>","why":"B9 是相对引用，所以移到了 C9，而 C9 为空（0）— 出现被零除错误。","more":"解决办法：<code>=B8/$B$9*100</code>。输入公式时，在 B9 上按 <b>F4</b>。"},
-   {"t":"文本形式的数字","task":"<p>从互联网复制来的成分表中，C3 单元格里的 <code>10.3</code> 靠左对齐（俄语版 Excel）。F3：<code>=B3*C3/100</code>。</p>","predict":{"q":"会怎样？","o":["计算正确","#VALUE! (ЗНАЧ!) xatosi","得 0","得 10,3"],"a":1},"result":"<b>#VALUE!</b>（#ЗНАЧ!）","why":"在俄语设置中小数符号是逗号。<code>10.3</code> 不被识别为数字，而被当作文本（所以靠左对齐）；文本不能相乘。","more":"<b>Home → Editing → Find &amp; Select → Replace</b>：把“.”替换为“,”，或用 <b>Data → Text to Columns</b> 指定小数分隔符。"},
-   {"t":"无脂产品","task":"<p>发酵饮品：每 100 g 含蛋白质 3,0 g，脂肪 0,05 g，碳水化合物 4,0 g。标签上写取整后的 kcal。</p>","predict":{"q":"每 100 g 的能量大约是多少？","o":["28 kkal","31 kkal","45 kkal","7 kkal"],"a":0},"result":"4·3 + 9·0,05 + 4·4 = 12 + 0,45 + 16 = <b>28,45 ≈ 28 kcal</b>","why":"即使脂肪很少也要乘以 9；这里它只贡献 0,45 kcal。","more":"在低脂乳制品中，能量主要来自乳糖（碳水化合物）和蛋白质。"}]
+   {"t":"文本形式的数字","task":"<p>从互联网复制来的成分表中，C3 单元格里的 <code>10.3</code> 靠左对齐（俄语版 Excel）。F3：<code>=B3*C3/100</code>。</p>","predict":{"q":"会怎样？","o":["计算正确","#VALUE! 错误","得 0","得 10,3"],"a":1},"result":"<b>#VALUE!</b>（#ЗНАЧ!）","why":"在俄语设置中小数符号是逗号。<code>10.3</code> 不被识别为数字，而被当作文本（所以靠左对齐）；文本不能相乘。","more":"<b>Home → Editing → Find &amp; Select → Replace</b>：把“.”替换为“,”，或用 <b>Data → Text to Columns</b> 指定小数分隔符。"},
+   {"t":"无脂产品","task":"<p>发酵饮品：每 100 g 含蛋白质 3,0 g，脂肪 0,05 g，碳水化合物 4,0 g。标签上写取整后的 kcal。</p>","predict":{"q":"每 100 g 的能量大约是多少？","o":["28 千卡","31 千卡","45 千卡","7 千卡"],"a":0},"result":"4·3 + 9·0,05 + 4·4 = 12 + 0,45 + 16 = <b>28,45 ≈ 28 kcal</b>","why":"即使脂肪很少也要乘以 9；这里它只贡献 0,45 kcal。","more":"在低脂乳制品中，能量主要来自乳糖（碳水化合物）和蛋白质。"}]
   </script></div>
 </section>
 
@@ -890,7 +890,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <div><span class="e">:ik-yurak:</span><b>营养食堂</b>医院和学校食堂在规划每份热量时也使用同样的计算。</div>
   </div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"每 100 g 产品含蛋白质 10 g，脂肪 10 g，碳水化合物 50 g。能量？","o":["330 kkal","280 kkal","700 kkal","170 kkal"],"a":0,"e":"40 + 90 + 200 = 330 kcal。"},
+  [{"q":"每 100 g 产品含蛋白质 10 g，脂肪 10 g，碳水化合物 50 g。能量？","o":["330 千卡","280 千卡","700 千卡","170 千卡"],"a":0,"e":"40 + 90 + 200 = 330 kcal。"},
    {"q":"烘烤时质量从 1000 g 减到 850 g。每 100 g 的热量如何变化？","o":["≈ 增加 1,18 倍","≈ 减少 15 %","不变","增加一倍"],"a":0,"e":"成分守恒，质量变为 0,85 倍：1/0,85 ≈ 1,18。"},
    {"q":"如果把公式 <code>=B8/$B$9*100</code> 复制到右边的单元格，会怎样？","o":["=C8/$B$9*100","=C8/$C$9*100","=B8/$B$9*100","=C9/$B$10*100"],"a":0,"e":"相对部分（B8）移动，绝对部分（$B$9）不变。"},
    {"q":"在俄语版 Excel 中，把每份能量取整到整数的正确写法是哪个？","o":["=ОКРУГЛ(B12;0)","=ROUND(B12,0)","=ОКРУГЛ(B12.0)","=ОКРУГЛ B12"],"a":0,"e":"在俄语界面中，函数名和参数分隔符（;）都是本地化的。"},
@@ -1086,7 +1086,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       if(a in tmap){ msg.innerHTML='任务'+(tmap[a]+1)+': '+cfg.tasks[tmap[a]].txt; inp.focus(); }
       else msg.innerHTML=':ik-qulf: '+a+' 受保护。查看方法：<code>'+(data[a]||'（空）').replace(/</g,'&lt;')+'</code>';
     }
-    function commit(){ if(!sel) { msg.textContent='请先选择单元格。'; return; }
+    function commit(){ if(!sel) { msg.textContent='请先选择一个单元格。'; return; }
       if(!(sel in tmap)){ msg.innerHTML=':ik-qulf: 这个单元格受保护 — 只能修改黄色单元格。'; return; }
       var v=inp.value.trim(); if(v.charAt(0)==='+') v='='+v.slice(1); data[sel]=v; render();
       var ev=evaluate(data).get(sel); msg.innerHTML=sel+' = <b>'+(ev&&ev.err?ev.err:fmt(ev))+'</b>'+(ev&&ev.err?' — 请检查公式。':'');
@@ -1327,7 +1327,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1341,7 +1341,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1473,7 +1473,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L11", "kind": "laboratoriya", "num": 11, "prog": "ttat", "title": "在食品技术中使用信息安全工具", "lead": "食品企业最值钱的“配方”不只存放在保险柜里——它也存放在电脑上：配方文件、实验室日志、供应商数据库、会计账目。一个弱密码或一个被打开的“发票.zip”就足以让它们丢失。在这次实验课中，你将真实配置各种安全工具——密码管理器、双重身份验证、BitLocker、Microsoft Defender、3-2-1 备份——并在浏览器控制台中测量密码强度、验证 TOTP 验证码、制定备份计划，以及对钓鱼邮件进行分拣。", "duration": "2 个学时（80 分钟）", "goals": ["学会根据长度和字符集（熵）评估密码强度，并设计强密码或口令短语（passphrase）", "学会设置密码管理器（KeePassXC 或 Bitwarden）和双重身份验证（2FA、TOTP）", "学会在 Windows 中管理 BitLocker 加密、Microsoft Defender 扫描、防火墙和更新", "学会为企业数据制定符合 3-2-1 规则的备份计划并测试恢复", "学会识别钓鱼邮件和消息的特征并采取正确的行动", "学会把计算机安全审计的结果整理成报告"], "plan": ["在食品技术中使用信息安全工具"], "file": "11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L11", "kind": "laboratoriya", "num": 11, "prog": "ttat", "title": "在食品技术中使用信息安全工具", "lead": "食品企业最值钱的“配方”不只存放在保险柜里——它也存放在电脑上：配方文件、实验室日志、供应商数据库、会计账目。一个弱密码或一个被打开的“发票.zip”就足以让它们丢失。在这次实验课中，你将真实配置各种安全工具——密码管理器、双重身份验证、BitLocker、Microsoft Defender、3-2-1 备份——并在浏览器控制台中测量密码强度、验证 TOTP 验证码、制定备份计划，以及对钓鱼邮件进行分拣。", "duration": "2课时（80分钟）", "goals": ["学会根据长度和字符集（熵）评估密码强度，并设计强密码或口令短语（passphrase）", "学会设置密码管理器（KeePassXC 或 Bitwarden）和双重身份验证（2FA、TOTP）", "学会在 Windows 中管理 BitLocker 加密、Microsoft Defender 扫描、防火墙和更新", "学会为企业数据制定符合 3-2-1 规则的备份计划并测试恢复", "学会识别钓鱼邮件和消息的特征并采取正确的行动", "学会把计算机安全审计的结果整理成报告"], "plan": ["在食品技术中使用信息安全工具"], "file": "11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -649,7 +649,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Autentifikatsiya","d":"验证用户是否确为其声称的身份：密码（所知）、手机/密钥（所有）、指纹（本人）。"},
+   {"t":"身份认证","d":"验证用户是否确为其声称的身份：密码（所知）、手机/密钥（所有）、指纹（本人）。"},
    {"t":"2FA / MFA","d":"双重（多重）身份验证：除密码之外的第二重因素——应用验证码（TOTP）、短信、硬件密钥。即使密码被盗，账号仍受保护。"},
    {"t":"TOTP","d":"Time-based One-Time Password——基于时间的一次性密码：根据共享密钥和当前时间每 30 秒计算出一个新的 6 位验证码（RFC 6238）。"},
    {"t":"熵（用于密码）","d":"衡量密码猜测难度的指标，以比特计：≈ 长度 × log₂(字符集大小)。每增加 1 比特，猜测工作量翻倍（前提是密码是随机的）。"},
@@ -764,8 +764,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-trials" data-title="安全情景"><script type="application/json">
   [{"t":"长度与复杂度","task":"<p>密码 A：<code>Zv#9q!</code>（6 个字符，包含所有类型）。密码 B：<code>tuz-qovun-chiroq-yomg‘ir</code>（4 个随机单词）。</p>","predict":{"q":"哪一个更能抵御随机猜测？","o":["A——字符复杂","B——长得多","一样","都不是"],"a":1},"result":"<b>B</b> 要强得多。","why":"A：6 个字符，字符集约 94 个字符 → ≈ 39 位。B：从至少几千个词的列表中随机选 4 个词——每个词 ≈ 11–13 位，合计 ≈ 45–50+ 位乃至更多；长度还会带来额外的抗破解能力。","more":"关键是单词要<b>随机</b>选取（用生成器或骰子），而不是常见的短语或歌词。"},
    {"t":"短信与应用","task":"<p>账号启用了短信 2FA。骗子成功把你的 SIM 卡补办到了自己名下（SIM swap）。</p>","predict":{"q":"2FA 还能保护账号吗？","o":["能，完全能","不能——短信验证码会发给骗子","只在夜里有效","不再需要密码"],"a":1},"result":"短信验证码会发给新的 SIM 卡持有人；如果密码也被知晓，账号就有风险。","why":"短信是最薄弱的第二因素之一。","more":"条件允许时——使用身份验证器应用或硬件密钥；Telegram 中再加一个云端密码。"},
-   {"t":"一直连接的备份磁盘","task":"<p>备份每晚自动写入一直连接在服务器上的外置硬盘。服务器感染了 ransomware。</p>","predict":{"q":"备份能保住吗？","o":["能，那是另一块磁盘","很可能它也会被加密","只保住一半","杀毒软件一定会拦住"],"a":1},"result":"已连接的磁盘通常也会被加密。","why":"Ransomware 会搜索系统可见的所有磁盘和网络文件夹。","more":"3-2-1-1-0：至少有一份副本是<b>离线</b>（断开连接）的或不可更改的，并且要定期测试恢复。"},
-   {"t":"链接文字与地址","task":"<p>邮件中的链接文字：<code>https://drive.google.com/sifat-hisobot</code>。当你把鼠标悬停在上面时，浏览器底部显示：<code>http://drive-google.com-login.example.ru/…</code></p>","predict":{"q":"会跳转到哪个地址？","o":["drive.google.com","底部显示的另一个域名","两个都会","哪里都不会"],"a":1},"result":"真实地址是底部显示的那个：<b>另一个域名</b>。","why":"在 HTML 中，链接文字和地址是分开的：文字可以被“装扮”得很漂亮。","more":"从右往左读域名：<code>…example.ru</code>——主域名就是它，“google”只是名称的一部分。"}]
+   {"t":"一直连接的备份磁盘","task":"<p>备份每晚自动写入一直连接在服务器上的外置硬盘。服务器感染了 ransomware。</p>","predict":{"q":"备份能保住吗？","o":["能，那是另一块磁盘","很可能它也会被加密","只保住一半","杀毒软件一定会拦住"],"a":1},"result":"已连接的磁盘通常也会被加密。","why":"Ransomware 会搜索系统可见的所有磁盘和网络文件夹。","more":"3-2-1-1-0：至少有一个副本应处于<b>离线</b>（断开）状态或不可修改，并应定期测试恢复。"},
+   {"t":"链接文字与地址","task":"<p>邮件中的链接文字：<code>https://drive.google.com/sifat-hisobot</code>。当你把鼠标悬停在上面时，浏览器底部显示：<code>http://drive-google.com-login.example.ru/…</code></p>","predict":{"q":"会跳转到哪个地址？","o":["drive.google.com","底部显示的另一个域名","两个都会","哪里都不"],"a":1},"result":"真实地址是底部显示的那个：<b>另一个域名</b>。","why":"在 HTML 中，链接文字和地址是分开的：文字可以被“装扮”得很漂亮。","more":"从右往左读域名：<code>…example.ru</code>——主域名就是它，“google”只是名称的一部分。"}]
   </script></div>
 </section>
 
@@ -852,7 +852,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"（对于随机密码）密码熵大致如何计算？","o":["长度 × log₂(字符数)","长度 + 字符数","字符数 ÷ 长度","仅长度"],"a":0,"e":"例如，12 个小写字母：12 × log₂26 ≈ 56 bit。"},
-   {"q":"TOTP 验证码是根据什么计算的？","o":["根据共享密钥和当前时间","根据手机号","Paroldan","从互联网下载"],"a":0,"e":"所以应用没有网络也能工作；手机时钟必须准确。"},
+   {"q":"TOTP 验证码是根据什么计算的？","o":["根据共享密钥和当前时间","根据手机号","取决于密码","从互联网下载"],"a":0,"e":"所以应用没有网络也能工作；手机时钟必须准确。"},
    {"q":"Controlled folder access 的作用是什么？","o":["防止不受信任的程序修改受保护文件夹中的文件","加密文件夹","把文件夹上传到云端","给文件夹设置密码"],"a":0,"e":"是防范 Ransomware 的附加防线。"},
    {"q":"下面哪个方案符合 3-2-1？","o":["工作电脑 + 办公室的外置 HDD + 云","工作电脑 + 这台电脑上的 D: 盘 + 同一张桌子上的 U 盘","只有云","同一个保险柜里的两个 U 盘"],"a":0,"e":"3 份副本，2 种以上介质，其中 1 份在建筑物之外（云）。"},
    {"q":"邮件中最明显的钓鱼特征是哪个？","o":["发件人域名模仿机构域名，但其实不同（如 soliq-uz.info.ru）","邮件是乌兹别克语的","邮件里有 logo","邮件是在工作时间收到的"],"a":0,"e":"域名是最可靠的检查点之一；logo 和语言很容易被复制。"}]
@@ -958,7 +958,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   var pw=document.getElementById('l11-pw');
   if(pw){
     pw.classList.add('l11-c');
-    var WORDS=['olma','anor','bodom','bulut','chiroq','daryo','dala','gilos','g‘isht','havo','jo‘xori','kitob','ko‘prik','lola','limon','mayiz','non','nok','oqim','osmon','paxta','qovun','qaymoq','quyosh','sabzi','sharbat','tarvuz','tarozi','tosh','tuz','uzum','yomg‘ir','yulduz','zaytun','zanjir','shamol','ombor','qozon','choynak','ko‘za','ipak','tog‘','bog‘','soat','kalit','qatiq','pishloq','asal','yong‘oq','o‘rik','shaftoli','behi','sholg‘om','karam','piyoz','rayhon','arpa','bug‘doy','tegirmon','pech','qadoq','idish','bochka'];
+    var WORDS=['olma','anor','bodom','bulut','chiroq','daryo','dala','gilos','砖墙','havo','玉米','kitob','桥梁','lola','limon','mayiz','non','nok','oqim','osmon','paxta','qovun','qaymoq','quyosh','sabzi','sharbat','tarvuz','tarozi','tosh','tuz','uzum','雨水','yulduz','zaytun','zanjir','shamol','ombor','qozon','choynak','水罐','ipak','tog‘','bog‘','soat','kalit','qatiq','pishloq','asal','核桃','o‘rik','shaftoli','behi','萝卜','karam','piyoz','rayhon','arpa','bug‘doy','tegirmon','pech','qadoq','idish','bochka'];
     var BAD=['parol','password','qwerty','123456','12345678','admin','sut','zavod','uzbekistan','toshkent','andijon','salom','iloveyou','111111','abc123','qwerty123','1q2w3e','user','test'];
     pw.innerHTML='<h4>:ik-qulf: 密码实验室 <small style="font-weight:400;color:var(--muted)">（不会发送到任何地方，也不会保存）</small></h4>'+
       '<input type="text" class="l11-in" spellcheck="false" autocomplete="off" placeholder="O‘quv parolini yozing (haqiqiy parolingizni emas!)" aria-label="O‘quv paroli">'+
@@ -1034,16 +1034,16 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   var bk=document.getElementById('l11-bk');
   if(bk){
     bk.classList.add('l11-c');
-    var LOC=[['—','',''],['工作电脑（SSD）','ichki disk','ofis'],['这台电脑上的第二个分区（D:）','ichki disk','ofis'],['一直连接的外置 HDD','tashqi disk','ofis'],['每周使用的外置 HDD，断开后放在保险柜里（办公室）','tashqi disk (oflayn)','ofis'],['每周使用的外置 HDD，放在厂长家里','tashqi disk (oflayn)','boshqa joy'],['U 盘，放在桌子抽屉里','fleshka','ofis'],['办公室里的网络存储（NAS）','NAS','ofis'],['云（OneDrive / Google Drive，带版本）','bulut','boshqa joy']];
+    var LOC=[['—','',''],['工作电脑（SSD）','ichki disk','ofis'],['这台电脑上的第二个分区（D:）','ichki disk','ofis'],['一直连接的外置 HDD','外置硬盘','ofis'],['每周使用的外置 HDD，断开后放在保险柜里（办公室）','外置硬盘（离线）','ofis'],['每周使用的外置 HDD，放在厂长家里','外置硬盘（离线）','boshqa joy'],['U 盘，放在桌子抽屉里','fleshka','ofis'],['办公室里的网络存储（NAS）','NAS','ofis'],['云（OneDrive / Google Drive，带版本）','bulut','boshqa joy']];
     var h='<h4>:ik-saqlash: 备份计划：“实验室”文件夹</h4><div class="l11-w"><table><thead><tr><th>副本</th><th>位置 / 介质</th></tr></thead><tbody>';
     for(var i=0;i<4;i++) h+='<tr><td>'+(i===0?'1（主副本）':(i+1)+(i===3?' （可选）':''))+'</td><td><select data-c="'+i+'">'+LOC.map(function(l,j){ return '<option value="'+j+'"'+(i===0&&j===1?' selected':'')+'>'+l[0]+'</option>'; }).join('')+'</select></td></tr>';
     h+='</tbody></table></div><div class="l11-row" style="font-size:.88rem"><label><input type="checkbox" class="l11-rt"> 每月做一次恢复测试</label></div><div class="l11-rules"></div><div class="l11-row"><button class="btn sm primary l11-bc" type="button">:ik-tekshir: 检查计划</button></div><div class="l11-msg"><span class="l11-led"></span>任务：制定符合 3-2-1 规则的计划（加分项：3-2-1-1-0）。</div>';
     bk.innerHTML=h;
     function an(){ var cs=[]; Array.prototype.forEach.call(bk.querySelectorAll('select'),function(s){ var v=+s.value; if(v>0) cs.push(LOC[v]); });
       var uniq={}; cs.forEach(function(c){ uniq[c[0]]=1; }); var copies=Object.keys(uniq).length;
-      var media={}; cs.forEach(function(c){ media[c[1].replace(' (oflayn)','')]=1; }); var mt=Object.keys(media).length;
+      var media={}; cs.forEach(function(c){ media[c[1].replace('（离线）','')]=1; }); var mt=Object.keys(media).length;
       var off=cs.some(function(c){ return c[2]==='boshqa joy'; }), offl=cs.some(function(c){ return /oflayn/.test(c[1]); }), rt=bk.querySelector('.l11-rt').checked;
-      var R=[[copies>=3,'3 份副本： '+copies],[mt>=2,'2 种介质： '+mt],[off,'1 份异地： '+(off?'bor':'yo‘q')],[offl,'+1 份离线： '+(offl?'bor':'yo‘q')],[rt,'0 错误（恢复测试）： '+(rt?'bor':'yo‘q')]];
+      var R=[[copies>=3,'3 份副本： '+copies],[mt>=2,'2 种介质： '+mt],[off,'1 份异地： '+(off?'bor':'否')],[offl,'+1 份离线： '+(offl?'bor':'否')],[rt,'0 错误（恢复测试）： '+(rt?'bor':'否')]];
       bk.querySelector('.l11-rules').innerHTML=R.map(function(r){ return '<div><span class="l11-led '+(r[0]?'ok':'no')+'"></span>'+r[1]+'</div>'; }).join('');
       return R; }
     Array.prototype.forEach.call(bk.querySelectorAll('select, .l11-rt'),function(e){ e.addEventListener('change',an); });
@@ -1256,7 +1256,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1270,7 +1270,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1402,7 +1402,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

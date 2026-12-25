@@ -658,7 +658,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"SCADA","d":"Supervisory Control And Data Acquisition — a system for showing the process on the operator’s screen, collecting data, issuing warnings and remote control."},
    {"t":"MES","d":"Manufacturing Execution System — a production execution system: batches, recipes, shift tasks, the electronic batch record and traceability."},
    {"t":"Feedback","d":"Measuring the result, comparing it with the setpoint and correcting the control according to the difference. The basis of automatic control."},
-   {"t":"PID-rostlagich","d":"An algorithm that calculates the control signal from the present value of the error (P), its accumulated sum (I) and its rate of change (D)."},
+   {"t":"PID controller","d":"An algorithm that calculates the control signal from the present value of the error (P), its accumulated sum (I) and its rate of change (D)."},
    {"t":"4–20 mA signal","d":"A widespread analog signal in industry: 4 mA is the start of the scale, 20 mA is the end. A signal well below 4 mA means the wire is broken."}
   ]
   </script></div>
@@ -849,7 +849,7 @@ mv4 = float(input())
 # foiz = qiyalik / 59.16 * 100
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"0\n177","out":"Qiyalik: 59.0 mV/pH\nNazariy qiymatdan: 99.7 %\nElektrod yaroqli","nom":"yangi elektrod"},{"in":"-3\n165","out":"Qiyalik: 56.0 mV/pH\nNazariy qiymatdan: 94.7 %\nElektrodni tozalang yoki almashtiring","nom":"eskirgan elektrod"},{"in":"2\n172","out":"Qiyalik: 56.7 mV/pH\nNazariy qiymatdan: 95.8 %\nElektrod yaroqli","nom":"chegaraga yaqin"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0\n177","out":"Qiyalik: 59.0 mV/pH\nNazariy qiymatdan: 99.7 %\nElektrod yaroqli","nom":"new electrode"},{"in":"-3\n165","out":"Qiyalik: 56.0 mV/pH\nNazariy qiymatdan: 94.7 %\nElektrodni tozalang yoki almashtiring","nom":"worn-out electrode"},{"in":"2\n172","out":"Qiyalik: 56.7 mV/pH\nNazariy qiymatdan: 95.8 %\nElektrod yaroqli","nom":"close to the boundary"}]</script>
   <script type="text/plain" class="yechim">
 mv7 = float(input())
 mv4 = float(input())
@@ -986,13 +986,13 @@ else:
     }
     function mesRow(){
       if(S.pv<1){ log('To finish, a product must be produced first.'); return; }
-      var st=S.unsafe>0?'<b style="color:var(--bad)">DANGEROUS: '+Math.round(S.unsafe)+' l under-processed — the batch is rejected</b>':(S.al?'<b style="color:var(--ok)">passed</b> (diversions recorded)':'<b style="color:var(--ok)">passed</b>');
+      var st=S.unsafe>0?'<b style="color:var(--bad)">DANGEROUS: '+Math.round(S.unsafe)+' l under-processed — the batch is rejected</b>':(S.al?'<b style="color:var(--ok)">passed</b> (returns recorded)':'<b style="color:var(--ok)">passed</b>');
       if(!rows.length) q('.m10-tb').innerHTML='';
       var tr=document.createElement('tr'); tr.innerHTML='<td>PST-'+('00'+S.n).slice(-3)+'</td><td>'+Math.round(S.pv)+'</td><td>'+Math.round(S.rv)+'</td><td>'+(S.minT<99?S.minT.toFixed(1):'—')+'</td><td>'+S.al+'</td><td>'+st+'</td>'; q('.m10-tb').insertBefore(tr,q('.m10-tb').firstChild); rows.push(1);
       log('MES: PST-'+('00'+S.n).slice(-3)+' closed and saved to the electronic record.'+(S.unsafe>0?' The batch was rejected because of the bypass!':''),S.unsafe>0);
       S.n++; S.pv=0; S.rv=0; S.minT=99; S.al=0; S.unack=false; S.unsafe=0;
     }
-    q('.m10-run').addEventListener('click',function(){ if(timer){clearInterval(timer);timer=null;this.textContent='▶ Resume';} else {timer=setInterval(tick,250);this.textContent='Pause'; if(!S.t) log('The console is on. Automatic mode: the controller tries to hold the holding tube at 73.0 °C.');} });
+    q('.m10-run').addEventListener('click',function(){ if(timer){clearInterval(timer);timer=null;this.textContent='▶ Continue';} else {timer=setInterval(tick,250);this.textContent='Pause'; if(!S.t) log('The console is on. Automatic mode: the controller tries to hold the holding tube at 73.0 °C.');} });
     q('.m10-mode').addEventListener('click',function(){S.auto=!S.auto;S.I=S.HW-75.5-2*(73-S.T);this.textContent='Mode: '+(S.auto?'AVTO':'MANUAL');q('.m10-hw').disabled=S.auto;if(!S.auto)q('.m10-hw').value=S.HW.toFixed(1);log(S.auto?'Switched to automatic mode.':'Manual mode: the operator controls the hot water temperature.');});
     q('.m10-f1').addEventListener('click',function(){S.f1=!S.f1;this.classList.toggle('on',S.f1);log(S.f1?'FAULT: the hot water system cannot deliver above 75 °C.':'The hot water system was restored.',S.f1);});
     q('.m10-f2').addEventListener('click',function(){S.byp=!S.byp;this.classList.toggle('on',S.byp);log(S.byp?'DANGER: the FDV protection is bypassed! This is forbidden in a real plant.':'The FDV protection was switched back on.',S.byp);});
@@ -1019,7 +1019,7 @@ else:
   </div>
 
   <div class="w-match" data-title="Level and its function"><script type="application/json">
-  [["Pt100 termorezistor","Measures the temperature and converts it into a signal"],["PLC","Reads the signal and controls the valve according to a program"],["SCADA","Shows the operator the mimic diagram, trends and alarms"],["MES","Keeps the batch record, recipes and HACCP documents"],["ERP","Plans orders, the warehouse and finance"],["Flow diversion valve","Automatically sends back under-processed milk"]]
+  [["Pt100 resistance thermometer","Measures the temperature and converts it into a signal"],["PLC","Reads the signal and controls the valve according to a program"],["SCADA","Shows the operator the mimic diagram, trends and alarms"],["MES","Keeps the batch record, recipes and HACCP documents"],["ERP","Plans orders, the warehouse and finance"],["Flow diversion valve","Automatically sends back under-processed milk"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 10.1"><script type="application/json">
@@ -1073,11 +1073,11 @@ else:
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 10"><script type="application/json">
-  [{"q":"What is a device that converts a physical quantity into an electrical signal called?","o":["Datchik","Actuator","ERP","Router"],"a":0,"e":"A sensor is the plant’s “sense organ.”"},
+  [{"q":"What is a device that converts a physical quantity into an electrical signal called?","o":["Sensor","Actuator","ERP","Router"],"a":0,"e":"A sensor is the plant’s “sense organ.”"},
    {"q":"Which system shows the operator the mimic diagram, trends and alarms?","o":["SCADA","ERP","PLC","Pt100"],"a":0,"e":"Supervisory Control And Data Acquisition."},
-   {"q":"Which system manages the electronic batch record and recipes?","o":["MES","SCADA","Datchik","Firewall"],"a":0,"e":"Manufacturing Execution System."},
+   {"q":"Which system manages the electronic batch record and recipes?","o":["MES","SCADA","Sensor","Firewall"],"a":0,"e":"Manufacturing Execution System."},
    {"q":"With which control law does the temperature always swing around the setpoint?","o":["Two-position (on/off)","PI","PID","There is no manual control"],"a":0,"e":"The heater only switches fully on or off."},
-   {"q":"What is the constant offset left with a P-only controller called?","o":["Static error","Gisterezis","Kalibrlash","Integral"],"a":0,"e":"The integral (I) component removes it."},
+   {"q":"What is the constant offset left with a P-only controller called?","o":["Static error","Hysteresis","Calibration","Integral"],"a":0,"e":"The integral (I) component removes it."},
    {"q":"The scale is 0…14 pH, the signal is 12 mA. What is the pH?","o":["7","12","6","3,5"],"a":0,"e":"(12 − 4)/16 = 0,5 → 0,5 × 14 = 7."},
    {"q":"What is the resistance of a Pt100 resistance thermometer at 0 °C?","o":["100 Om","0 Om","1000 Om","10 Om"],"a":0,"e":"The 100 in the name is exactly that."},
    {"q":"What is the typical regime of HTST pasteurization of milk?","o":["At least 72 °C, 15 s","43 °C, 4 hours","121 °C, 20 minutes","−18 °C"],"a":0,"e":"43 °C — fermentation, 121 °C — sterilization."},
@@ -1456,7 +1456,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -727,7 +727,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <table><thead><tr><th>Part</th><th>Rule</th><th>Why?</th></tr></thead><tbody>
     <tr><td><code>2026-03-10</code></td><td>The date in ISO 8601 form: year-month-day</td><td>Sorting alphabetically gives chronological order (it would not with the 10.03.2026 form)</td></tr>
     <tr><td><code>Yogurt</code></td><td>The product or object; if it has several words — a hyphen: <code>Olma-sharbati</code></td><td>Easy to search by product</td></tr>
-    <tr><td><code>pH-jurnal</code></td><td>The document type — a short word agreed upon at the enterprise</td><td>Documents of one type are named the same way</td></tr>
+    <tr><td><code>pH log</code></td><td>The document type — a short word agreed upon at the enterprise</td><td>Documents of one type are named the same way</td></tr>
     <tr><td><code>v01</code></td><td>A two-digit version</td><td>v10 also sorts correctly after v09</td></tr>
     <tr><td>Separator</td><td>An underscore <code>_</code> between parts, a hyphen <code>-</code> inside a part; <b>no spaces</b></td><td>Spaces cause problems in links, on the command line and in some systems</td></tr>
     <tr><td>Characters</td><td>Latin letters and digits; no <code>‘ ’</code> characters, no Cyrillic and no <code>\ / : * ? " &lt; &gt; |</code></td><td>The last 9 characters are forbidden in Windows altogether; apostrophes and Cyrillic break in other systems</td></tr>
@@ -754,7 +754,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
 
   <h3>Stage 1. Explorer simulator: the dairy shop</h3>
-  <p><b>Task.</b> On drive <code>D:\</code> create the folder <code>SutQatiq_2026</code> and inside it four folders: <code>01_Texnologik</code>, <code>02_Sifat_nazorati</code>, <code>03_Xomashyo</code>, <code>04_Hisobotlar</code>. Then select the 4 files in <code>Yuklamalar</code>, rename them by the rule according to their details (right panel) and move them into the right folder. There must be no extra folders inside <code>SutQatiq_2026</code>.</p>
+  <p><b>Task.</b> On drive <code>D:\</code> create the folder <code>SutQatiq_2026</code> and inside it four folders: <code>01_Texnologik</code>, <code>02_Sifat_nazorati</code>, <code>03_Xomashyo</code>, <code>04_Hisobotlar</code>. Then select the 4 files in <code>Downloads</code>, rename them by the rule according to their details (right panel) and move them into the right folder. There must be no extra folders inside <code>SutQatiq_2026</code>.</p>
   <div class="card l02-ex" id="l02-ex1"></div>
 
   <h3>Stage 2. In the real Explorer</h3>
@@ -809,7 +809,7 @@ D:\&gt; ren "D:\Yuklamalar\ph jurnal.xlsx" 2026-03-10_Yogurt_pH-jurnal_v01.xlsx<
 
   <div class="w-quiz" data-title="2. Which name follows the rule?" data-desc="Template: YYYY-MM-DD_Mahsulot_HujjatTuri_vNN.kengaytma (Mahsulot = product, HujjatTuri = document type, kengaytma = extension)"><script type="application/json">
   [{"q":"Which file name fully follows the rule?","o":["2026-03-05_Yogurt_Retseptura_v03.xlsx","05.03.2026_Yogurt_Retseptura_v3.xlsx","2026-03-05 Yogurt Retseptura v03.xlsx","Yogurt_Retseptura_OXIRGI.xlsx"],"a":0,"e":"ISO date, underscores, a two-digit version, no spaces."},
-   {"q":"How is the product “Olma sharbati” (apple juice) written in a name?","o":["Olma-sharbati","Olma sharbati","Olma_sharbati","OlmaSharbati‘"],"a":0,"e":"Words within a part are joined with a hyphen, and the parts with an underscore."},
+   {"q":"How is the product “Olma sharbati” (apple juice) written in a name?","o":["Olma-sharbati","Apple juice","Olma_sharbati","OlmaSharbati‘"],"a":0,"e":"Words within a part are joined with a hyphen, and the parts with an underscore."},
    {"q":"Which name does Windows not accept at all?","o":["2026-03-10_Qatiq_Akt:1_v01.docx","2026-03-10_Qatiq_Akt-1_v01.docx","2026-03-10_Qatiq_Akt1_v01.docx","2026-03-10_Qatiq_Akt-01_v01.docx"],"a":0,"e":"“:” is a forbidden character."},
    {"q":"Why is the version written “v03” and not “v3”?","o":["So that sorting is not broken when v10 appears","To look nicer","Windows requires it","The file size decreases"],"a":0,"e":"In text sorting “v10” comes before “v3”; with “v03” the order is correct."}]
   </script></div>
@@ -1004,7 +1004,7 @@ D:\&gt; ren "D:\Yuklamalar\ph jurnal.xlsx" 2026-03-10_Yogurt_pH-jurnal_v01.xlsx<
       line(!!base,'Main folder D:\\'+cfg.base);
       if(base){ var have=[]; (function rec(id,pre){ kids(id).forEach(function(k){ if(k.type==='dir'){ have.push((pre+k.name).toLowerCase()); rec(k.id,pre+k.name+'/'); } }); })(base.id,'');
         var need=cfg.need.map(function(x){return x.toLowerCase();});
-        need.forEach(function(x,i){ line(have.indexOf(x)>=0,'Folder'+cfg.need[i].replace(/\//g,'\\')); });
+        need.forEach(function(x,i){ line(have.indexOf(x)>=0,'Folder '+cfg.need[i].replace(/\//g,'\\')); });
         var extra=have.filter(function(x){return need.indexOf(x)<0;});
         line(!extra.length,extra.length?'Extra folder(s):'+esc(extra.join(', ')):'No extra folders'); }
       cfg.files.forEach(function(f){ var n=N.filter(function(x){return x.f===f;})[0]; var pth=ppath(n.parent).toLowerCase(), wantP=('D:/'+f.dir).toLowerCase();
@@ -1024,7 +1024,7 @@ D:\&gt; ren "D:\Yuklamalar\ph jurnal.xlsx" 2026-03-10_Yogurt_pH-jurnal_v01.xlsx<
   if(e1) Ex(e1,{base:'SutQatiq_2026',start:'D:/Yuklamalar',dirs:['D:/Yuklamalar','D:/Rasmlar'],
     need:['01_Texnologik','02_Sifat_nazorati','03_Xomashyo','04_Hisobotlar'],
     files:[
-      {at:'D:/Yuklamalar',name:'yangi hujjat (3).docx',dir:'SutQatiq_2026/01_Texnologik',want:'2026-03-02_Qatiq_Yoriqnoma_v01.docx',info:'<b>Document:</b> technological instruction (in the name: <code>Yoriqnoma</code>)<br><b>Product:</b> Qatiq<br><b>Date:</b> 02.03.2026<br><b>Version:</b> 1'},
+      {at:'D:/Yuklamalar',name:'yangi hujjat (3).docx',dir:'SutQatiq_2026/01_Texnologik',want:'2026-03-02_Qatiq_Yoriqnoma_v01.docx',info:'<b>Document:</b> process instruction (in the name: <code>Yoriqnoma</code>)<br><b>Product:</b> Qatiq<br><b>Date:</b> 02.03.2026<br><b>Version:</b> 1'},
       {at:'D:/Yuklamalar',name:'ph jurnal.xlsx',dir:'SutQatiq_2026/02_Sifat_nazorati',want:'2026-03-10_Yogurt_pH-jurnal_v01.xlsx',info:'<b>Document:</b> pH measurement log (in the name: <code>pH-jurnal</code>)<br><b>Product:</b> Yogurt<br><b>Date:</b> 10.03.2026<br><b>Version:</b> 1'},
       {at:'D:/Yuklamalar',name:'sut qabul 9 mart.xlsx',dir:'SutQatiq_2026/03_Xomashyo',want:'2026-03-09_Sut_Qabul-reestri_v01.xlsx',info:'<b>Document:</b> raw material receiving register (in the name: <code>Qabul-reestri</code>)<br><b>Raw material:</b> Sut (milk)<br><b>Date:</b> 09.03.2026<br><b>Version:</b> 1'},
       {at:'D:/Yuklamalar',name:'hisobot.docx',dir:'SutQatiq_2026/04_Hisobotlar',want:'2026-03-31_Sex_Oylik-hisobot_v02.docx',info:'<b>Document:</b> monthly production report (in the name: <code>Oylik-hisobot</code>)<br><b>Object:</b> Sex (shop)<br><b>Date:</b> 31.03.2026<br><b>Version:</b> 2'}
@@ -1034,13 +1034,13 @@ D:\&gt; ren "D:\Yuklamalar\ph jurnal.xlsx" 2026-03-10_Yogurt_pH-jurnal_v01.xlsx<
     need:['01_Texnologik','02_Sifat_nazorati','02_Sifat_nazorati/2026-04','02_Sifat_nazorati/2026-05','03_Xomashyo','99_Arxiv'],
     files:[
       {at:'D:/Yuklamalar',name:'olma sharbati retsept.xlsx',dir:'Sharbat_2026/01_Texnologik',want:'2026-04-03_Olma-sharbati_Retseptura_v04.xlsx',info:'<b>Document:</b> recipe (<code>Retseptura</code>)<br><b>Product:</b> apple juice (<code>Olma-sharbati</code>)<br><b>Date:</b> 03.04.2026 · <b>Version:</b> 4<br><b>Status:</b> current'},
-      {at:'D:/Yuklamalar',name:'olma sharbati retsept (eski).xlsx',dir:'Sharbat_2026/99_Arxiv',want:'2026-03-12_Olma-sharbati_Retseptura_v03.xlsx',info:'<b>Document:</b> recipe (<code>Retseptura</code>)<br><b>Product:</b> apple juice (olma sharbati)<br><b>Date:</b> 12.03.2026 · <b>Version:</b> 3<br><b>Status:</b> outdated — replaced by the approved v04'},
-      {at:'D:/Yuklamalar',name:'Brix aprel.xlsx',dir:'Sharbat_2026/02_Sifat_nazorati/2026-04',want:'2026-04-30_Olma-sharbati_Brix-jurnal_v01.xlsx',info:'<b>Document:</b> dry matter (°Brix) log (<code>Brix-jurnal</code>)<br><b>Product:</b> apple juice (olma sharbati)<br><b>Date:</b> 30.04.2026 · <b>Version:</b> 1'},
-      {at:'D:/Yuklamalar',name:'brix may.xlsx',dir:'Sharbat_2026/02_Sifat_nazorati/2026-05',want:'2026-05-31_Olma-sharbati_Brix-jurnal_v01.xlsx',info:'<b>Document:</b> °Brix log (<code>Brix-jurnal</code>)<br><b>Product:</b> apple juice (olma sharbati)<br><b>Date:</b> 31.05.2026 · <b>Version:</b> 1'},
+      {at:'D:/Yuklamalar',name:'olma sharbati retsept (eski).xlsx',dir:'Sharbat_2026/99_Arxiv',want:'2026-03-12_Olma-sharbati_Retseptura_v03.xlsx',info:'<b>Document:</b> recipe (<code>Retseptura</code>)<br><b>Product:</b> apple juice<br><b>Date:</b> 12.03.2026 · <b>Version:</b> 3<br><b>Status:</b> obsolete — replaced by the approved v04'},
+      {at:'D:/Yuklamalar',name:'Brix aprel.xlsx',dir:'Sharbat_2026/02_Sifat_nazorati/2026-04',want:'2026-04-30_Olma-sharbati_Brix-jurnal_v01.xlsx',info:'<b>Document:</b> dry matter (°Brix) log (<code>Brix-jurnal</code>)<br><b>Product:</b> apple juice<br><b>Date:</b> 30.04.2026 · <b>Version:</b> 1'},
+      {at:'D:/Yuklamalar',name:'brix may.xlsx',dir:'Sharbat_2026/02_Sifat_nazorati/2026-05',want:'2026-05-31_Olma-sharbati_Brix-jurnal_v01.xlsx',info:'<b>Document:</b> °Brix log (<code>Brix-jurnal</code>)<br><b>Product:</b> apple juice<br><b>Date:</b> 31.05.2026 · <b>Version:</b> 1'},
       {at:'D:/Yuklamalar',name:'akt 15.pdf',dir:'Sharbat_2026/02_Sifat_nazorati/2026-05',want:'2026-05-15_Uzum-sharbati_Organoleptik-akt_v01.pdf',info:'<b>Document:</b> organoleptic evaluation report (<code>Organoleptik-akt</code>)<br><b>Product:</b> grape juice (<code>Uzum-sharbati</code>)<br><b>Date:</b> 15.05.2026 · <b>Version:</b> 1'},
-      {at:'D:/Yuklamalar',name:'IMG_5532.jpg',dir:'Sharbat_2026/02_Sifat_nazorati/2026-05',want:'2026-05-15_Uzum-sharbati_Namunafoto_v01.jpg',info:'<b>Document:</b> sample photo (<code>Namunafoto</code>)<br><b>Product:</b> grape juice (uzum sharbati)<br><b>Date:</b> 15.05.2026 · <b>Version:</b> 1'},
+      {at:'D:/Yuklamalar',name:'IMG_5532.jpg',dir:'Sharbat_2026/02_Sifat_nazorati/2026-05',want:'2026-05-15_Uzum-sharbati_Namunafoto_v01.jpg',info:'<b>Document:</b> sample photo (<code>Namunafoto</code>)<br><b>Product:</b> grape juice<br><b>Date:</b> 15.05.2026 · <b>Version:</b> 1'},
       {at:'D:/Yuklamalar',name:'olma qabul.xlsx',dir:'Sharbat_2026/03_Xomashyo',want:'2026-04-10_Olma_Qabul-reestri_v01.xlsx',info:'<b>Document:</b> raw material receiving register (<code>Qabul-reestri</code>)<br><b>Raw material:</b> Olma (apple)<br><b>Date:</b> 10.04.2026 · <b>Version:</b> 1'},
-      {at:'D:/Yuklamalar',name:'TY loyiha.docx',dir:'Sharbat_2026/01_Texnologik',want:'2026-04-01_Olma-sharbati_Yoriqnoma_v02.docx',info:'<b>Document:</b> technological instruction (<code>Yoriqnoma</code>)<br><b>Product:</b> apple juice (olma sharbati)<br><b>Date:</b> 01.04.2026 · <b>Version:</b> 2<br><b>Status:</b> current'}
+      {at:'D:/Yuklamalar',name:'TY loyiha.docx',dir:'Sharbat_2026/01_Texnologik',want:'2026-04-01_Olma-sharbati_Yoriqnoma_v02.docx',info:'<b>Document:</b> process instruction (<code>Yoriqnoma</code>)<br><b>Product:</b> apple juice<br><b>Date:</b> 01.04.2026 · <b>Version:</b> 2<br><b>Status:</b> current'}
     ]});
 })();
 </script>
@@ -1426,7 +1426,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

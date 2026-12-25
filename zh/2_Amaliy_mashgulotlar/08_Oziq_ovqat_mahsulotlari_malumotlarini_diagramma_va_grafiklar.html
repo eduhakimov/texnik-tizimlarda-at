@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "ttat", "title": "借助图表和图形展示食品产品数据", "lead": "数字表格对工艺师来说说明很多问题，对厂长来说却几乎什么也说明不了。今天你将把实验室和生产数据变成<b>图表和曲线图</b>：选择什么情况用什么图表类型，使用 Excel 的 <b>Insert → Charts</b> 和 <b>Chart Design → Add Chart Element</b> 菜单，并在页面上的<b>实时图表构建器</b>里做出酸奶发酵、各车间产量、面包配方和甜度分析的图表。", "duration": "2 个学时（80 分钟）", "goals": ["根据数据类型和问题选择合适的图表类型（柱形图、折线图、饼图、散点图、统计直方图、组合图）", "在 Excel 中插入图表、选择数据区域，并切换行/列", "通过菜单添加图表元素——标题、坐标轴名称、图例、数据标签、网格线", "给散点图添加趋势线、方程和 R²，并解读其中的关系", "识别并纠正误导性图表（被截断的坐标轴、错误的类型）", "把图表整理成适合报告或演示的形式，并从中得出科学结论"], "plan": ["借助图表和图形展示食品产品数据"], "file": "08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "ttat", "title": "借助图表和图形展示食品产品数据", "lead": "数字表格对工艺师来说说明很多问题，对厂长来说却几乎什么也说明不了。今天你将把实验室和生产数据变成<b>图表和曲线图</b>：选择什么情况用什么图表类型，使用 Excel 的 <b>Insert → Charts</b> 和 <b>Chart Design → Add Chart Element</b> 菜单，并在页面上的<b>实时图表构建器</b>里做出酸奶发酵、各车间产量、面包配方和甜度分析的图表。", "duration": "2课时（80分钟）", "goals": ["根据数据类型和问题选择合适的图表类型（柱形图、折线图、饼图、散点图、统计直方图、组合图）", "在 Excel 中插入图表、选择数据区域，并切换行/列", "通过菜单添加图表元素——标题、坐标轴名称、图例、数据标签、网格线", "给散点图添加趋势线、方程和 R²，并解读其中的关系", "识别并纠正误导性图表（被截断的坐标轴、错误的类型）", "把图表整理成适合报告或演示的形式，并从中得出科学结论"], "plan": ["借助图表和图形展示食品产品数据"], "file": "08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -764,7 +764,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-trials" data-title="图表会是什么样？"><script type="application/json">
   [{"t":"不均匀的时间间隔","task":"<p>样品在第 0、1、2、4、8 小时取得。学生做了 <b>Line</b> 图表，X 轴上标着 0、1、2、4、8。</p>","predict":{"q":"各点在 X 轴上怎么分布？","o":["等间距——4 和 8 之间的距离与 0 和 1 之间一样","与真实时间成比例","Excel 报错","只显示 0 和 8"],"a":0},"result":"等间距","why":"在 Line 图中 X 轴是类别轴：数值作为文字标签等步长排列。结果最后几小时的变化看起来“更快”。","more":"测量时间不均匀时，用 <b>Scatter with Straight Lines and Markers</b>——它把 X 画成真正的数值轴。"},
    {"t":"Switch Row/Column","task":"<p>表格：行是 4 个车间，列是一月和二月。柱形图的 X 轴上是车间。<b>Chart Design → Switch Row/Column</b> 被点击了。</p>","predict":{"q":"会发生什么变化？","o":["X 轴变成月份，图例里是车间","数字翻倍","图表变成饼图","什么也不变"],"a":0},"result":"X 轴——月份，图例——4 个车间","why":"Excel 把行和列的角色对调：类别变成系列名，系列变成类别。","more":"哪种正确取决于问题：“比较车间”还是“比较月份”。"},
-   {"t":"被截断的坐标轴","task":"<p>两根柱子：420 和 450 t。纵轴最小值设成了 400。</p>","predict":{"q":"第二根柱子看起来比第一根高多少倍？","o":["约 2.5 倍","约 1.07 倍","一样","10 倍"],"a":0},"result":"(450−400)/(420−400) = 2.5 倍","why":"实际差别只有 7%，但肉眼看起来是 2.5 倍。柱形图的坐标轴必须从 0 开始。","more":"要展示小的差异——就做折线图，或者做差值（Δ）本身的图。"},
+   {"t":"被截断的坐标轴","task":"<p>两根柱子：420 和 450 t。纵轴最小值设成了 400。</p>","predict":{"q":"第二根柱子看起来比第一根高多少倍？","o":["约 2.5 倍","约 1.07 倍","一样","10 次"],"a":0},"result":"(450−400)/(420−400) = 2.5 倍","why":"实际差别只有 7%，但肉眼看起来是 2.5 倍。柱形图的坐标轴必须从 0 开始。","more":"要展示小的差异——就做折线图，或者做差值（Δ）本身的图。"},
    {"t":"饼图放 2 个系列","task":"<p>表格里有一月和二月两列。两列都选中，插入了 <b>Pie</b>。</p>","predict":{"q":"图表中会显示什么？","o":["只有第一个系列（一月）","两个月并排两个圆","两个系列混在一个圆里","错误提示"],"a":0},"result":"只显示第一个系列","why":"普通饼图只画一个数据系列；其余的被忽略（但仍保留在图表中）。","more":"要比较两个月的占比，用两个独立的 pie 或 <b>100% Stacked Column</b> 更方便。"},
    {"t":"R² 表示什么？","task":"<p>糖 % 与甜度评分的散点图上，线性趋势线：R² = 0.97。</p>","predict":{"q":"哪种解读正确？","o":["甜度评分变化的 97% 可以由与糖的线性关系来解释","需要把糖增加 97%","97% 的结果是错的","没有关系"],"a":0},"result":"很强的线性关系","why":"R² 是决定系数：表示模型（趋势线）能解释数据变异的多大部分。","more":"要小心：相关不等于因果。而且如果各点呈弯曲（饱和），线性趋势在远处会给出错误的预测。"}]
   </script></div>
@@ -879,8 +879,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   var PAL=['#F59E0B','#22C55E','#60A5FA','#FB7185','#A78BFA','#2DD4BF'];
   var DS={
     ph:{cats:['0','1','2','3','4','5','6','7','8'],xnum:true,ser:[{n:'Zakvaska A',v:[6.6,6.3,5.9,5.4,5.0,4.7,4.55,4.45,4.4]},{n:'Zakvaska B',v:[6.6,6.4,6.1,5.8,5.4,5.1,4.85,4.65,4.55]}]},
-    sex:{cats:['Non','Lavash','Somsa','Pechenye'],ser:[{n:'一月',v:[420,180,95,60]},{n:'Fevral',v:[450,175,110,72]}]},
-    ret:{cats:['Un','水','Tuz','Xamirturush','Shakar','油脂'],ser:[{n:'质量，kg',v:[100,60,1.5,1,2,2]}]},
+    sex:{cats:['Non','Lavash','Somsa','Pechenye'],ser:[{n:'一月',v:[420,180,95,60]},{n:'二月',v:[450,175,110,72]}]},
+    ret:{cats:['Un','水','Tuz','Xamirturush','Shakar','食用油'],ser:[{n:'质量，kg',v:[100,60,1.5,1,2,2]}]},
     sh:{cats:['4','5','6','7','8','9','10','11','12'],xnum:true,ser:[{n:'甜度评分',v:[3.1,3.8,4.6,5.2,6.0,6.6,7.1,7.4,7.6]}]}};
   var ORIG=JSON.parse(JSON.stringify(DS));
   var S={ds:'ph',type:'column',boss:false},done={};
@@ -982,7 +982,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"俄文 Excel 中普通柱形图叫什么名字？","o":["Гистограмма","График","Круговая","Точечная"],"a":0,"e":"在俄文界面中 column chart 叫“Гистограмма”；“График”——是 line chart。"},
    {"q":"给图表添加趋势线的路径？","o":["Chart Design → Add Chart Element → Trendline","Insert → Shapes → Line","Data → Sort","Home → Conditional Formatting"],"a":0,"e":"在 Trendline → More Options 窗口中勾选“Display Equation on chart”和“Display R-squared value on chart”。"},
    {"q":"产量（吨）和不合格率（%）在同一张图里。怎样让不合格率不至于看不见？","o":["组合图：不合格率——折线，放在辅助坐标轴（Secondary Axis）上","把两者都做成 Pie","让 Y 轴从 1000 开始","把不合格率乘以 100 再写"],"a":0,"e":"单位和量级不同的系列要用辅助坐标轴。"},
-   {"q":"维生素 C：30 和 32 mg。柱形图的坐标轴从 29 开始。这是什么图表？","o":["误导性的——差异被夸大","正确——差异更清楚","统计直方图","Kombinatsiyalangan"],"a":0,"e":"柱子高度看起来是 1:3，而实际比例是 30:32。"}]
+   {"q":"维生素 C：30 和 32 mg。柱形图的坐标轴从 29 开始。这是什么图表？","o":["误导性的——差异被夸大","正确——差异更清楚","统计直方图","组合型"],"a":0,"e":"柱子高度看起来是 1:3，而实际比例是 30:32。"}]
   </script></div>
 </section>
 
@@ -1214,7 +1214,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1228,7 +1228,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1360,7 +1360,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

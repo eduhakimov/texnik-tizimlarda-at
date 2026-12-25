@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L10", "kind": "laboratoriya", "num": 10, "prog": "ttat", "title": "利用互联网和云技术处理食品数据", "lead": "化验员在车间用平板电脑录入 pH 值，总工艺师在家用手机查看图表，厂长则打开每周报告。没有人带着 U 盘跑来跑去，也没有人再问“哪个才是最新版本？”。在这次实验课中，你将搭建 Google Forms → Google Sheets → IMPORTRANGE → dashboard 这条链路，按“最小权限”原则设置访问权限，并学会用版本历史撤销错误。所有步骤都会在云实验模拟器中检查。", "duration": "2 个学时（80 分钟）", "goals": ["学会在 Google Forms 中创建带回答验证（Response validation）的质量指标采集表单", "学会把表单回答连接到 Google Sheets 表格，并用 AVERAGEIF、COUNTIF、QUERY 函数进行处理", "学会用 IMPORTRANGE 把一个表格中的数据自动传送到另一个表格（例如领导面板）", "学会按最小权限原则为文件和文件夹分配访问权限（Viewer、Commenter、Editor、公开链接）", "学会通过版本历史（Version history）恢复被删除或损坏的数据", "学会通过 IMPORTDATA 和文件导入把互联网上的开放数据引入表格"], "plan": ["利用互联网和云技术处理食品数据"], "file": "10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L10", "kind": "laboratoriya", "num": 10, "prog": "ttat", "title": "利用互联网和云技术处理食品数据", "lead": "化验员在车间用平板电脑录入 pH 值，总工艺师在家用手机查看图表，厂长则打开每周报告。没有人带着 U 盘跑来跑去，也没有人再问“哪个才是最新版本？”。在这次实验课中，你将搭建 Google Forms → Google Sheets → IMPORTRANGE → dashboard 这条链路，按“最小权限”原则设置访问权限，并学会用版本历史撤销错误。所有步骤都会在云实验模拟器中检查。", "duration": "2课时（80分钟）", "goals": ["学会在 Google Forms 中创建带回答验证（Response validation）的质量指标采集表单", "学会把表单回答连接到 Google Sheets 表格，并用 AVERAGEIF、COUNTIF、QUERY 函数进行处理", "学会用 IMPORTRANGE 把一个表格中的数据自动传送到另一个表格（例如领导面板）", "学会按最小权限原则为文件和文件夹分配访问权限（Viewer、Commenter、Editor、公开链接）", "学会通过版本历史（Version history）恢复被删除或损坏的数据", "学会通过 IMPORTDATA 和文件导入把互联网上的开放数据引入表格"], "plan": ["利用互联网和云技术处理食品数据"], "file": "10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -655,7 +655,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"IMPORTRANGE","d":"Google Sheets 函数：把另一个表格中的区域引入当前表格，源数据变化时自动更新。第一次使用时会请求“Allow access”授权。"},
    {"t":"访问权限（permissions）","d":"Viewer——只能查看，Commenter——可以留下批注，Editor——可以编辑。常规访问：Restricted（仅限已添加的人）或 Anyone with the link。"},
    {"t":"最小权限（least privilege）","d":"信息安全原则：只授予用户完成其任务所必需的最小权限。"},
-   {"t":"版本历史（version history）","d":"保存文档先前状态并可以恢复的功能：File → Version history。"},
+   {"t":"版本历史记录（version history）","d":"保存文档先前状态并可以恢复的功能：File → Version history。"},
    {"t":"同步（sync）","d":"自动使电脑上的文件夹与云端副本保持一致（Google Drive for desktop、OneDrive）。"}
   ]
   </script></div>
@@ -762,10 +762,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
   <h3>练习：先预测，再验证</h3>
   <div class="w-trials" data-title="云端会发生什么？"><script type="application/json">
-  [{"t":"第一个 IMPORTRANGE","task":"<p>你在面板表格中输入了 <code>=IMPORTRANGE(\"…jurnal manzili…\"; \"Hisob!A1:C5\")</code>。这两个表格是第一次建立连接。</p>","predict":{"q":"单元格中会显示什么？","o":["立即显示数据","#REF! va «Allow access» taklifi","#NAME?","空单元格"],"a":1},"result":"<b>#REF!</b>——“You need to connect these sheets”和 <b>Allow access</b> 按钮。","why":"出于安全考虑，Google 会请求一次性授权，允许数据在表格之间流动。授权由有权访问源表格的用户给出。","more":"授权后，来自同一数据源的其他 IMPORTRANGE 也能正常工作。"},
+  [{"t":"第一个 IMPORTRANGE","task":"<p>你在面板表格中输入了 <code>=IMPORTRANGE(\"…jurnal manzili…\"; \"Hisob!A1:C5\")</code>。这两个表格是第一次建立连接。</p>","predict":{"q":"单元格中会显示什么？","o":["立即显示数据","#REF! 以及“Allow access”提示","#NAME?","空单元格"],"a":1},"result":"<b>#REF!</b>——“You need to connect these sheets”和 <b>Allow access</b> 按钮。","why":"出于安全考虑，Google 会请求一次性授权，允许数据在表格之间流动。授权由有权访问源表格的用户给出。","more":"授权后，来自同一数据源的其他 IMPORTRANGE 也能正常工作。"},
    {"t":"Viewer 与 IMPORTRANGE","task":"<p>厂长在面板中是 <b>Viewer</b>。他对日志本身没有任何权限。</p>","predict":{"q":"厂长能看到面板中导入的数字吗？","o":["能，能看到","不能，看到的是 #REF!","只能看到标题","只能在手机上看到"],"a":0},"result":"<b>能</b>——面板所有者授权的导入结果会作为面板的一部分显示出来。","why":"授权是在表格之间授予的。因此要谨慎选择谁能进入面板：导入的数据对他也是可见的。","more":"所以面板中只应导入汇总结果，而不是原始日志。"},
-   {"t":"重命名工作表","task":"<p>有人把日志中的 <code>Hisob</code> 工作表重命名为 <code>Hisob-kitob</code>。面板中的公式：<code>IMPORTRANGE(…; \"Hisob!A1:C5\")</code>。</p>","predict":{"q":"面板中会发生什么？","o":["公式会自动更新","#REF! xatosi","旧值永远保留","工作表被重新创建"],"a":1},"result":"<b>#REF!</b>——找不到区域。","why":"IMPORTRANGE 中的区域只是普通文本：它“不知道”工作表名称已被修改（与普通单元格引用不同）。","more":"要规范管理这类数据源，请约定好工作表名称，限制重命名，或使用命名区域（Data → Named ranges）。"},
-   {"t":"误删除","task":"<p>班组长不小心删除了日志中的 40 行，并关闭了文件。</p>","predict":{"q":"如何恢复？","o":["Imkonsiz","File → Version history → See version history → 选择所需时间点 → Restore this version","Ctrl+Z 只在第二天有效","从 Drive 回收站恢复"],"a":1},"result":"通过 <b>Version history</b> 可以恢复到删除之前的状态。","why":"Google Sheets 会自动为修改创建版本；文件本身没有被删除，只是行被改动了——回收站（Trash）在这里帮不上忙。","more":"在重要节点为版本命名：File → Version history → Name current version（“月末，已核对”）。"}]
+   {"t":"重命名工作表","task":"<p>有人把日志中的 <code>Hisob</code> 工作表重命名为 <code>Hisob-kitob</code>。面板中的公式：<code>IMPORTRANGE(…; \"Hisob!A1:C5\")</code>。</p>","predict":{"q":"面板中会发生什么？","o":["公式会自动更新","#REF! 错误","旧值永远保留","工作表被重新创建"],"a":1},"result":"<b>#REF!</b>——找不到区域。","why":"IMPORTRANGE 中的区域只是普通文本：它“不知道”工作表名称已被修改（与普通单元格引用不同）。","more":"要规范管理这类数据源，请约定好工作表名称，限制重命名，或使用命名区域（Data → Named ranges）。"},
+   {"t":"误删除","task":"<p>班组长不小心删除了日志中的 40 行，并关闭了文件。</p>","predict":{"q":"如何恢复？","o":["无法实现","File → Version history → See version history → 选择所需时间点 → Restore this version","Ctrl+Z 只在第二天有效","从 Drive 回收站恢复"],"a":1},"result":"通过 <b>Version history</b> 可以恢复到删除之前的状态。","why":"Google Sheets 会自动为修改创建版本；文件本身没有被删除，只是行被改动了——回收站（Trash）在这里帮不上忙。","more":"在重要节点为版本命名：File → Version history → Name current version（“月末，已核对”）。"}]
   </script></div>
 </section>
 
@@ -782,7 +782,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [{"q":"外部审核员需要在一周内查看日志，并以批注的形式留下问题。应该给哪个角色？","o":["Commenter","Editor","Owner","Anyone with the link — Editor"],"a":0,"e":"留批注只需 Commenter 即可。某些类型的账号还可以设置访问期限（expiration）。"},
    {"q":"化验员只填写表单。他对日志表格需要什么权限？","o":["无需任何权限（通过表单写入）或 Viewer","Editor","Owner","Commenter + 下载"],"a":0,"e":"表单会自己把回答写入表格；化验员不需要编辑表格的权限。"},
    {"q":"文件所有者即将离职。怎样做才能避免文件丢失？","o":["把所有权（Owner）转让给另一位负责人，或把文件移动到企业共享盘（Shared drive）","什么都不用做——文件会自己保留","给所有人 Editor 权限","把链接设为公开"],"a":0,"e":"个人账号中的文件与该账号绑定。在组织中，共享盘可以解决这个问题。"},
-   {"q":"总工艺师需要在没有网络时也能在手机上查看面板。应使用哪项功能？","o":["离线模式（Drive 设置 → Offline）","IMPORTRANGE","Version history","Response validation"],"a":0,"e":"离线模式会在设备上保存最近一次同步的副本。"},
+   {"q":"总工艺师需要在没有网络时也能在手机上查看面板。应使用哪项功能？","o":["离线模式（Drive 设置 → Offline）","IMPORTRANGE","版本记录（Version history）","Response validation"],"a":0,"e":"离线模式会在设备上保存最近一次同步的副本。"},
    {"q":"哪个函数可以把国家统计网站上的开放 CSV 文件自动加载到表格中？","o":["IMPORTDATA","IMPORTRANGE","VLOOKUP","GOOGLEFINANCE"],"a":0,"e":"IMPORTDATA(url)——从互联网加载 CSV/TSV 文件；IMPORTHTML——加载网页中的表格或列表。"}]
   </script></div>
   <div class="w-tf" data-title="文件格式与导出"><script type="application/json">
@@ -852,7 +852,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [{"q":"在哪里把表单回答连接到 Google Sheets 表格？","o":["Forms → Responses → Link to Sheets","Sheets → Data → Forms","Drive → Share","Forms → Settings → Presentation"],"a":0,"e":"Responses 标签页中的 Sheets 图标或“Link to Sheets”。"},
    {"q":"IMPORTRANGE 的第二个参数怎么写？","o":["\"Hisob!A1:C5\"","Hisob!A1:C5（不加引号）","A1:C5","\"Hisob\";\"A1:C5\""],"a":0,"e":"工作表名称和区域——放在同一个文本字符串中。"},
    {"q":"只需查看的领导应该给哪个权限？","o":["Viewer","Editor","Owner","Commenter + Editor"],"a":0,"e":"最小权限：查看只需 Viewer 即可。"},
-   {"q":"如何在表单层面禁止录入 pH 为“12”？","o":["Response validation: Number → Between 3 and 8","Conditional formatting","Version history","Share → Restricted"],"a":0,"e":"条件格式只负责上色；禁止录入由表单验证完成。"},
+   {"q":"如何在表单层面禁止录入 pH 为“12”？","o":["Response validation: Number → Between 3 and 8","Conditional formatting","版本记录（Version history）","Share → Restricted"],"a":0,"e":"条件格式只负责上色；禁止录入由表单验证完成。"},
    {"q":"找回 40 行被删除数据的最正确方法是什么？","o":["File → Version history → 选择所需版本 → Restore","Drive 回收站（Trash）","重新创建文件","IMPORTRANGE"],"a":0,"e":"文件没有被删除——是内容变了，所以要用版本历史。"}]
   </script></div>
 </section>
@@ -990,7 +990,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     led(0,a[0],a[1]); led(1,b[0],b[1]); led(2,c[0],c[1]);
     var k=ok.filter(Boolean).length; root.querySelector('.l10-sc').innerHTML=k+' / 3'+(k===3?' :ik-kubok:':''); render(-1); return k; }
   root.querySelector('.l10-allow').addEventListener('click',function(){ var c=v('imp'); if(!/IMPORTRANGE/i.test(c)){ led(2,false,'请先输入 IMPORTRANGE 公式——授权窗口会在公式所在单元格中出现。'); return; } allowed=true; L('Allow access：已允许面板 ↔ 日志的连接。'); led(2,null,'已授权。现在点击“检查设置”。'); });
-  root.querySelector('.l10-chk').addEventListener('click',function(){ var k=runChecks(); L('检查结果： '+k+' / 3 个步骤已就绪。'); });
+  root.querySelector('.l10-chk').addEventListener('click',function(){ var k=runChecks(); L('检查： '+k+' / 3 个步骤已就绪。'); });
   function send(bad){
     if(!ok[0]){ L('表单尚未设置或未通过检查——请先完成第 1 步。'); led(0,false,'请先正确选择问题类型，然后点击“检查设置”。'); return; }
     if(bad){ L('已拒绝：pH = 12——Response validation（Number 3–8）未接受该回答。日志中没有写入任何内容。'); return; }
@@ -1179,7 +1179,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1193,7 +1193,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1325,7 +1325,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -836,7 +836,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"100 kg of flour takes 1.3 kg of salt. How much salt is needed for 420 kg of flour?","o":["5.46 kg","4.2 kg","1.3 kg","54.6 kg"],"a":0,"e":"1.3 × 420 / 100 = 5.46 kg."},
    {"q":"If water is 65% in baker’s percentage, how many kg of water are needed for 40 kg of flour?","o":["26 kg","65 kg","40.65 kg","2.6 kg"],"a":0,"e":"40 × 65 / 100 = 26 kg."},
    {"q":"83 kg of sugar comes in 25-kilogram sacks. Which formula gives the number of sacks correctly?","o":["<code>=ROUNDUP(83/25;0)</code> → 4","<code>=ROUND(83/25;0)</code> → 3","<code>=83/25</code> → 3,32","<code>=INT(83/25)</code> → 3"],"a":0,"e":"A sack cannot be half and there must be no shortage — it is always rounded up."},
-   {"q":"The cursor is on the reference <code>B10</code>. You pressed F4 twice. What do you get?","o":["<code>B$10</code>","<code>$B$10</code>","<code>$B10</code>","<code>B10</code>"],"a":0,"e":"The sequence: B10 → $B$10 → B$10 → $B10 → B10."}]
+   {"q":"The cursor is on the <code>B10</code> reference. You pressed F4 twice. What do you get?","o":["<code>B$10</code>","<code>$B$10</code>","<code>$B10</code>","<code>B10</code>"],"a":0,"e":"The sequence: B10 → $B$10 → B$10 → $B10 → B10."}]
   </script></div>
 </section>
 
@@ -1212,9 +1212,9 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     free:['B10'],
     hl:['B8','C2','C3','C4','C5','C6','C7','C8','D2','D3','D4','D5','D6','D7','F2','F3','F4','F5','F6','F7','F8','B11'],
     tasks:[
-      {t:'Norms total (B8)', d:'— the mass of dough per 100 kg of flour: <code>=SUM(B2:B7)</code>.', range:'B8', fn:/SUM\(/i, fnMsg:'use the SUM function', exp:function(g){ var s=0; for(var r=2;r<=7;r++) s+=g('B'+r); return s; }},
+      {t:'Norms total (B8)', d:'— the mass of dough per 100 kg of flour: <code>=SUM(B2:B7)</code>.', range:'B8', fn:/SUM\(/i, fnMsg:'Use the SUM function', exp:function(g){ var s=0; for(var r=2;r<=7;r++) s+=g('B'+r); return s; }},
       {t:'Batch amount (C2:C7)', d:'— <code>=B2*$B$10/100</code>, then fill down.', range:'C2:C7', need:/\$B\$10/i, needMsg:'the batch cell must be absolute: $B$10 (F4)', exp:function(g,r){ return g('B'+r)*g('B10')/100; }},
-      {t:'Batch total (C8)', d:'— the total mass of the dough.', range:'C8', fn:/SUM\(/i, fnMsg:'use the SUM function', exp:function(g){ var s=0; for(var r=2;r<=7;r++) s+=g('B'+r)*g('B10')/100; return s; }},
+      {t:'Batch total (C8)', d:'— the total mass of the dough.', range:'C8', fn:/SUM\(/i, fnMsg:'Use the SUM function', exp:function(g){ var s=0; for(var r=2;r<=7;r++) s+=g('B'+r)*g('B10')/100; return s; }},
       {t:'Share, % (D2:D7)', d:'— <code>=ROUND(C2/$C$8*100;1)</code>.', range:'D2:D7', fn:/ROUND\(/i, fnMsg:'round to 1 decimal place with ROUND', need:/\$C\$8/i, needMsg:'the total cell must be absolute: $C$8', exp:function(g,r){ var s=0; for(var k=2;k<=7;k++) s+=g('B'+k); return R(g('B'+r)/s*100,1); }},
       {t:'Cost (F2:F7 and F8)', d:'— <code>=C2*E2</code>, fill down; F8 — SUM.', range:'F2:F8', exp:function(g,r){ if(r<8) return g('B'+r)*g('B10')/100*g('E'+r); var s=0; for(var k=2;k<=7;k++) s+=g('B'+k)*g('B10')/100*g('E'+k); return s; }},
       {t:'Cost of 1 kg of dough (B11)', d:'— <code>=ROUND(F8/C8;0)</code>, in soum.', range:'B11', fn:/ROUND\(/i, fnMsg:'round to a whole number with ROUND', exp:function(g){ var m=0,q=0; for(var k=2;k<=7;k++){ var c=g('B'+k)*g('B10')/100; m+=c; q+=c*g('E'+k); } return R(q/m,0); }}
@@ -1228,8 +1228,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     tasks:[
       {t:'Baker’s percentage (C2:C7)', d:'', range:'C2:C7', need:/\$B\$2/i, needMsg:'the mass of flour with an absolute reference: $B$2', exp:function(g,r){ return g('B'+r)/g('B2')*100; }},
       {t:'Shop batch (D2:D7)', d:'', range:'D2:D7', need:/\$B\$9/i, needMsg:'the shop flour cell is absolute: $B$9', exp:function(g,r){ return g('B9')*(g('B'+r)/g('B2')*100)/100; }},
-      {t:'Shop dough total (D8)', d:'', range:'D8', fn:/SUM\(/i, fnMsg:'use the SUM function', exp:function(g){ var s=0; for(var r=2;r<=7;r++) s+=g('B9')*g('B'+r)/g('B2'); return s; }},
-      {t:'Salt control (E4)', d:'', range:'E4', fn:/IF\(/i, fnMsg:'use the IF function', exp:function(g){ var p=g('B4')/g('B2')*100; return (p>=1.5&&p<=2.2)?'Normal':'Tekshiring'; }}
+      {t:'Shop dough total (D8)', d:'', range:'D8', fn:/SUM\(/i, fnMsg:'Use the SUM function', exp:function(g){ var s=0; for(var r=2;r<=7;r++) s+=g('B9')*g('B'+r)/g('B2'); return s; }},
+      {t:'Salt control (E4)', d:'', range:'E4', fn:/IF\(/i, fnMsg:'Use the IF function', exp:function(g){ var p=g('B4')/g('B2')*100; return (p>=1.5&&p<=2.2)?'Normal':'Check it'; }}
     ]});
   /* 3-varaq: keks buyurtmasi */
   XL(document.querySelector('#a05-s3 .a05-host'), {p:'a05x', key:'a05-s3', n0:4, cols:5, rows:11,
@@ -1265,7 +1265,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {t:'Amount of skim milk (B6)', d:'', range:'B6', fn:/ROUND\(/i, fnMsg:'With ROUND to 1 decimal place', exp:function(g){ return R(g('B2')*(g('B3')-g('B5'))/(g('B5')-g('B4')),1); }, tol:0.051},
       {t:'Normalized milk (B7)', d:'', range:'B7', exp:function(g){ return g('B2')+R(g('B2')*(g('B3')-g('B5'))/(g('B5')-g('B4')),1); }, tol:0.051},
       {t:'Check and status (B8:B9)', d:'', range:'B8:B9', exp:function(g,r){ var m2=R(g('B2')*(g('B3')-g('B5'))/(g('B5')-g('B4')),1), y=R((g('B2')*g('B3')+m2*g('B4'))/(g('B2')+m2),2);
-          return r===8?y:(Math.abs(y-g('B5'))<=0.05?'Normal':'Qayta hisoblang'); }}
+          return r===8?y:(Math.abs(y-g('B5'))<=0.05?'Normal':'Recalculate'); }}
     ]});
 })();
 </script>
@@ -1589,7 +1589,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

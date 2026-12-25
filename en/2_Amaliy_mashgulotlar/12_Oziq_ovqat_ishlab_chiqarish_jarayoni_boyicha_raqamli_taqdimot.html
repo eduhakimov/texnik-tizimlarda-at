@@ -891,7 +891,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {t:'There are no trap slides (a wall of text, a raw table, effects).',ok:function(){return B.length>0&&!B.some(function(k){return get(k).bad;});}}];
     w.querySelector('.a12-sbc').addEventListener('click',function(){var n=0,h='';R.forEach(function(r,i){var ok=r.ok();if(ok){n++;done[i]=1;}h+='<li class="'+(ok?'ok':'no')+'"><span class="a12-led'+(ok?' on':' r')+'"></span><span><b>'+(i+1)+'.</b> '+r.t+'</span></li>';});
       B.forEach(function(k){var p=get(k);if(p.bad)h+='<li class="no"><span class="a12-led r"></span><span>:ik-ogoh: «'+p.t+'»: '+p.bad+'</span></li>';});
-      w.querySelector('.a12-ms').innerHTML=h;w.querySelector('.a12-sbs').innerHTML=(n===R.length?':ik-kubok: The storyboard is ready!':'')+'Rules:'+n+' / '+R.length;KS('a12-sb',n,R.length,'Storyboard builder');
+      w.querySelector('.a12-ms').innerHTML=h;w.querySelector('.a12-sbs').innerHTML=(n===R.length?':ik-kubok: The storyboard is ready!':'')+'Rules: '+n+' / '+R.length;KS('a12-sb',n,R.length,'Storyboard builder');
       var tn=document.querySelector('#a12-tm .a12-n');if(tn&&B.length>=3&&!tmRun())tn.value=B.length;});
     w.querySelector('.a12-sbr').addEventListener('click',function(){B=[];w.querySelector('.a12-ms').innerHTML='';w.querySelector('.a12-sbs').textContent='';render();});
     render();
@@ -911,10 +911,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       var pr=q('.a12-prog span');pr.style.width=Math.min(100,e/L*100)+'%';pr.style.background=e>L?'#FB7185':(e>L*0.9?'#FBBF24':'#22C55E');
       if(run){var expect=(laps.length+1)*tgt,led=q('.a12-tl');var st=cur>tgt*2?'r':(cur>tgt*1.3?'y':'on');led.className='a12-led a12-tl '+st;
         q('.a12-pace').innerHTML=paused?':ik-pauza: Pause':(cur>tgt*2?':ik-ogoh: You stayed on this slide too long (target ~'+mmss(tgt)+'). Move on to the next one!':(e>expect+tgt?'The pace is slow: behind the plan by ~'+mmss(e-expect)+' behind.':'The pace is good. Target per slide: ~'+mmss(tgt)+'.'));}}
-    function table(){var n=nSl(),tgt=lim()/n;q('.a12-laps').innerHTML=laps.length?'<table><thead><tr><th>Slide</th><th>Time</th><th>Target</th></tr></thead><tbody>'+laps.map(function(l,i){return '<tr><td>'+(i+1)+'</td><td class="'+(l>tgt*2?'lg':'')+'">'+mmss(l)+'</td><td>'+mmss(tgt)+'</td></tr>';}).join('')+'</tbody></table>':'';}
+    function table(){var n=nSl(),tgt=lim()/n;q('.a12-laps').innerHTML=laps.length?'<table><thead><tr><th>Slide</th><th>Time</th><th>Purpose</th></tr></thead><tbody>'+laps.map(function(l,i){return '<tr><td>'+(i+1)+'</td><td class="'+(l>tgt*2?'lg':'')+'">'+mmss(l)+'</td><td>'+mmss(tgt)+'</td></tr>';}).join('')+'</tbody></table>':'';}
     function finish(){var e=elapsed();clearInterval(iv);run=false;paused=false;acc=e*1000;var L=lim(),n=nSl(),tgt=L/n,okT=Math.abs(e-L)<=L*0.1,okS=laps.every(function(l){return l<=tgt*2;});
       q('.a12-nx').disabled=true;q('.a12-ps').disabled=true;q('.a12-st').disabled=false;q('.a12-st').textContent='Start';tick();table();
-      q('.a12-pace').innerHTML=(okT&&okS?':ik-kubok: Great rehearsal!':':ik-ogoh: ')+'Total'+mmss(e)+' (limit '+mmss(L)+', allowed ±'+mmss(L*0.1)+'). '+(okT?'The time fits.':(e<L?'Too fast — develop the content in more depth or take pauses.':'Over the limit — shorten 1–2 slides.'))+(okS?'':'Some slides are twice as long as their target (red).');
+      q('.a12-pace').innerHTML=(okT&&okS?':ik-kubok: Great rehearsal!':':ik-ogoh: ')+'Total '+mmss(e)+' (limit '+mmss(L)+', allowed ±'+mmss(L*0.1)+'). '+(okT?'The time fits.':(e<L?'Too fast — develop the content in more depth or take pauses.':'Over the limit — shorten 1–2 slides.'))+(okS?'':'Some slides are twice as long as their target (red).');
       if(okT&&okS){best[L]=1;}KS('a12-tm',Object.keys(best).length?1:0,1,'Defense rehearsal');}
     q('.a12-st').addEventListener('click',function(){acc=0;laps=[];lapStart=0;t0=now();run=true;paused=false;q('.a12-st').disabled=true;q('.a12-nx').disabled=false;q('.a12-ps').disabled=false;q('.a12-ps').textContent='Pause';q('.a12-laps').innerHTML='';clearInterval(iv);iv=setInterval(tick,250);tick();});
     q('.a12-nx').addEventListener('click',function(){if(!run||paused)return;var e=elapsed();laps.push(e-lapStart);lapStart=e;table();if(laps.length>=nSl())finish();else tick();});
@@ -933,7 +933,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {n:'Speech and time',m:15,l:['Fluent, facing the audience, within the limit','Some reading or a small deviation beyond ±10%','Reading from the slide, a clear overrun of the limit','Unprepared speech'],tip:'Rehearse at least 2 times with the rehearsal timer; shorten the notes to 3–4 keywords.'},
       {n:'Answering questions',m:15,l:['Precise, with evidence, honest when not knowing','Mostly correct, sometimes confusing','Vague, avoiding the question','No answer'],tip:'Practice the strategies from Boss level: listen → clarify → short answer → evidence.'}];
     var K=[1,0.8,0.55,0.25],sel={};
-    function rnd(){r.querySelector('.a12-rbl').innerHTML=C.map(function(c,i){return '<div class="a12-cr"><b>'+(i+1)+'. '+c.n+' — '+c.m+' pts</b><div class="a12-lv">'+c.l.map(function(t,j){return '<label class="'+(sel[i]===j?'on':'')+'"><input type="radio" name="a12-r'+i+'" value="'+j+'"'+(sel[i]===j?' checked':'')+'>'+['Excellent','Good','Qoniqarli','Qoniqarsiz'][j]+': '+t+'</label>';}).join('')+'</div></div>';}).join('');res();}
+    function rnd(){r.querySelector('.a12-rbl').innerHTML=C.map(function(c,i){return '<div class="a12-cr"><b>'+(i+1)+'. '+c.n+' — '+c.m+' points</b><div class="a12-lv">'+c.l.map(function(t,j){return '<label class="'+(sel[i]===j?'on':'')+'"><input type="radio" name="a12-r'+i+'" value="'+j+'"'+(sel[i]===j?' checked':'')+'>'+['Excellent','Good','Qoniqarli','Qoniqarsiz'][j]+': '+t+'</label>';}).join('')+'</div></div>';}).join('');res();}
     function res(){var n=Object.keys(sel).length,tot=0,weak=[];C.forEach(function(c,i){if(sel[i]!==undefined){tot+=Math.round(c.m*K[sel[i]]);if(sel[i]>=2)weak.push(c);}});
       var g=tot>=86?5:(tot>=71?4:(tot>=55?3:2));
       r.querySelector('.a12-rbt').innerHTML=n<C.length?'Criteria rated:'+n+' / '+C.length+'. Select all of them.':'<b>Total:'+tot+' / 100 → grade «'+g+'»</b> (86–100 — 5; 71–85 — 4; 55–70 — 3)'+(weak.length?'<br>:ik-maqsad: Strengthen these first:<ul>'+weak.map(function(c){return '<li><b>'+c.n+'</b> — '+c.tip+'</li>';}).join('')+'</ul>':'<br>:ik-kubok: No weak criterion — you are ready for the defense!');
@@ -1359,7 +1359,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

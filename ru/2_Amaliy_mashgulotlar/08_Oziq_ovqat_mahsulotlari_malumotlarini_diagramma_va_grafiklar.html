@@ -879,8 +879,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   var PAL=['#F59E0B','#22C55E','#60A5FA','#FB7185','#A78BFA','#2DD4BF'];
   var DS={
     ph:{cats:['0','1','2','3','4','5','6','7','8'],xnum:true,ser:[{n:'Zakvaska A',v:[6.6,6.3,5.9,5.4,5.0,4.7,4.55,4.45,4.4]},{n:'Zakvaska B',v:[6.6,6.4,6.1,5.8,5.4,5.1,4.85,4.65,4.55]}]},
-    sex:{cats:['Non','Lavash','Somsa','Pechenye'],ser:[{n:'Январь',v:[420,180,95,60]},{n:'Fevral',v:[450,175,110,72]}]},
-    ret:{cats:['Un','Вода','Tuz','Xamirturush','Shakar','Жир'],ser:[{n:'Масса, кг',v:[100,60,1.5,1,2,2]}]},
+    sex:{cats:['Non','Lavash','Somsa','Pechenye'],ser:[{n:'Январь',v:[420,180,95,60]},{n:'Февраль',v:[450,175,110,72]}]},
+    ret:{cats:['Un','Вода','Tuz','Xamirturush','Shakar','Масло'],ser:[{n:'Масса, кг',v:[100,60,1.5,1,2,2]}]},
     sh:{cats:['4','5','6','7','8','9','10','11','12'],xnum:true,ser:[{n:'Оценка сладости',v:[3.1,3.8,4.6,5.2,6.0,6.6,7.1,7.4,7.6]}]}};
   var ORIG=JSON.parse(JSON.stringify(DS));
   var S={ds:'ph',type:'column',boss:false},done={};
@@ -982,7 +982,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"Как называется обычная столбчатая диаграмма в русском Excel?","o":["Гистограмма","График","Круговая","Точечная"],"a":0,"e":"В русском интерфейсе column chart называется «Гистограмма»; «График» — это line chart."},
    {"q":"Как добавить на диаграмму линию тренда?","o":["Chart Design → Add Chart Element → Trendline","Insert → Shapes → Line","Data → Sort","Home → Conditional Formatting"],"a":0,"e":"В окне Trendline → More Options отмечаются «Display Equation on chart» и «Display R-squared value on chart»."},
    {"q":"Производство (тонны) и брак (%) на одной диаграмме. Что сделать, чтобы брак не оказался незаметным?","o":["Combo-диаграмма: брак — линия на вспомогательной оси (Secondary Axis)","Сделать обе Pie","Начать ось Y с 1000","Записать брак, умножив на 100"],"a":0,"e":"Для рядов в разных единицах и масштабах используют вспомогательную ось."},
-   {"q":"Витамин C: 30 и 32 мг. На столбчатой диаграмме ось начата с 29. Что это за диаграмма?","o":["Вводящая в заблуждение — разница преувеличена","Правильная — разница видна чётче","Статистическая гистограмма","Kombinatsiyalangan"],"a":0,"e":"Высоты столбцов выглядят как 1:3, а реальное отношение — 30:32."}]
+   {"q":"Витамин C: 30 и 32 мг. На столбчатой диаграмме ось начата с 29. Что это за диаграмма?","o":["Вводящая в заблуждение — разница преувеличена","Правильная — разница видна чётче","Статистическая гистограмма","Комбинированный"],"a":0,"e":"Высоты столбцов выглядят как 1:3, а реальное отношение — 30:32."}]
   </script></div>
 </section>
 
@@ -1360,7 +1360,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

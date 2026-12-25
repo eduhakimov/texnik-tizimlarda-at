@@ -656,7 +656,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"Норма расхода","d":"Нормативный расход сырья на 1 т готовой продукции (кг/т). Обратна проценту выхода: 1000 / (выход% / 100)."},
    {"t":"Массовый баланс","d":"Вход = выход + потери. Должен выполняться на каждом этапе и по всей линии — самый надёжный способ проверить расчёт."},
    {"t":"Отклонение (deviation)","d":"Разница фактического расхода и нормы, %: (факт − норма) / норма × 100. Положительное — перерасход."},
-   {"t":"Goal Seek","d":"Средство Excel: «каким должно быть значение входной ячейки, чтобы ячейка результата стала равна этому числу?» — обратный расчёт. Data → What-If Analysis → Goal Seek."}
+   {"t":"Подбор параметра (Goal Seek)","d":"Средство Excel: «каким должно быть значение входной ячейки, чтобы ячейка результата стала равна этому числу?» — обратный расчёт. Data → What-If Analysis → Goal Seek."}
   ]
   </script></div>
 </section>
@@ -827,7 +827,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"Выход линии 75%. Норма расхода на 1 т продукции?","o":["1333,3 кг","750 kg","1250 kg","1075 kg"],"a":0,"e":"1000 / 0,75 ≈ 1333,3 кг."},
    {"q":"Какая формула верна для входа следующего этапа в ячейке C3?","o":["<code>=D2</code>","<code>=$B$9</code>","<code>=C2</code>","<code>=D3</code>"],"a":0,"e":"На следующий этап поступает выход предыдущего этапа."},
    {"q":"Норма 4000 кг, факт 4060 кг. Отклонение?","o":["1,5%","−1,5%","60%","1,48%"],"a":0,"e":"(4060 − 4000) / 4000 × 100 = 1,5%."},
-   {"q":"«Каким должно быть B9, чтобы ячейка B10 стала равна 2500?» — какое средство?","o":["Goal Seek","AutoSum","Flash Fill","Sort"],"a":0,"e":"Data → What-If Analysis → Goal Seek."}]
+   {"q":"«Каким должно быть B9, чтобы ячейка B10 стала равна 2500?» — какое средство?","o":["Подбор параметра (Goal Seek)","AutoSum","Flash Fill","Sort"],"a":0,"e":"Data → What-If Analysis → Goal Seek."}]
   </script></div>
 </section>
 
@@ -1275,7 +1275,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     tasks:[
       {t:'Расход по норме (C2:C7)', d:'', range:'C2:C7', need:/\$B\$9/i, needMsg:'ячейка нормы абсолютная: $B$9', exp:function(g,r){ return g('B'+r)*g('B9')/1000; }},
       {t:'Отклонение, % (E2:E7)', d:'', range:'E2:E7', fn:/ROUND\(/i, fnMsg:'С ROUND до 2 знаков после запятой', exp:function(g,r){ var n=g('B'+r)*g('B9')/1000; return R((g('D'+r)-n)/n*100,2); }},
-      {t:'Состояние (F2:F7)', d:'', range:'F2:F7', fn:/IF\(/i, fnMsg:'Используйте функцию IF', need:/\$B\$10/i, needMsg:'ячейка допуска абсолютная: $B$10', exp:function(g,r){ var n=g('B'+r)*g('B9')/1000, e=R((g('D'+r)-n)/n*100,2); return e>g('B10')?'Ortiqcha sarf':'Normal'; }},
+      {t:'Состояние (F2:F7)', d:'', range:'F2:F7', fn:/IF\(/i, fnMsg:'Используйте функцию IF', need:/\$B\$10/i, needMsg:'ячейка допуска абсолютная: $B$10', exp:function(g,r){ var n=g('B'+r)*g('B9')/1000, e=R((g('D'+r)-n)/n*100,2); return e>g('B10')?'Перерасход':'Normal'; }},
       {t:'Число перерасходов (B12)', d:'', range:'B12', fn:/COUNTIF\(/i, fnMsg:'Используйте функцию COUNTIF', exp:function(g){ var k=0; for(var r=2;r<=7;r++){ var n=g('B'+r)*g('B9')/1000, e=R((g('D'+r)-n)/n*100,2); if(e>g('B10')) k++; } return k; }}
     ]});
   /* 4-varaq: bug hunt */
@@ -1618,7 +1618,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -884,7 +884,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         '<b class="cat">▾ Ports (COM and LPT)</b><ul><li>USB Serial Device (COM4) — pH meter</li>'+(dmState.drv?scaleLine:'')+'</ul>'+
         (dmState.drv?'':'<b class="cat">▾ Other devices</b><ul>'+scaleLine+'</ul>')+
         '<div class="row" style="margin-top:8px">'+(dmState.drv?'':'<button class="btn sm l01-drv" type="button">:ik-asbob: Update driver → from the manufacturer’s disk / website</button>')+'</div>'+
-        (dmState.drv?'<p style="margin:8px 0 4px">In the scale program (the log application), which port is selected? <select class="l01-com"><option value="">— choose —</option><option>COM1</option><option>COM3</option><option>COM4</option><option>USB001</option></select></p>':'');
+        (dmState.drv?'<p style="margin:8px 0 4px">Which port is selected in the scale program (logging application)? <select class="l01-com"><option value="">— select —</option><option>COM1</option><option>COM3</option><option>COM4</option><option>USB001</option></select></p>':'');
       dm.className='l01-dm on';
       var bd=dm.querySelector('.l01-drv'); if(bd) bd.addEventListener('click',function(){ dmState.drv=true; say(':ik-ok: Driver installed: the scale now appears as <b>COM3</b> in the “Ports (COM and LPT)” section.','ok'); showDM(); draw(); });
       var sc=dm.querySelector('.l01-com'); if(sc){ sc.value=dmState.com; sc.addEventListener('change',function(){ dmState.com=sc.value; draw(); check(); }); }
@@ -953,15 +953,15 @@ C:\&gt; wmic printer get name     (on older versions of Windows; on newer ones: 
   <p class="lead-p">7 tasks from easy to hard. All are checked automatically on this page; add screenshots of the results to the report.</p>
 
   <div class="w-match" data-title="1. Device → port" data-desc="Pair each device with the port it usually connects to."><script type="application/json">
-  [["Monitor (modern)","HDMI or DisplayPort"],["Enterprise network cable","RJ-45"],["Laboratory scale’s RS-232 output","USB through a USB-COM adapter"],["Naushnik","Green audio socket"],["Microphone","Pink audio socket"],["System unit power","UPS output"]]
+  [["Monitor (modern)","HDMI or DisplayPort"],["Enterprise network cable","RJ-45"],["Laboratory scale’s RS-232 output","USB through a USB-COM adapter"],["Headphones","Green audio socket"],["Microphone","Pink audio socket"],["System unit power","UPS output"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Input or output?" data-desc="Determine the direction of data flow of each device."><script type="application/json">
-  [{"q":"Which group does the barcode scanner at the milk receiving point belong to?","o":["An input device","An output device","A storage device","A network device"],"a":0,"e":"It reads the code and enters it into the computer."},
+  [{"q":"Which group does the barcode scanner at the milk receiving point belong to?","o":["An input device","An output device","A storage device","Network device"],"a":0,"e":"It reads the code and enters it into the computer."},
    {"q":"The thermal printer that prints batch labels:","o":["An output device","An input device","An input-output device","A storage device"],"a":0,"e":"Data from the computer comes out onto paper (a label)."},
    {"q":"The operator touch panel on the packaging line:","o":["An input-output device","Output only","Input only","A storage device"],"a":0,"e":"It shows parameters on the screen (output) and receives commands by touch (input)."},
-   {"q":"If the laboratory pH meter sends a result to the computer, then for the computer it is:","o":["An input device","An output device","A network device","A power source"],"a":0,"e":"The measured value enters the computer."},
-   {"q":"A USB flash drive for moving the report:","o":["A storage device","An input device","An output device","A network device"],"a":0,"e":"External memory — a storage device."}]
+   {"q":"If the laboratory pH meter sends a result to the computer, then for the computer it is:","o":["An input device","An output device","Network device","A power source"],"a":0,"e":"The measured value enters the computer."},
+   {"q":"A USB flash drive for moving the report:","o":["A storage device","An input device","An output device","Network device"],"a":0,"e":"External memory — a storage device."}]
   </script></div>
 
   <div class="w-order" data-title="3. Order of commissioning a new label printer" data-desc="Put the steps in the right order."><script type="application/json">
@@ -1018,7 +1018,7 @@ C:\&gt; wmic printer get name     (on older versions of Windows; on newer ones: 
     function show(){ done=false; var q=ord[i]; w.querySelector('.l01-q').textContent=(i+1)+'/8 · '+q[0]; var box=w.querySelector('.l01-o'); box.innerHTML='';
       O.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o; b.addEventListener('click',function(){ if(done) return; done=true; if(o===q[1]){ b.className='ok'; sc++; } else { b.className='no'; box.querySelectorAll('button').forEach(function(x){ if(x.textContent===q[1]) x.className='ok'; }); } stat(); }); box.appendChild(b); });
       stat(); }
-    function stat(){ var s=w.querySelector('.l01-s'); s.innerHTML='Score:'+sc+' / '+(i+(done?1:0)); if(i===7&&done){ s.innerHTML='Yakun: '+sc+' / 8 '+(sc>=7?':ik-kubok: Task completed!':':ik-takror: At least 7 are needed — try again from the start.'); } }
+    function stat(){ var s=w.querySelector('.l01-s'); s.innerHTML='Score: '+sc+' / '+(i+(done?1:0)); if(i===7&&done){ s.innerHTML='Yakun: '+sc+' / 8 '+(sc>=7?':ik-kubok: Task completed!':':ik-takror: At least 7 are needed — try again from the start.'); } }
     w.querySelector('.l01-nx').addEventListener('click',function(){ if(!done) return; if(i<7){ i++; show(); } });
     w.querySelector('.l01-rr').addEventListener('click',start);
     start();
@@ -1112,7 +1112,7 @@ C:\&gt; wmic printer get name     (on older versions of Windows; on newer ones: 
   </ol></div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"What does a yellow exclamation mark next to a device in Device Manager mean?","o":["The driver is missing or there is an error on the device","The device is working fastest","The device is connected to the network","The device was newly purchased"],"a":0,"e":"The exact cause is written in the Properties → General window."},
-   {"q":"A laboratory scale was connected with a USB-COM adapter. In which section of Device Manager does it appear?","o":["Ports (COM and LPT)","Klaviaturalar","Monitors","Print queues"],"a":0,"e":"The adapter creates a virtual serial port: COM3, COM4…"},
+   {"q":"A laboratory scale was connected with a USB-COM adapter. In which section of Device Manager does it appear?","o":["Ports (COM and LPT)","Keyboards","Monitors","Print queues"],"a":0,"e":"The adapter creates a virtual serial port: COM3, COM4…"},
    {"q":"Barcode-scanned numbers appeared in Excel as 4.78E+12. Why?","o":["The column format is “General” — a long number turned into exponential form","The scanner is faulty","The code is wrong","Excel has no license"],"a":0,"e":"Set the column to the “Text” format in advance."},
    {"q":"What does Win+P → “Extend” mode do?","o":["Makes the second screen a continuation of the desktop","The same image on both screens","Turns on only the second screen","Turns the screen off"],"a":0,"e":"Extend — working with different windows on two monitors."},
    {"q":"The power went out and the UPS switched to battery mode. What is the right action?","o":["Save work and shut the computer down properly","Start writing a new report","Unplug the UPS from the wall socket","Increase the monitor brightness"],"a":0,"e":"A UPS only gives a short time to save data."}]
@@ -1482,7 +1482,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

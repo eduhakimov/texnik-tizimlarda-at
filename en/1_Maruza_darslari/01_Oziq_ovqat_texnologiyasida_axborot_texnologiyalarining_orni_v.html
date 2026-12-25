@@ -908,9 +908,9 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
 
   <div class="w-quiz" data-title="Which technology?"><script type="application/json">
-  [{"q":"If the temperature in a refrigerated chamber rises, the storekeeper’s phone automatically gets a message. Which technology is this an example of?","o":["Internet of Things (IoT)","Digital twin","Blokcheyn","Text editor"],"a":0,"e":"A sensor connected to the network + an automatic message is the typical use of IoT."},
+  [{"q":"If the temperature in a refrigerated chamber rises, the storekeeper’s phone automatically gets a message. Which technology is this an example of?","o":["Internet of Things (IoT)","Digital twin","Blockchain","Text editor"],"a":0,"e":"A sensor connected to the network + an automatic message is the typical use of IoT."},
    {"q":"A camera sorts apricots on a conveyor by colour. What is this?","o":["Computer vision (artificial intelligence)","ERP","A SCADA trend chart","Cloud storage"],"a":0,"e":"Making a decision by analyzing an image is computer vision."},
-   {"q":"What is it called to try a new drying regime first on a computer model of the dryer rather than on the real dryer?","o":["Digital twin","A backup copy","Shtrix-kodlash","Antivirus"],"a":0,"e":"A digital twin is a virtual model of a real object that is kept updated with data."}]
+   {"q":"What is it called to try a new drying regime first on a computer model of the dryer rather than on the real dryer?","o":["Digital twin","A backup copy","Barcoding","Antivirus"],"a":0,"e":"A digital twin is a virtual model of a real object that is kept updated with data."}]
   </script></div>
 
   <h3>Traceability: from the barcode to the batch</h3>
@@ -996,7 +996,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"s":"For traceability, the raw material and the consumer of each batch must be recorded.","a":true,"e":"The principle of “one step back — one step forward”."}]
   </script></div>
   <div class="w-match" data-title="Level and its user"><script type="application/json">
-  [["Datchik","Measures a physical quantity"],["PLC","Controls automatically (valve, pump)"],["SCADA","Operator panel, alarm and trend"],["MES","Shift supervisor: batch and consumption accounting"],["ERP","Management: warehouse, sales, finance"]]
+  [["Sensor","Measures a physical quantity"],["PLC","Controls automatically (valve, pump)"],["SCADA","Operator panel, alarm and trend"],["MES","Shift supervisor: batch and consumption accounting"],["ERP","Management: warehouse, sales, finance"]]
   </script></div>
 </section>
 
@@ -1005,12 +1005,12 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-quiz" data-title="Final test on Lecture 1"><script type="application/json">
   [{"q":"Which processes does information technology include?","o":["Collecting, storing, processing, transmitting and presenting information","Only printing information","Only using the Internet","Only assembling computers"],"a":0,"e":"The five main processes — also the main axis of the course."},
    {"q":"“Yogurt pH = 4,6, within the norm” — which stage of the data chain is this?","o":["Knowledge (information compared with the norm)","Raw data","Decision","Noise"],"a":0,"e":"The value is compared with context and the norm — the knowledge stage."},
-   {"q":"A device that measures the temperature in the pasteurizer and converts it into an electrical signal:","o":["Datchik","ERP","Printer","Router"],"a":0,"e":"A sensor is the “sense organ” of automation."},
+   {"q":"A device that measures the temperature in the pasteurizer and converts it into an electrical signal:","o":["Sensor","ERP","Printer","Router"],"a":0,"e":"A sensor is the “sense organ” of automation."},
    {"q":"A device that automatically controls the valve returning the milk for reheating when the temperature is below the norm:","o":["PLC","MES","ERP","Text editor"],"a":0,"e":"Fast control without human involvement is the PLC."},
    {"q":"What is the main job of SCADA?","o":["To show the line to the operator, give alarms and store the history","To keep the accounting books","To package the product","To calculate employees’ salaries"],"a":0,"e":"Supervisory Control And Data Acquisition — dispatcher control and data collection."},
-   {"q":"The level that manages warehouse stock, procurement, sales and finance in one system:","o":["ERP","PLC","Datchik","SCADA"],"a":0,"e":"ERP — enterprise resource planning."},
+   {"q":"The level that manages warehouse stock, procurement, sales and finance in one system:","o":["ERP","PLC","Sensor","SCADA"],"a":0,"e":"ERP — enterprise resource planning."},
    {"q":"What is HACCP aimed at?","o":["Food safety, through hazard analysis and managing critical control points","Product advertising","Calculating working time","Fighting computer viruses"],"a":0,"e":"Hazard Analysis and Critical Control Points."},
-   {"q":"The ability to follow a product batch from raw material to the shop:","o":["Traceability","Fermentatsiya","Sterilizatsiya","Formatting"],"a":0,"e":"Traceability is decisive in a complaint and a recall."},
+   {"q":"The ability to follow a product batch from raw material to the shop:","o":["Traceability","Fermentation","Sterilisation","Formatting"],"a":0,"e":"Traceability is decisive in a complaint and a recall."},
    {"q":"The sum from the first 12 digits of an EAN-13 code came out as 87. What is the check digit?","o":["3","7","0","8"],"a":0,"e":"(10 − 87 mod 10) mod 10 = (10 − 7) mod 10 = 3."},
    {"q":"Sorting cookies on a conveyor into defective and good ones with a camera is an example of which technology?","o":["Artificial intelligence (computer vision)","ERP","Cloud storage","Email"],"a":0,"e":"Classification based on image analysis."}]
   </script></div>
@@ -1385,7 +1385,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

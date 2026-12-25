@@ -651,8 +651,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Information security","d":"A set of measures that ensure the confidentiality, integrity and availability of information when needed (in English CIA: Confidentiality, Integrity, Availability)."},
-   {"t":"Autentifikatsiya","d":"Checking that the user really is the person they claim to be: a password, an SMS code, a fingerprint. The answer to “Who are you?”"},
-   {"t":"Avtorizatsiya","d":"Defining what a user who has logged into the system is allowed to do. The answer to “What are you allowed to do?”"},
+   {"t":"Authentication","d":"Checking that the user really is the person they claim to be: a password, an SMS code, a fingerprint. The answer to “Who are you?”"},
+   {"t":"Authorization","d":"Defining what a user who has logged into the system is allowed to do. The answer to “What are you allowed to do?”"},
    {"t":"Two-factor authentication (2FA)","d":"Two different kinds of proof are required to log in: for example, a password (you know) + a code on your phone (you have)."},
    {"t":"The least privilege principle","d":"Each employee is given only the minimum rights necessary for their job. A lab technician enters analyses but cannot change the recipe."},
    {"t":"Encryption","d":"Turning data into a form that outsiders cannot read, using a key. An encrypted file without the key is a set of meaningless characters."},
@@ -956,7 +956,7 @@ for k in range(1, 26):
     var E=[
       {f:'IT department &lt;it-support@sutzavod-uz.com&gt;',s:'URGENT: your mailbox will be blocked in 24 hours!',b:'Dear employee! Your mailbox is full. To avoid being blocked, confirm your password within 24 hours: <u>http://sutzavod-uz.com/login-tasdiq</u>',p:1,e:'Urgency, a demand to “confirm” the password and <b>sutzavod-uz.com</b> — not the enterprise’s real domain (sutzavod.uz) but a fake look-alike domain.'},
       {f:'Chief technologist &lt;r.karimov@sutzavod.uz&gt;',s:'Tomorrow’s shift plan',b:'Hello. Tomorrow on line 2 we will make yogurt instead of kefir. The plan is on the internal portal, in the “Plans” section. If you have questions, call internal extension 214.',p:0,e:'A familiar sender, the enterprise domain, no attachment and no link, a pointer to the internal system — an ordinary work email.'},
-      {f:'Supplier “Agro-Qadoq” &lt;buxgalteriya@agro-qadoq.uz&gt;',s:'Our bank details have changed',b:'Dear partner! From today please transfer payments for packaging to our new account number. Payments to the old one will not be accepted. Please do it by the end of today.',p:1,e:'The classic “invoice fraud”: a change of bank details + urgency. Always verify such an email by calling the supplier on a <b>known phone number</b>, not the number in the email.'},
+      {f:'Supplier “Agro-Qadoq” &lt;buxgalteriya@agro-qadoq.uz&gt;',s:'Our bank details have changed',b:'Dear partner! From today please transfer payments for packaging to our new account number. Payments to the old one will not be accepted. Please do it by the end of today.',p:1,e:'A classic “invoice fraud”: changed bank details plus urgency. Always verify such a letter by calling the supplier on a <b>known phone number</b>, not the number given in the letter.'},
       {f:'Laboratory &lt;lab@sutzavod.uz&gt;',s:'Batch P-1004 analysis',b:'The pH and organoleptic results for batch P-1004 have been entered into the laboratory database. You can see them in the database.',p:0,e:'An internal sender, specific work content, nothing to download and no password to enter.'},
       {f:'Postal service &lt;delivery@poshta-track.top&gt;',s:'Your parcel was not delivered',b:'Your parcel with equipment spare parts was returned because of an address error. Open the attached <b>Yetkazish_formasi.zip</b> and fill in the details.',p:1,e:'An unexpected parcel, a strange domain (.top), an attachment in an archive — very likely there is malware inside. .exe, .js and macro documents inside a ZIP are dangerous.'},
       {f:'Director &lt;direktor.sutzavod@gmail.com&gt;',s:'Confidential assignment',b:'I’m in a meeting now and can’t call. Buy 5 payment cards as gifts for partners and send the codes to this email. Don’t tell anyone.',p:1,e:'In the boss’s name from a personal mailbox, secrecy and urgency, gift cards — “CEO fraud.” Verify with the boss through another channel.'}
@@ -1026,12 +1026,12 @@ for k in range(1, 26):
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 9"><script type="application/json">
-  [{"q":"A laboratory result was changed in the database without permission. Which property of security was violated?","o":["Yaxlitlik","Confidentiality","Availability","Anonimlik"],"a":0,"e":"The correctness and unchangeability of data — integrity."},
+  [{"q":"A laboratory result was changed in the database without permission. Which property of security was violated?","o":["Integrity","Confidentiality","Availability","Anonymity"],"a":0,"e":"The correctness and unchangeability of data — integrity."},
    {"q":"Which password is the strongest?","o":["<code>tandir-yulduz-qovun-sentabr</code>","<code>Non2024!</code>","<code>qwerty123</code>","<code>Andijon1</code>"],"a":0,"e":"A long phrase of random words; the others are patterned or popular."},
-   {"q":"A password + a one-time code on the phone — this is…","o":["Two-factor authentication","Avtorizatsiya","Encryption","Backup"],"a":0,"e":"“You know” + “you have” — two different factors."},
+   {"q":"A password + a one-time code on the phone — this is…","o":["Two-factor authentication","Authorization","Encryption","Backup"],"a":0,"e":"“You know” + “you have” — two different factors."},
    {"q":"“Each person gets only the rights needed for their job” — which principle is this?","o":["Least privilege","3-2-1","Store-and-forward","FAIR"],"a":0,"e":"Least privilege."},
-   {"q":"What is the method called in which one key is used for both encryption and decryption?","o":["Symmetric encryption","Asymmetric encryption","Xeshlash","Archiving"],"a":0,"e":"For example, AES."},
-   {"q":"Which encryption are establishing an HTTPS connection and the electronic digital signature based on?","o":["Asymmetric (public and private key)","Only the Caesar cipher","Symmetric, one key","Shifrlashsiz"],"a":0,"e":"Encryption or signature verification is done with the public key; the private key stays with the owner."},
+   {"q":"What is the method called in which one key is used for both encryption and decryption?","o":["Symmetric encryption","Asymmetric encryption","Hashing","Archiving"],"a":0,"e":"For example, AES."},
+   {"q":"Which encryption are establishing an HTTPS connection and the electronic digital signature based on?","o":["Asymmetric (public and private key)","Only the Caesar cipher","Symmetric, one key","Without encryption"],"a":0,"e":"Encryption or signature verification is done with the public key; the private key stays with the owner."},
    {"q":"What does the “1” in the 3-2-1 rule mean?","o":["At least one copy in another place or offline","One password","Once a day","One administrator"],"a":0,"e":"3 copies, 2 different media, 1 of them off-site."},
    {"q":"Malicious software that encrypts files and demands money is…","o":["Ransomware","Spyware","Firewall","Antivirus"],"a":0,"e":"Ransomware."},
    {"q":"Which sign is typical of a phishing email?","o":["Urgency and a link to “confirm” the password","A work plan from a familiar colleague","A pointer to the internal portal","An internal phone number in the signature"],"a":0,"e":"Urgency + a request for a password — the main signs of phishing."},
@@ -1410,7 +1410,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

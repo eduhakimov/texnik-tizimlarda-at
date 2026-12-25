@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/03_Malumotlarni_yigish_saqlash_va_qayta_ishlash_texnologiyalari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/03_Malumotlarni_yigish_saqlash_va_qayta_ishlash_texnologiyalari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/03_Malumotlarni_yigish_saqlash_va_qayta_ishlash_texnologiyalari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/03_Malumotlarni_yigish_saqlash_va_qayta_ishlash_texnologiyalari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/03_Malumotlarni_yigish_saqlash_va_qayta_ishlash_texnologiyalari.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "ttat", "title": "数据的采集、存储和处理技术", "lead": "工厂实验室每天要分析几十个样品，车间里的传感器则产生成千上万条记录。这些数据从哪里、怎样采集，以什么格式存储，又如何从中得出有用的结论？在这一课中，你将实际体验数据采集、存储和处理技术，然后借助专用软件、统计分析、生物信息学和人工智能来分析生物数据。", "duration": "2 个学时（80 分钟）", "goals": ["学会举例说明数据采集方法（手工录入、扫描仪、传感器与记录仪、仪器导出、摄像头）", "学会计算数据量，并有依据地选择存储格式（CSV、XLSX、数据库、云）", "学会执行原始数据的清洗步骤，识别错误和离群值", "学会计算并解释平均值、中位数、标准差和变异系数", "学会解释什么是生物信息学以及 DNA 序列比对的思路", "学会在模拟器中展示基于人工智能的分类及其准确率评估原理"], "plan": ["借助专用软件工具、生物信息学、统计分析和人工智能处理生物数据并分析结果"], "file": "03_Malumotlarni_yigish_saqlash_va_qayta_ishlash_texnologiyalari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "ttat", "title": "数据的采集、存储和处理技术", "lead": "工厂实验室每天要分析几十个样品，车间里的传感器则产生成千上万条记录。这些数据从哪里、怎样采集，以什么格式存储，又如何从中得出有用的结论？在这一课中，你将实际体验数据采集、存储和处理技术，然后借助专用软件、统计分析、生物信息学和人工智能来分析生物数据。", "duration": "2课时（80分钟）", "goals": ["学会举例说明数据采集方法（手工录入、扫描仪、传感器与记录仪、仪器导出、摄像头）", "学会计算数据量，并有依据地选择存储格式（CSV、XLSX、数据库、云）", "学会执行原始数据的清洗步骤，识别错误和离群值", "学会计算并解释平均值、中位数、标准差和变异系数", "学会解释什么是生物信息学以及 DNA 序列比对的思路", "学会在模拟器中展示基于人工智能的分类及其准确率评估原理"], "plan": ["借助专用软件工具、生物信息学、统计分析和人工智能处理生物数据并分析结果"], "file": "03_Malumotlarni_yigish_saqlash_va_qayta_ishlash_texnologiyalari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -658,7 +658,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"平均值与中位数","d":"平均值——数值之和 ÷ 个数；中位数——排序后位于中间的数值（对离群值不敏感）。"},
    {"t":"标准差（SD）","d":"表示数值围绕平均值离散程度的指标；越小，过程越稳定。"},
    {"t":"变异系数（CV）","d":"SD 与平均值之比，以百分数表示：CV = SD ÷ 平均值 × 100 %。用于比较不同量纲指标的稳定性。"},
-   {"t":"Bioinformatika","d":"借助计算机算法分析生物数据——尤其是 DNA、RNA 和蛋白质序列——的学科。"},
+   {"t":"生物信息学","d":"借助计算机算法分析生物数据——尤其是 DNA、RNA 和蛋白质序列——的学科。"},
    {"t":"分类（classification）","d":"人工智能任务：根据特征把对象归入预先给定的类别之一（例如“合格”或“有缺陷”）。"}
   ]
   </script></div>
@@ -740,7 +740,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>3. 处理：从简单操作到分析</h3>
   <p>处理——是对数据执行的操作：<b>排序</b>（按日期排列批次）、<b>筛选</b>（只看偏离标准的）、<b>分组与汇总</b>（每个班次的平均值）、<b>计算</b>（公式）、<b>合并</b>（实验室结果 + 批次数据）以及<b>可视化</b>（图表）。在大型系统中，这一过程常称为<b>ETL</b>：Extract——从来源提取，Transform——转换和清洗，Load——加载到分析库中。</p>
   <div class="w-match" data-title="操作及其示例"><script type="application/json">
-  [["排序","按生产日期排列批次"],["筛选","只显示水分高于标准的样品"],["分组","按每个班次计算平均酸度"],["合并","把实验室结果与批次表关联起来"],["Vizualizatsiya","用折线图显示一个月的 pH 值"]]
+  [["排序","按生产日期排列批次"],["筛选","只显示水分高于标准的样品"],["分组","按每个班次计算平均酸度"],["合并","把实验室结果与批次表关联起来"],["可视化","用折线图显示一个月的 pH 值"]]
   </script></div>
 </section>
 
@@ -865,8 +865,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="callout warn"><span class="ct">重要区别</span><p>不能<b>不假思索地删除</b>离群值。先查明原因：如果是录入错误——依据原始文件更正；如果测量是正确的——这可能是真实问题的信号（例如牛奶被掺了水）。每一次更正和剔除都要连同原因一起记录。</p></div>
 
   <div class="w-trials" data-title="预测统计结果"><script type="application/json">
-  [{"t":"一个错误值","task":"<p>在模拟器中把所有行都恢复计入（“重来”），只排除空单元格。保留 34 % 的那条记录。</p>","predict":{"q":"哪个指标变化较小？","o":["中等","Mediana","两者变化相同","SD"],"a":1},"result":"中位数几乎不变（在 3,5 左右），而平均值超过 6 %。","why":"中位数是排序后序列的中间值——一个特别大的数几乎不会使它移动。而平均值要把所有数值加起来。"},
-   {"t":"Tarqoqlik","task":"<p>现在把 34 % 的那条记录也排除，观察 SD。</p>","predict":{"q":"SD 如何变化？","o":["急剧减小","急剧增大","不变","变为零"],"a":0},"result":"SD 大约从 9 降到 0,15 左右。","why":"SD 依赖于与平均值偏差的平方——一个大的偏差会使它大幅增大。"},
+  [{"t":"一个错误值","task":"<p>在模拟器中把所有行都恢复计入（“重来”），只排除空单元格。保留 34 % 的那条记录。</p>","predict":{"q":"哪个指标变化较小？","o":["中等","中位数","两者变化相同","SD"],"a":1},"result":"中位数几乎不变（在 3,5 左右），而平均值超过 6 %。","why":"中位数是排序后序列的中间值——一个特别大的数几乎不会使它移动。而平均值要把所有数值加起来。"},
+   {"t":"离散程度","task":"<p>现在把 34 % 的那条记录也排除，观察 SD。</p>","predict":{"q":"SD 如何变化？","o":["急剧减小","急剧增大","不变","变为零"],"a":0},"result":"SD 大约从 9 降到 0,15 左右。","why":"SD 依赖于与平均值偏差的平方——一个大的偏差会使它大幅增大。"},
    {"t":"重复记录","task":"<p>剔除重复的 F-08 记录。</p>","predict":{"q":"它对平均值有什么影响？","o":["很小，但仍然需要清洗","非常大","没有任何影响，不必清洗","平均值翻倍"],"a":0},"result":"平均值略有变化。","why":"重复记录把一个供应商的“声音”计算了两次。在小表格中影响可能不明显，但在报告和结算中会造成严重错误。"}]
   </script></div>
 
@@ -1025,7 +1025,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [{"q":"在冷藏库中每 5 分钟自动记录温度的设备是：","o":["温度记录仪","打印机","扫描器","路由器"],"a":0,"e":"记录仪——自动记录的设备。"},
    {"q":"把分析仪的结果传给其他程序时，最常用的纯文本表格格式是：","o":["CSV","MP3","PNG","EXE"],"a":0,"e":"Comma-Separated Values."},
    {"q":"3,2；3,4；3,6 这三个数的平均值为：","o":["3,4","3,6","3,2","10,2"],"a":0,"e":"(3,2 + 3,4 + 3,6) ÷ 3 = 3,4."},
-   {"q":"在数列 3,3；3,5；3,4；35 中，哪个指标能更好地反映真实的中心值？","o":["Mediana","算术平均值","Maksimum","总和"],"a":0,"e":"35 是离群值；中位数对它不敏感。"},
+   {"q":"在数列 3,3；3,5；3,4；35 中，哪个指标能更好地反映真实的中心值？","o":["中位数","算术平均值","最大值","总和"],"a":0,"e":"35 是离群值；中位数对它不敏感。"},
    {"q":"如果平均值为 50，SD 为 2，那么 CV 是多少百分比？","o":["4 %","2 %","25 %","100 %"],"a":0,"e":"2 ÷ 50 × 100 = 4 %."},
    {"q":"在 Excel 中计算样本标准差的函数是：","o":["STDEV.S","AVERAGE","COUNT","SUM"],"a":0,"e":"STDEV.S——sample（样本）。"},
    {"q":"数据清洗不包括以下哪一项？","o":["无故删除不合意但正确的数值","识别重复记录","检查空单元格","找出不可能的数值"],"a":0,"e":"删除正确的数据——就是伪造。"},
@@ -1258,7 +1258,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1272,7 +1272,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1404,7 +1404,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

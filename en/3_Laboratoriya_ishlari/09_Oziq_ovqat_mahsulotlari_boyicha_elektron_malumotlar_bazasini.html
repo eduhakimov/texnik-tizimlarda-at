@@ -698,14 +698,14 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <svg viewBox="0 0 700 250" role="img" aria-label="SutBaza ER diagram">
       <g font-family="IBM Plex Mono, monospace" font-size="12">
         <rect x="10" y="20" width="150" height="100" rx="10" fill="rgba(96,165,250,.12)" stroke="#60A5FA" stroke-width="2"/>
-        <text x="85" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">yetkazuvchi</text>
+        <text x="85" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">supplier</text>
         <text x="20" y="62" fill="#F59E0B">id  PK</text><text x="20" y="80" fill="#B3BCC8">name</text><text x="20" y="98" fill="#B3BCC8">tuman</text>
         <rect x="200" y="20" width="170" height="140" rx="10" fill="rgba(34,197,94,.12)" stroke="#22C55E" stroke-width="2"/>
         <text x="285" y="40" text-anchor="middle" fill="#22C55E" font-weight="700">kirim (raw milk)</text>
-        <text x="210" y="62" fill="#F59E0B">id  PK</text><text x="210" y="80" fill="#FB7185">yetkazuvchi_id  FK</text><text x="210" y="98" fill="#B3BCC8">sana, massa_kg</text><text x="210" y="116" fill="#B3BCC8">yog</text><text x="210" y="134" fill="#B3BCC8">kislotalik</text>
+        <text x="210" y="62" fill="#F59E0B">id  PK</text><text x="210" y="80" fill="#FB7185">yetkazuvchi_id  FK</text><text x="210" y="98" fill="#B3BCC8">sana, massa_kg</text><text x="210" y="116" fill="#B3BCC8">yog</text><text x="210" y="134" fill="#B3BCC8">acidity</text>
         <rect x="410" y="20" width="160" height="160" rx="10" fill="rgba(245,158,11,.12)" stroke="#F59E0B" stroke-width="2"/>
-        <text x="490" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">partiya</text>
-        <text x="420" y="62" fill="#F59E0B">id  PK</text><text x="420" y="80" fill="#FB7185">mahsulot_id  FK</text><text x="420" y="98" fill="#FB7185">kirim_id  FK</text><text x="420" y="116" fill="#B3BCC8">sana, miqdor</text><text x="420" y="134" fill="#B3BCC8">ph</text><text x="420" y="152" fill="#B3BCC8">status</text>
+        <text x="490" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">batch</text>
+        <text x="420" y="62" fill="#F59E0B">id  PK</text><text x="420" y="80" fill="#FB7185">mahsulot_id  FK</text><text x="420" y="98" fill="#FB7185">kirim_id  FK</text><text x="420" y="116" fill="#B3BCC8">date, quantity</text><text x="420" y="134" fill="#B3BCC8">ph</text><text x="420" y="152" fill="#B3BCC8">status</text>
         <rect x="410" y="195" width="280" height="50" rx="10" fill="rgba(167,139,250,.12)" stroke="#A78BFA" stroke-width="2"/>
         <text x="550" y="214" text-anchor="middle" fill="#A78BFA" font-weight="700">product</text>
         <text x="420" y="234" fill="#B3BCC8"><tspan fill="#F59E0B">id PK</tspan>, nomi, turi, yog, saqlash_kun, narx</text>
@@ -725,7 +725,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <tr><td>Auto number</td><td>AutoNumber</td><td>INTEGER PRIMARY KEY</td><td>id</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Excel column → its place in the database" data-desc="Match the columns of one big Excel sheet to the table where they should be stored."><script type="application/json">
-  [["Farm name and district","yetkazuvchi"],["Mass and acidity of the received milk","kirim"],["Product name, shelf life, price","mahsulot"],["pH and status of the finished batch","partiya"],["Which milk the batch was made from","partiya.kirim_id (foreign key)"],["Which farm brought the milk","kirim.yetkazuvchi_id (foreign key)"]]
+  [["Farm name and district","supplier"],["Mass and acidity of the received milk","kirim"],["Product name, shelf life, price","product"],["pH and status of the finished batch","batch"],["Which milk the batch was made from","partiya.kirim_id (foreign key)"],["Which farm brought the milk","kirim.yetkazuvchi_id (foreign key)"]]
   </script></div>
 </section>
 
@@ -773,10 +773,10 @@ INSERT INTO partiya VALUES (1,1,101,'2026-11-03',900,6.7,'muvofiq'),(2,2,102,'20
 
   <h3>Experiments: predict first, then check</h3>
   <div class="w-trials" data-title="What does the query return?"><script type="application/json">
-  [{"t":"WHERE and text","task":"<pre class=\"code\">SELECT nomi FROM mahsulot WHERE turi = 'Qatiq';</pre>","predict":{"q":"How many rows are returned?","o":["1","0","2","Error"],"a":1},"result":"<b>0 rows</b>","why":"In the database the value of <code>turi</code> is in lowercase: <code>'qatiq'</code>. In SQLite the <code>=</code> comparison is case-sensitive by default.","more":"Use <code>WHERE lower(turi) = 'qatiq'</code> or set a rule for writing data uniformly."},
+  [{"t":"WHERE and text","task":"<pre class=\"code\">SELECT nomi FROM mahsulot WHERE turi = 'Qatiq';</pre>","predict":{"q":"How many rows are returned?","o":["1","0","2","Error"],"a":1},"result":"<b>0 rows</b>","why":"In the database the <code>turi</code> value is in lower case: <code>'qatiq'</code>. In SQLite the <code>=</code> comparison is case-sensitive by default.","more":"Use <code>WHERE lower(turi) = 'qatiq'</code> or set a rule for writing data uniformly."},
    {"t":"Two tables without a JOIN","task":"<pre class=\"code\">SELECT * FROM partiya, mahsulot;</pre><p>partiya — 8 rows, mahsulot — 6 rows.</p>","predict":{"q":"How many rows come out?","o":["8","14","48","6"],"a":2},"result":"<b>48 rows</b> — every batch is paired with every product.","why":"Two tables with no condition — a Cartesian product (8 × 6).","more":"A join condition is needed: <code>JOIN mahsulot m ON m.id = p.mahsulot_id</code>."},
    {"t":"A foreign key violation","task":"<pre class=\"code\">PRAGMA foreign_keys = ON;\nINSERT INTO partiya VALUES (9, 2, 999, '2026-11-06', 300, 4.5, 'muvofiq');</pre>","predict":{"q":"What happens?","o":["The row is added","The error FOREIGN KEY constraint failed","Receipt 999 is created automatically","The row is added with 0"],"a":1},"result":"<b>FOREIGN KEY constraint failed</b>","why":"There is no receipt numbered 999 — a batch cannot be recorded from milk that does not exist. This is data integrity.","more":"In Access the same protection is turned on with the “Enforce Referential Integrity” checkbox."},
-   {"t":"GROUP BY and COUNT","task":"<pre class=\"code\">SELECT holat, COUNT(*) FROM partiya GROUP BY holat;</pre>","predict":{"q":"Result?","o":["brak 2, muvofiq 6","8","brak 1, muvofiq 7","muvofiq 8"],"a":0},"result":"<code>brak | 2</code>, <code>muvofiq | 6</code>","why":"GROUP BY gathers the rows with the same holat into one group, COUNT(*) counts the rows in each group.","more":"The defect share: 2 / 8 = 25 %. This can also be calculated with SQL: <code>AVG(holat = 'brak') * 100</code>."}]
+   {"t":"GROUP BY and COUNT","task":"<pre class=\"code\">SELECT holat, COUNT(*) FROM partiya GROUP BY holat;</pre>","predict":{"q":"Result?","o":["2 defective, 6 compliant","8","1 defective, 7 compliant","compliant 8"],"a":0},"result":"<code>brak | 2</code>, <code>muvofiq | 6</code>","why":"GROUP BY gathers the rows with the same holat into one group, COUNT(*) counts the rows in each group.","more":"The defect share: 2 / 8 = 25 %. This can also be calculated with SQL: <code>AVG(holat = 'brak') * 100</code>."}]
   </script></div>
 </section>
 
@@ -1053,7 +1053,7 @@ ORDER BY p.id;
     <div><span class="e">:ik-savat:</span><b>Retail</b>Product cards in online shops also come from a database: name, composition, price, stock.</div>
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What kind of key is the kirim_id field in the partiya table?","o":["Foreign key (FOREIGN KEY)","Primary key","Index","Agregat"],"a":0,"e":"It refers to the primary key of the kirim table."},
+  [{"q":"What kind of key is the kirim_id field in the partiya table?","o":["Foreign key (FOREIGN KEY)","Primary key","Index","Aggregate"],"a":0,"e":"It refers to the primary key of the kirim table."},
    {"q":"The condition for products whose shelf life is 7 days or less?","o":["WHERE saqlash_kun <= 7","WHERE saqlash_kun < 7","WHERE saqlash_kun = 7","HAVING saqlash_kun <= 7"],"a":0,"e":"“Equal or less” — <=."},
    {"q":"Which query gives the number of batches for each product type?","o":["SELECT m.turi, COUNT(*) FROM partiya p JOIN mahsulot m ON m.id = p.mahsulot_id GROUP BY m.turi;","SELECT turi, COUNT(*) FROM mahsulot;","SELECT COUNT(turi) FROM partiya;","SELECT * FROM partiya GROUP BY id;"],"a":0,"e":"You need to join the batches to the products and group by type."},
    {"q":"Where do you set up the relationships between tables in Access?","o":["Database Tools → Relationships","Create → Form","Home → Filter","External Data → Excel"],"a":0,"e":"In the Relationships window you drag a field and tick Enforce Referential Integrity."},
@@ -1136,7 +1136,7 @@ ORDER BY p.id;
 <script>
 (function(){
   var root=document.getElementById('l09-map'); if(!root) return;
-  var Y=[[1,'Bo‘ston FX','Asaka'],[2,'Yashil vodiy FX','Marhamat'],[3,'Oltin sut MChJ','Andijon'],[4,'Navro‘z agro','Xo‘jaobod']];
+  var Y=[[1,'Bo‘ston FX','Asaka'],[2,'Yashil vodiy FX','Marhamat'],[3,'Oltin sut LLC','Andijan'],[4,'Navro‘z agro','Xo‘jaobod']];
   var K=[[101,1,'11-02',1200,17.5],[102,2,'11-02',800,18.0],[103,3,'11-03',1500,17.0],[104,1,'11-03',1100,19.5],[105,4,'11-04',600,21.5],[106,2,'11-04',900,17.8]];
   var P=[[1,1,101,900,'muvofiq'],[2,2,102,600,'muvofiq'],[3,3,103,1000,'muvofiq'],[4,4,104,150,'muvofiq'],[5,2,105,450,'brak'],[6,6,106,700,'muvofiq'],[7,1,103,400,'muvofiq'],[8,5,104,120,'brak']];
   var M=[[1,'Sut 3,2%'],[2,'Qatiq 2,5%'],[3,'Yogurt qulupnayli'],[4,'Tvorog 9%'],[5,'Smetana 20%'],[6,'Kefir 1%']];
@@ -1484,7 +1484,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

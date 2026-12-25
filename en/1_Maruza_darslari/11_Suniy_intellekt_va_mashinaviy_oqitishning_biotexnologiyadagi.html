@@ -654,9 +654,9 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"Machine learning","d":"A branch of AI: the program’s rules are not written by a person; the model “learns” them itself from examples (data)."},
    {"t":"Feature","d":"A measurable property fed into the model: temperature, starter dose, acidity, color, a gas sensor reading."},
    {"t":"Target (label)","d":"The value the model has to predict: the fermentation time (a number) or “accept / reject” (a class)."},
-   {"t":"Klassifikatsiya","d":"Assigning an object to one of the classes known in advance: milk “accept” or “reject,” meat “fresh” or “spoiled.”"},
-   {"t":"Regressiya","d":"Predicting a continuous numerical value: fermentation time, product yield, shelf life."},
-   {"t":"Klasterlash","d":"Dividing objects whose classes are not known in advance into groups by similarity (unsupervised learning)."},
+   {"t":"Classification","d":"Assigning an object to one of the classes known in advance: milk “accept” or “reject,” meat “fresh” or “spoiled.”"},
+   {"t":"Regression","d":"Predicting a continuous numerical value: fermentation time, product yield, shelf life."},
+   {"t":"Clustering","d":"Dividing objects whose classes are not known in advance into groups by similarity (unsupervised learning)."},
    {"t":"Training and test sets","d":"The data is split in two: the model learns on the first and is checked on the second — on examples it has not seen before."},
    {"t":"Overfitting","d":"When a model “memorizes” the training examples and works badly on new data. Common with little, noisy data."},
    {"t":"Confusion matrix","d":"A table showing a classifier’s correct and wrong answers by class: TP, FP, FN, TN."}
@@ -956,7 +956,7 @@ for k in range(km.n_clusters):
   <div class="callout warn"><span class="ct">The limits of AI</span><p>1) A model cannot be better than its data: biased or scarce data — a wrong model. 2) Outside the range it learned (extrapolation) it makes mistakes. 3) “Black box” models are hard to explain, while in food safety a decision must be explainable. 4) The final responsibility lies with the specialist.</p></div>
 
   <div class="w-match" data-title="Task and algorithm type"><script type="application/json">
-  [["Predicting how many hours a batch will take to be ready","Regressiya"],["Classifying meat as “fresh / spoiled”","Klassifikatsiya"],["Grouping unknown strains by similarity","Klasterlash"],["Measuring how many of the truly spoiled the classifier found","Recall"],["Measuring by how many hours the regression is off on average","MAE"],["A model memorizing the training data and working badly on new data","Overfitting"]]
+  [["Predicting how many hours a batch will take to be ready","Regression"],["Classifying meat as “fresh / spoiled”","Classification"],["Grouping unknown strains by similarity","Clustering"],["Measuring how many of the truly spoiled the classifier found","Recall"],["Measuring by how many hours the regression is off on average","MAE"],["A model memorizing the training data and working badly on new data","Overfitting"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 11.1"><script type="application/json">
@@ -1008,14 +1008,14 @@ for k in range(km.n_clusters):
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 11"><script type="application/json">
   [{"q":"What is the branch of AI that learns from data, without a person writing the program’s rules, called?","o":["Machine learning","Database","SCADA","Encryption"],"a":0,"e":"Machine learning."},
-   {"q":"Which type of task is separating milk into “accept / reject”?","o":["Klassifikatsiya","Regressiya","Klasterlash","Normallashtirish"],"a":0,"e":"The result is one of the classes known in advance."},
+   {"q":"Which type of task is separating milk into “accept / reject”?","o":["Classification","Regression","Clustering","Normalization"],"a":0,"e":"The result is one of the classes known in advance."},
    {"q":"Which method groups strains with unknown classes by similarity?","o":["Clustering (for example, k-means)","Linear regression","Decision tree","Confusion matrix"],"a":0,"e":"Unsupervised learning."},
    {"q":"A laboratory log says pH = 45. What is done in data preparation?","o":["It is flagged as outside the physical limit and is checked or removed","It is given to the model unchanged","It is multiplied by 45","All the pH values are deleted"],"a":0,"e":"pH lies in the range 0–14."},
    {"q":"On which set should a model be evaluated?","o":["On a test set not used in training","On the training set","Nowhere","Only on newly produced product, without prior evaluation"],"a":0,"e":"Data it has not seen before — an honest estimate."},
    {"q":"“How many of the truly spoiled batches were found” — which indicator is this?","o":["Recall","Precision","R²","MAE"],"a":0,"e":"TP / (TP + FN)."},
    {"q":"In food safety, which error is the most dangerous?","o":["FN — a spoiled product was passed as “fresh”","FP — a good batch was re-tested","TN","TP"],"a":0,"e":"FN — a dangerous product goes to the consumer."},
    {"q":"Which indicator shows by how many units a regression model is off on average?","o":["MAE","Recall","Precision","k"],"a":0,"e":"Mean Absolute Error."},
-   {"q":"What is it called when a model memorizes the training examples and works badly on new ones?","o":["Overfitting","Normallashtirish","Klasterlash","Feature extraction"],"a":0,"e":"Common with little, noisy data."},
+   {"q":"What is it called when a model memorizes the training examples and works badly on new ones?","o":["Overfitting","Normalization","Clustering","Feature extraction"],"a":0,"e":"Common with little, noisy data."},
    {"q":"Why is it dangerous to apply a fermentation model trained at 37–45 °C to 60 °C?","o":["This is extrapolation: the model does not know this range, and in the real process the bacteria might die","The model works even more accurately at 60 °C","Because 60 is an even number","It is not dangerous"],"a":0,"e":"The model is reliable only in the range it learned."}]
   </script></div>
 </section>
@@ -1390,7 +1390,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

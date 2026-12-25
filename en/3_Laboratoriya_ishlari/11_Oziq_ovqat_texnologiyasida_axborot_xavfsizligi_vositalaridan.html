@@ -649,7 +649,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Autentifikatsiya","d":"Checking that a user is who they say they are: a password (something you know), a phone/key (something you have), a fingerprint (something you are)."},
+   {"t":"Authentication","d":"Checking that a user is who they say they are: a password (something you know), a phone/key (something you have), a fingerprint (something you are)."},
    {"t":"2FA / MFA","d":"Two-factor (multi-factor) authentication: a second factor besides the password — an app code (TOTP), SMS, a hardware key. Even if the password is stolen, the account stays protected."},
    {"t":"TOTP","d":"Time-based One-Time Password: a new 6-digit code is computed every 30 seconds from a shared secret key and the current time (RFC 6238)."},
    {"t":"Entropy (for a password)","d":"A measure of how hard a password is to guess, in bits: ≈ length × log₂(character set size). Each extra bit doubles the guessing work (if the password is random)."},
@@ -764,7 +764,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-trials" data-title="Security situations"><script type="application/json">
   [{"t":"Length and complexity","task":"<p>Password A: <code>Zv#9q!</code> (6 characters, all types). Password B: <code>tuz-qovun-chiroq-yomg‘ir</code> (4 random words).</p>","predict":{"q":"Which one resists random guessing better?","o":["A — the characters are complex","B — much longer","The same","Neither"],"a":1},"result":"<b>B</b> is much stronger.","why":"A: 6 characters, a set of ~94 characters → ≈ 39 bits. B: 4 random words from a list of at least several thousand words — each word ≈ 11–13 bits, total ≈ 45–50+ bits or more; length adds extra resistance.","more":"What matters is that the words are chosen <b>randomly</b> (by a generator or dice), not a famous saying or a song line."},
    {"t":"SMS and an app","task":"<p>2FA by SMS is turned on for the account. A scammer managed to re-register your SIM card in his own name (SIM swap).</p>","predict":{"q":"Does 2FA protect?","o":["Yes, fully","No — the SMS codes go to the scammer","Only at night","The password will not be needed"],"a":1},"result":"SMS codes go to the new SIM owner; if the password is known too, the account is at risk.","why":"SMS is one of the weakest second factors.","more":"If possible, use an authenticator app or a hardware key; in Telegram, an additional cloud password."},
-   {"t":"A connected backup disk","task":"<p>The backup is written automatically every night to an external disk permanently connected to the server. Ransomware gets onto the server.</p>","predict":{"q":"Does the backup survive?","o":["Yes, it is a different disk","Most likely it is encrypted too","Only half of it","The antivirus will certainly stop it"],"a":1},"result":"A connected disk is often encrypted too.","why":"Ransomware looks for every disk and network folder visible to the system.","more":"3-2-1-1-0: at least one copy should be <b>offline</b> (disconnected) or immutable, and restoring should be tested regularly."},
+   {"t":"A connected backup disk","task":"<p>The backup is written automatically every night to an external disk permanently connected to the server. Ransomware gets onto the server.</p>","predict":{"q":"Does the backup survive?","o":["Yes, it is a different disk","Most likely it is encrypted too","Only half of it","The antivirus will certainly stop it"],"a":1},"result":"A connected disk is often encrypted too.","why":"Ransomware looks for every disk and network folder visible to the system.","more":"3-2-1-1-0: at least one copy must be <b>offline</b> (disconnected) or immutable, and recovery must be tested regularly."},
    {"t":"Link text and address","task":"<p>The link text in the email: <code>https://drive.google.com/sifat-hisobot</code>. When you hover the mouse over it, the bottom of the browser shows: <code>http://drive-google.com-login.example.ru/…</code></p>","predict":{"q":"Which address does it go to?","o":["drive.google.com","The other domain shown at the bottom","Both","Nowhere"],"a":1},"result":"The real address is the one at the bottom: <b>a different domain</b>.","why":"In HTML the link text and the address are separate: the text can be as “pretty” as you like.","more":"Read the domain from right to left: <code>…example.ru</code> — that is the main domain, and the word “google” is just part of a name."}]
   </script></div>
 </section>
@@ -852,7 +852,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"How is password entropy roughly calculated (for a random password)?","o":["length × log₂(number of characters)","length + number of characters","number of characters ÷ length","length only"],"a":0,"e":"For example, 12 lowercase letters: 12 × log₂26 ≈ 56 bits."},
-   {"q":"What is a TOTP code computed from?","o":["A shared secret key and the current time","A phone number","Paroldan","It is downloaded from the Internet"],"a":0,"e":"That is why the app works without Internet; it matters that the phone’s clock is correct."},
+   {"q":"What is a TOTP code computed from?","o":["A shared secret key and the current time","A phone number","From the password","It is downloaded from the Internet"],"a":0,"e":"That is why the app works without Internet; it matters that the phone’s clock is correct."},
    {"q":"What does Controlled folder access do?","o":["Prevents untrusted programs from changing files in protected folders","Encrypts folders","Uploads folders to the cloud","Sets a password on a folder"],"a":0,"e":"An extra layer against ransomware."},
    {"q":"Which plan follows 3-2-1?","o":["Work computer + an external HDD in the office + the cloud","Work computer + the D: disk on the same computer + a flash drive on the same desk","Cloud only","Two flash drives in one safe"],"a":0,"e":"3 copies, 2+ media types, 1 outside the building (the cloud)."},
    {"q":"Which is the clearest sign of phishing in an email?","o":["The sender’s domain imitates the organization’s domain but is different (like soliq-uz.info.ru)","The email is in Uzbek","The email has a logo","The email arrived during working hours"],"a":0,"e":"The domain is one of the most reliable checkpoints; a logo and a language are easily copied."}]
@@ -958,7 +958,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   var pw=document.getElementById('l11-pw');
   if(pw){
     pw.classList.add('l11-c');
-    var WORDS=['olma','anor','bodom','bulut','chiroq','daryo','dala','gilos','g‘isht','havo','jo‘xori','kitob','ko‘prik','lola','limon','mayiz','non','nok','oqim','osmon','paxta','qovun','qaymoq','quyosh','sabzi','sharbat','tarvuz','tarozi','tosh','tuz','uzum','yomg‘ir','yulduz','zaytun','zanjir','shamol','ombor','qozon','choynak','ko‘za','ipak','tog‘','bog‘','soat','kalit','qatiq','pishloq','asal','yong‘oq','o‘rik','shaftoli','behi','sholg‘om','karam','piyoz','rayhon','arpa','bug‘doy','tegirmon','pech','qadoq','idish','bochka'];
+    var WORDS=['olma','anor','bodom','bulut','chiroq','daryo','dala','gilos','brick','havo','corn','kitob','bridge','lola','limon','mayiz','non','nok','oqim','osmon','paxta','qovun','qaymoq','quyosh','sabzi','sharbat','tarvuz','tarozi','tosh','tuz','uzum','rain','yulduz','zaytun','zanjir','shamol','ombor','qozon','choynak','jug','ipak','tog‘','bog‘','soat','kalit','qatiq','pishloq','asal','walnut','o‘rik','shaftoli','behi','turnip','karam','piyoz','rayhon','arpa','bug‘doy','tegirmon','pech','qadoq','idish','bochka'];
     var BAD=['parol','password','qwerty','123456','12345678','admin','sut','zavod','uzbekistan','toshkent','andijon','salom','iloveyou','111111','abc123','qwerty123','1q2w3e','user','test'];
     pw.innerHTML='<h4>:ik-qulf: Password lab <small style="font-weight:400;color:var(--muted)">(nothing is sent or stored anywhere)</small></h4>'+
       '<input type="text" class="l11-in" spellcheck="false" autocomplete="off" placeholder="O‘quv parolini yozing (haqiqiy parolingizni emas!)" aria-label="O‘quv paroli">'+
@@ -1041,9 +1041,9 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     bk.innerHTML=h;
     function an(){ var cs=[]; Array.prototype.forEach.call(bk.querySelectorAll('select'),function(s){ var v=+s.value; if(v>0) cs.push(LOC[v]); });
       var uniq={}; cs.forEach(function(c){ uniq[c[0]]=1; }); var copies=Object.keys(uniq).length;
-      var media={}; cs.forEach(function(c){ media[c[1].replace(' (oflayn)','')]=1; }); var mt=Object.keys(media).length;
+      var media={}; cs.forEach(function(c){ media[c[1].replace(' (offline)','')]=1; }); var mt=Object.keys(media).length;
       var off=cs.some(function(c){ return c[2]==='another place'; }), offl=cs.some(function(c){ return /oflayn/.test(c[1]); }), rt=bk.querySelector('.l11-rt').checked;
-      var R=[[copies>=3,'3 copies: '+copies],[mt>=2,'2 kinds of media: '+mt],[off,'1 offsite: '+(off?'bor':'yo‘q')],[offl,'+1 offline: '+(offl?'bor':'yo‘q')],[rt,'0 errors (restore test): '+(rt?'bor':'yo‘q')]];
+      var R=[[copies>=3,'3 copies: '+copies],[mt>=2,'2 kinds of media: '+mt],[off,'1 offsite: '+(off?'bor':'no')],[offl,'+1 offline: '+(offl?'bor':'no')],[rt,'0 errors (restore test): '+(rt?'bor':'no')]];
       bk.querySelector('.l11-rules').innerHTML=R.map(function(r){ return '<div><span class="l11-led '+(r[0]?'ok':'no')+'"></span>'+r[1]+'</div>'; }).join('');
       return R; }
     Array.prototype.forEach.call(bk.querySelectorAll('select, .l11-rt'),function(e){ e.addEventListener('change',an); });
@@ -1402,7 +1402,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

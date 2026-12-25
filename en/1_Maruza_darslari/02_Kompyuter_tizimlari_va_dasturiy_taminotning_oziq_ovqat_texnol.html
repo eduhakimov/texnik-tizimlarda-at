@@ -659,7 +659,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"CFU","d":"Colony-forming unit — a unit for the number of living microorganisms in a sample, for example CFU/ml or CFU/g."},
    {"t":"Growth curve","d":"The dependence of microorganism numbers on time: the lag, exponential (log), stationary and death phases."},
    {"t":"Mathematical model","d":"Describing a process with formulas; it lets you calculate the result for different conditions in advance on a computer."},
-   {"t":"Bioinformatika","d":"The science of storing and analyzing biological, especially genetic, data with computers and mathematical methods."}
+   {"t":"Bioinformatics","d":"The science of storing and analyzing biological, especially genetic, data with computers and mathematical methods."}
   ]
   </script></div>
 </section>
@@ -928,7 +928,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="callout warn"><span class="ct">Model limits</span><p>The simulator parameters (minimum 15 °C, optimum 42 °C, maximum 50 °C, μ<sub>opt</sub> = 1,6 h<sup>−1</sup>) are approximate values <b>chosen for training</b>. For real starter cultures these parameters are determined in laboratory experiments and compared with the culture manufacturer’s recommendations. A model does not replace an experiment; it helps reduce the number of experiments.</p></div>
 
   <div class="w-trials" data-title="Predict in the model, then check"><script type="application/json">
-  [{"t":"Temperature 37 °C","task":"<p>In the simulator lower the temperature from 42 °C to 37 °C (starter 6,0).</p>","predict":{"q":"How does the time to reach pH 4,6 change?","o":["Qisqaradi","Uzayadi","It does not change","pH does not fall at all"],"a":1},"result":"The time gets longer (in the model from about 5,1 h to 5,9 h).","why":"37 °C is below the model’s optimum: the growth rate μ decreases, and the generation time and the lag phase get longer."},
+  [{"t":"Temperature 37 °C","task":"<p>In the simulator lower the temperature from 42 °C to 37 °C (starter 6,0).</p>","predict":{"q":"How does the time to reach pH 4,6 change?","o":["It gets shorter","It gets longer","It does not change","pH does not fall at all"],"a":1},"result":"The time gets longer (in the model from about 5,1 h to 5,9 h).","why":"37 °C is below the model’s optimum: the growth rate μ decreases, and the generation time and the lag phase get longer."},
    {"t":"The starter was increased","task":"<p>Keeping the temperature at 42 °C, raise the starter amount from 6,0 to 7,0.</p>","predict":{"q":"What happens?","o":["The fermentation speeds up","The fermentation slows down","pH cannot fall below 4,6","The lag phase disappears"],"a":0},"result":"The time to reach pH 4,6 gets shorter.","why":"If there are many initial cells, fewer generations are needed to reach the required amount. But in practice, adding too much starter can affect taste and consistency."},
    {"t":"Cold milk","task":"<p>Lower the temperature to 15 °C.</p>","predict":{"q":"What do you see on the chart?","o":["pH falls quickly","pH hardly changes","pH rises","The chart disappears"],"a":1},"result":"Growth stops, pH stays at 6,6.","why":"In the model 15 °C is the minimum temperature: at or below it the growth rate is zero. This is the essence of cold storage too."}]
   </script></div>
@@ -946,7 +946,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-quiz" data-title="Quick check: biological data"><script type="application/json">
   [{"q":"The generation time is 20 minutes. By how many times does the bacterial count rise in 2 hours (in the exponential phase)?","o":["64 times","6 times","12 times","120 times"],"a":0,"e":"2 hours = 120 minutes = 6 generations; 2⁶ = 64."},
    {"q":"Why is the colony count in microbiology often expressed as a logarithm (lg CFU/ml)?","o":["The numbers vary over a very wide range (tens to billions)","A logarithm makes the number more precise","A computer cannot store ordinary numbers","It is a requirement, with no reason"],"a":0,"e":"A logarithmic scale conveniently shows 10² and 10⁹ on one chart and turns exponential growth into a straight line."},
-   {"q":"What type of data are the taste scores of a tasting panel?","o":["Organoleptic (sensory)","Genetik","Mikrobiologik","System software"],"a":0,"e":"Indicators assessed through the sense organs are organoleptic."}]
+   {"q":"What type of data are the taste scores of a tasting panel?","o":["Organoleptic (sensory)","Genetic","Microbiological","System software"],"a":0,"e":"Indicators assessed through the sense organs are organoleptic."}]
   </script></div>
 
   <div class="hayot">
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

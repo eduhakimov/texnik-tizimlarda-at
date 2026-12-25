@@ -654,8 +654,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"LAN и WAN","d":"LAN (Local Area Network) — локальная сеть внутри одного здания или завода. WAN (Wide Area Network) — глобальная сеть, соединяющая города и страны; крупнейшая — Интернет."},
    {"t":"IP-адрес","d":"Цифровой адрес каждого устройства в сети, например 192.168.1.25 (IPv4). Новые адреса IPv6 намного длиннее."},
    {"t":"Маршрутизатор (router) и коммутатор (switch)","d":"Коммутатор соединяет устройства внутри LAN; маршрутизатор (router) соединяет разные сети, например LAN завода с Интернетом."},
-   {"t":"Protokol","d":"Правила «общения» устройств между собой: HTTP/HTTPS (веб), SMTP (почта), DNS (преобразование имени в IP), MQTT (сообщения IoT)."},
-   {"t":"IoT (Internet of Things)","d":"Интернет вещей: отправка данных датчиками и устройствами через сеть без участия человека. Например, датчик температуры в холодильнике."},
+   {"t":"Протокол","d":"Правила «общения» устройств между собой: HTTP/HTTPS (веб), SMTP (почта), DNS (преобразование имени в IP), MQTT (сообщения IoT)."},
+   {"t":"Интернет вещей (IoT, Internet of Things)","d":"Интернет вещей: отправка данных датчиками и устройствами через сеть без участия человека. Например, датчик температуры в холодильнике."},
    {"t":"Облачный сервис (cloud)","d":"Удалённые серверы, арендуемые через Интернет для хранения и обработки данных: Google Drive, OneDrive, платформы IoT."},
    {"t":"VPN","d":"Virtual Private Network — зашифрованный «туннель» поверх Интернета. Позволяет удалённому сотруднику безопасно подключиться к сети предприятия."},
    {"t":"Google Scholar","d":"Бесплатная поисковая система для поиска научных статей, книг, диссертаций и тезисов."},
@@ -796,7 +796,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   </script>
   <div class="w-trials" data-title="Попробуйте в симуляторе"><script type="application/json">
   [{"t":"Зона без связи","task":"<p>Отправьтесь в путь, через 30–40 минут нажмите «Отключить связь», подождите 30 минут и восстановите связь.</p>","predict":{"q":"Что происходит с измерениями, пока нет связи?","o":["Теряются, на графике остаётся разрыв","Сохраняются в памяти регистратора и отправляются в облако после восстановления связи","Датчик перестаёт измерять","Облако само угадывает измерения"],"a":1},"result":"Число «Ожидает в памяти» растёт, при восстановлении связи падает до нуля, и разрыв на синей линии заполняется.","why":"Это принцип <b>store-and-forward</b> («сохрани, затем передай»). Хороший IoT-регистратор не теряет данные, даже если связь пропала."},
-   {"t":"Открытая дверь","task":"<p>В пути оставьте дверь открытой на 5–10 минут симуляции, затем закройте.</p>","predict":{"q":"Как изменится температура?","o":["Не заметно","Быстро растёт, после закрытия двери холодильник медленно её снижает","Мгновенно подскакивает до 30 °C и остаётся","Снижается"],"a":1},"result":"Температура за несколько минут превышает норму, после закрытия постепенно возвращается.","why":"Открытая дверь впускает тёплый воздух. Поэтому разгрузку делают быстро и со специальной «тепловой завесой»."},
+   {"t":"Открытая дверь","task":"<p>В пути оставьте дверь открытой на 5–10 минут симуляции, затем закройте.</p>","predict":{"q":"Как изменится температура?","o":["Не заметно","Быстро растёт, после закрытия двери холодильник медленно её снижает","Мгновенно подскакивает до 30 °C и остаётся","Снизится"],"a":1},"result":"Температура за несколько минут превышает норму, после закрытия постепенно возвращается.","why":"Открытая дверь впускает тёплый воздух. Поэтому разгрузку делают быстро и со специальной «тепловой завесой»."},
    {"t":"Неисправность без связи","task":"<p>Отключите связь, затем включите неисправность холодильника.</p>","predict":{"q":"Когда технолог получит сообщение?","o":["Сразу","Только когда связь восстановится","Никогда","Только когда машина доедет до места"],"a":1},"result":"В кабине звучит сигнал, а сообщение технологу уходит, когда связь восстановится.","why":"Поэтому для важных грузов нужны и <b>локальное оповещение</b> (сигнал водителю), и удалённое сообщение — полагаться на один канал нельзя."}]
   </script></div>
 
@@ -856,20 +856,20 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   (function(){
     var w=document.getElementById('m08-qd'); if(!w) return;
     var C=[
-      {i:1,t:'Режимы пастеризации молока: высокая температура, короткое время (HTST)',s:'fao.org',f:'pdf',y:2019,k:'sut pasterizatsiya harorat'},
+      {i:1,t:'Режимы пастеризации молока: высокая температура, короткое время (HTST)',s:'fao.org',f:'pdf',y:2019,k:'пастеризация молока температура'},
       {i:2,t:'Milk pasteurization and shelf life: a review',s:'sciencedirect.com',f:'html',y:2021,k:'milk pasteurization sut pasterizatsiya review'},
-      {i:3,t:'Пастеризатор продаётся — по низкой цене!',s:'bozor-shop.uz',f:'html',y:2024,k:'pasterizator sotiladi narx shop sut pasterizatsiya'},
-      {i:4,t:'Cold chain management for dairy products',s:'fao.org',f:'pdf',y:2020,k:'cold chain sovuq zanjir dairy sut harorat'},
-      {i:5,t:'Холодовая цепь: правила перевозки мясных продуктов',s:'fao.org',f:'html',y:2017,k:'sovuq zanjir go‘sht tashish harorat'},
+      {i:3,t:'Пастеризатор продаётся — по низкой цене!',s:'bozor-shop.uz',f:'html',y:2024,k:'пастеризатор продажа цена shop молоко пастеризация'},
+      {i:4,t:'Cold chain management for dairy products',s:'fao.org',f:'pdf',y:2020,k:'cold chain холодовая цепь dairy молоко температура'},
+      {i:5,t:'Холодовая цепь: правила перевозки мясных продуктов',s:'fao.org',f:'html',y:2017,k:'холодовая цепь мясо перевозка температура'},
       {i:6,t:'Probiotic lactic acid bacteria in fermented milk',s:'pubmed.ncbi.nlm.nih.gov',f:'html',y:2022,k:'probiotik probiotic zakvaska lactic sut'},
-      {i:7,t:'Практическое руководство по выбору закваски',s:'ziyonet.uz',f:'pdf',y:2016,k:'zakvaska qatiq sut amaliy'},
-      {i:8,t:'Лучшие пробиотические капсулы — скидка!',s:'vitamin-shop.uz',f:'html',y:2025,k:'probiotik kapsula chegirma shop'},
-      {i:9,t:'Food safety: HACCP principles and application',s:'who.int',f:'html',y:2023,k:'haccp oziq-ovqat xavfsizligi food safety'},
-      {i:10,t:'Образование акриламида в хлебобулочных изделиях',s:'sciencedirect.com',f:'pdf',y:2020,k:'non akrilamid pishirish harorat'},
-      {i:11,t:'IoT sensors for temperature monitoring in the cold chain',s:'sciencedirect.com',f:'html',y:2023,k:'iot sensor sovuq zanjir cold chain harorat monitoring'},
+      {i:7,t:'Практическое руководство по выбору закваски',s:'ziyonet.uz',f:'pdf',y:2016,k:'закваска йогурт молоко практика'},
+      {i:8,t:'Лучшие пробиотические капсулы — скидка!',s:'vitamin-shop.uz',f:'html',y:2025,k:'пробиотик капсула скидка shop'},
+      {i:9,t:'Food safety: HACCP principles and application',s:'who.int',f:'html',y:2023,k:'haccp безопасность пищевых продуктов food safety'},
+      {i:10,t:'Образование акриламида в хлебобулочных изделиях',s:'sciencedirect.com',f:'pdf',y:2020,k:'хлеб акриламид выпечка температура'},
+      {i:11,t:'IoT sensors for temperature monitoring in the cold chain',s:'sciencedirect.com',f:'html',y:2023,k:'iot датчик холодовая цепь cold chain температура monitoring'},
       {i:12,t:'Pasteurization of fruit juices',s:'fao.org',f:'html',y:2015,k:'sharbat pasterizatsiya pasteurization juice'},
       {i:13,t:'Блог молочной отрасли: 5 мифов о пастеризации',s:'milkblog.uz',f:'html',y:2024,k:'sut pasterizatsiya blog afsona'},
-      {i:14,t:'Codex Alimentarius: milk and milk products',s:'fao.org',f:'pdf',y:2011,k:'codex sut milk standart'}
+      {i:14,t:'Codex Alimentarius: milk and milk products',s:'fao.org',f:'pdf',y:2011,k:'codex молоко стандарт'}
     ];
     var M=[{n:'1-topshiriq',d:'Только <b>PDF</b>-документы по пастеризации молока (sut pasterizatsiya)',e:[1],h:'sut pasterizatsiya filetype:pdf'},
            {n:'2-topshiriq',d:'О <b>пробиотике или закваске</b>, но без сайтов <b>магазинов (shop)</b>',e:[6,7],h:'probiotik OR zakvaska -shop'},
@@ -990,15 +990,15 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 8"><script type="application/json">
-  [{"q":"Как называется внутренняя сеть здания, соединяющая компьютеры и сервер заводской лаборатории?","o":["LAN","WAN","PAN","Internet"],"a":0,"e":"Локальная сеть — Local Area Network."},
-   {"q":"Какое устройство соединяет сеть завода с Интернетом?","o":["Маршрутизатор (router)","Монитор","pH-metr","Принтер"],"a":0,"e":"Маршрутизатор направляет пакеты между разными сетями."},
+  [{"q":"Как называется внутренняя сеть здания, соединяющая компьютеры и сервер заводской лаборатории?","o":["LAN","WAN","PAN","Интернет"],"a":0,"e":"Локальная сеть — Local Area Network."},
+   {"q":"Какое устройство соединяет сеть завода с Интернетом?","o":["Маршрутизатор (router)","Монитор","pH-метр","Принтер"],"a":0,"e":"Маршрутизатор направляет пакеты между разными сетями."},
    {"q":"Какой протокол часто используют для лёгких сообщений датчиков IoT?","o":["MQTT","SMTP","FTP","POP3"],"a":0,"e":"MQTT — лёгкий протокол с моделью публикации/подписки."},
    {"q":"Каков обычный диапазон хранения охлаждённых молочных продуктов?","o":["+2…+6 °C","−18…−25 °C","+15…+20 °C","+30…+40 °C"],"a":0,"e":"Точную границу определяет стандарт продукта, но обычно это диапазон."},
-   {"q":"Как называется сохранение измерений IoT-регистратором в памяти при пропадании связи с последующей отправкой?","o":["Store-and-forward","Phishing","Backup","Streaming"],"a":0,"e":"«Сохрани, затем передай»."},
+   {"q":"Как называется сохранение измерений IoT-регистратором в памяти при пропадании связи с последующей отправкой?","o":["Store-and-forward","Фишинг (Phishing)","Backup","Streaming"],"a":0,"e":"«Сохрани, затем передай»."},
    {"q":"Какой запрос найдёт только PDF-документы на сайте FAO?","o":["<code>pasterizatsiya site:fao.org filetype:pdf</code>","<code>pasterizatsiya fao pdf</code>","<code>\"site fao\" pdf</code>","<code>pasterizatsiya -fao.org</code>"],"a":0,"e":"Операторы site: и filetype: вместе."},
    {"q":"<code>pasterizatsiya -sotiladi</code> — что делает минус в этом запросе?","o":["Исключает результаты со словом «sotiladi»","Оставляет только результаты со словом «sotiladi»","Вычитает слова","Вызывает ошибку"],"a":0,"e":"Минус — оператор исключения."},
    {"q":"Какая база больше всего подходит для поиска аннотаций статей по биомедицине и пробиотикам?","o":["PubMed","lex.uz","Instagram","FAOSTAT"],"a":0,"e":"PubMed — база по наукам о жизни и медицине."},
-   {"q":"Что такое постоянный цифровой идентификатор научной статьи?","o":["DOI","IP-адрес","URL qisqartmasi","ISBN"],"a":0,"e":"DOI — Digital Object Identifier; ISBN — для книг."},
+   {"q":"Что такое постоянный цифровой идентификатор научной статьи?","o":["DOI","IP-адрес","Сокращение URL","ISBN"],"a":0,"e":"DOI — Digital Object Identifier; ISBN — для книг."},
    {"q":"Что используется для безопасного подключения главного технолога из дома к базе предприятия?","o":["VPN","Открытый Wi-Fi","Bluetooth","Флешка"],"a":0,"e":"VPN создаёт зашифрованный туннель."}]
   </script></div>
 </section>
@@ -1372,7 +1372,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

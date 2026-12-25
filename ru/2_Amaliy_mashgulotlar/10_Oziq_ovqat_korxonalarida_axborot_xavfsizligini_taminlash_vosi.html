@@ -649,11 +649,11 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Autentifikatsiya","d":"Проверка того, что пользователь действительно тот, за кого себя выдаёт: пароль (то, что он знает), телефон или ключ (то, чем он владеет), отпечаток пальца (то, что есть у него самого)."},
+   {"t":"Аутентификация","d":"Проверка того, что пользователь действительно тот, за кого себя выдаёт: пароль (то, что он знает), телефон или ключ (то, чем он владеет), отпечаток пальца (то, что есть у него самого)."},
    {"t":"2FA / MFA","d":"Двух- (много-) этапная аутентификация: помимо пароля ещё один фактор — SMS-код, код приложения-аутентификатора или аппаратный ключ. Даже если пароль украдут, учётная запись останется защищённой."},
    {"t":"Парольная фраза (passphrase)","d":"Длинный пароль из нескольких случайных слов: «дыня-холод-дождь-мельница». Легко запомнить, трудно взломать."},
    {"t":"Фишинг (phishing)","d":"Обманное письмо/сообщение от имени надёжной организации или знакомого — чтобы получить пароль, данные карты или платёж либо заставить открыть вредоносный файл."},
-   {"t":"Ransomware","d":"Вредоносная программа, которая шифрует файлы и требует плату за их «возврат». Лучшая защита — обновления, осторожность и офлайн-резервная копия."},
+   {"t":"Программа-вымогатель (Ransomware)","d":"Вредоносная программа, которая шифрует файлы и требует плату за их «возврат». Лучшая защита — обновления, осторожность и офлайн-резервная копия."},
    {"t":"Право доступа (access right)","d":"Что пользователь может делать с ресурсом: просматривать (читать), изменять (записывать), удалять, делиться."},
    {"t":"Принцип наименьших привилегий","d":"Principle of least privilege: каждому сотруднику даётся минимальное право, необходимое для выполнения его работы, — и не больше."},
    {"t":"Правило 3-2-1","d":"Данные хранятся минимум в 3 копиях, на 2 разных носителях, и 1 из них — в другом месте (офлайн или в облаке)."}
@@ -750,7 +750,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>Пробные запросы: сначала прогноз, потом проверка</h3>
   <div class="w-trials" data-title="Что произойдёт?"><script type="application/json">
   [{"t":"Скрытое расширение","task":"<p>К письму приложен файл <code>Faktura_mart.pdf.exe</code>. В Windows отключено «Показывать расширения имён файлов».</p>","predict":{"q":"Что пользователь увидит в Explorer?","o":["Faktura_mart.pdf — совсем как PDF","Faktura_mart.pdf.exe","Только .exe","Ничего"],"a":0},"result":"<code>Faktura_mart.pdf</code> — последнее расширение скрыто","why":"Когда известные расширения скрыты, не видно только последнего .exe, а второе «.pdf» остаётся частью имени.","more":"Включите File Explorer → View → Show → File name extensions (Windows 11) — настоящее расширение всегда будет видно."},
-   {"t":"Защита листа","task":"<p>В Excel с паролем включили <b>Review → Protect Sheet</b>. Файл на флешке попал в руки постороннего.</p>","predict":{"q":"Сможет ли он увидеть данные?","o":["Да — файл открывается, ограничено только редактирование","Нет — файл вообще не откроется","Только первую строку","Только формулы"],"a":0},"result":"Да, сможет увидеть","why":"Protect Sheet — это не шифрование, а лишь ограничение редактирования.","more":"Для конфиденциального файла: File → Info → Protect Workbook → Encrypt with Password."},
+   {"t":"Защита листа","task":"<p>В Excel включили защиту <b>Review → Protect Sheet</b> с паролем. Файл на флешке попал в руки постороннего человека.</p>","predict":{"q":"Сможет ли он увидеть данные?","o":["Да — файл открывается, ограничено только редактирование","Нет — файл вообще не откроется","Только первую строку","Только формулы"],"a":0},"result":"Да, сможет увидеть","why":"Protect Sheet — это не шифрование, а лишь ограничение редактирования.","more":"Для конфиденциального файла: File → Info → Protect Workbook → Encrypt with Password."},
    {"t":"Синхронизируемая папка и ransomware","task":"<p>Папка с рецептурой синхронизируется с облаком. Файлы на компьютере зашифрованы ransomware.</p>","predict":{"q":"Что будет с копиями в облаке?","o":["Их тоже заменят зашифрованной версией","Облако автоматически остановит атаку","Файлы в облаке будут удалены","Ничего не случится"],"a":0},"result":"Зашифрованные версии синхронизируются","why":"Синхронизация копирует любое изменение — в том числе вредоносное.","more":"У многих облачных сервисов есть история версий файлов; но самый надёжный путь — офлайн (отключённая) резервная копия."},
    {"t":"Короткий, но «сложный» пароль","task":"<p>Два пароля: <code>N@n#7</code> (5 символов, 4 типа) и <code>qovun-sovuq-tegirmon-bulut</code> (26 символов).</p>","predict":{"q":"Какой из них надёжнее?","o":["Длинная парольная фраза","N@n#7","Одинаково","Оба слабые"],"a":0},"result":"Парольная фраза значительно надёжнее","why":"Все варианты 5-символьного пароля современное оборудование перебирает очень быстро. Длина умножает число вариантов с каждым добавленным символом.","more":"При этом не используйте известные фразы и строки из песен: слова должны быть случайными."}]
   </script></div>
@@ -870,14 +870,14 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       var parts=s.split(/[\s\-_.,;:+]+/).filter(function(x){return x.length>=3;});r.words=parts.length;
       var pool=(r.lo?26:0)+(r.up?26:0)+(r.dg?10:0)+(r.sy?33:0);if(!pool)pool=1;
       var bits=r.len*Math.log(pool)/Math.LN2;
-      if(r.words>=4&&r.len>=20){bits=Math.max(bits*0.75,r.words*11);r.w=r.w.filter(function(x){return x.indexOf('словарь')<0;});}
+      if(r.words>=4&&r.len>=20){bits=Math.max(bits*0.75,r.words*11);r.w=r.w.filter(function(x){return x.indexOf('из словаря')<0;});}
       bits-=r.w.length*20;if(bits<0)bits=0;r.bits=bits;return r;}
     function crack(b){var sec=Math.pow(2,b)/2/1e10;if(sec<1)return 'мгновенно';if(sec<3600)return 'daqiqalar';if(sec<86400*2)return 'soatlar';if(sec<86400*365)return 'дни–месяцы';if(sec<86400*365*100)return 'yillar';return 'века и больше';}
     var MS=[{t:'Поймайте слабый пароль: пароль со словом из словаря или годом должен быть признан «Слабый».',ok:function(r,lv){return lv===0&&r.len>0&&r.w.length>0;}},
       {t:'Не менее 12 символов, 4 типа символов, без слов из словаря и последовательностей — «Сильный».',ok:function(r,lv){return lv>=2&&r.len>=12&&r.lo&&r.up&&r.dg&&r.sy&&!r.w.length;}},
       {t:'Парольная фраза: не менее 4 слов, 20+ символов — «Сильный» или «Очень сильный».',ok:function(r,lv){return lv>=2&&r.words>=4&&r.len>=20;}}];
     function upd(){var s=inp.value,r=analyze(s),b=r.bits,lv=!s?-1:(b<40?0:(b<60?1:(b<80?2:3)));
-      var nm=['Слабый','Средний','Сильный','Очень сильный'],cl=['#FB7185','#FBBF24','#34D399','#22C55E'],sp=p.querySelector('.a10-meter span');
+      var nm=['Слабый','Средний','Сильный','Очень надёжный'],cl=['#FB7185','#FBBF24','#34D399','#22C55E'],sp=p.querySelector('.a10-meter span');
       sp.style.width=(s?Math.min(100,b/100*100):0)+'%';sp.style.background=lv>=0?cl[lv]:'transparent';
       p.querySelector('.a10-verdict').innerHTML=s?'<span style="color:'+cl[lv]+'">'+nm[lv]+'</span> · ~'+Math.round(b)+' bit':'—';
       function li(ok,t){return '<li class="'+(ok?'y':'n')+'">'+(ok?'✓ ':'✗ ')+t+'</li>';}
@@ -904,7 +904,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     var ans={},cur=0,checked=false;
     function list(){m.querySelector('.a10-list').innerHTML=MAIL.map(function(x,i){var lb=ans[i]===undefined?'':(ans[i]?'<span class="a10-lb f">ФИШИНГ</span>':'<span class="a10-lb x">БЕЗОПАСНО</span>');var st=checked&&ans[i]!==undefined?(ans[i]===x.ph?' ok':' no'):'';
       return '<div class="a10-it'+(i===cur?' cur':'')+st+'" data-i="'+i+'">'+lb+'<b>'+x.f+'</b><small>'+x.s+'</small></div>';}).join('');}
-    function read(){var x=MAIL[cur];m.querySelector('.a10-read').innerHTML='<div class="a10-mh">От: <b>'+x.f+'</b> &lt;'+x.a+'&gt;<br>Тема:'+x.s+'</div><div>'+x.b+'</div>'+(x.att?'<div class="a10-att">Вложение:'+x.att+'</div>':'')+
+    function read(){var x=MAIL[cur];m.querySelector('.a10-read').innerHTML='<div class="a10-mh">От: <b>'+x.f+'</b> &lt;'+x.a+'&gt;<br>Тема: '+x.s+'</div><div>'+x.b+'</div>'+(x.att?'<div class="a10-att">Вложение:'+x.att+'</div>':'')+
       '<div class="a10-bt"><button type="button" class="btn sm" data-a="1">Фишинг</button><button type="button" class="btn sm" data-a="0">Безопасно</button></div>'+(checked?'<div class="a10-flags"><b>'+(x.ph?':ik-ogoh: Признаки фишинга:':':ik-ok: Почему безопасно:')+'</b><ul>'+x.fl.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul></div>':'');}
     m.querySelector('.a10-list').addEventListener('click',function(e){var it=e.target.closest('.a10-it');if(!it)return;cur=+it.getAttribute('data-i');list();read();});
     m.querySelector('.a10-read').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;ans[cur]=+b.getAttribute('data-a');if(cur<MAIL.length-1)cur++;list();read();});
@@ -967,7 +967,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [{"q":"Какой пароль самый надёжный?","o":["<code>tegirmon-qovun-bulut-sariq-7</code>","<code>Andijon2006</code>","<code>P@ssw0rd</code>","<code>qwerty123!</code>"],"a":0,"e":"Длинная фраза из случайных слов; остальные основаны на словарном слове, годе или клавиатурной последовательности."},
    {"q":"Какая функция Windows защищает важные папки от изменений ransomware?","o":["Controlled folder access","Windows Hello","Disk Cleanup","Night light"],"a":0,"e":"Windows Security → Virus &amp; threat protection → Ransomware protection."},
    {"q":"Бухгалтеру пришло письмо с gmail от имени директора: «срочно оплатите сегодня, никому не говорите». Правильное действие?","o":["Проверить звонком по известному директору номеру","Немедленно оплатить","Ответить на письмо и попросить подтверждение","Открыть вложение и посмотреть реквизиты"],"a":0,"e":"Проверка по другому каналу — самый эффективный способ против мошенничества от имени директора."},
-   {"q":"Что означает «1» в правиле 3-2-1?","o":["Минимум одна копия в другом месте (офлайн или в облаке)","Один пароль","Один раз в день","Один антивирус"],"a":0,"e":"3 копии, 2 разных носителя, 1 — вне основного места: защита от пожара, кражи или ransomware."},
+   {"q":"Что означает «1» в правиле 3-2-1?","o":["Минимум одна копия в другом месте (офлайн или в облаке)","Один пароль","Раз в день","Один антивирус"],"a":0,"e":"3 копии, 2 разных носителя, 1 — вне основного места: защита от пожара, кражи или ransomware."},
    {"q":"Какое право на результаты лаборатории получает внешний аудитор HACCP?","o":["Только чтение","Чтение и запись","Полный администратор","Никакого — он спрашивает только устно"],"a":0,"e":"Аудитор проверяет, но не изменяет — принцип наименьших привилегий."}]
   </script></div>
 </section>
@@ -1347,7 +1347,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

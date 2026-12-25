@@ -705,7 +705,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     <svg viewBox="0 0 700 120" role="img" aria-label="Technological diagram of yogurt production (a SmartArt example)">
       <defs><marker id="a04-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker></defs>
       <g font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle" fill="#EEF1F5">
-        <rect x="4" y="34" width="76" height="46" rx="8" fill="#15803D"/><text x="42" y="61">Intake</text>
+        <rect x="4" y="34" width="76" height="46" rx="8" fill="#15803D"/><text x="42" y="61">Acceptance</text>
         <rect x="92" y="34" width="76" height="46" rx="8" fill="#15803D"/><text x="130" y="55">Normali-</text><text x="130" y="69">zation</text>
         <rect x="180" y="34" width="76" height="46" rx="8" fill="#15803D"/><text x="218" y="55">Homoge-</text><text x="218" y="69">nization</text>
         <rect x="268" y="34" width="76" height="46" rx="8" fill="#B45309"/><text x="306" y="55">Pasteuri-</text><text x="306" y="69">zation</text>
@@ -1000,7 +1000,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   ls.innerHTML=LAY.map(function(l){ return '<option>'+l+'</option>'; }).join('');
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function load(i){ cur=i; var s=SC[i]; st=shuffle(s.it.map(function(x){ return {t:x[0],lv:0}; })); if(s.kind==='seq' && st[0].t===s.it[0][0]) st.push(st.shift()); selI=0; ls.value='Basic Venn'; msg.innerHTML=''; draw(); }
-  function drawScn(){ sa.querySelector('.a04-scn').innerHTML=SC.map(function(s,i){ return '<button type="button" data-s="'+i+'" class="'+(i===cur?'on ':'')+(done[i]?'ok':'')+'">'+s.n+'</button>'; }).join('')+'<span class="a04-sc" style="align-self:center">done: '+Object.keys(done).length+' / 3</span>';
+  function drawScn(){ sa.querySelector('.a04-scn').innerHTML=SC.map(function(s,i){ return '<button type="button" data-s="'+i+'" class="'+(i===cur?'on ':'')+(done[i]?'ok':'')+'">'+s.n+'</button>'; }).join('')+'<span class="a04-sc" style="align-self:center">completed: '+Object.keys(done).length+' / 3</span>';
     sa.querySelector('.a04-task').innerHTML=SC[cur].t; }
   function tree(){ var root=[], stack=[]; st.forEach(function(x){ var node={t:x.t,c:[]}; while(stack.length>x.lv) stack.pop(); if(stack.length===0) root.push(node); else stack[stack.length-1].c.push(node); stack.push(node); }); return root; }
   function ul(nodes){ return '<ul>'+nodes.map(function(n){ return '<li><span>'+esc(n.t)+'</span>'+(n.c.length?ul(n.c):'')+'</li>'; }).join('')+'</ul>'; }
@@ -1366,7 +1366,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

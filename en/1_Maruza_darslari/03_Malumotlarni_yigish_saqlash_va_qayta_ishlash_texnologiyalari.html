@@ -658,7 +658,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"Mean and median","d":"Mean — the sum of values ÷ their number; median — the middle value of the sorted series (less sensitive to outliers)."},
    {"t":"Standard deviation (SD)","d":"A measure of how spread out values are from the mean; the smaller it is, the more stable the process."},
    {"t":"Coefficient of variation (CV)","d":"The ratio of SD to the mean, in percent: CV = SD ÷ mean × 100 %. For comparing the stability of indicators of different sizes."},
-   {"t":"Bioinformatika","d":"The science of analyzing biological data — especially DNA, RNA and protein sequences — with computer algorithms."},
+   {"t":"Bioinformatics","d":"The science of analyzing biological data — especially DNA, RNA and protein sequences — with computer algorithms."},
    {"t":"Classification","d":"An artificial intelligence task: assigning an object, by its features, to one of the classes given in advance (for example, “good” or “defective”)."}
   ]
   </script></div>
@@ -740,7 +740,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>3. Processing: from simple operations to analysis</h3>
   <p>Processing means operations performed on data: <b>sorting</b> (batches by date), <b>filtering</b> (only those outside the norm), <b>grouping and summarizing</b> (the average per shift), <b>calculating</b> (formulas), <b>merging</b> (a laboratory result + batch data) and <b>visualization</b> (a chart). In large systems this process is often called <b>ETL</b>: Extract — taking from the source, Transform — changing and cleaning, Load — loading into an analysis database.</p>
   <div class="w-match" data-title="An operation and its example"><script type="application/json">
-  [["Sorting","Ordering batches by production date"],["Filtering","Showing only samples whose moisture is above the norm"],["Grouping","Calculating the average acidity for each shift"],["Merging","Linking laboratory results with the batch table"],["Vizualizatsiya","Showing a month of pH values on a line chart"]]
+  [["Sorting","Ordering batches by production date"],["Filtering","Showing only samples whose moisture is above the norm"],["Grouping","Calculating the average acidity for each shift"],["Merging","Linking laboratory results with the batch table"],["Visualisation","Showing a month of pH values on a line chart"]]
   </script></div>
 </section>
 
@@ -865,8 +865,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="callout warn"><span class="ct">An important difference</span><p>An outlier must not be <b>deleted thoughtlessly</b>. First find the cause: if it is an entry error — correct it from the original document; if the measurement is right — it may be a sign of a real problem (for example, water was added to the milk). Every correction and removal is recorded with its reason.</p></div>
 
   <div class="w-trials" data-title="Predict the statistics"><script type="application/json">
-  [{"t":"One wrong value","task":"<p>In the simulator return all rows to the count (“Reset”) and exclude only the empty cell. Leave the 34 % record in the calculation.</p>","predict":{"q":"Which indicator changes less?","o":["Moderately often","Mediana","Both change equally","SD"],"a":1},"result":"The median hardly changes (around 3,5), while the mean goes above 6 %.","why":"The median is the middle of the sorted series — one very large value hardly shifts it. The mean adds up all the values."},
-   {"t":"Tarqoqlik","task":"<p>Now exclude the 34 % record too and watch the SD.</p>","predict":{"q":"How does the SD change?","o":["It drops sharply","It rises sharply","It does not change","It becomes zero"],"a":0},"result":"The SD falls from about 9 to about 0,15.","why":"The SD relies on the squares of deviations from the mean — one big deviation raises it very strongly."},
+  [{"t":"One wrong value","task":"<p>In the simulator return all rows to the count (“Reset”) and exclude only the empty cell. Leave the 34 % record in the calculation.</p>","predict":{"q":"Which indicator changes less?","o":["Moderately often","Median","Both change equally","SD"],"a":1},"result":"The median hardly changes (around 3,5), while the mean goes above 6 %.","why":"The median is the middle of the sorted series — one very large value hardly shifts it. The mean adds up all the values."},
+   {"t":"Spread","task":"<p>Now exclude the 34 % record too and watch the SD.</p>","predict":{"q":"How does the SD change?","o":["It drops sharply","It rises sharply","It does not change","It becomes zero"],"a":0},"result":"The SD falls from about 9 to about 0,15.","why":"The SD relies on the squares of deviations from the mean — one big deviation raises it very strongly."},
    {"t":"A duplicate record","task":"<p>Exclude the duplicate F-08 record.</p>","predict":{"q":"What is the effect on the mean?","o":["Small, but cleaning is still needed","Very large","No effect, and cleaning is not necessary","The mean doubles"],"a":0},"result":"The mean changes slightly.","why":"A duplicate record counts one supplier’s “vote” twice. In a small table the effect may not be noticeable, but in reports and payments it leads to serious errors."}]
   </script></div>
 
@@ -1025,13 +1025,13 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [{"q":"A device that automatically records the temperature in a cold room every 5 minutes:","o":["A temperature logger","Printer","Scanner","Router"],"a":0,"e":"A logger is an automatically recording device."},
    {"q":"The plain-text table format most used when moving results from an analyzer to another program:","o":["CSV","MP3","PNG","EXE"],"a":0,"e":"Comma-Separated Values."},
    {"q":"The mean of the values 3,2; 3,4; 3,6:","o":["3,4","3,6","3,2","10,2"],"a":0,"e":"(3,2 + 3,4 + 3,6) ÷ 3 = 3,4."},
-   {"q":"In the series 3,3; 3,5; 3,4; 35, which indicator reflects the true central value better?","o":["Mediana","Arithmetic mean","Maksimum","Sum"],"a":0,"e":"35 is an outlier; the median is less sensitive to it."},
+   {"q":"In the series 3,3; 3,5; 3,4; 35, which indicator reflects the true central value better?","o":["Median","Arithmetic mean","Maximum","Sum"],"a":0,"e":"35 is an outlier; the median is less sensitive to it."},
    {"q":"If the mean is 50 and the SD is 2, what is the CV in percent?","o":["4 %","2 %","25 %","100 %"],"a":0,"e":"2 ÷ 50 × 100 = 4 %."},
    {"q":"The function in Excel that calculates the sample standard deviation:","o":["STDEV.S","AVERAGE","COUNT","SUM"],"a":0,"e":"STDEV.S — sample."},
    {"q":"What is NOT part of data cleaning?","o":["Deleting an inconvenient but correct value without a reason","Detecting duplicate records","Checking empty cells","Finding impossible values"],"a":0,"e":"Removing correct data is falsification."},
    {"q":"What does bioinformatics mainly deal with?","o":["Analyzing biological (genetic) data on a computer","Assembling computers","Formatting text","Laying network cable"],"a":0,"e":"DNA, RNA, protein sequences and other biological data."},
    {"q":"The sorting machine let a defective apple through as “good”. What kind of error is this?","o":["A false positive","A true negative","A true positive","Not an error"],"a":0,"e":"The machine said “good” (positive), but that is wrong."},
-   {"q":"What does the “T” stage in the abbreviation ETL mean?","o":["Changing and cleaning data (Transform)","Deleting data","Printing data","Connecting to a network"],"a":0,"e":"Extract — Transform — Load."}]
+   {"q":"What does the “T” stage in the abbreviation ETL mean?","o":["Changing and cleaning data (Transform)","Deletes data","Printing data","To connect to a network"],"a":0,"e":"Extract — Transform — Load."}]
   </script></div>
 </section>
 
@@ -1404,7 +1404,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

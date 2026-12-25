@@ -700,7 +700,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
         <rect x="8" y="34" width="120" height="70" rx="10" fill="#1B2230" stroke="#F59E0B"/><text x="68" y="62" fill="#F59E0B" font-weight="700">Норма</text><text x="68" y="82" fill="#B3BCC8">на 100 кг муки</text>
         <rect x="160" y="34" width="120" height="70" rx="10" fill="#1B2230" stroke="#22C55E"/><text x="220" y="62" fill="#22C55E" font-weight="700">× Партия</text><text x="220" y="82" fill="#B3BCC8">$B$10 / 100</text>
         <rect x="312" y="34" width="120" height="70" rx="10" fill="#1B2230" stroke="#60A5FA"/><text x="372" y="62" fill="#60A5FA" font-weight="700">Итого, доля</text><text x="372" y="82" fill="#B3BCC8">SUM, ROUND</text>
-        <rect x="464" y="34" width="120" height="70" rx="10" fill="#1B2230" stroke="#FB7185"/><text x="524" y="62" fill="#FB7185" font-weight="700">Стоимость</text><text x="524" y="82" fill="#B3BCC8">количество × цена</text>
+        <rect x="464" y="34" width="120" height="70" rx="10" fill="#1B2230" stroke="#FB7185"/><text x="524" y="62" fill="#FB7185" font-weight="700">Значение</text><text x="524" y="82" fill="#B3BCC8">количество × цена</text>
         <rect x="612" y="34" width="82" height="70" rx="10" fill="#1B2230" stroke="#EEF1F5"/><text x="653" y="62" fill="#EEF1F5" font-weight="700">Себестоимость</text><text x="653" y="82" fill="#B3BCC8">1 кг</text>
         <g stroke="#7A8594" stroke-width="2" marker-end="url(#a05-ar)"><line x1="130" y1="69" x2="156" y2="69"/><line x1="282" y1="69" x2="308" y2="69"/><line x1="434" y1="69" x2="460" y2="69"/><line x1="586" y1="69" x2="608" y2="69"/></g>
         <text x="350" y="134" fill="#7A8594" font-size="12">Если ячейка партии изменится — вся цепочка пересчитается автоматически</text>
@@ -836,7 +836,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"q":"На 100 кг муки 1,3 кг соли. Сколько соли нужно на 420 кг муки?","o":["5,46 кг","4,2 кг","1,3 кг","54,6 кг"],"a":0,"e":"1,3 × 420 / 100 = 5,46 кг."},
    {"q":"Если в пекарском проценте воды 65%, сколько кг воды нужно на 40 кг муки?","o":["26 kg","65 kg","40,65 кг","2,6 кг"],"a":0,"e":"40 × 65 / 100 = 26 кг."},
    {"q":"83 кг сахара поступает мешками по 25 кг. Какая формула верно даёт число мешков?","o":["<code>=ROUNDUP(83/25;0)</code> → 4","<code>=ROUND(83/25;0)</code> → 3","<code>=83/25</code> → 3,32","<code>=INT(83/25)</code> → 3"],"a":0,"e":"Мешка не бывает половинки, и их не должно не хватить — всегда округляют вверх."},
-   {"q":"Курсор стоит на ссылке <code>B10</code>. Вы нажали F4 дважды. Что получилось?","o":["<code>B$10</code>","<code>$B$10</code>","<code>$B10</code>","<code>B10</code>"],"a":0,"e":"Последовательность: B10 → $B$10 → B$10 → $B10 → B10."}]
+   {"q":"Курсор стоит на ссылке <code>B10</code>. Вы дважды нажали F4. Что получится?","o":["<code>B$10</code>","<code>$B$10</code>","<code>$B10</code>","<code>B10</code>"],"a":0,"e":"Последовательность: B10 → $B$10 → B$10 → $B10 → B10."}]
   </script></div>
 </section>
 
@@ -1229,7 +1229,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {t:'Пекарский процент (C2:C7)', d:'', range:'C2:C7', need:/\$B\$2/i, needMsg:'масса муки — абсолютная ссылка: $B$2', exp:function(g,r){ return g('B'+r)/g('B2')*100; }},
       {t:'Партия цеха (D2:D7)', d:'', range:'D2:D7', need:/\$B\$9/i, needMsg:'ячейка муки цеха абсолютная: $B$9', exp:function(g,r){ return g('B9')*(g('B'+r)/g('B2')*100)/100; }},
       {t:'Тесто цеха, итого (D8)', d:'', range:'D8', fn:/SUM\(/i, fnMsg:'Используйте функцию SUM', exp:function(g){ var s=0; for(var r=2;r<=7;r++) s+=g('B9')*g('B'+r)/g('B2'); return s; }},
-      {t:'Контроль соли (E4)', d:'', range:'E4', fn:/IF\(/i, fnMsg:'Используйте функцию IF', exp:function(g){ var p=g('B4')/g('B2')*100; return (p>=1.5&&p<=2.2)?'Normal':'Tekshiring'; }}
+      {t:'Контроль соли (E4)', d:'', range:'E4', fn:/IF\(/i, fnMsg:'Используйте функцию IF', exp:function(g){ var p=g('B4')/g('B2')*100; return (p>=1.5&&p<=2.2)?'Normal':'Проверьте'; }}
     ]});
   /* 3-varaq: keks buyurtmasi */
   XL(document.querySelector('#a05-s3 .a05-host'), {p:'a05x', key:'a05-s3', n0:4, cols:5, rows:11,
@@ -1256,7 +1256,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     ]});
   /* 5-varaq: boss — normalizatsiya */
   XL(document.querySelector('#a05-s5 .a05-host'), {p:'a05x', key:'a05-s5', cols:3, rows:9, w:{A:250},
-    data:{A1:'Показатель',B1:'Стоимость',C1:'Единица',
+    data:{A1:'Показатель',B1:'Значение',C1:'Единица',
       A2:'Масса сырого молока (M₁)',B2:2000,C2:'kg', A3:'Жирность сырого молока (Y₁)',B3:3.9,C3:'%', A4:'Жирность обезжиренного молока (Y₂)',B4:0.05,C4:'%',
       A5:'Нужная жирность (Y)',B5:2.5,C5:'%', A6:'Добавляемое обезжиренное молоко (M₂)',C6:'kg', A7:'Нормализованное молоко',C7:'kg',
       A8:'Проверка: жирность',C8:'%', A9:'Состояние'},
@@ -1265,7 +1265,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
       {t:'Количество обезжиренного молока (B6)', d:'', range:'B6', fn:/ROUND\(/i, fnMsg:'С ROUND до 1 знака после запятой', exp:function(g){ return R(g('B2')*(g('B3')-g('B5'))/(g('B5')-g('B4')),1); }, tol:0.051},
       {t:'Нормализованное молоко (B7)', d:'', range:'B7', exp:function(g){ return g('B2')+R(g('B2')*(g('B3')-g('B5'))/(g('B5')-g('B4')),1); }, tol:0.051},
       {t:'Проверка и состояние (B8:B9)', d:'', range:'B8:B9', exp:function(g,r){ var m2=R(g('B2')*(g('B3')-g('B5'))/(g('B5')-g('B4')),1), y=R((g('B2')*g('B3')+m2*g('B4'))/(g('B2')+m2),2);
-          return r===8?y:(Math.abs(y-g('B5'))<=0.05?'Normal':'Qayta hisoblang'); }}
+          return r===8?y:(Math.abs(y-g('B5'))<=0.05?'Normal':'Пересчитайте'); }}
     ]});
 })();
 </script>
@@ -1589,7 +1589,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

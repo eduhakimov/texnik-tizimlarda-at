@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/01_Oziq_ovqat_texnologiyasida_axborotlarni_izlash_saralash_va_ti.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/01_Oziq_ovqat_texnologiyasida_axborotlarni_izlash_saralash_va_ti.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/01_Oziq_ovqat_texnologiyasida_axborotlarni_izlash_saralash_va_ti.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/01_Oziq_ovqat_texnologiyasida_axborotlarni_izlash_saralash_va_ti.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/01_Oziq_ovqat_texnologiyasida_axborotlarni_izlash_saralash_va_ti.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "ttat", "title": "Searching for, selecting and systematizing information in food technology", "lead": "A technologist spends much of the day <b>working with information</b>: finding a requirement in a standard, reading the manual of a new machine, working out a pasteurization regime from a scientific article. Today you will learn to build a precise query with search operators, sort what you find by reliability and place it in an orderly folder and a source register. 7 missions are waiting for you in the training search engine.", "duration": "2 academic hours (80 minutes)", "goals": ["tell apart the types of information sources used in food technology (regulatory, scientific, technical, statistical)", "build a precise search query with the operators \"…\", -, site:, filetype:, OR, intitle:", "widen the search scope with keywords in Uzbek, Russian and English", "sort the sources you find by reliability criteria", "organize files using a single naming rule and a folder structure", "keep a source register in Excel"], "plan": ["Searching for, selecting and systematizing information in food technology"], "file": "01_Oziq_ovqat_texnologiyasida_axborotlarni_izlash_saralash_va_ti.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "ttat", "title": "Searching for, selecting and systematizing information in food technology", "lead": "A technologist spends much of the day <b>working with information</b>: finding a requirement in a standard, reading the manual of a new machine, working out a pasteurization regime from a scientific article. Today you will learn to build a precise query with search operators, sort what you find by reliability and place it in an orderly folder and a source register. 7 missions are waiting for you in the training search engine.", "duration": "2 academic hours (80 minutes)", "goals": ["tell apart the types of information sources used in food technology (regulatory, scientific, technical, statistical)", "compose a precise search query with the operators \"…\", -, site:, filetype:, OR, intitle:", "widen the search scope with keywords in Uzbek, Russian and English", "sort the sources you find by reliability criteria", "organize files using a single naming rule and a folder structure", "keep a source register in Excel"], "plan": ["Searching for, selecting and systematizing information in food technology"], "file": "01_Oziq_ovqat_texnologiyasida_axborotlarni_izlash_saralash_va_ti.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>Information Technologies in Technical Systems</span></a>
@@ -655,7 +655,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
    {"t":"Search operator","d":"A special symbol or word that narrows a query: \"…\" — exact phrase, - — exclude, site: — website, filetype: — file type."},
    {"t":"Reliability","d":"How far you can rely on a source: who wrote it, when, what it is based on, whether it can be verified."},
    {"t":"Sorting","d":"Choosing and ranking the sources you found by criteria: currency, reliability, type, language, date."},
-   {"t":"Tizimlashtirish","d":"Bringing information into a single structure: a folder tree, a file naming rule, a source register, keywords (tags)."},
+   {"t":"Organising your sources","d":"Bringing information into a single structure: a folder tree, a file naming rule, a source register, keywords (tags)."},
    {"t":"Metadata","d":"Data about data: author, date, type, language, link. The columns of a source register are exactly metadata."}
   ]
   </script></div>
@@ -775,7 +775,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>Test tasks: first predict, then check</h3>
   <div class="w-trials" data-title="What does the query return?"><script type="application/json">
   [{"t":"A phrase without quotes","task":"<p>Query: <code>sut kislotali bakteriyalar</code></p>","predict":{"q":"Which pages appear?","o":["All three words are present, in any order","Only pages with exactly this phrase","Only pages with these words in the title","Any one of them is present"],"a":0},"result":"Pages with all three words (the order does not matter)","why":"Words without quotes are usually joined by “AND”, but they do not have to form a phrase.","more":"For an exact phrase: <code>\"sut kislotali bakteriyalar\"</code>."},
-   {"t":"Minus and hyphen","task":"<p>Query: <code>oziq-ovqat xavfsizligi</code></p>","predict":{"q":"Is “-ovqat” excluded?","o":["No, the hyphen is inside the word — an ordinary character","Yes, the word “ovqat” is excluded","The query gives an error","Only “oziq” is searched"],"a":0},"result":"“oziq-ovqat” is searched as one word","why":"For the minus to be an operator, it must stand <b>before</b> the word, after a space: <code>-ovqat</code>.","more":"That is why <code>sut -kefir</code> has a space before the minus."},
+   {"t":"Minus and hyphen","task":"<p>Query: <code>oziq-ovqat xavfsizligi</code></p>","predict":{"q":"Is “-ovqat” excluded?","o":["No, the hyphen is inside the word — an ordinary character","Yes, the word “ovqat” is excluded","The query gives an error","Only “oziq” is searched"],"a":0},"result":"“oziq-ovqat” is searched as one word","why":"For the minus to be an operator, it must stand <b>before</b> the word, after a space: <code>-ovqat</code>.","more":"That is why in <code>milk -kefir</code> there is a space before the minus."},
    {"t":"site: and the domain","task":"<p>Query: <code>HACCP site:uz</code></p>","predict":{"q":"Result?","o":["Only websites in the .uz domain","Only the website uz.com","Pages containing the word “uz”","Error"],"a":0},"result":"All .uz websites","why":"site: accepts a part of a domain: site:uz, site:edu.uz, site:lex.uz.","more":"Websites of universities in Uzbekistan are often in the .edu.uz domain."},
    {"t":"filetype: and Excel","task":"<p>Query: <code>kefir filetype:xlsx</code></p>","predict":{"q":"What files?","o":["Excel spreadsheets","Word documents","PDF","Images"],"a":0},"result":"Excel (.xlsx) files","why":"filetype: names the extension: pdf, docx, xlsx, pptx.","more":"A handy way to find ready-made calculation spreadsheets — but always check their formulas."}]
   </script></div>
@@ -958,9 +958,9 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     var SRC=[
       {t:'“Boil the milk for 3 minutes for yogurt — my grandmother’s secret!”',d:'A social media post, the author uses a nickname, no date, no source given.',v:'Ishonchsiz',w:'No author, date or basis; meant for home conditions, not an industrial regime.'},
       {t:'Plate pasteurizer: operating manual (PDF)',d:'From the manufacturer’s website, model and year given, with regime tables.',v:'Reliable',w:'An official technical document: regimes tested for exactly this equipment.'},
-      {t:'“Yogurt made with our starter is 2 times healthier!”',d:'The website of a company that sells starters; no link to research, there is a buy button.',v:'With caution',w:'The organization is clear, but the purpose is advertising; the claims must be checked in an independent source.'},
+      {t:'“Yogurt made with our starter is 2 times healthier!”',d:'The website of a company that sells starters; no link to research, there is a buy button.',v:'Handle with care',w:'The organization is clear, but the purpose is advertising; the claims must be checked in an independent source.'},
       {t:'Starter activity in fermented milk drinks (scientific article)',d:'A scientific journal, authors and organization given, 2023, with an experimental method and a reference list.',v:'Reliable',w:'Author, date, method and references — all the signs of a scientific source.'}];
-    var V=['— choose a conclusion —','Reliable','With caution','Ishonchsiz'];
+    var V=['— choose a conclusion —','Reliable','Handle with care','Ishonchsiz'];
     cr.querySelector('.a01-crl').innerHTML=SRC.map(function(s,i){ return '<div class="a01-src" data-i="'+i+'"><b>'+(i+1)+'. '+esc(s.t)+'</b><p>'+esc(s.d)+'</p><div class="a01-cb">'+CR.map(function(c,k){ return '<label><input type="checkbox" data-k="'+k+'"> '+c+'</label>'; }).join('')+'</div><select aria-label="Xulosa">'+V.map(function(v){ return '<option>'+v+'</option>'; }).join('')+'</select><div class="a01-why"></div></div>'; }).join('');
     cr.querySelector('button[data-a="chk"]').addEventListener('click',function(){
       var ok=0;
@@ -1001,29 +1001,29 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   var qb=document.getElementById('a01-qb');
   if(!qb) return;
   var D=[
-    ['Guide to implementing the HACCP system','agro-lab.uz/docs/haccp-qollanma','pdf','haccp xavf tahlili va nazorat nuqtalari oziq-ovqat korxonalari sut va non sexlari uchun'],
-    ['HACCP: 7 principles — infographic','oziqtex-blog.uz/haccp-7','html','haccp tamoyillari oddiy tilda oziq-ovqat xavfsizligi blog'],
-    ['Sample HACCP plan for a dairy enterprise','sut-sanoati.uz/files/haccp-reja','docx','haccp reja pasterizatsiya rejimi kritik nazorat nuqtasi sut'],
-    ['HACCP inspection sheet for a bakery','tadqiqot.edu.uz/non/haccp','pdf','haccp non pishirish harorat nazorat varaqasi'],
-    ['Milk pasteurization regimes','tadqiqot.edu.uz/sut/pasterizatsiya','pdf','pasterizatsiya rejimi harorat va vaqt sut kislotali mahsulotlar uchun'],
-    ['What is pasteurization? For housewives','retsept-uy.uz/pasterizatsiya','html','pasterizatsiya uy sharoitida sut qaynatish rejimi haqida'],
-    ['Heat treatment of juices','oziqtex-jurnal.uz/2023/sharbat','pdf','sharbat pasterizatsiya rejimi va vitaminlar saqlanishi'],
-    ['Yogurt: recipe and technological instruction','sut-sanoati.uz/files/qatiq-tyo','pdf','qatiq retseptura ivitqi sut kislotali bakteriyalar'],
-    ['A recipe for making yogurt at home','retsept-uy.uz/qatiq','html','qatiq retseptura uy sharoitida oson usul'],
-    ['Yogurt production calculation','sut-sanoati.uz/files/qatiq-hisob','xlsx','qatiq retseptura xomashyo sarfi jadval'],
-    ['Kefir batch log (sample)','agro-lab.uz/docs/kefir-jurnal','xlsx','kefir partiya kislotalilik jadval'],
+    ['Guide to implementing a HACCP system','agro-lab.uz/docs/haccp-qollanma','pdf','haccp hazard analysis and critical control points for food enterprises dairy and bakery shops'],
+    ['HACCP: 7 principles — infographic','oziqtex-blog.uz/haccp-7','html','haccp principles in plain language food safety blog'],
+    ['Sample HACCP plan for a dairy enterprise','sut-sanoati.uz/files/haccp-reja','docx','haccp plan pasteurization regime critical control point milk'],
+    ['HACCP checklist for a bakery','tadqiqot.edu.uz/non/haccp','pdf','haccp bread baking temperature control checklist'],
+    ['Milk pasteurization regimes','tadqiqot.edu.uz/sut/pasterizatsiya','pdf','pasteurization regime temperature and time for fermented milk products'],
+    ['What is pasteurization? For home cooks','retsept-uy.uz/pasterizatsiya','html','pasteurization at home, about the milk boiling regime'],
+    ['Heat treatment of juices','oziqtex-jurnal.uz/2023/sharbat','pdf','juice pasteurization regime and vitamin retention'],
+    ['Qatiq: recipe and process instructions','sut-sanoati.uz/files/qatiq-tyo','pdf','qatiq recipe starter culture lactic acid bacteria'],
+    ['A recipe for making yogurt at home','retsept-uy.uz/qatiq','html','yogurt recipe easy home method'],
+    ['Qatiq production calculation','sut-sanoati.uz/files/qatiq-hisob','xlsx','qatiq retseptura xomashyo sarfi jadval'],
+    ['Kefir batch log (sample)','agro-lab.uz/docs/kefir-jurnal','xlsx','kefir batch acidity table'],
     ['Kefir technology: lecture text','tadqiqot.edu.uz/sut/kefir','pdf','kefir sut kislotali mahsulot texnologiya zamburug ivitqi'],
-    ['Ayran and yogurt: sales statistics','stat-namuna.uz/sut-2024','xlsx','qatiq ayron sotuv statistikasi jadval'],
-    ['On the quality and safety of food products','lex.uz/docs/oziq-ovqat-xavfsizligi','html','qonun oziq-ovqat mahsulotining sifati xavfsizligi'],
-    ['Procedure for certifying food products','lex.uz/docs/sertifikatlash','html','oziq-ovqat mahsulotlarini sertifikatlash tartibi nizom'],
-    ['On the protection of consumer rights','lex.uz/docs/istemolchi','html','qonun istemolchilar huquqlari himoya'],
-    ['Bread and bakery products. Draft standard','standart-namuna.uz/non-std','pdf','standart non bug‘doy uni namlik kislotalilik govaklik'],
-    ['Bakery products: quality indicators','oziqtex-jurnal.uz/2022/non-sifat','pdf','non sifat ko‘rsatkichlari standart talablari namlik kislotalilik'],
-    ['Standard and certificate: what is the difference?','oziqtex-blog.uz/standart','html','standart sertifikat farqi oddiy tilda'],
-    ['Standard for confectionery products','standart-namuna.uz/konditer','pdf','standart pechene keks shakar namlik'],
-    ['Fermented milk drinks: research report','tadqiqot.edu.uz/sut/ichimlik-hisobot','pdf','sut kislotali ichimliklar ayron qatiq tadqiqot'],
-    ['Lactic acid bacteria and kefir','tadqiqot.edu.uz/sut/bakteriya','docx','sut kislotali bakteriyalar kefir qatiq'],
-    ['Review of probiotic products','oziqtex-jurnal.uz/2024/probiotik','pdf','sut kislotali bakteriyalar probiotik qatiq']];
+    ['Ayran and qatiq: sales statistics','stat-namuna.uz/sut-2024','xlsx','qatiq ayron sotuv statistikasi jadval'],
+    ['On the quality and safety of food products','lex.uz/docs/oziq-ovqat-xavfsizligi','html','law food product quality safety'],
+    ['Procedure for certifying food products','lex.uz/docs/sertifikatlash','html','food product certification procedure regulation'],
+    ['On the protection of consumer rights','lex.uz/docs/istemolchi','html','law consumer rights protection'],
+    ['Bread and bakery products. Draft standard','standart-namuna.uz/non-std','pdf','standard bread wheat flour moisture acidity porosity'],
+    ['Bakery products: quality indicators','oziqtex-jurnal.uz/2022/non-sifat','pdf','bread quality indicators standard requirements moisture acidity'],
+    ['Standard and certificate: what is the difference?','oziqtex-blog.uz/standart','html','standard vs certificate difference in plain language'],
+    ['Standard for confectionery products','standart-namuna.uz/konditer','pdf','standard biscuits cake sugar moisture'],
+    ['Fermented milk drinks: research report','tadqiqot.edu.uz/sut/ichimlik-hisobot','pdf','fermented milk drinks ayran qatiq research'],
+    ['Lactic acid bacteria and kefir','tadqiqot.edu.uz/sut/bakteriya','docx','lactic acid bacteria kefir qatiq'],
+    ['Review of probiotic products','oziqtex-jurnal.uz/2024/probiotik','pdf','lactic acid bacteria probiotic qatiq']];
   function nz(s){ return String(s).toLowerCase().replace(/[‘’ʻʼ`´']/g,'').replace(/[^a-z0-9а-яё\- ]+/g,' ').replace(/\s+/g,' ').trim(); }
   var DOCS=D.map(function(d,i){ var title=nz(d[0]), body=nz(d[0]+' '+d[3]); return {i:i,t:d[0],u:d[1],host:d[1].split('/')[0],f:d[2],x:d[3],tt:title.split(' '),bt:body.split(' '),bs:' '+body+' '}; });
   function parse(q){
@@ -1063,7 +1063,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   function run(q){ var p=parse(q); if(!p.c.length) return {res:[],err:p.err||'The query is empty.'}; return {res:DOCS.filter(function(d){ return p.c.every(function(c){ return m1(d,c); }); }),err:p.err}; }
   var MS=[
     {t:'Only <b>PDF</b> documents about HACCP.',s:'HACCP filetype:pdf',h:'filetype:'},
-    {t:'Documents that contain exactly the phrase <b>“pasterizatsiya rejimi”</b> (the words not separately).',s:'"pasterizatsiya rejimi"',h:'quotation marks'},
+    {t:'Documents containing exactly the phrase <b>“pasteurization regime”</b> (not the words separately).',s:'"pasterizatsiya rejimi"',h:'quotation marks'},
     {t:'Documents about <b>yogurt recipes</b>, but without pages about <b>home conditions</b>.',s:'qatiq retseptura -uy',h:'minus'},
     {t:'Only documents on <b>lex.uz</b> that contain the word “oziq-ovqat”.',s:'site:lex.uz oziq-ovqat',h:'site:'},
     {t:'<b>Excel</b> spreadsheets about <b>kefir or yogurt</b>.',s:'kefir OR qatiq filetype:xlsx',h:'OR and filetype:'},
@@ -1075,7 +1075,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   qb.querySelector('.a01-ops').innerHTML=['"…"','-','site:','filetype:','OR','intitle:'].map(function(o){ return '<button type="button" data-o="'+esc(o)+'">'+esc(o)+'</button>'; }).join('');
   function drawM(){ mis.innerHTML=MS.map(function(m,i){ return '<button type="button" data-m="'+i+'" class="'+(i===cur?'on ':'')+(done[i]?'ok':'')+'">'+(i<6?(i+1)+'-missiya':'Boss')+'</button>'; }).join('')+'<button type="button" data-m="free" class="'+(cur<0?'on':'')+'">Free search</button>';
     task.innerHTML=cur<0?'Free mode: try any query. To see all the documents you can write a query such as <code>filetype:pdf OR filetype:html</code>.':('<b>'+(cur<6?(cur+1)+'-topshiriq':'Task 7 (boss)')+'.</b> '+MS[cur].t+' <span class="a01-cnt">(required operator: '+MS[cur].h+')</span>');
-    var n=Object.keys(done).length; mis.insertAdjacentHTML('beforeend','<span class="a01-cnt" style="align-self:center">done: '+n+' / 7</span>'); }
+    var n=Object.keys(done).length; mis.insertAdjacentHTML('beforeend','<span class="a01-cnt" style="align-self:center">completed: '+n+' / 7</span>'); }
   function show(r){
     res.innerHTML='<div class="a01-cnt">Results: '+r.length+' </div>'+r.map(function(d){ return '<div class="a01-r"><u>https://'+esc(d.u)+'</u><b><span class="a01-ft">'+d.f+'</span>'+esc(d.t)+'</b><small>'+esc(d.x)+'</small></div>'; }).join('');
   }
@@ -1417,7 +1417,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

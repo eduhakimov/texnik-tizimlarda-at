@@ -822,7 +822,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>Experiments: predict first, then check</h3>
   <div class="w-trials" data-title="Predicting the balance"><script type="application/json">
   [{"t":"Chained loss","task":"<p>10 000 kg of tomatoes; sorting 3 %, wiping 6 % (no other losses).</p>","predict":{"q":"How many kg remain after wiping?","o":["9 118 kg","9 100 kg","9 400 kg","9 700 kg"],"a":0},"result":"10 000 × 0,97 × 0,94 = <b>9 118 kg</b>","why":"The second loss is taken from 9 700 kg: 9 700 × 6 % = 582 kg.","more":"Adding the percentages (9 %) gives an 18 kg error — small in one shift, tons in a season."},
-   {"t":"QM balansi","task":"<p>The mass is 9 000 kg, DM 5 %. The paste is concentrated to 30 % DM.</p>","predict":{"q":"Paste mass?","o":["1 500 kg","1 800 kg","2 700 kg","450 kg"],"a":0},"result":"9 000 × 5 / 30 = <b>1 500 kg</b>","why":"The 450 kg of dry matter does not change: 450 / 0,30 = 1 500.","more":"Evaporated water: 9 000 − 1 500 = 7 500 kg."},
+   {"t":"Dry matter balance","task":"<p>The mass is 9 000 kg, DM 5 %. The paste is concentrated to 30 % DM.</p>","predict":{"q":"Paste mass?","o":["1 500 kg","1 800 kg","2 700 kg","450 kg"],"a":0},"result":"9 000 × 5 / 30 = <b>1 500 kg</b>","why":"The 450 kg of dry matter does not change: 450 / 0,30 = 1 500.","more":"Evaporated water: 9 000 − 1 500 = 7 500 kg."},
    {"t":"The forgotten $","task":"<p>C5: <code>=B1</code>, C6: <code>=E5</code>. Someone also copied C5 down, over C6.</p>","predict":{"q":"What happens in C6?","o":["=B2 — the DM in the mass (5) becomes the input","=B1 — correct","=E5 — does not change","#REF!"],"a":0},"result":"<code>=B2</code> → the input is 5 kg — the whole chain breaks.","why":"The relative reference shifted down.","more":"In C5 <code>=$B$1</code> or a name; in C6:C8 the relative <code>=E5</code> is correct — two different formulas, two different references."},
    {"t":"Consumption rate","task":"<p>In a shift, 4 200 kg of paste was made from 24 000 kg of tomatoes.</p>","predict":{"q":"Consumption rate (kg/t)?","o":["≈ 5 714 kg/t","≈ 175 kg/t","4 200 kg/t","≈ 17,5 kg/t"],"a":0},"result":"24 000 / 4 200 × 1 000 ≈ <b>5 714 kg/t</b>","why":"That is how many tomatoes were consumed for 1 ton of paste.","more":"And the yield is 4 200 / 24 000 × 100 = 17,5 %. Consumption rate and yield are inverses of each other: 1000 / 0,175."}]
   </script></div>
@@ -862,14 +862,14 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   [{"q":"6 000 kg of mass (DM 4,8 %) is concentrated to 24 %. Paste mass?","o":["1 200 kg","1 440 kg","2 880 kg","1 250 kg"],"a":0,"e":"6 000 × 4,8 / 24 = 1 200."},
    {"q":"How much mass with 5 % DM is needed to get 1 000 kg of paste (DM 30 %)?","o":["6 000 kg","5 000 kg","1 500 kg","3 000 kg"],"a":0,"e":"1 000 × 30 / 5 = 6 000."},
    {"q":"Evaporated water in the case above?","o":["5 000 kg","6 000 kg","1 000 kg","4 000 kg"],"a":0,"e":"6 000 − 1 000 = 5 000."},
-   {"q":"For which process is the DM balance most important?","o":["Evaporation (concentration) and drying","Washing","Sorting","Tortish"],"a":0,"e":"In these processes mainly water leaves and the dry matter is preserved."}]
+   {"q":"For which process is the DM balance most important?","o":["Evaporation (concentration) and drying","Washing","Sorting","Weighing"],"a":0,"e":"In these processes mainly water leaves and the dry matter is preserved."}]
   </script></div>
 
   <div class="w-quiz" data-title="7. Excel tools" data-desc="Which tool or function is needed?"><script type="application/json">
   [{"q":"Multiplying the coefficients in several cells:","o":["=PRODUCT(C5:C8)","=SUM(C5:C8)","=C5:C8*","=MULTIPLY(C5:C8)"],"a":0,"e":"PRODUCT — the product."},
-   {"q":"“If the DM loss does not exceed 1,5 % — Me’yorda (within norm), otherwise — Tekshirish kerak (needs checking)”:","o":["=IF(D10<=D11;\"Me’yorda\";\"Tekshirish kerak\")","=SUM(D10;D11)","=ROUND(D10;1)","=IF(D10;D11)"],"a":0,"e":"IF(condition; if true; if false)."},
+   {"q":"“If the DM loss does not exceed 1,5 % — Me’yorda (within norm), otherwise — Tekshirish kerak (needs checking)”:","o":["=IF(D10<=D11;\"Me’yorda\";\"Check kerak\")","=SUM(D10;D11)","=ROUND(D10;1)","=IF(D10;D11)"],"a":0,"e":"IF(condition; if true; if false)."},
    {"q":"Finding the DM in the paste needed for a yield of 18 %:","o":["Data → What-If Analysis → Goal Seek","Data → Sort","Insert → Chart","Review → Protect Sheet"],"a":0,"e":"Goal Seek adjusts the input value to the target result."},
-   {"q":"A suitable chart for showing the mass distribution (waste, water, paste) in shares:","o":["Pie or 100% stacked column","Line chart (Line)","Scatter","Gistogramma"],"a":0,"e":"Parts of a whole — Pie / 100% Stacked."}]
+   {"q":"A suitable chart for showing the mass distribution (waste, water, paste) in shares:","o":["Pie or 100% stacked column","Line chart (Line)","Scatter","Histogram"],"a":0,"e":"Parts of a whole — Pie / 100% Stacked."}]
   </script></div>
 </section>
 
@@ -1057,7 +1057,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   if(e3){ var c3={A1:'Shift audit · tomato paste',A3:'Characteristic',B3:'Mass, kg',C3:'DM, %',D3:'DM, kg',A4:'Tomatoes received',B4:'24000',C4:'5.2',A5:'Waste (sorting, skins, seeds)',B5:'2160',C5:'7',A6:'Finished paste',B6:'4100',C6:'26',A8:'Evaporated water and other losses, kg',A9:'DM loss, kg',A10:'DM loss, %',A11:'Permitted DM loss, %',D11:'1.5',A12:'Summary',A13:'Paste yield, %'};
     XL(e3,{title:'Audit · evening shift',cols:4,rows:13,cells:c3,edit:'D4:D6,B8,D9:D10,D12:D13',hd:['A3','B3','C3','D3'],fill:6,win:'The audit is automated — the boss is defeated!',
       check:function(S){ var R=[];
-        function run(B4,C4,B5,C5,B6,C6){ var d4=B4*C4/100, d5=B5*C5/100, d6=B6*C6/100, d9=d4-d5-d6, d10=d9/d4*100; return {q:S.near(S.v('D4'),d4,0.01)&&S.near(S.v('D5'),d5,0.01)&&S.near(S.v('D6'),d6,0.01), w:S.near(S.v('B8'),B4-B5-B6,0.01), l:S.near(S.v('D9'),d9,0.01)&&S.near(S.v('D10'),d10,0.006), x:S.s('D12').toLowerCase().replace(/['‘`ʼ]/g,'’').trim()===(d10<=1.5?'me’yorda':'tekshirish kerak'), y:S.near(S.v('D13'),B6/B4*100,0.006)}; }
+        function run(B4,C4,B5,C5,B6,C6){ var d4=B4*C4/100, d5=B5*C5/100, d6=B6*C6/100, d9=d4-d5-d6, d10=d9/d4*100; return {q:S.near(S.v('D4'),d4,0.01)&&S.near(S.v('D5'),d5,0.01)&&S.near(S.v('D6'),d6,0.01), w:S.near(S.v('B8'),B4-B5-B6,0.01), l:S.near(S.v('D9'),d9,0.01)&&S.near(S.v('D10'),d10,0.006), x:S.s('D12').toLowerCase().replace(/['‘`ʼ]/g,'’').trim()===(d10<=1.5?'normal':'needs checking'), y:S.near(S.v('D13'),B6/B4*100,0.006)}; }
         var g=run(24000,5.2,2160,7,4100,26);
         R.push([g.q,'D4:D6 — dry matter, kg (mass × DM / 100)']);
         R.push([g.w,'B8 — evaporated water and other losses']);
@@ -1449,7 +1449,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

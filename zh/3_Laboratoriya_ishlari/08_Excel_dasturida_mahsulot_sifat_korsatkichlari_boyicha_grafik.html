@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "L08", "kind": "laboratoriya", "num": 8, "prog": "ttat", "title": "在Excel中创建产品质量指标的图表和图形", "lead": "质量实验室每天都会产出几十个数据：pH、水分、酸度、脂肪含量、次品数。数据在表格里是“沉默”的，而选对的图表一眼就能说话：“发酵结束了”“第 3 批超标了”“一半次品来自包装”。在这次实验课中，你将学会在 Excel 中为质量指标选择正确的图表类型、给标题和坐标轴加上带单位的名称、添加标准线和趋势线 — 你的每个决定都由图表构建器自动检查。", "duration": "2 个学时（80 分钟）", "goals": ["根据数据类型（时间序列、类别、占比、两个变量之间的关系）选择合适的图表类型", "在 Excel 中创建图表，并设置标题、坐标轴名称（含单位）、图例和数据标签", "通过组合（Combo）图表添加标准（规范）线和次坐标轴", "在散点图上显示趋势线、其方程和 R² 值，并加以解释", "计算质量指标的平均值、标准差和控制界限，并绘制控制图", "把图表复制到 Word 报告中，并给出科学的解释"], "plan": ["在Excel中创建产品质量指标的图表和图形"], "file": "08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "L08", "kind": "laboratoriya", "num": 8, "prog": "ttat", "title": "在Excel中创建产品质量指标的图表和图形", "lead": "质量实验室每天都会产出几十个数据：pH、水分、酸度、脂肪含量、次品数。数据在表格里是“沉默”的，而选对的图表一眼就能说话：“发酵结束了”“第 3 批超标了”“一半次品来自包装”。在这次实验课中，你将学会在 Excel 中为质量指标选择正确的图表类型、给标题和坐标轴加上带单位的名称、添加标准线和趋势线 — 你的每个决定都由图表构建器自动检查。", "duration": "2课时（80分钟）", "goals": ["根据数据类型（时间序列、类别、占比、两个变量之间的关系）选择合适的图表类型", "在 Excel 中创建图表，并设置标题、坐标轴名称（含单位）、图例和数据标签", "通过组合（Combo）图表添加标准（规范）线和次坐标轴", "在散点图上显示趋势线、其方程和 R² 值，并加以解释", "计算质量指标的平均值、标准差和控制界限，并绘制控制图", "把图表复制到 Word 报告中，并给出科学的解释"], "plan": ["在Excel中创建产品质量指标的图表和图形"], "file": "08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -735,7 +735,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>测验：先预测，再检验</h3>
   <div class="w-trials" data-title="图表显示什么？"><script type="application/json">
   [{"t":"不均匀的时间间隔","task":"<p>pH 在第 0、1、2、4 和 8 小时测得。化验员画了<b>Line</b>图。</p>","predict":{"q":"X 轴上的点是怎样排列的？","o":["与时间成比例（第 8 小时很远）","等间距 — 就像 0,1,2,3,4 一样","只有前 3 个","报错"],"a":1},"result":"<b>等间距</b>：折线图把 X 当作类别（文本）。","why":"在 Line 图中，X 是类别轴。从 2 到 4 和从 4 到 8 的间隔画得一样长 — 速度就失真了。","more":"对不均匀的时间，请选择 <b>Scatter with Straight Lines and Markers</b>：其中 X 是真正的数值轴。"},
-   {"t":"Y 轴从 40 开始","task":"<p>两个批次的水分：41 % 和 43 %。柱形图的 Y 轴<b>从 40</b>开始。</p>","predict":{"q":"看上去第二根柱子比第一根高几倍？","o":["≈ 1,05 倍","3 次","2 倍","一样"],"a":1},"result":"(43−40)/(41−40) = 看上去高出<b>3 倍</b>，而实际差异约为 5 %。","why":"柱子的高度是从坐标轴起点算起的。截断坐标轴会把小差异显得很大。","more":"柱形图中坐标轴请从 0 开始，或明确标出被截断；对于细微变化，折线图或散点图更好。"},
+   {"t":"Y 轴从 40 开始","task":"<p>两个批次的水分：41 % 和 43 %。柱形图的 Y 轴<b>从 40</b>开始。</p>","predict":{"q":"看上去第二根柱子比第一根高几倍？","o":["≈ 1,05 倍","3 次","2 次","一样"],"a":1},"result":"(43−40)/(41−40) = 看上去高出到 <b>3 倍</b>，而实际差异约为 5 %。","why":"柱子的高度是从坐标轴起点算起的。截断坐标轴会把小差异显得很大。","more":"柱形图中坐标轴请从 0 开始，或明确标出被截断；对于细微变化，折线图或散点图更好。"},
    {"t":"R² 值","task":"<p>脂肪含量（X）和密度（Y）的线性趋势：<code>y = −1,41x + 1033,4</code>，<code>R² = 0,99</code>。</p>","predict":{"q":"这说明什么？","o":["脂肪含量增加，密度降低；这条线与各点非常吻合","脂肪含量使密度提高 99 %","没有关系","密度降低 1,41 %"],"a":0},"result":"斜率为负 — 反向关系；R² ≈ 1 — 模型几乎完全解释了各点。","why":"脂肪比水轻，所以高脂牛奶的密度略低。R² 在 0 到 1 之间：越接近 1，这条线与各点越吻合。","more":"R² 高并不能证明因果关系 — 只说明统计上的吻合。"},
    {"t":"12 个扇区的饼图","task":"<p>12 种产品的销量用饼图表示，其中 7 种的占比不到 3 %。</p>","predict":{"q":"主要问题是什么？","o":["小扇区无法区分和比较","圆超过了 100 %","Excel 画不出 12 个扇区","没有问题"],"a":0},"result":"细小的扇区和标签会重叠在一起。","why":"眼睛不擅长比较角度；超过 5–6 个扇区，饼图就读不清了。","more":"按降序排列的 <b>Bar</b>（Pareto）图，或把小项合并为“其他”组。"}]
   </script></div>
@@ -960,10 +960,10 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   var TYPES=[['column','柱形图'],['bar','水平条形'],['line','折线'],['scatter','散点图'],['pie','饼图']];
   var D=[
     {n:'pH',task:'请展示 qatiq 发酵时 pH 是如何下降的，以及何时达到标准（4,6）。',x:[0,1,2,3,4,5,6],y:[6.5,6.3,5.9,5.4,4.9,4.6,4.5],xn:'时间, 小时',yn:'pH',norm:4.6,ok:['line','scatter'],kw:/ph|fermentat|qatiq/i,xu:/soat|vaqt|min/i,yu:/ph/i,need:{norm:true},why:'随时间的变化 — 折线图（或带标记的折线图）。'},
-    {n:'Namlik',task:'比较 5 个面包批次的水分，并指出哪个批次超过了企业标准（43 %）。',x:['P-101','P-102','P-103','P-104','P-105'],y:[41.2,42.5,44.1,40.8,43.0],xn:'Partiya',yn:'湿度，%',norm:43,ok:['column','bar'],kw:/naml|non|partiya/i,xu:/partiya/i,yu:/%|foiz/i,need:{norm:true},why:'比较类别（批次）— 柱形图，带标准线。'},
+    {n:'湿度',task:'比较 5 个面包批次的水分，并指出哪个批次超过了企业标准（43 %）。',x:['P-101','P-102','P-103','P-104','P-105'],y:[41.2,42.5,44.1,40.8,43.0],xn:'Partiya',yn:'湿度，%',norm:43,ok:['column','bar'],kw:/naml|non|partiya/i,xu:/partiya/i,yu:/%|foiz/i,need:{norm:true},why:'比较类别（批次）— 柱形图，带标准线。'},
     {n:'Brak',task:'展示一个月内次品按原因划分的占比（百分比要看得见）。',x:['包装密封性','标签错误','重量不足','形状变形','其他'],y:[46,21,15,9,5],xn:'原因',yn:'次品, 件',ok:['pie','bar'],kw:/brak|sabab|nuqson/i,need:{labels:true},noaxis:true,why:'整体的占比（5 个扇区）— 饼图或排序后的水平（Pareto）图。'},
-    {n:'Zichlik',task:'展示牛奶脂肪含量和密度之间的关系，并求出趋势方程。',x:[1.0,1.5,2.5,3.2,3.6,4.5],y:[1032.0,1031.2,1029.8,1028.9,1028.3,1027.0],xn:'脂肪含量, %',yn:'密度, kg/m³',ok:['scatter'],kw:/zichl|yog/i,xu:/%/,yu:/kg/i,need:{trend:true},why:'两个数值量的关系 — 散点图和趋势线。'},
-    {n:'Kislotalik',task:'展示 10 天内牛奶酸度的变化和上限（20 °T）。',x:['1-kun','2-kun','3-kun','4-kun','5-kun','6-kun','7-kun','8-kun','9-kun','10-kun'],y:[17.2,17.8,18.1,17.5,18.4,19.0,17.9,20.6,18.2,17.6],xn:'天',yn:'酸度, °T',norm:20,ok:['line'],kw:/kislot|sut/i,xu:/kun|sana/i,yu:/°t|t\b|turner/i,need:{norm:true},why:'按天的变化 — 带标记的折线图，附标准线（控制图的简化形式）。'}
+    {n:'密度',task:'展示牛奶脂肪含量和密度之间的关系，并求出趋势方程。',x:[1.0,1.5,2.5,3.2,3.6,4.5],y:[1032.0,1031.2,1029.8,1028.9,1028.3,1027.0],xn:'脂肪含量, %',yn:'密度, kg/m³',ok:['scatter'],kw:/zichl|yog/i,xu:/%/,yu:/kg/i,need:{trend:true},why:'两个数值量的关系 — 散点图和趋势线。'},
+    {n:'酸度',task:'展示 10 天内牛奶酸度的变化和上限（20 °T）。',x:['1-kun','2-kun','3-kun','4-kun','5-kun','6-kun','7-kun','8-kun','9-kun','10-kun'],y:[17.2,17.8,18.1,17.5,18.4,19.0,17.9,20.6,18.2,17.6],xn:'天',yn:'酸度, °T',norm:20,ok:['line'],kw:/kislot|sut/i,xu:/kun|sana/i,yu:/°t|t\b|turner/i,need:{norm:true},why:'按天的变化 — 带标记的折线图，附标准线（控制图的简化形式）。'}
   ];
   var st=D.map(function(){ return {type:'column',title:'',xt:'',yt:'',leg:true,lab:false,norm:false,trend:false,res:null}; });
   st[2].type='column';
@@ -1244,7 +1244,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1258,7 +1258,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1390,7 +1390,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html">
 </head>
 <body data-prog="ttat">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "ttat", "title": "食品企业的信息安全与数据保护", "lead": "食品企业最宝贵的资产不只是设备。多年积累的<b>配方</b>、HACCP 记录、实验室结果、客户和供应商数据库——这一切都在电脑里。一封恶意邮件或一个“123456”这样的密码，就可能在一夜之间毁掉它们。本课你将通过工厂办公室的小游戏，学习密码、身份认证、访问权限、加密、备份、杀毒软件和安全网络技术。", "duration": "2 个学时（80 分钟）", "goals": ["以企业为例解释信息安全的三个基本属性（机密性、完整性、可用性）", "运用强密码的设置规则，评估密码的强度", "区分身份认证和授权，并运用双因素认证和“最小权限”原则", "解释对称加密和非对称加密的思想，以及 HTTPS 和磁盘加密的作用", "依据 3-2-1 规则制定备份计划，并评估其对勒索软件的抵御能力", "根据特征识别钓鱼邮件，并说明杀毒软件、firewall、VPN、Wi-Fi 防护的作用"], "plan": ["使用密码、用户身份认证、访问权限管理、数据加密、创建备份、杀毒工具和安全网络技术"], "file": "09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "ttat", "title": "食品企业的信息安全与数据保护", "lead": "食品企业最宝贵的资产不只是设备。多年积累的<b>配方</b>、HACCP 记录、实验室结果、客户和供应商数据库——这一切都在电脑里。一封恶意邮件或一个“123456”这样的密码，就可能在一夜之间毁掉它们。本课你将通过工厂办公室的小游戏，学习密码、身份认证、访问权限、加密、备份、杀毒软件和安全网络技术。", "duration": "2课时（80分钟）", "goals": ["以企业为例解释信息安全的三个基本属性（机密性、完整性、可用性）", "运用强密码的设置规则，评估密码的强度", "区分身份认证和授权，并运用双因素认证和“最小权限”原则", "解释对称加密和非对称加密的思想，以及 HTTPS 和磁盘加密的作用", "依据 3-2-1 规则制定备份计划，并评估其对勒索软件的抵御能力", "根据特征识别钓鱼邮件，并说明杀毒软件、firewall、VPN、Wi-Fi 防护的作用"], "plan": ["使用密码、用户身份认证、访问权限管理、数据加密、创建备份、杀毒工具和安全网络技术"], "file": "09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">◈</span><span>技术系统中的信息技术</span></a>
@@ -651,8 +651,8 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"信息安全","d":"保证信息的机密性、完整性和在需要时可用的一整套措施（英文简称 CIA：Confidentiality、Integrity、Availability）。"},
-   {"t":"Autentifikatsiya","d":"验证用户确实是其所声称的人：密码、短信验证码、指纹。回答“你是谁？”这个问题。"},
-   {"t":"Avtorizatsiya","d":"规定登录系统的用户被允许做什么。回答“你可以做什么？”这个问题。"},
+   {"t":"身份认证","d":"验证用户确实是其所声称的人：密码、短信验证码、指纹。回答“你是谁？”这个问题。"},
+   {"t":"授权","d":"规定登录系统的用户被允许做什么。回答“你可以做什么？”这个问题。"},
    {"t":"双因素认证（2FA）","d":"登录时需要两种不同类型的证明：例如密码（你知道的）+ 手机上的验证码（你拥有的）。"},
    {"t":"最小权限原则","d":"只授予每名员工完成工作所必需的最小权限。化验员可以录入分析结果，但不能修改配方。"},
    {"t":"加密（encryption）","d":"借助密钥把数据变成外人无法读取的形式。没有密钥时，加密文件只是一堆毫无意义的字符。"},
@@ -814,7 +814,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
     ];
     var i=0, sc=0, card=w.querySelector('.m09-card'), fb=w.querySelector('.m09-fb'), pr=w.querySelector('.m09-pr'), lock=false;
     function show(){ if(i>=R.length){ card.innerHTML=':ik-kubok: 结果：<b>'+sc+' / '+R.length+'</b> 个决定正确。 '+(sc===R.length?'出色的管理员！+20 XP':'请把错误的决定与上面的矩阵对照。')+' <button type="button" class="m09-re" style="margin-left:8px">重来</button>'; w.querySelector('.m09-re').addEventListener('click',function(){i=0;sc=0;fb.innerHTML='';show();}); w.querySelector('.m09-bt').style.display='none'; pr.textContent=''; return; }
-      w.querySelector('.m09-bt').style.display='flex'; pr.textContent='请求 '+(i+1)+' / '+R.length+' · 正确：'+sc; card.innerHTML='<b>'+R[i][0]+'</b><br>'+R[i][1]; lock=false; }
+      w.querySelector('.m09-bt').style.display='flex'; pr.textContent='请求 '+(i+1)+' / '+R.length+' · 正确： '+sc; card.innerHTML='<b>'+R[i][0]+'</b><br>'+R[i][1]; lock=false; }
     function ans(v){ if(lock||i>=R.length) return; lock=true; var ok=(v===R[i][2]); if(ok) sc++; fb.innerHTML=(ok?':ik-ok: 正确。 ':':ik-yoq: 错误。 ')+R[i][3]; i++; setTimeout(show,1400); }
     w.querySelector('.y').addEventListener('click',function(){ans(1);}); w.querySelector('.n').addEventListener('click',function(){ans(0);});
     show();
@@ -956,14 +956,14 @@ for k in range(1, 26):
     var E=[
       {f:'IT 部门 &lt;it-support@sutzavod-uz.com&gt;',s:'紧急：你的邮箱将在 24 小时内被封锁！',b:'尊敬的员工！你的邮箱已满。为避免被封锁，请在 24 小时内确认你的密码：<u>http://sutzavod-uz.com/login-tasdiq</u>',p:1,e:'催促、要求“确认”密码，以及 <b>sutzavod-uz.com</b>——这不是企业真正的域名（sutzavod.uz），而是仿冒的假域名。'},
       {f:'总工艺师 &lt;r.karimov@sutzavod.uz&gt;',s:'明天的班次计划',b:'您好。明天 2 号生产线不生产开菲尔，改产酸奶。计划在内部门户的“计划”栏目里。有问题请拨内线 214。',p:0,e:'发件人熟悉，使用企业域名，没有附件也没有链接，指向内部系统——属于正常的工作邮件。'},
-      {f:'供应商“Agro-Qadoq” &lt;buxgalteriya@agro-qadoq.uz&gt;',s:'我们的银行账户信息已变更',b:'尊敬的合作伙伴！从今天起，请把包装物货款汇到我们的新账号。旧账号不再收款。请今天下班前完成。',p:1,e:'典型的“发票诈骗”：更改账户信息 + 催促。对这类邮件，一定要用供应商的<b>已知电话号码</b>打电话核实，而不是邮件里的号码。'},
+      {f:'供应商“Agro-Qadoq” &lt;buxgalteriya@agro-qadoq.uz&gt;',s:'我们的银行账户信息已变更',b:'尊敬的合作伙伴！从今天起，请把包装物货款汇到我们的新账号。旧账号不再收款。请今天下班前完成。',p:1,e:'典型的“发票诈骗”：变更收款信息加上催促。收到此类邮件时，务必拨打供应商的<b>已知电话号码</b>核实，而不要拨打邮件中给出的号码。'},
       {f:'实验室 &lt;lab@sutzavod.uz&gt;',s:'批次 P-1004 的分析',b:'批次 P-1004 的 pH 和感官评价结果已录入实验室数据库。您可以在数据库中查看。',p:0,e:'内部发件人，工作内容明确，不要求下载任何东西或输入密码。'},
       {f:'邮政服务 &lt;delivery@poshta-track.top&gt;',s:'您的包裹未能送达',b:'您装有设备备件的包裹因地址错误被退回。请打开附件 <b>Yetkazish_formasi.zip</b> 并填写信息。',p:1,e:'意外的包裹、奇怪的域名（.top）、压缩包附件——里面很可能有恶意程序。ZIP 中的 .exe、.js 和带宏的文档都很危险。'},
       {f:'厂长 &lt;direktor.sutzavod@gmail.com&gt;',s:'机密任务',b:'我现在在开会，不方便接电话。请买 5 张支付卡作为送给合作伙伴的礼物，把卡密发到这个邮箱。不要告诉任何人。',p:1,e:'以领导的名义、用私人邮箱、强调保密和紧急、要求礼品卡——这是“领导诈骗”（CEO fraud）。请通过其他渠道向领导核实。'}
     ];
     var i=0, sc=0, lock=false, m=w.querySelector('.m09-mail'), fb=w.querySelector('.m09-fb'), pr=w.querySelector('.m09-pr'), bt=w.querySelector('.m09-bt');
     function show(){ if(i>=E.length){ m.innerHTML=':ik-kubok: 结果：<b>'+sc+' / '+E.length+'</b>. '+(sc===E.length?'你没有上钓鱼邮件的当！+20 XP':'请重新阅读这些特征：域名、催促、附件、索要钱款或密码。')+' <button type="button" class="m09-re">重来</button>'; bt.style.display='none'; pr.textContent=''; w.querySelector('.m09-re').addEventListener('click',function(){i=0;sc=0;fb.innerHTML='';bt.style.display='flex';show();}); return; }
-      var e=E[i]; pr.textContent='邮件 '+(i+1)+' / '+E.length+' · 正确：'+sc; m.innerHTML='<div class="m09-h">发件人： <b>'+e.f+'</b><br>收件人：ofis@sutzavod.uz</div><div class="m09-sub">'+e.s+'</div><div class="m09-body">'+e.b+'</div>'; lock=false; }
+      var e=E[i]; pr.textContent='邮件 '+(i+1)+' / '+E.length+' · 正确： '+sc; m.innerHTML='<div class="m09-h">发件人： <b>'+e.f+'</b><br>收件人：ofis@sutzavod.uz</div><div class="m09-sub">'+e.s+'</div><div class="m09-body">'+e.b+'</div>'; lock=false; }
     function ans(v){ if(lock||i>=E.length) return; lock=true; var ok=v===E[i].p; if(ok) sc++; fb.innerHTML=(ok?':ik-ok: 正确！ ':':ik-yoq: 错误。 ')+E[i].e+' <button type="button" class="m09-nx">下一封邮件 →</button>'; w.querySelector('.m09-nx').addEventListener('click',function(){fb.innerHTML='';i++;show();}); }
     w.querySelector('.m09-ok').addEventListener('click',function(){ans(0);}); w.querySelector('.m09-ph').addEventListener('click',function(){ans(1);});
     show();
@@ -1026,14 +1026,14 @@ for k in range(1, 26):
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 9 结业测试"><script type="application/json">
-  [{"q":"实验室结果在数据库中被未经许可修改。安全的哪一个属性被破坏了？","o":["Yaxlitlik","机密性","可用性","Anonimlik"],"a":0,"e":"数据的正确性和不被改动——完整性。"},
+  [{"q":"实验室结果在数据库中被未经许可修改。安全的哪一个属性被破坏了？","o":["完整性","机密性","可用性","匿名性"],"a":0,"e":"数据的正确性和不被改动——完整性。"},
    {"q":"哪一个密码最牢固？","o":["<code>tandir-yulduz-qovun-sentabr</code>","<code>Non2024!</code>","<code>qwerty123</code>","<code>Andijon1</code>"],"a":0,"e":"由随机单词组成的长口令；其余的要么套用模板，要么很流行。"},
-   {"q":"密码 + 手机上的一次性验证码——这是……","o":["双因素认证","Avtorizatsiya","加密","备份"],"a":0,"e":"“你知道的”+“你拥有的”——两种不同的因素。"},
+   {"q":"密码 + 手机上的一次性验证码——这是……","o":["双因素认证","授权","加密","备份"],"a":0,"e":"“你知道的”+“你拥有的”——两种不同的因素。"},
    {"q":"“只给每个人完成工作所必需的权限”——这是哪个原则？","o":["最小权限","3-2-1","Store-and-forward","FAIR"],"a":0,"e":"Least privilege."},
-   {"q":"加密和解密使用同一个密钥的方式叫什么？","o":["对称加密","非对称加密","Xeshlash","归档"],"a":0,"e":"例如 AES。"},
-   {"q":"建立 HTTPS 连接和电子数字签名基于哪种加密？","o":["非对称（公钥和私钥）","只有凯撒密码","对称，一个密钥","Shifrlashsiz"],"a":0,"e":"用公钥加密或验证签名，私钥归所有者持有。"},
-   {"q":"3-2-1 规则中的“1”表示什么？","o":["至少一份副本保存在异地或离线","一个密码","一天一次","一名管理员"],"a":0,"e":"3 份副本、2 种介质、1 份在外。"},
-   {"q":"加密文件并索要钱财的恶意程序是……","o":["Ransomware","Spyware","Firewall","杀毒软件"],"a":0,"e":"勒索软件。"},
+   {"q":"加密和解密使用同一个密钥的方式叫什么？","o":["对称加密","非对称加密","哈希","归档"],"a":0,"e":"例如 AES。"},
+   {"q":"建立 HTTPS 连接和电子数字签名基于哪种加密？","o":["非对称（公钥和私钥）","只有凯撒密码","对称，一个密钥","不加密"],"a":0,"e":"用公钥加密或验证签名，私钥归所有者持有。"},
+   {"q":"3-2-1 规则中的“1”表示什么？","o":["至少一份副本保存在异地或离线","一个密码","每天一次","一名管理员"],"a":0,"e":"3 份副本、2 种介质、1 份在外。"},
+   {"q":"加密文件并索要钱财的恶意程序是……","o":["勒索软件（Ransomware）","Spyware","防火墙","杀毒软件"],"a":0,"e":"勒索软件。"},
    {"q":"哪个特征是钓鱼邮件的典型特征？","o":["催促和“确认”密码的链接","熟悉的同事发来的工作计划","指向内部门户","签名中有内线电话号码"],"a":0,"e":"催促 + 索要密码——钓鱼的主要特征。"},
    {"q":"怎样防止办公网络中的病毒传到巴氏杀菌器的控制器上？","o":["用 firewall 把 OT 和 IT 网络隔开","把控制器接入 Wi-Fi","关闭杀毒软件","所有人使用同一个密码"],"a":0,"e":"网络分段——工业安全的基础。"}]
   </script></div>
@@ -1264,7 +1264,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1278,7 +1278,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1410,7 +1410,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

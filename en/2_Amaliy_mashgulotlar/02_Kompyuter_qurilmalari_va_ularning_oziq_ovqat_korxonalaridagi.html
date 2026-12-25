@@ -745,7 +745,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <h3>Test tasks: first predict, then check</h3>
   <div class="w-trials" data-title="Predict the situation"><script type="application/json">
   [{"t":"Power failure","task":"<p>The server is connected to a UPS, the PLC is not. The power went out for 2 seconds.</p>","predict":{"q":"What is most likely to happen?","o":["The server keeps running, the PLC reboots and the line stops","Both keep running","Both shut down","Only the server shuts down"],"a":0},"result":"The server keeps running, the line stops","why":"A UPS hides a short outage; an unprotected PLC restarts and the process is interrupted.","more":"That is why important control cabinets are also supplied through a UPS."},
-   {"t":"Handwriting","task":"<p>The scale is not connected to the computer: the operator copies the mass from a notebook into Excel.</p>","predict":{"q":"The main risk?","o":["Copying errors and delay","The scale breaks","Excel stops working","There is no risk"],"a":0},"result":"Human error and delay","why":"A number may be written wrongly or lost, and the data arrives late.","more":"Automatic transfer through the scale interface (USB, RS-232, network) removes this risk."},
+   {"t":"Handwriting","task":"<p>The scale is not connected to the computer: the operator copies the mass from a notebook into Excel.</p>","predict":{"q":"Main risk?","o":["Copying errors and delay","The scale breaks","Excel stops working","There is no risk"],"a":0},"result":"Human error and delay","why":"A number may be written wrongly or lost, and the data arrives late.","more":"Automatic transfer through the scale interface (USB, RS-232, network) removes this risk."},
    {"t":"Wi-Fi in the warehouse","task":"<p>The warehouse terminal works over Wi-Fi, and there is no signal in the far corner.</p>","predict":{"q":"What happens?","o":["The scanned data does not reach the server on the spot","The scanner does not read the code","The product spoils","The server shuts down"],"a":0},"result":"The data is delayed or lost","why":"The scanner reads, but there is no connection. Some terminals collect the data and send it when a signal appears.","more":"Solution: an additional Wi-Fi access point (a communication device)."}]
   </script></div>
 </section>
@@ -977,7 +977,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   if(lg){
     var LQ=[
       {q:'<b>7.</b> A logger in the cold room makes one record every <b>5 minutes</b>. How many records are there in a day?',a:288,tol:0,u:'ta',h:'24 × 60 / 5'},
-      {q:'<b>8.</b> Each record is <b>16 bytes</b>. How many <b>KB</b> of data does this logger collect in 1 year (365 days)? (1 KB = 1024 bytes)',a:1642.5,tol:0.6,u:'KB',h:'288 × 365 × 16 / 1024'},
+      {q:'<b>8.</b> Each record is <b>16 bytes</b>. How many <b>KB</b> of data will this logger collect in 1 year (365 days)? (1 KB = 1024 bytes)',a:1642.5,tol:0.6,u:'KB',h:'288 × 365 × 16 / 1024'},
       {q:'<b>9.</b> A plant has <b>40</b> sensors, each making a 32-byte record every <b>10 seconds</b>. How many <b>MB</b> in total in 30 days? (1 MB = 1024 × 1024 bytes, to 1 decimal place)',a:316.4,tol:0.6,u:'MB',h:'40 × (86400 / 10) × 30 × 32 / 1048576'}];
     lg.querySelector('.a02-lgl').innerHTML=LQ.map(function(x,i){ return '<div class="a02-lq" data-i="'+i+'">'+x.q+'<br><input type="text" inputmode="decimal" aria-label="Javob"> '+x.u+'<i></i></div>'; }).join('');
     lg.querySelector('button[data-a="chk"]').addEventListener('click',function(){
@@ -1330,7 +1330,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

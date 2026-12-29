@@ -2,7 +2,7 @@
 
 Texnik tizimlarda axborot texnologiyalari – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/texnik-tizimlarda-at/
+**Ochish:** https://eduhakimov.uz/texnik-tizimlarda-at/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 

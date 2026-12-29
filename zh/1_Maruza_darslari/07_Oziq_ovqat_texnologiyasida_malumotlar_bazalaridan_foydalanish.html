@@ -6,7 +6,7 @@
 <title>讲座 7. 食品技术中数据库的使用 — 技术系统中的信息技术</title>
 <meta name="description" content="从商店买来的一盒酸奶背后，有一整条“数字足迹”：牛奶来自哪家牧场、有多少、酸度如何、用了哪种发酵剂菌株、批次 pH 值以及实验室结论。这一切都保存在数据库中。本课你将学习企业数据库是如何构成的、如何用 SQL 查询向它提问，以及处理遗传、基因组和蛋白质组数据的世界生物数据库。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html">
 <meta name="theme-color" content="#0E1116">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-tizimlarda-at/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-tizimlarda-at/en/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-tizimlarda-at/ru/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-tizimlarda-at/1_Maruza_darslari/07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html">
 </head>
 <body data-prog="ttat">
 <script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "ttat", "title": "食品技术中数据库的使用", "lead": "商店里买来的一杯酸奶背后，是一整条“数字足迹”：哪个牧场送来了多少牛奶、它的酸度、用了哪种发酵剂菌株、该批次的pH值以及实验室结论。所有这些都保存在<b>数据库</b>中。本课将学习企业数据库是怎样构建的、怎样用SQL查询向它提问，以及处理遗传、基因组和蛋白质组数据的世界性生物数据库。", "duration": "2课时（80分钟）", "goals": ["说明电子表格与数据库的区别，以及表、记录、字段、主键和外键的概念", "读懂食品企业“供应商 → 原料 → 批次 → 分析”这种相互关联的表结构", "用 SELECT、WHERE、ORDER BY、JOIN、GROUP BY 和 UPDATE 查询从批次数据库中取得所需数据", "说出遗传、基因组和蛋白质组数据包含什么，以及它们保存在哪些数据库中（GenBank、UniProt、PDB、KEGG）", "读取 FASTA 格式的序列，并用程序计算 GC 含量和基序", "论证 FAIR 原则和元数据对有效利用生物数据的重要性"], "plan": ["保存、整理遗传、基因组、蛋白质组及其他生物数据，并有效利用这些数据的可能性"], "file": "07_Oziq_ovqat_texnologiyasida_malumotlar_bazalaridan_foydalanish.html"}</script>
@@ -1120,7 +1120,7 @@ ORDER BY genom_mb;
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="06_Microsoft_Excel_yordamida_oziq_ovqat_mahsulotlari_boyicha_his.html"><small>← 上一课</small><b>讲座 6. 使用Microsoft Excel完成食品产品的计算</b></a><a class="next" href="08_Oziq_ovqat_ishlab_chiqarish_jarayonlarida_kompyuter_tarmoqlar.html"><small>下一课 →</small><b>讲座 8. 食品生产过程中的计算机网络和互联网技术</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

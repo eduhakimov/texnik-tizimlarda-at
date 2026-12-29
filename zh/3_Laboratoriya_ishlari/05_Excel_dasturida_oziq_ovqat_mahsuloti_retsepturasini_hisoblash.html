@@ -6,7 +6,7 @@
 <title>实验课 5. 在Excel中计算食品产品配方 — 技术系统中的信息技术</title>
 <meta name="description" content="肉制品车间的工艺员每天都要回答同一个问题：“今天的批量是 742 kg — 每种原料各称多少？”今天你将在 Excel 中一次性写对熔煮香肠的配方，做成能立刻套用到任何批量的模板：绝对引用（$B$1）和混合引用（$B4、C$">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html">
 <meta name="theme-color" content="#0E1116">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-tizimlarda-at/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-tizimlarda-at/3_Laboratoriya_ishlari/05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html">
 </head>
 <body data-prog="ttat">
 <script type="application/json" id="lesson-meta">{"id": "L05", "kind": "laboratoriya", "num": 5, "prog": "ttat", "title": "在Excel中计算食品产品配方", "lead": "肉制品车间的工艺员每天都要回答同一个问题：“今天的批量是742公斤——每种原料称多少？”今天你将在Excel中把熟香肠配方<b>一次</b>写对，做出一个能立即换算到任意批量的模板：绝对引用（<code>$B$1</code>）和混合引用（<code>$B4</code>、<code>C$3</code>）、命名单元格、按配料秤精度用ROUND取整、各原料占比和原料成本。全部在本页的迷你Excel模拟器中完成——用真实公式，并自动检查。", "duration": "2课时（80分钟）", "goals": ["用公式把配方从“每 100 kg 主要原料”的形式换算到任意批量", "说明相对、绝对和混合引用在复制时的行为，并用 F4 键切换", "借助混合引用，用一个公式填满整张二维表（多种批量）", "为单元格命名（Name Box），用 ROUND 按称量精度取整，并用 SUM 检查平衡", "把配方模板做成输入单元格开放、公式受保护的形式"], "plan": ["在Excel中计算食品产品配方"], "file": "05_Excel_dasturida_oziq_ovqat_mahsuloti_retsepturasini_hisoblash.html"}</script>
@@ -1078,7 +1078,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="04_Word_dasturida_oziq_ovqat_mahsulotining_sifat_korsatkichlari.html"><small>← 上一课</small><b>实验课 4. 在Word中创建食品产品质量指标表</b></a><a class="next" href="06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><small>下一课 →</small><b>实验课 6. 在Excel中计算原料消耗和产品得率</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

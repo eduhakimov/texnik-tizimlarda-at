@@ -6,7 +6,7 @@
 <title>实践课 7. 在Excel中分析食品产品的质量指标 — 技术系统中的信息技术</title>
 <meta name="description" content="实验室每天都会给出几十个数字：脂肪含量、酸度、密度、水分、孔隙度……今天你将在 Excel 中分析它们：计算平均值和标准差，用 IF/AND 为每个批次自动给出“Yaroqli/Brak”（合格/不合格）结论，用 COUNTIF 计数，并把超出">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html">
 <meta name="theme-color" content="#0E1116">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html">
 </head>
 <body data-prog="ttat">
 <script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "ttat", "title": "在Excel中分析食品产品的质量指标", "lead": "实验室每天都会给出几十个数字：脂肪含量、酸度、密度、水分、孔隙度……今天你将<b>在 Excel 中分析它们</b>：计算平均值和标准差，用 <b>IF/AND</b> 为每个批次自动给出“Yaroqli/Brak”（合格/不合格）结论，用 <b>COUNTIF</b> 计数，并用<b>条件格式</b>把超出标准的数值标成红色。一切都在页面上的迷你 Excel 训练器里自动检查。", "duration": "2课时（80分钟）", "goals": ["把实验室结果放进结构正确的 Excel 表格（一行一个批次，一列一项指标）", "用 AVERAGE、MIN、MAX、STDEV.S 函数和变异系数评价质量稳定性", "用 IF 和 AND 为每个批次自动给出是否符合标准的结论", "用 COUNTIF 计算合格批次和不合格批次的数量与占比", "通过菜单设置条件格式（Conditional Formatting）规则，突出越界的数值", "用嵌套 IF 给产品分等级，并把结果转化为给工艺师的结论"], "plan": ["在Excel中分析食品产品的质量指标"], "file": "07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"}</script>
@@ -1108,7 +1108,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><small>← 上一课</small><b>实践课 6. 在Excel中计算原料消耗和成品数量</b></a><a class="next" href="08_Oziq_ovqat_mahsulotlari_malumotlarini_diagramma_va_grafiklar.html"><small>下一课 →</small><b>实践课 8. 借助图表和图形展示食品产品数据</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

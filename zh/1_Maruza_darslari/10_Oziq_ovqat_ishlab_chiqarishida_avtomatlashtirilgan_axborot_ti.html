@@ -6,7 +6,7 @@
 <title>讲座 10. 食品生产中的自动化信息系统 — 技术系统中的信息技术</title>
 <meta name="description" content="如果牛奶巴氏杀菌器里的温度瞬间降到 72 °C 以下，生牛奶就可能流向消费者。这一瞬间人眼可能察觉不到，而自动化系统能察觉，并在不到一秒的时间内关闭阀门。本课你将在真实的控制台模拟器上学习，传感器、测控仪表、控制器、SCADA 和 MES 系统如何自动监控温度、压力、pH、湿度等参数。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html">
 <meta name="theme-color" content="#0E1116">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-tizimlarda-at/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-tizimlarda-at/en/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-tizimlarda-at/ru/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-tizimlarda-at/1_Maruza_darslari/10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html">
 </head>
 <body data-prog="ttat">
 <script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ttat", "title": "食品生产中的自动化信息系统", "lead": "如果牛奶巴氏杀菌器里的温度瞬间降到 72 °C 以下，生牛奶就可能流向消费者。这一瞬间人眼可能察觉不到，而自动化系统能察觉，并在不到一秒的时间内关闭阀门。本课你将在真实的控制台模拟器上学习，传感器、测控仪表、控制器、SCADA 和 MES 系统如何自动监控温度、压力、pH、湿度等参数。", "duration": "2课时（80分钟）", "goals": ["以食品工厂为例解释自动化控制系统的层级（传感器、PLC、SCADA、MES、ERP）", "在模拟器中演示控制回路与反馈，以及双位（on/off）调节与 PID 调节的区别", "说明温度、压力、pH、湿度、液位和流量传感器的工作原理及应用位置", "把 4–20 mA 信号换算为物理量，并评估 pH 电极两点校准的结果", "说出巴氏杀菌、发酵、烘焙和储存的主要控制参数", "解释 SCADA 报警、流向转换阀和电子批记录（MES）如何满足 HACCP 要求"], "plan": ["食品生产过程的自动控制，传感器和测控设备的使用，温度、压力、pH、湿度及其他工艺参数的自动监控方法"], "file": "10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"}</script>
@@ -1146,7 +1146,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="09_Oziq_ovqat_korxonalarida_axborot_xavfsizligi_va_malumotlarni.html"><small>← 上一课</small><b>讲座 9. 食品企业的信息安全与数据保护</b></a><a class="next" href="11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><small>下一课 →</small><b>讲座 11. 人工智能和机器学习在生物技术中的应用</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -6,7 +6,7 @@
 <title>实践课 6. 在Excel中计算原料消耗和成品数量 — 技术系统中的信息技术</title>
 <meta name="description" content="工厂领导最关心的两个问题：“完成计划需要多少原料？”和“送来的原料能出多少成品？”今天你将用链式公式计算果汁生产线每个工序的损失，求出消耗定额，并按周计划计算生牛奶的需求量">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html">
 <meta name="theme-color" content="#0E1116">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-tizimlarda-at/en/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-tizimlarda-at/ru/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-tizimlarda-at/2_Amaliy_mashgulotlar/06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html">
 </head>
 <body data-prog="ttat">
 <script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "ttat", "title": "在Excel中计算原料消耗和成品数量", "lead": "工厂领导最关心的两个问题：<b>“完成计划需要多少原料？”</b>和<b>“送来的原料能出多少成品？”</b>。今天你将用链式公式计算果汁生产线每个工序的损失，求出消耗定额，按周计划计算生牛奶的需求量，并把各班次的实际消耗与定额进行比对。一切都在 Excel 模拟器里完成，并有自动检查。", "duration": "2课时（80分钟）", "goals": ["用链式公式计算工艺生产线每个工序的输入、输出和损失质量", "求出总产出率（%）和消耗定额（kg 原料 / 1 t 产品）", "正确表示百分比损失：C2*(1-B2/100) 或 C2*(1-B2%)", "用 ROUNDUP 按计划计算原料需求以及罐车和卡车的数量", "把实际消耗与定额比较，求出偏差的百分比，并用 IF、COUNTIF 做出判断", "借助 Goal Seek（目标值求解）反向计算所需的原料数量"], "plan": ["在Excel中计算原料消耗和成品数量"], "file": "06_Excel_dasturida_xomashyo_sarfi_va_tayyor_mahsulot_miqdorini_h.html"}</script>
@@ -1308,7 +1308,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Excel_dasturida_oziq_ovqat_mahsulotlari_retsepturasini_hisobl.html"><small>← 上一课</small><b>实践课 5. 在Excel中计算食品产品配方</b></a><a class="next" href="07_Excel_dasturida_oziq_ovqat_mahsulotlarining_sifat_korsatkichl.html"><small>下一课 →</small><b>实践课 7. 在Excel中分析食品产品的质量指标</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

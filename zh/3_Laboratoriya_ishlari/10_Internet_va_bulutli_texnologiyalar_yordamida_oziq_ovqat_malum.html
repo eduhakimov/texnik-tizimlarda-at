@@ -6,7 +6,7 @@
 <title>实验课 10. 利用互联网和云技术处理食品数据 — 技术系统中的信息技术</title>
 <meta name="description" content="化验员在车间用平板电脑录入 pH 值，总工艺师在家用手机查看图表，厂长则打开每周报告。没有人带着 U 盘跑来跑去，也没有人再问“哪个才是最新版本？”。在这次实验课中，你将搭建 Google Forms → Google Sheets → IMPORTRANGE → dashboard 这条链路，按“最小权限”原则设置访问权限，并学会用版本历史撤销错误。所有步骤都会在云实验模拟器中检查。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html">
 <meta name="theme-color" content="#0E1116">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-tizimlarda-at/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-tizimlarda-at/3_Laboratoriya_ishlari/10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html">
 </head>
 <body data-prog="ttat">
 <script type="application/json" id="lesson-meta">{"id": "L10", "kind": "laboratoriya", "num": 10, "prog": "ttat", "title": "利用互联网和云技术处理食品数据", "lead": "化验员在车间用平板电脑录入 pH 值，总工艺师在家用手机查看图表，厂长则打开每周报告。没有人带着 U 盘跑来跑去，也没有人再问“哪个才是最新版本？”。在这次实验课中，你将搭建 Google Forms → Google Sheets → IMPORTRANGE → dashboard 这条链路，按“最小权限”原则设置访问权限，并学会用版本历史撤销错误。所有步骤都会在云实验模拟器中检查。", "duration": "2课时（80分钟）", "goals": ["学会在 Google Forms 中创建带回答验证（Response validation）的质量指标采集表单", "学会把表单回答连接到 Google Sheets 表格，并用 AVERAGEIF、COUNTIF、QUERY 函数进行处理", "学会用 IMPORTRANGE 把一个表格中的数据自动传送到另一个表格（例如领导面板）", "学会按最小权限原则为文件和文件夹分配访问权限（Viewer、Commenter、Editor、公开链接）", "学会通过版本历史（Version history）恢复被删除或损坏的数据", "学会通过 IMPORTDATA 和文件导入把互联网上的开放数据引入表格"], "plan": ["利用互联网和云技术处理食品数据"], "file": "10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"}</script>
@@ -1015,7 +1015,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="09_Oziq_ovqat_mahsulotlari_boyicha_elektron_malumotlar_bazasini.html"><small>← 上一课</small><b>实验课 9. 建立食品产品的电子数据库</b></a><a class="next" href="11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><small>下一课 →</small><b>实验课 11. 在食品技术中使用信息安全工具</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

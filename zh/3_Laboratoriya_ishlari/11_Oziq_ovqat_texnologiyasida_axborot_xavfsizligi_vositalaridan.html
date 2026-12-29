@@ -6,7 +6,7 @@
 <title>实验课 11. 在食品技术中使用信息安全工具 — 技术系统中的信息技术</title>
 <meta name="description" content="食品企业最值钱的“配方”不只存放在保险柜里——它也存放在电脑上：配方文件、实验室日志、供应商数据库、会计账目。一个弱密码或一个被打开的“发票.zip”就足以让它们丢失。在这次实验课中，你将真实配置各种安全工具——密码管理器、双重身份验证、BitLocker、Microsoft Defender、3-2-1 备份——并在浏览器控制台中测量密码强度、验证 TOTP 验证码、制定备份计划，以及对钓鱼邮件进行分拣。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html">
 <meta name="theme-color" content="#0E1116">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-tizimlarda-at/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-tizimlarda-at/3_Laboratoriya_ishlari/11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html">
 </head>
 <body data-prog="ttat">
 <script type="application/json" id="lesson-meta">{"id": "L11", "kind": "laboratoriya", "num": 11, "prog": "ttat", "title": "在食品技术中使用信息安全工具", "lead": "食品企业最值钱的“配方”不只存放在保险柜里——它也存放在电脑上：配方文件、实验室日志、供应商数据库、会计账目。一个弱密码或一个被打开的“发票.zip”就足以让它们丢失。在这次实验课中，你将真实配置各种安全工具——密码管理器、双重身份验证、BitLocker、Microsoft Defender、3-2-1 备份——并在浏览器控制台中测量密码强度、验证 TOTP 验证码、制定备份计划，以及对钓鱼邮件进行分拣。", "duration": "2课时（80分钟）", "goals": ["学会根据长度和字符集（熵）评估密码强度，并设计强密码或口令短语（passphrase）", "学会设置密码管理器（KeePassXC 或 Bitwarden）和双重身份验证（2FA、TOTP）", "学会在 Windows 中管理 BitLocker 加密、Microsoft Defender 扫描、防火墙和更新", "学会为企业数据制定符合 3-2-1 规则的备份计划并测试恢复", "学会识别钓鱼邮件和消息的特征并采取正确的行动", "学会把计算机安全审计的结果整理成报告"], "plan": ["在食品技术中使用信息安全工具"], "file": "11_Oziq_ovqat_texnologiyasida_axborot_xavfsizligi_vositalaridan.html"}</script>
@@ -1092,7 +1092,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="10_Internet_va_bulutli_texnologiyalar_yordamida_oziq_ovqat_malum.html"><small>← 上一课</small><b>实验课 10. 利用互联网和云技术处理食品数据</b></a><a class="next" href="12_Oziq_ovqat_mahsulotlarini_ishlab_chiqarish_jarayoni_boyicha_y.html"><small>下一课 →</small><b>实验课 12. 食品产品生产过程的最终数字项目</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

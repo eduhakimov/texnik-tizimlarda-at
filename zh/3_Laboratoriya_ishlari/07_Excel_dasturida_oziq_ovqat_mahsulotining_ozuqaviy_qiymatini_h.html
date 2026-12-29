@@ -6,7 +6,7 @@
 <title>实验课 7. 在Excel中计算食品产品的营养价值 — 技术系统中的信息技术</title>
 <meta name="description" content="每个包装上的“每 100 g 产品中：蛋白质……g，脂肪……g，碳水化合物……g，能量……kcal”是谁、怎么算出来的？在这次实验课中，你将以工艺员的身份，从配方出发，用 Excel 公式计算营养价值：4/9/4 系数、SUMPRODUCT（СУММПРОИЗВ）、每 100 g 和每份的数值、取整。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html">
 <meta name="theme-color" content="#0E1116">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-tizimlarda-at/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-tizimlarda-at/en/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-tizimlarda-at/ru/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-tizimlarda-at/3_Laboratoriya_ishlari/07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html">
 </head>
 <body data-prog="ttat">
 <script type="application/json" id="lesson-meta">{"id": "L07", "kind": "laboratoriya", "num": 7, "prog": "ttat", "title": "在Excel中计算食品产品的营养价值", "lead": "每个包装上的“每 100 g 产品中：蛋白质……g，脂肪……g，碳水化合物……g，能量……kcal”是谁、怎么算出来的？在这次实验课中，你将以工艺员的身份，从配方出发，用 Excel 公式计算<b>营养价值</b>：4/9/4 系数、SUMPRODUCT（СУММПРОИЗВ）、每 100 g 和每份的数值、取整。一切都在浏览器里的迷你 Excel 练习器中练习，并有自动检查。", "duration": "2课时（80分钟）", "goals": ["根据产品中蛋白质、脂肪和碳水化合物的含量，用 4/9/4 kcal/g（17/37/17 kJ/g）系数计算能量值", "考虑配方中每种原料的占比，用 SUM 和 SUMPRODUCT 函数求出整批产品营养成分的总量", "考虑烘烤或煮制时的质量损失，求出成品每 100 g 和每份的营养价值", "正确使用相对与绝对引用（$B$9）、ROUND（ОКРУГЛ）和数据验证（Data Validation）工具", "根据计算结果准备产品标签（etiketka）上的营养成分表", "按规定格式撰写实验课报告"], "plan": ["在Excel中计算食品产品的营养价值"], "file": "07_Excel_dasturida_oziq_ovqat_mahsulotining_ozuqaviy_qiymatini_h.html"}</script>
@@ -1163,7 +1163,7 @@ h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="06_Excel_dasturida_xomashyo_sarfi_va_mahsulot_chiqishini_hisobla.html"><small>← 上一课</small><b>实验课 6. 在Excel中计算原料消耗和产品得率</b></a><a class="next" href="08_Excel_dasturida_mahsulot_sifat_korsatkichlari_boyicha_grafik.html"><small>下一课 →</small><b>实验课 8. 在Excel中创建产品质量指标的图表和图形</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

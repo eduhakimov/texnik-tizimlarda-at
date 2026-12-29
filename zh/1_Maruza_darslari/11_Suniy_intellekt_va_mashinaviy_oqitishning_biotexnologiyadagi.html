@@ -6,7 +6,7 @@
 <title>讲座 11. 人工智能和机器学习在生物技术中的应用 — 技术系统中的信息技术</title>
 <meta name="description" content="酸奶发酵何时结束、肉是新鲜还是正在变质、哪种发酵剂菌株属于“相似”的一类——有经验的工艺员要花多年才能学会。而机器学习则构建能从数据中“学会”这些经验的模型。本课你将在 Python 里用小例子运行数据准备、特征提取、分类、回归和聚类算法，评估模型结果，并看到优化生物技术过程的可能性。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html">
 <meta name="theme-color" content="#0E1116">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tt26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 h2{letter-spacing:.01em}.kicker{text-transform:uppercase;letter-spacing:.12em}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-tizimlarda-at/en/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-tizimlarda-at/ru/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-tizimlarda-at/zh/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-tizimlarda-at/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-tizimlarda-at/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-tizimlarda-at/en/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-tizimlarda-at/ru/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-tizimlarda-at/zh/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-tizimlarda-at/1_Maruza_darslari/11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html">
 </head>
 <body data-prog="ttat">
 <script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "ttat", "title": "人工智能和机器学习在生物技术中的应用", "lead": "酸奶发酵何时结束、肉是新鲜还是正在变质、哪种发酵剂菌株属于“相似”的一类——有经验的工艺员要花多年才能学会。而<b>机器学习</b>则构建能从数据中“学会”这些经验的模型。本课你将在 Python 里用小例子运行数据准备、特征提取、分类、回归和聚类算法，评估模型结果，并看到优化生物技术过程的可能性。", "duration": "2课时（80分钟）", "goals": ["区分人工智能、机器学习和深度学习的概念，并举出它们在生物技术和食品领域的应用实例", "完成数据准备的各个步骤（缺失值、单位、错误测量值、归一化），并解释特征提取的思想", "在 scikit-learn 中用回归构建预测发酵时间的模型", "在模拟器中演示分类（决策树、k 近邻）和聚类（k 均值）算法的思想", "用混淆矩阵、准确率、召回率（recall）、MAE 和 R² 指标评估模型，并从食品安全的角度作出解释", "借助模型优化生物技术过程，并论证其局限性（过拟合、数据质量）"], "plan": ["应用数据准备、特征提取、分类、回归和聚类算法，评估模型结果，以及优化生物技术过程的可能性"], "file": "11_Suniy_intellekt_va_mashinaviy_oqitishning_biotexnologiyadagi.html"}</script>
@@ -1080,7 +1080,7 @@ for k in range(km.n_clusters):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="10_Oziq_ovqat_ishlab_chiqarishida_avtomatlashtirilgan_axborot_ti.html"><small>← 上一课</small><b>讲座 10. 食品生产中的自动化信息系统</b></a><a class="next" href="12_Oziq_ovqat_texnologiyasida_zamonaviy_raqamli_texnologiyalar_v.html"><small>下一课 →</small><b>讲座 12. 食品技术中的现代数字技术与发展方向</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《技术系统中的信息技术》课程大纲（TTAT1206） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
